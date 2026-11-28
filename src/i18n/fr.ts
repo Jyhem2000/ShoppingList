@@ -1146,7 +1146,7 @@ export const fr = {
     versions: [
       {
         version: "1.4.0",
-        date: "2026-11-27",
+        date: "2026-11-28",
         items: [
           "Les mois de saison suivent la région où tu fais tes courses : France métropolitaine, Sud-Est de la France (plus précoce), Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande ou hémisphère sud. L'app la devine au premier lancement ; Réglages → Préférences → Région des saisons la change.",
           "Changer pour une région au climat différent donne aux fruits, légumes et herbes du catalogue les mois de cette région ; les articles que tu as créés gardent les leurs.",

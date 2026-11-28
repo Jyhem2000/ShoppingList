@@ -1112,7 +1112,7 @@ export const en: Texts = {
     versions: [
       {
         version: "1.4.0",
-        date: "2026-11-27",
+        date: "2026-11-28",
         items: [
           "Months in season follow the region where you shop: mainland France, south-east France (earlier), Belgium, Luxembourg, Switzerland, the United Kingdom, Ireland or the southern hemisphere. The app guesses it on first launch; Settings → Preferences → Region for seasons changes it.",
           "Switching to a region with a different climate gives the catalogue's fruit, vegetables and herbs that region's months; items you created keep theirs.",
