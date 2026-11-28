@@ -40,7 +40,10 @@
     "unit": "kg",
     "countable": true,
     "icon": "pommes",
-    "season": { "FR": [8, 9, 10, 11, 12, 1, 2, 3, 4] }
+    "season": {
+      "temperate": [8, 9, 10, 11, 12, 1, 2, 3, 4],
+      "mediterranean": [8, 9, 10, 11, 12, 1, 2, 3, 4]
+    }
   },
   {
     "key": "poires",
@@ -56,7 +59,10 @@
     "unit": "kg",
     "countable": true,
     "icon": "poires",
-    "season": { "FR": [8, 9, 10, 11, 12, 1, 2, 3] }
+    "season": {
+      "temperate": [8, 9, 10, 11, 12, 1, 2, 3],
+      "mediterranean": [7, 8, 9, 10, 11, 12, 1, 2]
+    }
   },
   {
     "key": "bananes",
@@ -83,7 +89,10 @@
     "unit": "kg",
     "countable": true,
     "icon": "oranges",
-    "season": { "FR": [12, 1, 2, 3, 4] }
+    "season": {
+      "temperate": [12, 1, 2, 3, 4],
+      "mediterranean": [11, 12, 1, 2, 3, 4, 5]
+    }
   },
   {
     "key": "clementines",
@@ -99,7 +108,10 @@
     "unit": "kg",
     "countable": true,
     "icon": "clementines",
-    "season": { "FR": [11, 12, 1, 2] }
+    "season": {
+      "temperate": [11, 12, 1, 2],
+      "mediterranean": [10, 11, 12, 1, 2]
+    }
   },
   {
     "key": "citrons",
@@ -119,7 +131,10 @@
     "unit": "piece",
     "quantity": 3,
     "icon": "citrons",
-    "season": { "FR": [11, 12, 1, 2, 3, 4] }
+    "season": {
+      "temperate": [11, 12, 1, 2, 3, 4],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4, 5]
+    }
   },
   {
     "key": "pamplemousses",
@@ -139,7 +154,10 @@
     "unit": "piece",
     "quantity": 2,
     "icon": "pamplemousses",
-    "season": { "FR": [12, 1, 2, 3, 4] }
+    "season": {
+      "temperate": [12, 1, 2, 3, 4],
+      "mediterranean": [12, 1, 2, 3, 4, 5]
+    }
   },
   {
     "key": "fraises",
@@ -154,7 +172,10 @@
     "category": "fruits",
     "unit": "barquette",
     "icon": "fraises",
-    "season": { "FR": [4, 5, 6, 7, 8, 9] }
+    "season": {
+      "temperate": [4, 5, 6, 7, 8, 9],
+      "mediterranean": [2, 3, 4, 5, 6, 7]
+    }
   },
   {
     "key": "framboises",
@@ -165,7 +186,10 @@
     "category": "fruits",
     "unit": "barquette",
     "icon": "framboises",
-    "season": { "FR": [6, 7, 8, 9] }
+    "season": {
+      "temperate": [6, 7, 8, 9],
+      "mediterranean": [6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "myrtilles",
@@ -180,7 +204,10 @@
     "category": "fruits",
     "unit": "barquette",
     "icon": "myrtilles",
-    "season": { "FR": [7, 8, 9] }
+    "season": {
+      "temperate": [7, 8, 9],
+      "mediterranean": [6, 7, 8, 9]
+    }
   },
   {
     "key": "mures",
@@ -191,7 +218,10 @@
     "category": "fruits",
     "unit": "barquette",
     "icon": "mures",
-    "season": { "FR": [8, 9] }
+    "season": {
+      "temperate": [8, 9],
+      "mediterranean": [7, 8, 9]
+    }
   },
   {
     "key": "groseilles",
@@ -206,7 +236,10 @@
     "category": "fruits",
     "unit": "barquette",
     "icon": "groseilles",
-    "season": { "FR": [6, 7, 8] }
+    "season": {
+      "temperate": [6, 7, 8],
+      "mediterranean": [6, 7]
+    }
   },
   {
     "key": "raisin",
@@ -222,7 +255,10 @@
     "unit": "g",
     "quantity": 500,
     "icon": "raisin",
-    "season": { "FR": [8, 9, 10] }
+    "season": {
+      "temperate": [8, 9, 10],
+      "mediterranean": [7, 8, 9, 10, 11]
+    }
   },
   {
     "key": "kiwis",
@@ -238,7 +274,10 @@
     "unit": "piece",
     "quantity": 6,
     "icon": "kiwis",
-    "season": { "FR": [11, 12, 1, 2, 3, 4] }
+    "season": {
+      "temperate": [11, 12, 1, 2, 3, 4],
+      "mediterranean": [11, 12, 1, 2, 3, 4, 5]
+    }
   },
   {
     "key": "avocats",
@@ -269,7 +308,10 @@
     "unit": "kg",
     "countable": true,
     "icon": "peches",
-    "season": { "FR": [6, 7, 8, 9] }
+    "season": {
+      "temperate": [6, 7, 8, 9],
+      "mediterranean": [5, 6, 7, 8, 9]
+    }
   },
   {
     "key": "nectarines",
@@ -281,7 +323,10 @@
     "unit": "kg",
     "countable": true,
     "icon": "nectarines",
-    "season": { "FR": [6, 7, 8, 9] }
+    "season": {
+      "temperate": [6, 7, 8, 9],
+      "mediterranean": [5, 6, 7, 8, 9]
+    }
   },
   {
     "key": "abricots",
@@ -294,7 +339,10 @@
     "quantity": 500,
     "countable": true,
     "icon": "abricots",
-    "season": { "FR": [6, 7, 8] }
+    "season": {
+      "temperate": [6, 7, 8],
+      "mediterranean": [5, 6, 7, 8]
+    }
   },
   {
     "key": "cerises",
@@ -306,7 +354,10 @@
     "unit": "g",
     "quantity": 500,
     "icon": "cerises",
-    "season": { "FR": [5, 6, 7] }
+    "season": {
+      "temperate": [5, 6, 7],
+      "mediterranean": [4, 5, 6, 7]
+    }
   },
   {
     "key": "prunes",
@@ -327,7 +378,10 @@
     "quantity": 500,
     "countable": true,
     "icon": "prunes",
-    "season": { "FR": [7, 8, 9] }
+    "season": {
+      "temperate": [7, 8, 9],
+      "mediterranean": [6, 7, 8, 9]
+    }
   },
   {
     "key": "figues",
@@ -338,7 +392,10 @@
     "category": "fruits",
     "unit": "barquette",
     "icon": "figues",
-    "season": { "FR": [8, 9, 10] }
+    "season": {
+      "temperate": [8, 9, 10],
+      "mediterranean": [6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "litchis",
@@ -364,7 +421,10 @@
     "category": "fruits",
     "unit": "piece",
     "icon": "melon",
-    "season": { "FR": [6, 7, 8, 9] }
+    "season": {
+      "temperate": [6, 7, 8, 9],
+      "mediterranean": [5, 6, 7, 8, 9]
+    }
   },
   {
     "key": "pasteque",
@@ -375,7 +435,10 @@
     "category": "fruits",
     "unit": "piece",
     "icon": "pasteque",
-    "season": { "FR": [7, 8, 9] }
+    "season": {
+      "temperate": [7, 8, 9],
+      "mediterranean": [6, 7, 8, 9]
+    }
   },
   {
     "key": "ananas",
@@ -447,7 +510,10 @@
     "unit": "piece",
     "quantity": 2,
     "icon": "kakis",
-    "season": { "FR": [10, 11, 12] }
+    "season": {
+      "temperate": [10, 11, 12],
+      "mediterranean": [10, 11, 12, 1]
+    }
   },
   {
     "key": "rhubarbe",
@@ -458,7 +524,10 @@
     "category": "fruits",
     "unit": "botte",
     "icon": "rhubarbe",
-    "season": { "FR": [4, 5, 6] }
+    "season": {
+      "temperate": [4, 5, 6],
+      "mediterranean": [3, 4, 5, 6]
+    }
   },
   {
     "key": "legumes",
@@ -496,7 +565,10 @@
     "unit": "kg",
     "countable": true,
     "icon": "tomates",
-    "season": { "FR": [6, 7, 8, 9, 10] }
+    "season": {
+      "temperate": [6, 7, 8, 9, 10],
+      "mediterranean": [5, 6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "pommes-de-terre",
@@ -517,7 +589,10 @@
     "quantity": 2.5,
     "countable": true,
     "icon": "pommes-de-terre",
-    "season": { "FR": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    "season": {
+      "temperate": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "mediterranean": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
   },
   {
     "key": "carottes",
@@ -529,7 +604,10 @@
     "unit": "kg",
     "countable": true,
     "icon": "carottes",
-    "season": { "FR": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    "season": {
+      "temperate": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "mediterranean": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
   },
   {
     "key": "oignons",
@@ -544,7 +622,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "oignons",
-    "season": { "FR": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    "season": {
+      "temperate": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "mediterranean": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
   },
   {
     "key": "echalotes",
@@ -555,7 +636,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "echalotes",
-    "season": { "FR": [7, 8, 9, 10, 11, 12, 1, 2, 3] }
+    "season": {
+      "temperate": [7, 8, 9, 10, 11, 12, 1, 2, 3],
+      "mediterranean": [6, 7, 8, 9, 10, 11, 12, 1, 2]
+    }
   },
   {
     "key": "ail",
@@ -570,7 +654,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "ail",
-    "season": { "FR": [6, 7, 8, 9, 10, 11, 12, 1, 2, 3] }
+    "season": {
+      "temperate": [6, 7, 8, 9, 10, 11, 12, 1, 2, 3],
+      "mediterranean": [5, 6, 7, 8, 9, 10, 11, 12, 1, 2]
+    }
   },
   {
     "key": "salade",
@@ -603,7 +690,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "salade",
-    "season": { "FR": [4, 5, 6, 7, 8, 9, 10, 11] }
+    "season": {
+      "temperate": [4, 5, 6, 7, 8, 9, 10, 11],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4, 5, 6]
+    }
   },
   {
     "key": "courgettes",
@@ -618,7 +708,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "courgettes",
-    "season": { "FR": [6, 7, 8, 9, 10] }
+    "season": {
+      "temperate": [6, 7, 8, 9, 10],
+      "mediterranean": [5, 6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "concombre",
@@ -629,7 +722,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "concombre",
-    "season": { "FR": [5, 6, 7, 8, 9] }
+    "season": {
+      "temperate": [5, 6, 7, 8, 9],
+      "mediterranean": [4, 5, 6, 7, 8, 9]
+    }
   },
   {
     "key": "poivrons",
@@ -649,7 +745,10 @@
     "unit": "piece",
     "quantity": 2,
     "icon": "poivrons",
-    "season": { "FR": [7, 8, 9, 10] }
+    "season": {
+      "temperate": [7, 8, 9, 10],
+      "mediterranean": [6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "aubergines",
@@ -665,7 +764,10 @@
     "unit": "piece",
     "quantity": 2,
     "icon": "aubergines",
-    "season": { "FR": [6, 7, 8, 9, 10] }
+    "season": {
+      "temperate": [6, 7, 8, 9, 10],
+      "mediterranean": [6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "brocoli",
@@ -676,7 +778,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "brocoli",
-    "season": { "FR": [6, 7, 8, 9, 10, 11] }
+    "season": {
+      "temperate": [6, 7, 8, 9, 10, 11],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4]
+    }
   },
   {
     "key": "chou-fleur",
@@ -687,7 +792,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "chou-fleur",
-    "season": { "FR": [9, 10, 11, 12, 1, 2, 3, 4] }
+    "season": {
+      "temperate": [9, 10, 11, 12, 1, 2, 3, 4],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4]
+    }
   },
   {
     "key": "chou",
@@ -702,7 +810,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "chou",
-    "season": { "FR": [10, 11, 12, 1, 2, 3] }
+    "season": {
+      "temperate": [10, 11, 12, 1, 2, 3],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4]
+    }
   },
   {
     "key": "choux-de-bruxelles",
@@ -718,7 +829,10 @@
     "unit": "g",
     "quantity": 500,
     "icon": "choux-de-bruxelles",
-    "season": { "FR": [10, 11, 12, 1, 2] }
+    "season": {
+      "temperate": [10, 11, 12, 1, 2],
+      "mediterranean": [11, 12, 1, 2]
+    }
   },
   {
     "key": "champignons",
@@ -733,7 +847,10 @@
     "category": "legumes",
     "unit": "barquette",
     "icon": "champignons",
-    "season": { "FR": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    "season": {
+      "temperate": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "mediterranean": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
   },
   {
     "key": "haricots-verts",
@@ -749,7 +866,10 @@
     "unit": "g",
     "quantity": 500,
     "icon": "haricots-verts",
-    "season": { "FR": [6, 7, 8, 9] }
+    "season": {
+      "temperate": [6, 7, 8, 9],
+      "mediterranean": [5, 6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "petits-pois",
@@ -765,7 +885,10 @@
     "unit": "g",
     "quantity": 500,
     "icon": "petits-pois",
-    "season": { "FR": [5, 6, 7] }
+    "season": {
+      "temperate": [5, 6, 7],
+      "mediterranean": [3, 4, 5, 6]
+    }
   },
   {
     "key": "poireaux",
@@ -776,7 +899,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "poireaux",
-    "season": { "FR": [9, 10, 11, 12, 1, 2, 3, 4] }
+    "season": {
+      "temperate": [9, 10, 11, 12, 1, 2, 3, 4],
+      "mediterranean": [9, 10, 11, 12, 1, 2, 3, 4]
+    }
   },
   {
     "key": "epinards",
@@ -791,7 +917,10 @@
     "category": "legumes",
     "unit": "sachet",
     "icon": "epinards",
-    "season": { "FR": [3, 4, 5, 6, 9, 10, 11] }
+    "season": {
+      "temperate": [3, 4, 5, 6, 9, 10, 11],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4, 5]
+    }
   },
   {
     "key": "patates-douces",
@@ -812,7 +941,10 @@
     "category": "legumes",
     "unit": "botte",
     "icon": "radis",
-    "season": { "FR": [4, 5, 6, 7, 8, 9] }
+    "season": {
+      "temperate": [4, 5, 6, 7, 8, 9],
+      "mediterranean": [2, 3, 4, 5, 6, 9, 10, 11]
+    }
   },
   {
     "key": "navets",
@@ -824,7 +956,10 @@
     "unit": "kg",
     "countable": true,
     "icon": "navets",
-    "season": { "FR": [10, 11, 12, 1, 2, 3] }
+    "season": {
+      "temperate": [10, 11, 12, 1, 2, 3],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4]
+    }
   },
   {
     "key": "betteraves",
@@ -845,7 +980,10 @@
     "quantity": 500,
     "countable": true,
     "icon": "betteraves",
-    "season": { "FR": [7, 8, 9, 10, 11, 12, 1, 2, 3] }
+    "season": {
+      "temperate": [7, 8, 9, 10, 11, 12, 1, 2, 3],
+      "mediterranean": [6, 7, 8, 9, 10, 11, 12, 1, 2, 3]
+    }
   },
   {
     "key": "celeri",
@@ -864,7 +1002,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "celeri",
-    "season": { "FR": [9, 10, 11, 12, 1, 2, 3] }
+    "season": {
+      "temperate": [9, 10, 11, 12, 1, 2, 3],
+      "mediterranean": [9, 10, 11, 12, 1, 2, 3]
+    }
   },
   {
     "key": "courge",
@@ -883,7 +1024,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "courge",
-    "season": { "FR": [9, 10, 11, 12, 1, 2] }
+    "season": {
+      "temperate": [9, 10, 11, 12, 1, 2],
+      "mediterranean": [8, 9, 10, 11, 12, 1, 2]
+    }
   },
   {
     "key": "fenouil",
@@ -894,7 +1038,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "fenouil",
-    "season": { "FR": [6, 7, 8, 9, 10] }
+    "season": {
+      "temperate": [6, 7, 8, 9, 10],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4, 5, 6]
+    }
   },
   {
     "key": "endives",
@@ -909,7 +1056,10 @@
     "category": "legumes",
     "unit": "piece",
     "icon": "endives",
-    "season": { "FR": [10, 11, 12, 1, 2, 3, 4] }
+    "season": {
+      "temperate": [10, 11, 12, 1, 2, 3, 4],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4]
+    }
   },
   {
     "key": "artichauts",
@@ -921,7 +1071,10 @@
     "unit": "piece",
     "quantity": 2,
     "icon": "artichauts",
-    "season": { "FR": [5, 6, 7, 8, 9] }
+    "season": {
+      "temperate": [5, 6, 7, 8, 9],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4, 5, 6]
+    }
   },
   {
     "key": "asperges",
@@ -936,7 +1089,10 @@
     "category": "legumes",
     "unit": "botte",
     "icon": "asperges",
-    "season": { "FR": [4, 5, 6] }
+    "season": {
+      "temperate": [4, 5, 6],
+      "mediterranean": [2, 3, 4, 5]
+    }
   },
   {
     "key": "panais",
@@ -949,7 +1105,10 @@
     "quantity": 500,
     "countable": true,
     "icon": "panais",
-    "season": { "FR": [10, 11, 12, 1, 2, 3] }
+    "season": {
+      "temperate": [10, 11, 12, 1, 2, 3],
+      "mediterranean": [10, 11, 12, 1, 2, 3]
+    }
   },
   {
     "key": "gingembre",
@@ -975,7 +1134,10 @@
     "unit": "botte",
     "icon": "blettes",
     "since": 7,
-    "season": { "FR": [6, 7, 8, 9, 10, 11] }
+    "season": {
+      "temperate": [6, 7, 8, 9, 10, 11],
+      "mediterranean": [9, 10, 11, 12, 1, 2, 3, 4, 5]
+    }
   },
   {
     "key": "topinambours",
@@ -992,7 +1154,10 @@
     "countable": true,
     "icon": "topinambours",
     "since": 7,
-    "season": { "FR": [10, 11, 12, 1, 2, 3] }
+    "season": {
+      "temperate": [10, 11, 12, 1, 2, 3],
+      "mediterranean": [10, 11, 12, 1, 2, 3]
+    }
   },
   {
     "key": "persil",
@@ -1007,7 +1172,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "persil",
-    "season": { "FR": [3, 4, 5, 6, 7, 8, 9, 10, 11] }
+    "season": {
+      "temperate": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "mediterranean": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
   },
   {
     "key": "coriandre",
@@ -1022,7 +1190,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "coriandre",
-    "season": { "FR": [4, 5, 6, 7, 8, 9, 10] }
+    "season": {
+      "temperate": [4, 5, 6, 7, 8, 9, 10],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4, 5]
+    }
   },
   {
     "key": "basilic",
@@ -1033,7 +1204,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "basilic",
-    "season": { "FR": [6, 7, 8, 9] }
+    "season": {
+      "temperate": [6, 7, 8, 9],
+      "mediterranean": [5, 6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "menthe",
@@ -1044,7 +1218,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "menthe",
-    "season": { "FR": [5, 6, 7, 8, 9] }
+    "season": {
+      "temperate": [5, 6, 7, 8, 9],
+      "mediterranean": [4, 5, 6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "ciboulette",
@@ -1055,7 +1232,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "ciboulette",
-    "season": { "FR": [3, 4, 5, 6, 7, 8, 9, 10] }
+    "season": {
+      "temperate": [3, 4, 5, 6, 7, 8, 9, 10],
+      "mediterranean": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    }
   },
   {
     "key": "thym",
@@ -1066,7 +1246,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "thym",
-    "season": { "FR": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    "season": {
+      "temperate": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "mediterranean": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
   },
   {
     "key": "laurier",
@@ -1081,7 +1264,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "laurier",
-    "season": { "FR": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    "season": {
+      "temperate": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "mediterranean": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
   },
   {
     "key": "romarin",
@@ -1092,7 +1278,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "romarin",
-    "season": { "FR": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    "season": {
+      "temperate": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "mediterranean": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
   },
   {
     "key": "aneth",
@@ -1103,7 +1292,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "aneth",
-    "season": { "FR": [5, 6, 7, 8, 9] }
+    "season": {
+      "temperate": [5, 6, 7, 8, 9],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4, 5]
+    }
   },
   {
     "key": "estragon",
@@ -1114,7 +1306,10 @@
     "category": "herbes-aromatiques",
     "unit": "botte",
     "icon": "estragon",
-    "season": { "FR": [5, 6, 7, 8, 9] }
+    "season": {
+      "temperate": [5, 6, 7, 8, 9],
+      "mediterranean": [4, 5, 6, 7, 8, 9]
+    }
   },
   {
     "key": "bouquet-garni",
@@ -1140,7 +1335,10 @@
     "unit": "botte",
     "icon": "cerfeuil",
     "since": 7,
-    "season": { "FR": [4, 5, 6, 7, 8, 9, 10] }
+    "season": {
+      "temperate": [4, 5, 6, 7, 8, 9, 10],
+      "mediterranean": [10, 11, 12, 1, 2, 3, 4, 5]
+    }
   },
   {
     "key": "sauge",
@@ -1152,7 +1350,10 @@
     "unit": "botte",
     "icon": "sauge",
     "since": 7,
-    "season": { "FR": [4, 5, 6, 7, 8, 9, 10] }
+    "season": {
+      "temperate": [4, 5, 6, 7, 8, 9, 10],
+      "mediterranean": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
   },
   {
     "key": "marjolaine",
@@ -1164,7 +1365,10 @@
     "unit": "botte",
     "icon": "marjolaine",
     "since": 7,
-    "season": { "FR": [5, 6, 7, 8, 9] }
+    "season": {
+      "temperate": [5, 6, 7, 8, 9],
+      "mediterranean": [4, 5, 6, 7, 8, 9, 10]
+    }
   },
   {
     "key": "citronnelle",

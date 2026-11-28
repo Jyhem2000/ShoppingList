@@ -10,10 +10,11 @@ import {
   updateArticle,
 } from "@/db/articles";
 import { db } from "@/db/database";
+import { useSettings } from "@/db/hooks";
 import type { Article } from "@/domain/model";
 import { formatNumber, formatQuantity, parseNumber } from "@/domain/quantity";
 import { searchArticles } from "@/domain/search";
-import { showsSeason, toggleMonth } from "@/domain/season";
+import { regionOf, showsSeason, toggleMonth } from "@/domain/season";
 import { MonthCalendar } from "@/ui/MonthCalendar";
 import { usualDiffers } from "@/domain/usage";
 import { useMonth } from "@/ui/useNow";
@@ -208,7 +209,7 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
       {showsSeason(article, category?.catalogKey) && (
         <Section title={t.season}>
           <div className="flex flex-col gap-3 px-4 py-4">
-            <p className="text-sm text-muted-foreground">{t.seasonHint}</p>
+            <SeasonHint />
             <MonthCalendar
               months={article.seasonMonths ?? []}
               current={month}
@@ -323,6 +324,16 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
  * Sous l'unité par défaut (unité selon l'usage) : ce qui l'emporte, l'unité de ses
  * achats ou celle choisie ici, et de quoi revenir à ses achats.
  */
+/** Aide du calendrier, avec la région des saisons (docs/03 D4). */
+function SeasonHint() {
+  const settings = useSettings();
+  return (
+    <p className="text-sm text-muted-foreground">
+      {t.seasonHint(texts.settings.region.options[regionOf(settings ?? {})])}
+    </p>
+  );
+}
+
 function UnitUsage({
   article,
   data,

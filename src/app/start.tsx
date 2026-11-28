@@ -17,6 +17,8 @@ import {
   currentInstallEnvironment,
 } from "@/platform/install";
 import { trackAppHeight } from "@/platform/viewport";
+import { phoneLanguages, phoneTimeZone } from "@/platform/phone";
+import { regionOfPhone } from "@/domain/season";
 
 trackTheme();
 
@@ -52,7 +54,14 @@ const dailyCopy = () =>
   import("@/db/copies").then(({ takeDailyCopy }) => takeDailyCopy(db));
 const ready = (async () => {
   const settings = (await db.meta.get("settings"))?.value;
-  if (!settings) await (await import("@/db/seed")).seedDatabase(db);
+  if (!settings)
+    await (
+      await import("@/db/seed")
+    ).seedDatabase(
+      db,
+      Date.now(),
+      regionOfPhone(phoneTimeZone(), phoneLanguages()),
+    );
   await dailyCopy();
   // Écrit « pas à jour » plutôt que « plus ancienne » : une version absente (réglages
   // d'une ancienne sauvegarde) passe aussi par la mise à jour, qui la pose.

@@ -639,8 +639,8 @@ export const en: Texts = {
       favorite: "Favourite",
       favoriteHint: "Always at the top of the catalogue.",
       season: "Months in season",
-      seasonHint:
-        "The months when it's in season where you shop (mainland France). Tap a month to add or remove it. No months or all twelve: no “in season” badge.",
+      seasonHint: (region: string) =>
+        `The months when it's in season where you shop (${region}). Tap a month to add or remove it. No months or all twelve: no “in season” badge.`,
       countable: "Counted by the piece",
       countableHint: `A number typed on its own counts pieces: 3${nbsp}apples. Otherwise, portions of the default quantity: 2${nbsp}butters → 500${nbsp}g.`,
       usage: (lines: number, lists: number, recipes: number) =>
@@ -980,6 +980,24 @@ export const en: Texts = {
         "Items, categories and units from the starter catalogue that you haven't renamed take their name in this language, as does the first list. Anything you created or renamed keeps its name.",
       confirm: "Change language",
     },
+    region: {
+      title: "Region for seasons",
+      hint: "Where you do your shopping: it sets the months when fruit, vegetables and herbs are in season.",
+      options: {
+        fr: "Mainland France",
+        "fr-se": "South-east France",
+        be: "Belgium",
+        lu: "Luxembourg",
+        ch: "Switzerland",
+        gb: "United Kingdom",
+        ie: "Ireland",
+        south: "Southern hemisphere",
+      },
+      confirmTitle: "Change the months in season?",
+      confirmText:
+        "Fruit, vegetables and herbs from the starter catalogue take this region's months in season, even those you changed on their page. Items you created keep theirs.",
+      confirm: "Change region",
+    },
     about: "About",
     unavailable: "Not available on this phone",
     sounds: {
@@ -1092,6 +1110,14 @@ export const en: Texts = {
     title: "What's new",
     version: (version: string) => `Version ${version}`,
     versions: [
+      {
+        version: "1.4.0",
+        date: "2026-11-28",
+        items: [
+          "Months in season follow the region where you shop: mainland France, south-east France (earlier), Belgium, Luxembourg, Switzerland, the United Kingdom, Ireland or the southern hemisphere. The app guesses it on first launch; Settings → Preferences → Region for seasons changes it.",
+          "Switching to a region with a different climate gives the catalogue's fruit, vegetables and herbs that region's months; items you created keep theirs.",
+        ],
+      },
       {
         version: "1.3.0",
         date: "2026-11-27",

@@ -5,6 +5,7 @@ import {
   setAppLanguage,
   type Language,
 } from "@/domain/language";
+import { phoneLanguages } from "@/platform/phone";
 import "@/styles/index.css";
 
 /**
@@ -14,10 +15,7 @@ import "@/styles/index.css";
  * de réglages), celle du téléphone ; une installation d'avant le choix de la langue
  * reste en français.
  */
-const phone = () =>
-  languageOfPhone(
-    navigator.languages.length > 0 ? navigator.languages : [navigator.language],
-  );
+const phone = () => languageOfPhone(phoneLanguages());
 
 void db.meta
   .get("settings")

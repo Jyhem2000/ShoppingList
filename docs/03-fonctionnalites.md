@@ -8,6 +8,7 @@ Chaque fonctionnalité a un identifiant (`A1`, `B2`…) réutilisé dans le plan
 | **v1.1** | Partage                    | F1-F2 · A8 · E3                                |
 | **v1.2** | Anti-oubli et saisonnalité | D1-D3                                          |
 | **v1.3** | Anglais                    | I3                                             |
+| **v1.4** | Saisons selon la région    | D4                                             |
 
 Les règles métier citées sont détaillées dans [02](02-modele-metier.md).
 
@@ -211,12 +212,24 @@ Après « À racheter », un écran par catégorie (dans l'ordre du catalogue)
 
 ### D3. Saisonnalité — _v1.2_
 
-- Propriété **« mois de saison »** sur les articles des catégories Fruits, Légumes et Herbes aromatiques. Les saisons dépendent de **l'endroit où l'on fait ses courses**, pas de la langue de l'interface : le catalogue les donne par zone (06 § 4) ; seule zone pour l'instant, la **France métropolitaine**, sans réglage. Les mois de la zone sont copiés dans l'article à sa création depuis le catalogue ; produits importés (bananes, ananas…) et articles génériques n'en ont pas. Un article créé à la main n'a pas de mois ; on peut les saisir dans sa fiche.
+- Propriété **« mois de saison »** sur les articles des catégories Fruits, Légumes et Herbes aromatiques. Les saisons dépendent de **l'endroit où l'on fait ses courses**, pas de la langue de l'interface : le catalogue les donne par zone climatique (06 § 4), et la région où l'on fait ses courses se choisit dans les réglages (D4). Les mois de sa zone sont copiés dans l'article à sa création depuis le catalogue ; produits importés (bananes, ananas…) et articles génériques n'en ont pas. Un article créé à la main n'a pas de mois ; on peut les saisir dans sa fiche.
 - **Pastille « de saison »** (feuille verte, distincte des repères or) sur les articles de saison ce mois-ci : catalogue, liste, suggestions. Un article de saison toute l'année (carottes, thym) ou sans mois n'en a pas : elle ne signale que ce qui ne se trouve bien qu'une partie de l'année.
 - **Calendrier des 12 mois** dans la fiche article (un toucher ajoute ou retire un mois, le mois en cours est souligné), pour les fruits, légumes et herbes, et pour tout article qui a déjà des mois.
 - **Filtre « De saison »** dans le catalogue : les articles de saison ce mois-ci, rangés par catégorie.
 
 **Critères** : à la mi-novembre, le filtre montre les poireaux, pas les fraises ; un article ajouté depuis le filtre porte la pastille dans la liste ; novembre ajouté aux fraises dans leur fiche → elles apparaissent dans le filtre.
+
+### D4. Saisons selon la région — _v1.4_
+
+- Réglages → Préférences → **Région des saisons** : France métropolitaine, Sud-Est de la France, Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande, hémisphère sud. L'endroit où l'on fait ses courses, indépendant de la langue. Une installation d'avant la 1.4, sans région, reste en France métropolitaine.
+- Les saisons dépendent du **climat**, pas des frontières : chaque région est rattachée à une zone, et les mois ne s'écrivent qu'une fois par zone (06 § 4).
+  - **tempérée** : France métropolitaine, Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande ;
+  - **méditerranéenne**, plus précoce : Sud-Est de la France ;
+  - **hémisphère sud** : les mois de la zone tempérée décalés de six mois (des fraises d'avril à septembre deviennent d'octobre à mars).
+- **Premier lancement** : la région se déduit du fuseau horaire du téléphone (`Europe/Brussels` → Belgique, `Australia/Sydney` → hémisphère sud), plus fiable que la langue, dont la région suit souvent la langue choisie plutôt que le pays ; à défaut, du pays d'une langue du téléphone (`fr-CH`, `en-IE`), sinon la France métropolitaine. Le Sud-Est de la France ne se devine pas (même fuseau) : il se choisit.
+- **Changer de région** pour une autre zone ouvre une confirmation : les mois de la nouvelle zone remplacent ceux des articles du catalogue qui ont une saison connue, même changés à la main dans leur fiche ; un article sans mois dans la nouvelle zone n'en a plus. Les articles créés à la main, et ceux du catalogue sans saison (bananes), gardent les leurs. Dans la même zone (France → Belgique), rien n'est recopié ni demandé.
+
+**Critères** : à la mi-novembre, passer à l'hémisphère sud fait entrer les fraises dans le filtre « De saison » et en sortir les poireaux ; passer de la France à la Belgique ne demande rien et ne change aucun mois.
 
 ---
 

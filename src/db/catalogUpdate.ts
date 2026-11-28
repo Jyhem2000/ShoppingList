@@ -6,6 +6,7 @@ import {
   catalogFixes,
 } from "@/data/catalog";
 import type { Article, ID } from "@/domain/model";
+import { regionOf } from "@/domain/season";
 import type { ShoppingDatabase } from "./database";
 import { buildInitialData } from "./seed";
 
@@ -30,7 +31,8 @@ export async function updateCatalog(
       const row = await database.meta.get("settings");
       if (!row || row.value.catalogVersion >= CATALOG_VERSION) return 0;
       const from = row.value.catalogVersion;
-      const fresh = buildInitialData(now);
+      // Mois de saison de la région de l'utilisateur (docs/03 D4).
+      const fresh = buildInitialData(now, { region: regionOf(row.value) });
       const isNew = (since: number | undefined) => (since ?? 1) > from;
       let added = 0;
 
