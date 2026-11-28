@@ -656,7 +656,8 @@ export const fr = {
       favorite: "Favori",
       favoriteHint: "Toujours en tête du catalogue.",
       season: "Mois de saison",
-      seasonHint: `Les mois où il est de saison là où tu fais tes courses (France métropolitaine). Touche un mois pour l'ajouter ou le retirer. Aucun mois ou les douze\u00a0: pas de pastille «\u00a0de saison\u00a0».`,
+      seasonHint: (region: string) =>
+        `Les mois où il est de saison là où tu fais tes courses (${region}). Touche un mois pour l'ajouter ou le retirer. Aucun mois ou les douze\u00a0: pas de pastille «\u00a0de saison\u00a0».`,
       countable: "Se compte à la pièce",
       countableHint:
         "Un nombre tapé seul compte des pièces\u00a0: 3\u00a0pommes. Sinon, des portions de la quantité par défaut\u00a0: 2\u00a0beurres → 500\u00a0g.",
@@ -1011,6 +1012,25 @@ export const fr = {
         "Les articles, catégories et unités du catalogue de départ que tu n'as pas renommés prennent leur nom dans cette langue, comme la première liste. Ce que tu as créé ou renommé garde son nom.",
       confirm: "Changer de langue",
     },
+    region: {
+      title: "Région des saisons",
+      hint: "L'endroit où tu fais tes courses : il donne les mois de saison des fruits, légumes et herbes.",
+      /** Régions, dans l'ordre des choix (`regions`, src/domain/season.ts). */
+      options: {
+        fr: "France métropolitaine",
+        "fr-se": "Sud-Est de la France",
+        be: "Belgique",
+        lu: "Luxembourg",
+        ch: "Suisse",
+        gb: "Royaume-Uni",
+        ie: "Irlande",
+        south: "Hémisphère sud",
+      },
+      confirmTitle: "Changer les mois de saison ?",
+      confirmText:
+        "Les fruits, légumes et herbes du catalogue de départ prennent les mois de saison de cette région, même ceux que tu as changés dans leur fiche. Les articles que tu as créés gardent les leurs.",
+      confirm: "Changer de région",
+    },
     about: "À propos",
     unavailable: "Non disponible sur ce téléphone",
     sounds: {
@@ -1124,6 +1144,14 @@ export const fr = {
     title: "Nouveautés",
     version: (version: string) => `Version ${version}`,
     versions: [
+      {
+        version: "1.4.0",
+        date: "2026-11-27",
+        items: [
+          "Les mois de saison suivent la région où tu fais tes courses : France métropolitaine, Sud-Est de la France (plus précoce), Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande ou hémisphère sud. L'app la devine au premier lancement ; Réglages → Préférences → Région des saisons la change.",
+          "Changer pour une région au climat différent donne aux fruits, légumes et herbes du catalogue les mois de cette région ; les articles que tu as créés gardent les leurs.",
+        ],
+      },
       {
         version: "1.3.0",
         date: "2026-11-27",

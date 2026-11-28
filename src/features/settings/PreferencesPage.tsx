@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Languages, Palette, Sun, Volume2 } from "lucide-react";
+import { Languages, MapPin, Palette, Sun, Volume2 } from "lucide-react";
 import {
   soundEvents,
   themePreferences,
@@ -8,7 +8,15 @@ import {
 } from "@/app/preferences";
 import { routes } from "@/app/routes";
 import { db } from "@/db/database";
+import { useSettings } from "@/db/hooks";
+import { changeRegion } from "@/db/region";
 import { appLanguage, languages, type Language } from "@/domain/language";
+import {
+  changesSeasons,
+  regionOf,
+  regions,
+  type Region,
+} from "@/domain/season";
 import { isAudioSupported } from "@/feedback";
 import { languageNames, texts } from "@/i18n";
 import { isWakeLockSupported } from "@/platform/wakeLock";
@@ -19,10 +27,15 @@ import { Switch } from "@/ui/switch";
 import { reportSaveError } from "@/ui/toast";
 
 const t = texts.settings;
+const regionOptions = regions.map((value) => ({
+  value,
+  label: t.region.options[value],
+}));
 
 /**
  * Préférences de l'app (docs/04 § 2.7), réglées une fois pour toutes : section
- * « Fonctionnalités » (grisées si le téléphone ne les permet pas) et « Affichage ».
+ * « Fonctionnalités » (grisées si le téléphone ne les permet pas) et « Affichage »,
+ * avec la langue et la région des saisons.
  */
 export function PreferencesPage() {
   const preferences = usePreferences();
@@ -34,6 +47,28 @@ export function PreferencesPage() {
   const [changing, setChanging] = useState(false);
   const cancelLanguage = () => {
     if (!changing) setLanguage(null);
+  };
+  const settings = useSettings();
+  const currentRegion = regionOf(settings ?? {});
+  /**
+   * Région choisie dans une autre zone, à confirmer : ses mois remplacent ceux du
+   * catalogue (docs/03 D4). Dans la même zone, rien n'est demandé.
+   */
+  const [region, setRegion] = useState<Region | null>(null);
+  const applyRegion = (chosen: Region) => {
+    setChanging(true);
+    changeRegion(db, chosen)
+      .catch((error: unknown) => {
+        console.error("Changement de région impossible", error);
+        reportSaveError();
+      })
+      .finally(() => {
+        setChanging(false);
+        setRegion(null);
+      });
+  };
+  const cancelRegion = () => {
+    if (!changing) setRegion(null);
   };
 
   const soundsOn = soundEvents.filter(
@@ -123,6 +158,26 @@ export function PreferencesPage() {
             </>
           }
         />
+        <Row
+          icon={<MapPin />}
+          label={t.region.title}
+          hint={
+            <>
+              {t.region.hint}
+              <ChipRadios
+                label={t.region.title}
+                options={regionOptions}
+                value={currentRegion}
+                onChange={(chosen) => {
+                  // Réglages pas encore lus : la zone actuelle n'est pas connue.
+                  if (!settings || changing || chosen === currentRegion) return;
+                  if (changesSeasons(currentRegion, chosen)) setRegion(chosen);
+                  else applyRegion(chosen);
+                }}
+              />
+            </>
+          }
+        />
       </Section>
       {language && (
         <Sheet
@@ -151,6 +206,23 @@ export function PreferencesPage() {
                 );
             }}
             onCancel={cancelLanguage}
+          />
+        </Sheet>
+      )}
+      {region && (
+        <Sheet
+          onClose={cancelRegion}
+          title={t.region.confirmTitle}
+          description={t.region.confirmText}
+        >
+          <ConfirmActions
+            variant="gold"
+            label={t.region.confirm}
+            disabled={changing}
+            onConfirm={() => {
+              applyRegion(region);
+            }}
+            onCancel={cancelRegion}
           />
         </Sheet>
       )}

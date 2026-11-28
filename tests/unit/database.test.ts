@@ -43,7 +43,7 @@ describe("données initiales (docs/06)", () => {
   it.each(languages)(
     "n'a ni slug en double, ni alias qui désigne deux articles (accents compris) (%s)",
     (language) => {
-      const data = buildInitialData(0, undefined, language);
+      const data = buildInitialData(0, { language });
       for (const items of [data.articles, data.categories, data.units]) {
         const slugs = items.map((i) => i.slug);
         expect(new Set(slugs).size).toBe(slugs.length);

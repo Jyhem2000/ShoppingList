@@ -283,7 +283,7 @@ describe("unités de cuisine dans la barre d'ajout (docs/03 A2)", () => {
 });
 
 describe("saisie en anglais (docs/03 A2, I3)", () => {
-  const en = buildInitialData(0, () => crypto.randomUUID(), "en");
+  const en = buildInitialData(0, { language: "en" });
   const unitId = (slug: string) =>
     en.units.find((u) => u.slug === slug)?.id ?? slug;
   const englishArticles: [string, string, number, Partial<Article>][] = [

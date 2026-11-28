@@ -1,5 +1,5 @@
 import { categoriesData, unitsData } from "@/data";
-import { CATALOG_VERSION, SEASON_ZONE, catalogData } from "@/data/catalog";
+import { CATALOG_VERSION, catalogData } from "@/data/catalog";
 import type {
   Article,
   Category,
@@ -9,6 +9,12 @@ import type {
   Unit,
 } from "@/domain/model";
 import { appLanguage, type Language } from "@/domain/language";
+import {
+  DEFAULT_REGION,
+  seasonMonthsIn,
+  zoneOf,
+  type Region,
+} from "@/domain/season";
 import { articleTexts, categoryTexts, unitTexts } from "@/domain/catalogTexts";
 import { textsByLanguage } from "@/i18n";
 import type { ShoppingDatabase } from "./database";
@@ -18,7 +24,8 @@ import type { ShoppingDatabase } from "./database";
  * dans la base et création de la liste « Courses ». Aucun magasin : le premier se crée
  * au premier « C'est parti », et ses rayons pendant les courses.
  * Ensuite, ce sont les données de l'utilisateur : rien n'est jamais recopié par-dessus.
- * Les noms du catalogue sont ceux de la langue de l'app.
+ * Les noms du catalogue sont ceux de la langue de l'app ; les mois de saison, ceux de
+ * la zone de la région (docs/03 D3, D4).
  */
 export interface InitialData {
   units: Unit[];
@@ -30,9 +37,13 @@ export interface InitialData {
 
 export function buildInitialData(
   now: number,
-  newId: () => ID = () => crypto.randomUUID(),
-  language: Language = appLanguage(),
+  {
+    newId = () => crypto.randomUUID(),
+    language = appLanguage(),
+    region = DEFAULT_REGION,
+  }: { newId?: () => ID; language?: Language; region?: Region } = {},
 ): InitialData {
+  const zone = zoneOf(region);
   const base = () => ({ id: newId(), createdAt: now, updatedAt: now });
 
   const units: Unit[] = unitsData.map((unit) => ({
@@ -76,7 +87,7 @@ export function buildInitialData(
     generic: article.generic,
     icon: article.icon,
     favorite: false,
-    seasonMonths: article.season?.[SEASON_ZONE],
+    seasonMonths: seasonMonthsIn(article.season, zone),
     notDuplicateOf: [],
     catalogKey: article.key,
   }));
@@ -90,6 +101,7 @@ export function buildInitialData(
   const settings: Settings = {
     // Celle posée au démarrage : au premier lancement, la langue du téléphone.
     language,
+    region,
     catalogVersion: CATALOG_VERSION,
     currentListId: list.id,
     dismissedSuggestions: [],
@@ -99,16 +111,18 @@ export function buildInitialData(
 }
 
 /**
- * Remplit la base si elle est vide (premier lancement), en une seule transaction.
+ * Remplit la base si elle est vide (premier lancement), en une seule transaction, avec
+ * la région des saisons donnée (au premier lancement, celle du téléphone, `start.tsx`).
  * Renvoie `true` si les données ont été créées.
  */
 export async function seedDatabase(
   database: ShoppingDatabase,
   now = Date.now(),
+  region: Region = DEFAULT_REGION,
 ): Promise<boolean> {
   return database.transaction("rw", database.tables, async () => {
     if (await database.meta.get("settings")) return false;
-    const data = buildInitialData(now);
+    const data = buildInitialData(now, { region });
     await database.units.bulkAdd(data.units);
     await database.categories.bulkAdd(data.categories);
     await database.articles.bulkAdd(data.articles);

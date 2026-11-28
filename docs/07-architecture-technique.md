@@ -121,7 +121,7 @@ interface Article extends Base {
   aliases: string[]; // slugifiés pour la comparaison
   icon?: string;
   favorite: boolean;
-  seasonMonths?: number[]; // v1.2 (D3) : 1..12, copiés du catalogue pour la zone (06 § 4)
+  seasonMonths?: number[]; // v1.2 (D3) : 1..12, copiés du catalogue pour la zone de la région (06 § 4)
   notDuplicateOf: ID[]; // paires écartées de la détection de doublons
   catalogKey?: string;
 }
@@ -214,6 +214,7 @@ interface Purchase {
 
 interface Settings {
   language?: Language; // "fr" | "en" (03 I3) ; absente des réglages d'avant la 1.3.0 : français
+  region?: Region; // région des saisons (03 D4) ; absente des réglages d'avant la 1.4.0 : France métropolitaine
   lastBackupAt?: number;
   lastSeenVersion?: string; // pour afficher « Quoi de neuf »
   catalogVersion: number;
@@ -375,7 +376,9 @@ Groupes par rayon effectif, rayons triés par `position` (« À placer » en d
 
 ### 7.13 Saisonnalité (D3)
 
-`src/domain/season.ts` : `inSeason(article, mois)` — l'article a des mois, pas les douze, et le mois en fait partie ; `toggleMonth` (calendrier de la fiche, mois triés) ; `monthOf(date)` (mois à l'heure du téléphone, tenu à jour par `useNow`). Les mois de la zone `SEASON_ZONE` sont copiés dans `Article.seasonMonths` à la création depuis le catalogue (`buildInitialData`), ou à la mise à jour du catalogue pour les articles d'avant les saisons (`updateCatalog`, 06 § 7), puis ne sont plus lus que dans l'article.
+`src/domain/season.ts` : `inSeason(article, mois)` — l'article a des mois, pas les douze, et le mois en fait partie ; `toggleMonth` (calendrier de la fiche, mois triés) ; `monthOf(date)` (mois à l'heure du téléphone, tenu à jour par `useNow`). Les mois de la zone de la région (`Settings.region`, `regionOf`) sont copiés dans `Article.seasonMonths` à la création depuis le catalogue (`buildInitialData`, qui reçoit la région comme la langue), ou à la mise à jour du catalogue pour les articles d'avant les saisons (`updateCatalog`, 06 § 7), puis ne sont plus lus que dans l'article.
+
+Région des saisons (03 D4), fonctions pures du même fichier : `zoneOf(région)` (tempérée, méditerranéenne, hémisphère sud) et `changesSeasons(de, vers)` (changer de zone, seul cas qui change les mois) ; `seasonMonthsIn(season, zone)`, les mois d'un article du catalogue dans une zone : chaque zone lit une zone écrite, décalée ou non (l'hémisphère sud : la zone tempérée décalée de six mois par `shiftMonths`) ; `regionOfPhone(fuseau, langues)`, la région du premier lancement (`src/app/start.tsx` la passe à `seedDatabase`, avec le fuseau et les langues lus par `src/platform/phone.ts`) ; `seasonChanges(articles, catalogue, de, vers)`, les mois à recopier, vide dans la même zone. `buildInitialData(maintenant, { langue, région })` copie les mois de la zone de la région. `changeRegion` (`src/db/region.ts`) : dans la même zone, n'enregistre que la région ; sinon charge le catalogue (fichier à part) puis, en une transaction, écrit les mois et la région, sans toucher la date de mise à jour des articles ; l'app n'est pas rechargée. Tant que les réglages ne sont pas lus, toucher une région ne fait rien (la zone actuelle n'est pas connue). La région est dans `Settings`, donc dans la sauvegarde avec les articles dont elle a donné les mois. Les mois de la nouvelle zone sont lus dans le catalogue de l'app : une nouvelle zone ne demande pas de mise à jour du catalogue (`CATALOG_VERSION`).
 
 ### 7.14 Unité selon l'usage (A2)
 

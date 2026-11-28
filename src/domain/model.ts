@@ -3,6 +3,7 @@
  * et la base de données (`src/db/`) ; aucune dépendance à React ni à Dexie.
  */
 import type { Language } from "./language";
+import type { Region } from "./season";
 
 export type ID = string;
 
@@ -224,6 +225,12 @@ export interface Settings {
    * Absente des réglages d'avant la 1.3.0 : le français.
    */
   language?: Language;
+  /**
+   * Région des saisons (docs/03 D4) : l'endroit où l'on fait ses courses, choisie au
+   * premier lancement d'après le fuseau horaire du téléphone. Absente des réglages
+   * d'avant la 1.4.0 : la France métropolitaine.
+   */
+  region?: Region;
   lastBackupAt?: number;
   /** Pour afficher « Quoi de neuf ». */
   lastSeenVersion?: string;

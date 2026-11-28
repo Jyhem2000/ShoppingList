@@ -29,6 +29,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     locale: "fr-FR",
+    // Le fuseau horaire donne la région des saisons au premier lancement (docs/03 D3) :
+    // fixé, pour ne pas dépendre de la machine.
+    timezoneId: "Europe/Paris",
     trace: "retain-on-failure",
   },
   projects: [
