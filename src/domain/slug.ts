@@ -20,6 +20,25 @@ export function slugify(label: string): string {
 
 const LATIN_WORD = /^[a-z0-9]+$/;
 
+/** Mots de liaison espagnols, des types comme des monogrammes. */
+export const SPANISH_LINK_WORDS = [
+  "de",
+  "del",
+  "el",
+  "la",
+  "los",
+  "las",
+  "y",
+  "e",
+  "o",
+  "u",
+  "con",
+  "en",
+  "a",
+  "al",
+  "para",
+] as const;
+
 /**
  * Mots de liaison de la langue de l'app (slugs), ignorés quand on compare des types
  * (« jus d'orange » → type « orange », « champignons de Paris » → type « de Paris »,
@@ -41,6 +60,7 @@ const LINK_WORDS: ByLanguage<ReadonlySet<string>> = {
     "ou",
   ]),
   en: new Set(["a", "an", "of", "or", "the"]),
+  es: new Set(SPANISH_LINK_WORDS),
 };
 
 /** Mots d'une clé de recherche, sans les mots de liaison. */
@@ -62,24 +82,51 @@ function englishStem(word: string): string {
   return stem;
 }
 
+/**
+ * Racine espagnole d'un mot : sans `s` final, puis sans `e` final, `z` final → `c`.
+ * Le singulier et le pluriel tombent sur la même : `tomates`, `tomate` → `tomat` ;
+ * `limones`, `limon` → `limon` ; `nueces`, `nuez` → `nuec`.
+ */
+function spanishStem(word: string): string {
+  let stem = word.replace(/s$/, "");
+  if (stem.length > 3) stem = stem.replace(/e$/, "");
+  return stem.replace(/z$/, "c");
+}
+
 /** Singulier approximatif d'un mot de plus de 3 lettres, selon la langue. */
 const SINGULAR: ByLanguage<(word: string) => string> = {
   fr: (word) => word.replace(/[sx]$/, ""),
   en: englishStem,
+  es: spanishStem,
 };
 
 /**
- * Slug puis singulier approximatif de chaque mot de plus de 3 lettres, mots en
- * alphabet latin seulement, selon la langue de l'app : en français, retrait d'un `s`
- * ou `x` final (`oeufs` → `oeuf`) ; en anglais, la racine de `englishStem`.
+ * Singulier d'un mot de 3 lettres : seulement en espagnol, où le pluriel d'un mot très
+ * court compte plus de lettres (`pez` ↔ `peces` → `pec`, `té` ↔ `tés` → `te`).
+ */
+const SHORT_SINGULAR: ByLanguage<(word: string) => string> = {
+  fr: (word) => word,
+  en: (word) => word,
+  es: (word) => word.replace(/z$/, "c").replace(/^([^aeiouáéíóú][eé])s$/, "$1"),
+};
+
+/** Singulier approximatif d'un mot selon sa longueur et la langue de l'app. */
+function singularOf(word: string): string {
+  const language = appLanguage();
+  if (word.length > 3) return SINGULAR[language](word);
+  return word.length === 3 ? SHORT_SINGULAR[language](word) : word;
+}
+
+/**
+ * Slug puis singulier approximatif de chaque mot de plus de 3 lettres (de 3 lettres en
+ * espagnol), mots en alphabet latin seulement, selon la langue de l'app : en français,
+ * retrait d'un `s` ou `x` final (`oeufs` → `oeuf`) ; en anglais et en espagnol,
+ * la racine de `englishStem` ou de `spanishStem`.
  */
 export function searchKey(label: string): string {
-  const singular = SINGULAR[appLanguage()];
   return slugify(label)
     .split("-")
-    .map((word) =>
-      word.length > 3 && LATIN_WORD.test(word) ? singular(word) : word,
-    )
+    .map((word) => (LATIN_WORD.test(word) ? singularOf(word) : word))
     .join("-");
 }
 
@@ -94,7 +141,7 @@ export function accentKey(label: string): string {
     .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "")
     .split("-")
-    .map((word) => (word.length > 3 ? SINGULAR[appLanguage()](word) : word))
+    .map(singularOf)
     .join("-");
 }
 

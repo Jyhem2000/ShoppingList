@@ -1,5 +1,6 @@
 import { appLanguage, type Language } from "@/domain/language";
 import { en } from "./en";
+import { es } from "./es";
 import { fr } from "./fr";
 
 /** Les textes d'une langue : la forme de `fr`, chaque texte libre (docs/03 I3). */
@@ -16,12 +17,13 @@ export type Texts = Widen<typeof fr>;
  * Textes par langue. Seuls ceux de la langue de l'app s'affichent (`texts`) ; les
  * autres servent au changement de langue (noms donnés par l'app, docs/03 I3).
  */
-export const textsByLanguage: Record<Language, Texts> = { fr, en };
+export const textsByLanguage: Record<Language, Texts> = { fr, en, es };
 
 /** Nom de chaque langue, écrit dans cette langue (Réglages → Langue). */
 export const languageNames: Record<Language, string> = {
   fr: "Français",
   en: "English",
+  es: "Español",
 };
 
 /**

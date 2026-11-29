@@ -1007,6 +1007,7 @@ export const fr = {
       confirmTitle: {
         fr: "Passer au fran\u00e7ais\u00a0?",
         en: "Passer \u00e0 l'anglais\u00a0?",
+        es: "Passer \u00e0 l'espagnol\u00a0?",
       },
       confirmText:
         "Les articles, catégories et unités du catalogue de départ que tu n'as pas renommés prennent leur nom dans cette langue, comme la première liste. Ce que tu as créé ou renommé garde son nom.",
@@ -1024,6 +1025,9 @@ export const fr = {
         ch: "Suisse",
         gb: "Royaume-Uni",
         ie: "Irlande",
+        es: "Espagne",
+        pt: "Portugal",
+        it: "Italie",
         south: "Hémisphère sud",
       },
       confirmTitle: "Changer les mois de saison ?",
@@ -1144,6 +1148,15 @@ export const fr = {
     title: "Nouveautés",
     version: (version: string) => `Version ${version}`,
     versions: [
+      {
+        version: "1.5.0",
+        date: "2026-11-29",
+        items: [
+          "L'app parle espagnol : l'interface et le catalogue de départ, en espagnol d'Espagne (les mots d'Amérique latine marchent aussi : papas, jugo, durazno). Elle démarre dans la langue de ton téléphone ; Réglages → Préférences → Langue la change.",
+          "La barre d'ajout comprend l'espagnol : «\u00a02 latas de tomate y media docena de huevos\u00a0».",
+          "Nouvelles régions des saisons : Espagne, Portugal et Italie.",
+        ],
+      },
       {
         version: "1.4.0",
         date: "2026-11-28",
