@@ -396,3 +396,98 @@ describe("saisie en anglais (docs/03 A2, I3)", () => {
     ]);
   });
 });
+
+describe("saisie en espagnol (docs/03 A2, I4)", () => {
+  const es = buildInitialData(0, { language: "es" });
+  const unitId = (slug: string) =>
+    es.units.find((u) => u.slug === slug)?.id ?? slug;
+  const spanishArticles: [string, string, number, Partial<Article>][] = [
+    ["Huevos", "piece", 6, { countable: true }],
+    ["Manzanas", "kg", 1, { countable: true, types: ["Gala", "Golden"] }],
+    ["Patatas", "kg", 1, { countable: true, aliases: ["papas"] }],
+    ["Limones", "piece", 1, {}],
+    ["Mantequilla", "g", 250, {}],
+    ["Leche", "l", 1, {}],
+    ["Azúcar", "kg", 1, {}],
+    ["Vino", "bouteille", 1, {}],
+    ["Tomate triturado", "boite", 1, {}],
+  ];
+  const esArticles: Article[] = spanishArticles.map(
+    ([name, unit, quantity, extra]) => ({
+      ...article("Lait"),
+      id: `es-${slugify(name)}`,
+      slug: slugify(name),
+      name,
+      aliases: [],
+      types: [],
+      countable: undefined,
+      defaultUnitId: unitId(unit),
+      defaultQuantity: quantity,
+      ...extra,
+    }),
+  );
+
+  /** Comme `enter`, avec les unités et les articles espagnols. */
+  function enterEs(text: string): string[] {
+    return parseEntry(text, es.units).map((entry) => {
+      const { article, acceptedTypes } = resolveEntry(entry.text, esArticles);
+      if (!article) return `? ${entry.text}`;
+      const amount = entryAmount(entry, article, es.units, true);
+      const quantity = amount
+        ? formatQuantity(amount.quantity, amount.unit)
+        : "?";
+      const types = acceptedTypes.length
+        ? ` (${acceptedTypes.join(", ")})`
+        : "";
+      return `${article.name} : ${quantity}${types}`;
+    });
+  }
+
+  beforeAll(() => setAppLanguage("es"));
+  afterAll(() => setAppLanguage("fr"));
+
+  it("sépare les articles par « y », « e » et « luego »", () => {
+    expect(enterEs("leche y mantequilla luego 6 huevos")).toEqual([
+      "Leche : 1 L",
+      "Mantequilla : 250 g",
+      "Huevos : × 6",
+    ]);
+    expect(parseEntry("vino e higos", es.units)).toHaveLength(2);
+    expect(parseEntry("pommes et poires", es.units)).toHaveLength(1);
+  });
+
+  it("unités devant « de », nombres en lettres et douzaines", () => {
+    expect(enterEs("2 latas de tomate y una docena de huevos")).toEqual([
+      "Tomate triturado : 2 latas",
+      "Huevos : × 12",
+    ]);
+    expect(enterEs("media docena de huevos")).toEqual(["Huevos : × 6"]);
+    expect(enterEs("dos docenas de huevos")).toEqual(["Huevos : × 24"]);
+    expect(enterEs("tres manzanas")).toEqual(["Manzanas : × 3"]);
+    expect(enterEs("una manzana")).toEqual(["Manzanas : × 1"]);
+    expect(enterEs("dieciséis huevos")).toEqual(["Huevos : × 16"]);
+    expect(enterEs("1 kg de patatas")).toEqual(["Patatas : 1 kg"]);
+    expect(enterEs("la mantequilla")).toEqual(["Mantequilla : 250 g"]);
+    expect(enterEs("500g de mantequilla")).toEqual(["Mantequilla : 500 g"]);
+  });
+
+  it("singulier ou pluriel, mots d'Amérique latine, types séparés par « o »", () => {
+    expect(enterEs("papas")).toEqual(["Patatas : 1 kg"]);
+    expect(enterEs("1 limón")).toEqual(["Limones : × 1"]);
+    expect(enterEs("manzanas gala o golden")).toEqual([
+      "Manzanas : 1 kg (Gala, Golden)",
+    ]);
+  });
+
+  it("unités de cuisine : devant « de » ou abrégées (« 2 cda. azúcar »)", () => {
+    expect(enterEs("1 vaso de vino")).toEqual(["Vino : 1 botella"]);
+    expect(
+      parseEntry("2 cda. azúcar, una pizca de sal", es.units, {
+        recipe: true,
+      }),
+    ).toEqual([
+      { text: "azúcar", quantity: 2, unitSlug: "c-a-s" },
+      { text: "sal", quantity: 1, unitSlug: "pincee" },
+    ]);
+  });
+});

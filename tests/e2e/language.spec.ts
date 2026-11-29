@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { addToList, aisleNames, enterApp, line } from "./app";
-import { category, en, fr } from "./texts";
+import { category, en, es, fr } from "./texts";
 
-/** Scénario de bout en bout de l'anglais (docs/08 § 3 : 12). */
+/** Scénarios de bout en bout de l'anglais et de l'espagnol (docs/08 § 3 : 12, 14). */
 
 // Un téléphone en anglais : l'app démarre en anglais (docs/03 I3).
 test.use({ locale: "en-GB" });
@@ -69,4 +69,58 @@ test("12. téléphone en anglais : interface, catalogue et saisie en anglais, pu
       category("lait-creme-beurre"),
     ]),
   );
+});
+
+test.describe("téléphone en français", () => {
+  test.use({ locale: "fr-FR" });
+
+  test("14. passage à l'espagnol : catalogue renommé, puis saisie en espagnol", async ({
+    page,
+  }) => {
+    await enterApp(page);
+    await addToList(page, "2 boîtes de tomates concassées et du lait");
+    await expect(line(page, "Tomates concassées")).toContainText("2 boîtes");
+
+    // Réglages → Préférences → Langue → Español : le catalogue passe en espagnol.
+    await page.getByRole("link", { name: fr.tabs.settings }).click();
+    await page
+      .getByRole("link", {
+        name: new RegExp(`^${fr.settings.preferences.title}`),
+      })
+      .click();
+    await page
+      .getByRole("radiogroup", { name: fr.settings.language.title })
+      .getByRole("radio", { name: "Español" })
+      .click();
+    await page
+      .getByRole("dialog", { name: fr.settings.language.confirmTitle.es })
+      .getByRole("button", { name: fr.settings.language.confirm })
+      .click();
+
+    // Même durée qu'au scénario 12 : tout le catalogue est réécrit.
+    await expect(
+      page.getByRole("heading", { name: es.settings.sectionFeatures }),
+    ).toBeVisible({ timeout: 30_000 });
+    await page.getByRole("link", { name: es.tabs.list }).click();
+    await expect(
+      page.getByRole("heading", { name: es.defaults.listName, exact: true }),
+    ).toBeVisible();
+    await expect(line(page, "Tomate triturado")).toContainText("2 latas");
+    await expect(line(page, "Leche")).toBeVisible();
+
+    // Saisie en espagnol : « y », unité devant « de », « media docena ».
+    await addToList(
+      page,
+      "2 latas de garbanzos y media docena de huevos",
+      es.list.addPlaceholder,
+    );
+    await expect(line(page, "Garbanzos")).toContainText("2 latas");
+    await expect(line(page, "Huevos")).toContainText("× 6");
+    expect(await aisleNames(page)).toEqual(
+      expect.arrayContaining([
+        category("conserves-bocaux", "es"),
+        category("lait-creme-beurre", "es"),
+      ]),
+    );
+  });
 });

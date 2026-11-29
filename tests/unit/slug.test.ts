@@ -54,4 +54,23 @@ describe("searchKey", () => {
       setAppLanguage("fr");
     }
   });
+
+  it("en espagnol, singulier et pluriel ont la même clé", () => {
+    setAppLanguage("es");
+    try {
+      const same = (a: string, b: string) =>
+        expect(searchKey(a)).toBe(searchKey(b));
+      same("Tomates", "tomate");
+      same("Limones", "limón");
+      same("Nueces", "nuez");
+      same("Patatas", "patata");
+      same("Panes", "pan");
+      same("Peces", "pez");
+      same("Tés", "té");
+      expect(searchKey("Tomates")).toBe("tomat");
+      expect(searchKey("nuez")).toBe("nuec");
+    } finally {
+      setAppLanguage("fr");
+    }
+  });
 });

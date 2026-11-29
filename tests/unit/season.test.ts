@@ -109,6 +109,9 @@ describe("région des saisons (docs/03 D3)", () => {
     expect(zoneOf("gb")).toBe("temperate");
     expect(zoneOf("fr-se")).toBe("mediterranean");
     expect(zoneOf("south")).toBe("southern");
+    expect(zoneOf("es")).toBe("mediterranean");
+    expect(zoneOf("pt")).toBe("mediterranean");
+    expect(zoneOf("it")).toBe("mediterranean");
   });
 
   it("sans région dans les réglages : la France métropolitaine", () => {
@@ -141,6 +144,19 @@ describe("région des saisons (docs/03 D3)", () => {
     expect(regionOfPhone(undefined, ["en-IE"])).toBe("ie");
     expect(regionOfPhone("Asia/Tokyo", ["ja-JP"])).toBe("fr");
     expect(regionOfPhone(undefined, ["fr"])).toBe("fr");
+  });
+
+  it("premier lancement en Espagne, au Portugal, en Italie, ou en espagnol ailleurs", () => {
+    expect(regionOfPhone("Europe/Madrid", ["fr-FR"])).toBe("es");
+    expect(regionOfPhone("Atlantic/Canary", ["es-ES"])).toBe("es");
+    expect(regionOfPhone("Europe/Lisbon", ["pt-PT"])).toBe("pt");
+    expect(regionOfPhone("Europe/Rome", ["it-IT"])).toBe("it");
+    expect(regionOfPhone(undefined, ["it-IT"])).toBe("it");
+    // Un pays sans région connue : l'Espagne pour un téléphone en espagnol.
+    expect(regionOfPhone("America/Mexico_City", ["es-MX"])).toBe("es");
+    expect(regionOfPhone(undefined, ["es-CO"])).toBe("es");
+    expect(regionOfPhone("America/Argentina/Cordoba", ["es-AR"])).toBe("south");
+    expect(regionOfPhone("America/New_York", ["en-US", "es-US"])).toBe("fr");
   });
 
   it("changer de zone recopie les mois du catalogue ; dans la même zone, rien", () => {
