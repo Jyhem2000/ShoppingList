@@ -9,6 +9,10 @@
       "en": {
         "singular": "piece",
         "plural": "pieces"
+      },
+      "es": {
+        "singular": "unidad",
+        "plural": "unidades"
       }
     },
     "dimension": "other",
@@ -16,7 +20,8 @@
     "step": 1,
     "aliases": {
       "fr": ["pc", "pcs", "unité", "unités", "rouleau", "rouleaux"],
-      "en": ["pc", "pcs", "item", "items", "unit", "units", "roll", "rolls"]
+      "en": ["pc", "pcs", "item", "items", "unit", "units", "roll", "rolls"],
+      "es": ["ud", "ud.", "uds", "uds.", "pieza", "piezas", "rollo", "rollos"]
     }
   },
   {
@@ -31,6 +36,11 @@
         "singular": "gram",
         "plural": "grams",
         "abbr": "g"
+      },
+      "es": {
+        "singular": "gramo",
+        "plural": "gramos",
+        "abbr": "g"
       }
     },
     "dimension": "mass",
@@ -39,7 +49,8 @@
     "step": 50,
     "aliases": {
       "fr": ["gr", "grs"],
-      "en": ["gr", "grs", "gramme", "grammes"]
+      "en": ["gr", "grs", "gramme", "grammes"],
+      "es": ["gr", "grs"]
     }
   },
   {
@@ -54,6 +65,11 @@
         "singular": "kilogram",
         "plural": "kilograms",
         "abbr": "kg"
+      },
+      "es": {
+        "singular": "kilogramo",
+        "plural": "kilogramos",
+        "abbr": "kg"
       }
     },
     "dimension": "mass",
@@ -62,7 +78,8 @@
     "step": 0.5,
     "aliases": {
       "fr": ["kilo", "kilos", "kgs"],
-      "en": ["kilo", "kilos", "kgs", "kilogramme", "kilogrammes"]
+      "en": ["kilo", "kilos", "kgs", "kilogramme", "kilogrammes"],
+      "es": ["kilo", "kilos", "kgs"]
     }
   },
   {
@@ -77,6 +94,11 @@
         "singular": "millilitre",
         "plural": "millilitres",
         "abbr": "ml"
+      },
+      "es": {
+        "singular": "mililitro",
+        "plural": "mililitros",
+        "abbr": "ml"
       }
     },
     "dimension": "volume",
@@ -85,7 +107,8 @@
     "step": 50,
     "aliases": {
       "fr": [],
-      "en": ["milliliter", "milliliters"]
+      "en": ["milliliter", "milliliters"],
+      "es": []
     }
   },
   {
@@ -100,6 +123,11 @@
         "singular": "centilitre",
         "plural": "centilitres",
         "abbr": "cl"
+      },
+      "es": {
+        "singular": "centilitro",
+        "plural": "centilitros",
+        "abbr": "cl"
       }
     },
     "dimension": "volume",
@@ -108,7 +136,8 @@
     "step": 5,
     "aliases": {
       "fr": [],
-      "en": ["centiliter", "centiliters"]
+      "en": ["centiliter", "centiliters"],
+      "es": []
     }
   },
   {
@@ -123,6 +152,11 @@
         "singular": "litre",
         "plural": "litres",
         "abbr": "L"
+      },
+      "es": {
+        "singular": "litro",
+        "plural": "litros",
+        "abbr": "L"
       }
     },
     "dimension": "volume",
@@ -131,7 +165,8 @@
     "step": 1,
     "aliases": {
       "fr": ["lt"],
-      "en": ["lt", "liter", "liters"]
+      "en": ["lt", "liter", "liters"],
+      "es": ["lt", "lts"]
     }
   },
   {
@@ -146,6 +181,11 @@
         "singular": "pack",
         "plural": "packs",
         "abbr": "pack"
+      },
+      "es": {
+        "singular": "pack",
+        "plural": "packs",
+        "abbr": "pack"
       }
     },
     "dimension": "other",
@@ -153,7 +193,8 @@
     "step": 1,
     "aliases": {
       "fr": [],
-      "en": ["multipack", "multipacks"]
+      "en": ["multipack", "multipacks"],
+      "es": ["lote", "lotes"]
     }
   },
   {
@@ -168,6 +209,11 @@
         "singular": "tin",
         "plural": "tins",
         "abbr": "tin"
+      },
+      "es": {
+        "singular": "lata",
+        "plural": "latas",
+        "abbr": "lata"
       }
     },
     "dimension": "other",
@@ -175,7 +221,8 @@
     "step": 1,
     "aliases": {
       "fr": ["bte", "btes"],
-      "en": ["can", "cans"]
+      "en": ["can", "cans"],
+      "es": []
     }
   },
   {
@@ -190,6 +237,11 @@
         "singular": "bottle",
         "plural": "bottles",
         "abbr": "bottle"
+      },
+      "es": {
+        "singular": "botella",
+        "plural": "botellas",
+        "abbr": "botella"
       }
     },
     "dimension": "other",
@@ -197,7 +249,8 @@
     "step": 1,
     "aliases": {
       "fr": ["bout.", "btl"],
-      "en": ["btl"]
+      "en": ["btl"],
+      "es": ["bot.", "botellín", "botellines"]
     }
   },
   {
@@ -212,6 +265,11 @@
         "singular": "bag",
         "plural": "bags",
         "abbr": "bag"
+      },
+      "es": {
+        "singular": "bolsa",
+        "plural": "bolsas",
+        "abbr": "bolsa"
       }
     },
     "dimension": "other",
@@ -219,7 +277,8 @@
     "step": 1,
     "aliases": {
       "fr": [],
-      "en": ["sachet", "sachets", "pouch", "pouches"]
+      "en": ["sachet", "sachets", "pouch", "pouches"],
+      "es": ["sobre", "sobres", "bolsita", "bolsitas"]
     }
   },
   {
@@ -234,6 +293,11 @@
         "singular": "packet",
         "plural": "packets",
         "abbr": "packet"
+      },
+      "es": {
+        "singular": "paquete",
+        "plural": "paquetes",
+        "abbr": "paquete"
       }
     },
     "dimension": "other",
@@ -241,7 +305,8 @@
     "step": 1,
     "aliases": {
       "fr": ["pqt"],
-      "en": ["pkt", "package", "packages", "box", "boxes"]
+      "en": ["pkt", "package", "packages", "box", "boxes"],
+      "es": ["paq.", "caja", "cajas"]
     }
   },
   {
@@ -256,6 +321,11 @@
         "singular": "jar",
         "plural": "jars",
         "abbr": "jar"
+      },
+      "es": {
+        "singular": "bote",
+        "plural": "botes",
+        "abbr": "bote"
       }
     },
     "dimension": "other",
@@ -263,7 +333,8 @@
     "step": 1,
     "aliases": {
       "fr": [],
-      "en": ["pot", "pots", "tub", "tubs"]
+      "en": ["pot", "pots", "tub", "tubs"],
+      "es": ["tarro", "tarros", "frasco", "frascos", "tarrina", "tarrinas"]
     }
   },
   {
@@ -278,11 +349,21 @@
         "singular": "bunch",
         "plural": "bunches",
         "abbr": "bunch"
+      },
+      "es": {
+        "singular": "manojo",
+        "plural": "manojos",
+        "abbr": "manojo"
       }
     },
     "dimension": "other",
     "group": "count",
-    "step": 1
+    "step": 1,
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["atado", "atados"]
+    }
   },
   {
     "key": "barquette",
@@ -296,6 +377,11 @@
         "singular": "tray",
         "plural": "trays",
         "abbr": "tray"
+      },
+      "es": {
+        "singular": "bandeja",
+        "plural": "bandejas",
+        "abbr": "bandeja"
       }
     },
     "dimension": "other",
@@ -303,7 +389,8 @@
     "step": 1,
     "aliases": {
       "fr": ["barq."],
-      "en": ["punnet", "punnets"]
+      "en": ["punnet", "punnets"],
+      "es": ["band."]
     }
   },
   {
@@ -318,6 +405,11 @@
         "singular": "slice",
         "plural": "slices",
         "abbr": "slice"
+      },
+      "es": {
+        "singular": "loncha",
+        "plural": "lonchas",
+        "abbr": "loncha"
       }
     },
     "dimension": "other",
@@ -325,7 +417,8 @@
     "step": 1,
     "aliases": {
       "fr": ["tr."],
-      "en": []
+      "en": [],
+      "es": ["rebanada", "rebanadas", "rodaja", "rodajas"]
     }
   },
   {
@@ -340,6 +433,11 @@
         "singular": "tablespoon",
         "plural": "tablespoons",
         "abbr": "tbsp"
+      },
+      "es": {
+        "singular": "cucharada",
+        "plural": "cucharadas",
+        "abbr": "cda."
       }
     },
     "dimension": "other",
@@ -347,7 +445,8 @@
     "step": 1,
     "aliases": {
       "fr": ["cas", "càs"],
-      "en": ["tbs", "tbsp."]
+      "en": ["tbs", "tbsp."],
+      "es": ["cda", "cdas", "cs"]
     }
   },
   {
@@ -362,6 +461,11 @@
         "singular": "teaspoon",
         "plural": "teaspoons",
         "abbr": "tsp"
+      },
+      "es": {
+        "singular": "cucharadita",
+        "plural": "cucharaditas",
+        "abbr": "cdta."
       }
     },
     "dimension": "other",
@@ -369,7 +473,8 @@
     "step": 1,
     "aliases": {
       "fr": ["cac", "càc"],
-      "en": ["tsp."]
+      "en": ["tsp."],
+      "es": ["cdta", "cdtas", "cc"]
     }
   },
   {
@@ -384,6 +489,11 @@
         "singular": "pinch",
         "plural": "pinches",
         "abbr": "pinch"
+      },
+      "es": {
+        "singular": "pizca",
+        "plural": "pizcas",
+        "abbr": "pizca"
       }
     },
     "dimension": "other",
@@ -402,6 +512,11 @@
         "singular": "glass",
         "plural": "glasses",
         "abbr": "glass"
+      },
+      "es": {
+        "singular": "vaso",
+        "plural": "vasos",
+        "abbr": "vaso"
       }
     },
     "dimension": "other",
@@ -421,6 +536,11 @@
         "singular": "decilitre",
         "plural": "decilitres",
         "abbr": "dl"
+      },
+      "es": {
+        "singular": "decilitro",
+        "plural": "decilitros",
+        "abbr": "dl"
       }
     },
     "dimension": "other",
@@ -429,7 +549,8 @@
     "since": 9,
     "aliases": {
       "fr": [],
-      "en": ["deciliter", "deciliters"]
+      "en": ["deciliter", "deciliters"],
+      "es": []
     }
   }
 ]

@@ -2,7 +2,8 @@
   {
     "match": {
       "fr": ["jus"],
-      "en": ["juice"]
+      "en": ["juice"],
+      "es": ["zumo", "jugo"]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
@@ -11,7 +12,8 @@
   {
     "match": {
       "fr": ["sirop", "soda", "limonade", "cola"],
-      "en": ["cordial", "soda", "lemonade", "cola", "pop", "fizzy"]
+      "en": ["cordial", "soda", "lemonade", "cola", "pop", "fizzy"],
+      "es": ["sirope", "refresco", "gaseosa", "limonada", "cola", "soda"]
     },
     "category": "jus-sodas",
     "unit": "bouteille"
@@ -41,6 +43,19 @@
         "cider",
         "champagne",
         "prosecco"
+      ],
+      "es": [
+        "cerveza",
+        "vino",
+        "ron",
+        "whisky",
+        "vodka",
+        "ginebra",
+        "sidra",
+        "cava",
+        "champán",
+        "licor",
+        "anís"
       ]
     },
     "category": "alcools",
@@ -64,6 +79,15 @@
         "washing",
         "dishwasher",
         "sponge"
+      ],
+      "es": [
+        "detergente",
+        "limpiador",
+        "lejía",
+        "lavavajillas",
+        "estropajo",
+        "esponja",
+        "suavizante"
       ]
     },
     "category": "entretien",
@@ -73,7 +97,8 @@
   {
     "match": {
       "fr": ["eau"],
-      "en": ["water"]
+      "en": ["water"],
+      "es": ["agua"]
     },
     "category": "eaux",
     "unit": "pack"
@@ -81,7 +106,8 @@
   {
     "match": {
       "fr": ["surgele", "surgelee", "surgeles", "surgelees"],
-      "en": ["frozen"]
+      "en": ["frozen"],
+      "es": ["congelado", "congelada", "congelados", "congeladas"]
     },
     "category": "surgeles",
     "unit": "sachet",
@@ -90,7 +116,8 @@
   {
     "match": {
       "fr": ["glace", "sorbet", "esquimau"],
-      "en": ["ice", "sorbet", "lolly", "lollie", "gelato"]
+      "en": ["ice", "sorbet", "lolly", "lollie", "gelato"],
+      "es": ["helado", "sorbete", "polo"]
     },
     "category": "glaces",
     "unit": "piece",
@@ -117,6 +144,16 @@
         "vinaigrette",
         "relish",
         "chutney"
+      ],
+      "es": [
+        "salsa",
+        "kétchup",
+        "ketchup",
+        "mayonesa",
+        "mostaza",
+        "pesto",
+        "vinagreta",
+        "alioli"
       ]
     },
     "category": "sauces-condiments",
@@ -145,6 +182,18 @@
         "chilli",
         "chili",
         "turmeric"
+      ],
+      "es": [
+        "especia",
+        "comino",
+        "curri",
+        "curry",
+        "pimentón",
+        "canela",
+        "moscada",
+        "guindilla",
+        "chile",
+        "cúrcuma"
       ]
     },
     "category": "epices",
@@ -178,6 +227,18 @@
         "soy",
         "soya",
         "harissa"
+      ],
+      "es": [
+        "wok",
+        "nem",
+        "sushi",
+        "wasabi",
+        "taco",
+        "fajita",
+        "burrito",
+        "ramen",
+        "soja",
+        "harissa"
       ]
     },
     "category": "cuisine-du-monde",
@@ -186,7 +247,8 @@
   {
     "match": {
       "fr": ["huile", "vinaigre"],
-      "en": ["oil", "vinegar"]
+      "en": ["oil", "vinegar"],
+      "es": ["aceite", "vinagre"]
     },
     "category": "huiles-vinaigres",
     "unit": "bouteille"
@@ -211,6 +273,17 @@
         "terrine",
         "bacon",
         "pate"
+      ],
+      "es": [
+        "jamón",
+        "salchichón",
+        "chorizo",
+        "fuet",
+        "embutido",
+        "bacon",
+        "paté",
+        "sobrasada",
+        "mortadela"
       ]
     },
     "category": "charcuterie",
@@ -220,7 +293,8 @@
   {
     "match": {
       "fr": ["poulet", "dinde", "canard", "pintade", "volaille"],
-      "en": ["chicken", "turkey", "duck", "guinea", "poultry"]
+      "en": ["chicken", "turkey", "duck", "guinea", "poultry"],
+      "es": ["pollo", "pavo", "pato", "pintada", "ave"]
     },
     "category": "volaille",
     "unit": "g",
@@ -250,6 +324,17 @@
         "chop",
         "sausage",
         "mince"
+      ],
+      "es": [
+        "ternera",
+        "cerdo",
+        "cordero",
+        "filete",
+        "chuleta",
+        "solomillo",
+        "salchicha",
+        "carne",
+        "hamburguesa"
       ]
     },
     "category": "viande",
@@ -282,6 +367,20 @@
         "mussel",
         "crab",
         "squid"
+      ],
+      "es": [
+        "salmón",
+        "atún",
+        "bacalao",
+        "merluza",
+        "pescado",
+        "gamba",
+        "langostino",
+        "mejillón",
+        "cangrejo",
+        "calamar",
+        "sardina",
+        "caballa"
       ]
     },
     "category": "poisson-fruits-de-mer",
@@ -312,6 +411,17 @@
         "roquefort",
         "stilton",
         "raclette"
+      ],
+      "es": [
+        "queso",
+        "emmental",
+        "gruyer",
+        "comté",
+        "brie",
+        "camembert",
+        "roquefort",
+        "manchego",
+        "raclette"
       ]
     },
     "category": "fromages",
@@ -321,7 +431,8 @@
   {
     "match": {
       "fr": ["yaourt", "flan", "mousse", "compote"],
-      "en": ["yoghurt", "yogurt", "flan", "mousse", "compote", "custard"]
+      "en": ["yoghurt", "yogurt", "flan", "mousse", "compote", "custard"],
+      "es": ["yogur", "flan", "natillas", "mousse", "compota", "cuajada"]
     },
     "category": "yaourts-desserts",
     "unit": "piece",
@@ -330,7 +441,8 @@
   {
     "match": {
       "fr": ["lait", "creme", "beurre", "margarine"],
-      "en": ["milk", "cream", "butter", "margarine"]
+      "en": ["milk", "cream", "butter", "margarine"],
+      "es": ["leche", "nata", "mantequilla", "margarina"]
     },
     "category": "lait-creme-beurre",
     "unit": "piece",
@@ -348,6 +460,16 @@
         "loaf",
         "bagel",
         "viennoiserie"
+      ],
+      "es": [
+        "pan",
+        "barra",
+        "cruasán",
+        "croissant",
+        "brioche",
+        "bollo",
+        "bollería",
+        "panecillo"
       ]
     },
     "category": "pain-viennoiseries",
@@ -357,7 +479,8 @@
   {
     "match": {
       "fr": ["biscuit", "gateau", "cookie", "madeleine", "galette"],
-      "en": ["biscuit", "cake", "cookie", "madeleine", "galette", "shortbread"]
+      "en": ["biscuit", "cake", "cookie", "madeleine", "galette", "shortbread"],
+      "es": ["galleta", "bizcocho", "pastel", "tarta", "magdalena", "cookie"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -374,6 +497,15 @@
         "caramel",
         "fudge",
         "lollipop"
+      ],
+      "es": [
+        "chocolate",
+        "caramelo",
+        "golosina",
+        "chuche",
+        "gominola",
+        "bombón",
+        "chicle"
       ]
     },
     "category": "chocolat-confiserie",
@@ -383,7 +515,8 @@
   {
     "match": {
       "fr": ["confiture", "miel", "tartiner"],
-      "en": ["jam", "honey", "spread", "marmalade"]
+      "en": ["jam", "honey", "spread", "marmalade"],
+      "es": ["mermelada", "confitura", "miel"]
     },
     "category": "confitures-tartiner",
     "unit": "pot",
@@ -392,7 +525,8 @@
   {
     "match": {
       "fr": ["cafe", "the", "infusion", "tisane"],
-      "en": ["coffee", "tea", "infusion", "tisane"]
+      "en": ["coffee", "tea", "infusion", "tisane"],
+      "es": ["café", "té", "infusión", "manzanilla"]
     },
     "category": "cafe-the",
     "unit": "paquet",
@@ -401,7 +535,8 @@
   {
     "match": {
       "fr": ["cereale", "muesli", "biscotte"],
-      "en": ["cereal", "muesli", "granola", "porridge", "rusk"]
+      "en": ["cereal", "muesli", "granola", "porridge", "rusk"],
+      "es": ["cereal", "muesli", "granola", "avena", "biscote"]
     },
     "category": "petit-dejeuner",
     "unit": "paquet",
@@ -410,7 +545,8 @@
   {
     "match": {
       "fr": ["farine", "sucre", "levure", "vanille"],
-      "en": ["flour", "sugar", "yeast", "vanilla", "icing"]
+      "en": ["flour", "sugar", "yeast", "vanilla", "icing"],
+      "es": ["harina", "azúcar", "levadura", "vainilla"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet"
@@ -427,6 +563,18 @@
         "bulgur",
         "couscous",
         "spaghetti"
+      ],
+      "es": [
+        "pasta",
+        "arroz",
+        "sémola",
+        "lenteja",
+        "quinoa",
+        "bulgur",
+        "cuscús",
+        "espagueti",
+        "macarrón",
+        "fideo"
       ]
     },
     "category": "pates-riz-feculents",
@@ -435,7 +583,8 @@
   {
     "match": {
       "fr": ["conserve", "boite"],
-      "en": ["tin", "tinned", "canned"]
+      "en": ["tin", "tinned", "canned"],
+      "es": ["conserva", "lata"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -444,7 +593,8 @@
   {
     "match": {
       "fr": ["chips", "cacahuete", "apero", "olive"],
-      "en": ["crisp", "peanut", "nibble", "olive"]
+      "en": ["crisp", "peanut", "nibble", "olive"],
+      "es": ["aperitivo", "cacahuete", "aceituna", "snack", "pipa"]
     },
     "category": "aperitif",
     "unit": "sachet"
@@ -472,6 +622,18 @@
         "celery",
         "vegetable",
         "veg"
+      ],
+      "es": [
+        "lechuga",
+        "ensalada",
+        "col",
+        "repollo",
+        "calabaza",
+        "nabo",
+        "remolacha",
+        "apio",
+        "verdura",
+        "hortaliza"
       ]
     },
     "category": "legumes",
@@ -489,7 +651,8 @@
         "orange",
         "berry",
         "berrie"
-      ]
+      ],
+      "es": ["manzana", "pera", "ciruela", "fruta", "melón", "naranja", "baya"]
     },
     "category": "fruits",
     "unit": "kg"
@@ -512,6 +675,15 @@
         "toothpaste",
         "makeup",
         "cosmetic"
+      ],
+      "es": [
+        "champú",
+        "jabón",
+        "gel",
+        "desodorante",
+        "dentífrico",
+        "maquillaje",
+        "cosmético"
       ]
     },
     "category": "hygiene-beaute",
@@ -521,7 +693,8 @@
   {
     "match": {
       "fr": ["bebe", "couche", "biberon"],
-      "en": ["baby", "nappy", "nappie", "diaper"]
+      "en": ["baby", "nappy", "nappie", "diaper"],
+      "es": ["bebé", "pañal", "biberón", "potito"]
     },
     "category": "bebe",
     "unit": "piece",
@@ -530,7 +703,8 @@
   {
     "match": {
       "fr": ["chat", "chien", "croquette", "litiere"],
-      "en": ["cat", "dog", "kibble", "litter", "pet"]
+      "en": ["cat", "dog", "kibble", "litter", "pet"],
+      "es": ["gato", "perro", "pienso", "mascota"]
     },
     "category": "animaux",
     "unit": "piece",

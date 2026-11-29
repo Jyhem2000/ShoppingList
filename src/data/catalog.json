@@ -3,7 +3,13 @@
     "key": "fruits",
     "name": {
       "fr": "Fruits au choix",
-      "en": "Any fruit"
+      "en": "Any fruit",
+      "es": "Fruta variada"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["fruta"]
     },
     "category": "fruits",
     "unit": "piece",
@@ -14,7 +20,8 @@
     "key": "pommes",
     "name": {
       "fr": "Pommes",
-      "en": "Apples"
+      "en": "Apples",
+      "es": "Manzanas"
     },
     "types": {
       "fr": [
@@ -34,6 +41,15 @@
         "Reine des Reinettes",
         "Braeburn",
         "Cox"
+      ],
+      "es": [
+        "Gala",
+        "Golden",
+        "Granny Smith",
+        "Pink Lady",
+        "Reineta",
+        "Braeburn",
+        "Cox"
       ]
     },
     "category": "fruits",
@@ -49,11 +65,13 @@
     "key": "poires",
     "name": {
       "fr": "Poires",
-      "en": "Pears"
+      "en": "Pears",
+      "es": "Peras"
     },
     "types": {
       "fr": ["Conférence", "Williams", "Comice"],
-      "en": ["Conference", "Williams", "Comice"]
+      "en": ["Conference", "Williams", "Comice"],
+      "es": ["Conferencia", "Williams", "Comice"]
     },
     "category": "fruits",
     "unit": "kg",
@@ -68,7 +86,13 @@
     "key": "bananes",
     "name": {
       "fr": "Bananes",
-      "en": "Bananas"
+      "en": "Bananas",
+      "es": "Plátanos"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["bananas", "bananos", "cambur", "guineos"]
     },
     "category": "fruits",
     "unit": "piece",
@@ -79,11 +103,13 @@
     "key": "oranges",
     "name": {
       "fr": "Oranges",
-      "en": "Oranges"
+      "en": "Oranges",
+      "es": "Naranjas"
     },
     "types": {
       "fr": ["à jus", "à dessert", "sanguines"],
-      "en": ["juicing", "eating", "blood"]
+      "en": ["juicing", "eating", "blood"],
+      "es": ["de zumo", "de mesa", "sanguinas"]
     },
     "category": "fruits",
     "unit": "kg",
@@ -98,11 +124,13 @@
     "key": "clementines",
     "name": {
       "fr": "Clémentines",
-      "en": "Clementines"
+      "en": "Clementines",
+      "es": "Mandarinas"
     },
     "aliases": {
       "fr": ["mandarines"],
-      "en": ["mandarins", "satsumas", "tangerines"]
+      "en": ["mandarins", "satsumas", "tangerines"],
+      "es": ["clementinas", "satsumas"]
     },
     "category": "fruits",
     "unit": "kg",
@@ -117,15 +145,18 @@
     "key": "citrons",
     "name": {
       "fr": "Citrons",
-      "en": "Lemons"
+      "en": "Lemons",
+      "es": "Limones"
     },
     "aliases": {
       "fr": ["limes"],
-      "en": ["limes"]
+      "en": ["limes"],
+      "es": ["limas"]
     },
     "types": {
       "fr": ["jaunes", "verts"],
-      "en": ["unwaxed", "limes"]
+      "en": ["unwaxed", "limes"],
+      "es": ["sin tratar", "limas"]
     },
     "category": "fruits",
     "unit": "piece",
@@ -140,15 +171,18 @@
     "key": "pamplemousses",
     "name": {
       "fr": "Pamplemousses",
-      "en": "Grapefruit"
+      "en": "Grapefruit",
+      "es": "Pomelos"
     },
     "aliases": {
       "fr": ["pomelos"],
-      "en": ["pomelos"]
+      "en": ["pomelos"],
+      "es": ["toronjas"]
     },
     "types": {
       "fr": ["roses", "jaunes"],
-      "en": ["pink", "yellow"]
+      "en": ["pink", "yellow"],
+      "es": ["rosa", "amarillo"]
     },
     "category": "fruits",
     "unit": "piece",
@@ -163,11 +197,18 @@
     "key": "fraises",
     "name": {
       "fr": "Fraises",
-      "en": "Strawberries"
+      "en": "Strawberries",
+      "es": "Fresas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["frutillas", "fresones"]
     },
     "types": {
       "fr": ["gariguettes", "maras des bois"],
-      "en": ["Gariguette", "Mara des Bois"]
+      "en": ["Gariguette", "Mara des Bois"],
+      "es": ["Gariguette", "Mara des Bois"]
     },
     "category": "fruits",
     "unit": "barquette",
@@ -181,7 +222,8 @@
     "key": "framboises",
     "name": {
       "fr": "Framboises",
-      "en": "Raspberries"
+      "en": "Raspberries",
+      "es": "Frambuesas"
     },
     "category": "fruits",
     "unit": "barquette",
@@ -195,11 +237,13 @@
     "key": "myrtilles",
     "name": {
       "fr": "Myrtilles",
-      "en": "Blueberries"
+      "en": "Blueberries",
+      "es": "Arándanos"
     },
     "aliases": {
       "fr": ["bleuets"],
-      "en": ["bilberries"]
+      "en": ["bilberries"],
+      "es": []
     },
     "category": "fruits",
     "unit": "barquette",
@@ -213,7 +257,8 @@
     "key": "mures",
     "name": {
       "fr": "Mûres",
-      "en": "Blackberries"
+      "en": "Blackberries",
+      "es": "Moras"
     },
     "category": "fruits",
     "unit": "barquette",
@@ -227,11 +272,13 @@
     "key": "groseilles",
     "name": {
       "fr": "Groseilles",
-      "en": "Redcurrants"
+      "en": "Redcurrants",
+      "es": "Grosellas"
     },
     "aliases": {
       "fr": [],
-      "en": ["currants"]
+      "en": ["currants"],
+      "es": []
     },
     "category": "fruits",
     "unit": "barquette",
@@ -245,11 +292,18 @@
     "key": "raisin",
     "name": {
       "fr": "Raisin",
-      "en": "Grapes"
+      "en": "Grapes",
+      "es": "Uvas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["uva"]
     },
     "types": {
       "fr": ["blanc", "noir", "sans pépins"],
-      "en": ["white", "red", "seedless"]
+      "en": ["white", "red", "seedless"],
+      "es": ["blancas", "negras", "sin pepitas"]
     },
     "category": "fruits",
     "unit": "g",
@@ -264,11 +318,13 @@
     "key": "kiwis",
     "name": {
       "fr": "Kiwis",
-      "en": "Kiwis"
+      "en": "Kiwis",
+      "es": "Kiwis"
     },
     "aliases": {
       "fr": [],
-      "en": ["kiwi fruit"]
+      "en": ["kiwi fruit"],
+      "es": []
     },
     "category": "fruits",
     "unit": "piece",
@@ -283,7 +339,13 @@
     "key": "avocats",
     "name": {
       "fr": "Avocats",
-      "en": "Avocados"
+      "en": "Avocados",
+      "es": "Aguacates"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["paltas"]
     },
     "category": "fruits",
     "unit": "piece",
@@ -294,15 +356,18 @@
     "key": "peches",
     "name": {
       "fr": "Pêches",
-      "en": "Peaches"
+      "en": "Peaches",
+      "es": "Melocotones"
     },
     "aliases": {
       "fr": ["brugnons"],
-      "en": []
+      "en": [],
+      "es": ["duraznos"]
     },
     "types": {
       "fr": ["jaunes", "blanches", "plates"],
-      "en": ["yellow", "white", "flat"]
+      "en": ["yellow", "white", "flat"],
+      "es": ["amarillos", "blancos", "paraguayos"]
     },
     "category": "fruits",
     "unit": "kg",
@@ -317,7 +382,13 @@
     "key": "nectarines",
     "name": {
       "fr": "Nectarines",
-      "en": "Nectarines"
+      "en": "Nectarines",
+      "es": "Nectarinas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["briñones", "pelones"]
     },
     "category": "fruits",
     "unit": "kg",
@@ -332,7 +403,13 @@
     "key": "abricots",
     "name": {
       "fr": "Abricots",
-      "en": "Apricots"
+      "en": "Apricots",
+      "es": "Albaricoques"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["damascos", "chabacanos"]
     },
     "category": "fruits",
     "unit": "g",
@@ -348,7 +425,13 @@
     "key": "cerises",
     "name": {
       "fr": "Cerises",
-      "en": "Cherries"
+      "en": "Cherries",
+      "es": "Cerezas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["picotas"]
     },
     "category": "fruits",
     "unit": "g",
@@ -363,15 +446,18 @@
     "key": "prunes",
     "name": {
       "fr": "Prunes",
-      "en": "Plums"
+      "en": "Plums",
+      "es": "Ciruelas"
     },
     "aliases": {
       "fr": ["mirabelles", "reines-claudes", "quetsches"],
-      "en": ["mirabelles", "greengages", "damsons"]
+      "en": ["mirabelles", "greengages", "damsons"],
+      "es": ["mirabeles", "claudias"]
     },
     "types": {
       "fr": ["mirabelles", "reines-claudes", "quetsches"],
-      "en": ["mirabelle", "greengage", "damson"]
+      "en": ["mirabelle", "greengage", "damson"],
+      "es": ["mirabel", "claudia", "damascena"]
     },
     "category": "fruits",
     "unit": "g",
@@ -387,7 +473,13 @@
     "key": "figues",
     "name": {
       "fr": "Figues",
-      "en": "Figs"
+      "en": "Figs",
+      "es": "Higos"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["brevas"]
     },
     "category": "fruits",
     "unit": "barquette",
@@ -401,11 +493,13 @@
     "key": "litchis",
     "name": {
       "fr": "Litchis",
-      "en": "Lychees"
+      "en": "Lychees",
+      "es": "Lichis"
     },
     "aliases": {
       "fr": ["lychees", "letchis"],
-      "en": ["litchis"]
+      "en": ["litchis"],
+      "es": ["litchis"]
     },
     "category": "fruits",
     "unit": "g",
@@ -416,7 +510,8 @@
     "key": "melon",
     "name": {
       "fr": "Melon",
-      "en": "Melon"
+      "en": "Melon",
+      "es": "Melón"
     },
     "category": "fruits",
     "unit": "piece",
@@ -430,7 +525,13 @@
     "key": "pasteque",
     "name": {
       "fr": "Pastèque",
-      "en": "Watermelon"
+      "en": "Watermelon",
+      "es": "Sandía"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["patilla"]
     },
     "category": "fruits",
     "unit": "piece",
@@ -444,7 +545,13 @@
     "key": "ananas",
     "name": {
       "fr": "Ananas",
-      "en": "Pineapple"
+      "en": "Pineapple",
+      "es": "Piña"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["ananá"]
     },
     "category": "fruits",
     "unit": "piece",
@@ -454,7 +561,8 @@
     "key": "mangues",
     "name": {
       "fr": "Mangues",
-      "en": "Mangoes"
+      "en": "Mangoes",
+      "es": "Mangos"
     },
     "category": "fruits",
     "unit": "piece",
@@ -465,7 +573,8 @@
     "key": "grenade",
     "name": {
       "fr": "Grenade",
-      "en": "Pomegranate"
+      "en": "Pomegranate",
+      "es": "Granada"
     },
     "category": "fruits",
     "unit": "piece",
@@ -475,11 +584,13 @@
     "key": "fruits-de-la-passion",
     "name": {
       "fr": "Fruits de la passion",
-      "en": "Passion fruit"
+      "en": "Passion fruit",
+      "es": "Maracuyás"
     },
     "aliases": {
       "fr": ["maracuja"],
-      "en": ["maracuja"]
+      "en": ["maracuja"],
+      "es": ["fruta de la pasión", "parchita"]
     },
     "category": "fruits",
     "unit": "piece",
@@ -490,7 +601,8 @@
     "key": "noix-de-coco",
     "name": {
       "fr": "Noix de coco",
-      "en": "Coconut"
+      "en": "Coconut",
+      "es": "Coco"
     },
     "category": "fruits",
     "unit": "piece",
@@ -500,11 +612,13 @@
     "key": "kakis",
     "name": {
       "fr": "Kakis",
-      "en": "Persimmons"
+      "en": "Persimmons",
+      "es": "Caquis"
     },
     "aliases": {
       "fr": [],
-      "en": ["sharon fruit", "kaki"]
+      "en": ["sharon fruit", "kaki"],
+      "es": ["kakis", "persimón"]
     },
     "category": "fruits",
     "unit": "piece",
@@ -519,7 +633,8 @@
     "key": "rhubarbe",
     "name": {
       "fr": "Rhubarbe",
-      "en": "Rhubarb"
+      "en": "Rhubarb",
+      "es": "Ruibarbo"
     },
     "category": "fruits",
     "unit": "botte",
@@ -533,7 +648,13 @@
     "key": "legumes",
     "name": {
       "fr": "Légumes au choix",
-      "en": "Any vegetables"
+      "en": "Any vegetables",
+      "es": "Verdura variada"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["verduras", "hortalizas"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -544,7 +665,8 @@
     "key": "legumes-verts",
     "name": {
       "fr": "Légumes verts au choix",
-      "en": "Any green vegetables"
+      "en": "Any green vegetables",
+      "es": "Verdura verde variada"
     },
     "category": "legumes",
     "unit": "piece",
@@ -555,11 +677,18 @@
     "key": "tomates",
     "name": {
       "fr": "Tomates",
-      "en": "Tomatoes"
+      "en": "Tomatoes",
+      "es": "Tomates"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["jitomates"]
     },
     "types": {
       "fr": ["cerises", "grappe", "cœur de bœuf", "allongées"],
-      "en": ["cherry", "on the vine", "beefsteak", "plum"]
+      "en": ["cherry", "on the vine", "beefsteak", "plum"],
+      "es": ["cherry", "en rama", "corazón de buey", "pera"]
     },
     "category": "legumes",
     "unit": "kg",
@@ -574,15 +703,18 @@
     "key": "pommes-de-terre",
     "name": {
       "fr": "Pommes de terre",
-      "en": "Potatoes"
+      "en": "Potatoes",
+      "es": "Patatas"
     },
     "aliases": {
       "fr": ["pdt", "patates"],
-      "en": ["spuds"]
+      "en": ["spuds"],
+      "es": ["papas"]
     },
     "types": {
       "fr": ["à frites", "à purée", "à chair ferme", "grenailles"],
-      "en": ["for chips", "for mash", "waxy", "baby"]
+      "en": ["for chips", "for mash", "waxy", "baby"],
+      "es": ["para freír", "para puré", "para cocer", "nuevas"]
     },
     "category": "legumes",
     "unit": "kg",
@@ -598,7 +730,8 @@
     "key": "carottes",
     "name": {
       "fr": "Carottes",
-      "en": "Carrots"
+      "en": "Carrots",
+      "es": "Zanahorias"
     },
     "category": "legumes",
     "unit": "kg",
@@ -613,11 +746,13 @@
     "key": "oignons",
     "name": {
       "fr": "Oignons",
-      "en": "Onions"
+      "en": "Onions",
+      "es": "Cebollas"
     },
     "types": {
       "fr": ["jaunes", "rouges", "blancs"],
-      "en": ["brown", "red", "white"]
+      "en": ["brown", "red", "white"],
+      "es": ["amarillas", "moradas", "blancas"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -631,7 +766,13 @@
     "key": "echalotes",
     "name": {
       "fr": "Échalotes",
-      "en": "Shallots"
+      "en": "Shallots",
+      "es": "Chalotas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["escalonias"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -645,11 +786,13 @@
     "key": "ail",
     "name": {
       "fr": "Ail",
-      "en": "Garlic"
+      "en": "Garlic",
+      "es": "Ajo"
     },
     "aliases": {
       "fr": ["tête d'ail", "gousses d'ail"],
-      "en": ["garlic bulb", "garlic cloves"]
+      "en": ["garlic bulb", "garlic cloves"],
+      "es": ["ajos", "cabeza de ajo", "dientes de ajo"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -663,11 +806,13 @@
     "key": "salade",
     "name": {
       "fr": "Salade",
-      "en": "Lettuce"
+      "en": "Lettuce",
+      "es": "Lechuga"
     },
     "aliases": {
       "fr": ["laitue", "batavia", "scarole"],
-      "en": ["salad", "salad leaves", "escarole"]
+      "en": ["salad", "salad leaves", "escarole"],
+      "es": ["ensalada", "escarola"]
     },
     "types": {
       "fr": [
@@ -685,6 +830,14 @@
         "iceberg",
         "lamb's lettuce",
         "rocket"
+      ],
+      "es": [
+        "trocadero",
+        "batavia",
+        "hoja de roble",
+        "iceberg",
+        "canónigos",
+        "rúcula"
       ]
     },
     "category": "legumes",
@@ -699,11 +852,13 @@
     "key": "courgettes",
     "name": {
       "fr": "Courgettes",
-      "en": "Courgettes"
+      "en": "Courgettes",
+      "es": "Calabacines"
     },
     "aliases": {
       "fr": [],
-      "en": ["zucchini"]
+      "en": ["zucchini"],
+      "es": ["zucchini", "zapallitos"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -717,7 +872,8 @@
     "key": "concombre",
     "name": {
       "fr": "Concombre",
-      "en": "Cucumber"
+      "en": "Cucumber",
+      "es": "Pepino"
     },
     "category": "legumes",
     "unit": "piece",
@@ -731,15 +887,18 @@
     "key": "poivrons",
     "name": {
       "fr": "Poivrons",
-      "en": "Bell peppers"
+      "en": "Bell peppers",
+      "es": "Pimientos"
     },
     "aliases": {
       "fr": [],
-      "en": ["capsicums"]
+      "en": ["capsicums"],
+      "es": ["morrones", "chiles dulces", "ajíes"]
     },
     "types": {
       "fr": ["rouges", "verts", "jaunes"],
-      "en": ["red", "green", "yellow"]
+      "en": ["red", "green", "yellow"],
+      "es": ["rojos", "verdes", "amarillos"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -754,11 +913,13 @@
     "key": "aubergines",
     "name": {
       "fr": "Aubergines",
-      "en": "Aubergines"
+      "en": "Aubergines",
+      "es": "Berenjenas"
     },
     "aliases": {
       "fr": [],
-      "en": ["eggplants"]
+      "en": ["eggplants"],
+      "es": []
     },
     "category": "legumes",
     "unit": "piece",
@@ -773,7 +934,13 @@
     "key": "brocoli",
     "name": {
       "fr": "Brocoli",
-      "en": "Broccoli"
+      "en": "Broccoli",
+      "es": "Brócoli"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["brécol"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -787,7 +954,8 @@
     "key": "chou-fleur",
     "name": {
       "fr": "Chou-fleur",
-      "en": "Cauliflower"
+      "en": "Cauliflower",
+      "es": "Coliflor"
     },
     "category": "legumes",
     "unit": "piece",
@@ -801,11 +969,18 @@
     "key": "chou",
     "name": {
       "fr": "Chou",
-      "en": "Cabbage"
+      "en": "Cabbage",
+      "es": "Col"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["repollo"]
     },
     "types": {
       "fr": ["vert", "rouge", "blanc", "frisé"],
-      "en": ["green", "red", "white", "savoy"]
+      "en": ["green", "red", "white", "savoy"],
+      "es": ["verde", "lombarda", "blanca", "rizada"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -819,11 +994,13 @@
     "key": "choux-de-bruxelles",
     "name": {
       "fr": "Choux de Bruxelles",
-      "en": "Brussels sprouts"
+      "en": "Brussels sprouts",
+      "es": "Coles de Bruselas"
     },
     "aliases": {
       "fr": [],
-      "en": ["sprouts"]
+      "en": ["sprouts"],
+      "es": ["repollitos de Bruselas"]
     },
     "category": "legumes",
     "unit": "g",
@@ -838,11 +1015,18 @@
     "key": "champignons",
     "name": {
       "fr": "Champignons",
-      "en": "Mushrooms"
+      "en": "Mushrooms",
+      "es": "Champiñones"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["setas", "hongos"]
     },
     "types": {
       "fr": ["de Paris", "shiitakés", "pleurotes", "girolles", "cèpes"],
-      "en": ["button", "shiitake", "oyster", "chanterelle", "porcini"]
+      "en": ["button", "shiitake", "oyster", "chanterelle", "porcini"],
+      "es": ["champiñón", "shiitake", "gírgolas", "rebozuelos", "boletus"]
     },
     "category": "legumes",
     "unit": "barquette",
@@ -856,11 +1040,13 @@
     "key": "haricots-verts",
     "name": {
       "fr": "Haricots verts",
-      "en": "Green beans"
+      "en": "Green beans",
+      "es": "Judías verdes"
     },
     "aliases": {
       "fr": ["haricots princesse"],
-      "en": ["French beans"]
+      "en": ["French beans"],
+      "es": ["ejotes", "chauchas", "vainitas", "habichuelas"]
     },
     "category": "legumes",
     "unit": "g",
@@ -875,11 +1061,13 @@
     "key": "petits-pois",
     "name": {
       "fr": "Petits pois",
-      "en": "Peas"
+      "en": "Peas",
+      "es": "Guisantes"
     },
     "aliases": {
       "fr": [],
-      "en": ["garden peas"]
+      "en": ["garden peas"],
+      "es": ["arvejas", "chícharos"]
     },
     "category": "legumes",
     "unit": "g",
@@ -894,7 +1082,13 @@
     "key": "poireaux",
     "name": {
       "fr": "Poireaux",
-      "en": "Leeks"
+      "en": "Leeks",
+      "es": "Puerros"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["poros"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -908,11 +1102,13 @@
     "key": "epinards",
     "name": {
       "fr": "Épinards",
-      "en": "Spinach"
+      "en": "Spinach",
+      "es": "Espinacas"
     },
     "aliases": {
       "fr": ["pousses d'épinards"],
-      "en": ["baby spinach"]
+      "en": ["baby spinach"],
+      "es": ["brotes de espinaca"]
     },
     "category": "legumes",
     "unit": "sachet",
@@ -926,7 +1122,13 @@
     "key": "patates-douces",
     "name": {
       "fr": "Patates douces",
-      "en": "Sweet potatoes"
+      "en": "Sweet potatoes",
+      "es": "Boniatos"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["batatas", "camotes"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -936,7 +1138,13 @@
     "key": "radis",
     "name": {
       "fr": "Radis",
-      "en": "Radishes"
+      "en": "Radishes",
+      "es": "Rábanos"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["rabanitos"]
     },
     "category": "legumes",
     "unit": "botte",
@@ -950,7 +1158,8 @@
     "key": "navets",
     "name": {
       "fr": "Navets",
-      "en": "Turnips"
+      "en": "Turnips",
+      "es": "Nabos"
     },
     "category": "legumes",
     "unit": "kg",
@@ -965,15 +1174,18 @@
     "key": "betteraves",
     "name": {
       "fr": "Betteraves",
-      "en": "Beetroot"
+      "en": "Beetroot",
+      "es": "Remolachas"
     },
     "aliases": {
       "fr": [],
-      "en": ["beets"]
+      "en": ["beets"],
+      "es": ["betarragas", "betabeles"]
     },
     "types": {
       "fr": ["cuites", "crues"],
-      "en": ["cooked", "raw"]
+      "en": ["cooked", "raw"],
+      "es": ["cocidas", "crudas"]
     },
     "category": "legumes",
     "unit": "g",
@@ -989,15 +1201,18 @@
     "key": "celeri",
     "name": {
       "fr": "Céleri",
-      "en": "Celery"
+      "en": "Celery",
+      "es": "Apio"
     },
     "aliases": {
       "fr": ["céleri-rave"],
-      "en": ["celeriac"]
+      "en": ["celeriac"],
+      "es": ["apionabo"]
     },
     "types": {
       "fr": ["branche", "rave"],
-      "en": ["sticks", "celeriac"]
+      "en": ["sticks", "celeriac"],
+      "es": ["en rama", "apionabo"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -1011,15 +1226,18 @@
     "key": "courge",
     "name": {
       "fr": "Courge",
-      "en": "Squash"
+      "en": "Squash",
+      "es": "Calabaza"
     },
     "aliases": {
       "fr": ["potiron", "butternut", "potimarron"],
-      "en": ["pumpkin", "butternut", "red kuri"]
+      "en": ["pumpkin", "butternut", "red kuri"],
+      "es": ["zapallo", "ahuyama", "butternut"]
     },
     "types": {
       "fr": ["butternut", "potiron", "potimarron"],
-      "en": ["butternut", "pumpkin", "red kuri"]
+      "en": ["butternut", "pumpkin", "red kuri"],
+      "es": ["violín", "calabaza", "potimarrón"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -1033,7 +1251,8 @@
     "key": "fenouil",
     "name": {
       "fr": "Fenouil",
-      "en": "Fennel"
+      "en": "Fennel",
+      "es": "Hinojo"
     },
     "category": "legumes",
     "unit": "piece",
@@ -1047,11 +1266,13 @@
     "key": "endives",
     "name": {
       "fr": "Endives",
-      "en": "Chicory"
+      "en": "Chicory",
+      "es": "Endibias"
     },
     "aliases": {
       "fr": ["chicons"],
-      "en": ["endives"]
+      "en": ["endives"],
+      "es": ["endivias"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -1065,7 +1286,13 @@
     "key": "artichauts",
     "name": {
       "fr": "Artichauts",
-      "en": "Artichokes"
+      "en": "Artichokes",
+      "es": "Alcachofas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["alcauciles"]
     },
     "category": "legumes",
     "unit": "piece",
@@ -1080,11 +1307,13 @@
     "key": "asperges",
     "name": {
       "fr": "Asperges",
-      "en": "Asparagus"
+      "en": "Asparagus",
+      "es": "Espárragos"
     },
     "types": {
       "fr": ["vertes", "blanches"],
-      "en": ["green", "white"]
+      "en": ["green", "white"],
+      "es": ["verdes", "blancos"]
     },
     "category": "legumes",
     "unit": "botte",
@@ -1098,7 +1327,8 @@
     "key": "panais",
     "name": {
       "fr": "Panais",
-      "en": "Parsnips"
+      "en": "Parsnips",
+      "es": "Chirivías"
     },
     "category": "legumes",
     "unit": "g",
@@ -1114,7 +1344,8 @@
     "key": "gingembre",
     "name": {
       "fr": "Gingembre",
-      "en": "Ginger"
+      "en": "Ginger",
+      "es": "Jengibre"
     },
     "category": "legumes",
     "unit": "piece",
@@ -1124,11 +1355,13 @@
     "key": "blettes",
     "name": {
       "fr": "Blettes",
-      "en": "Chard"
+      "en": "Chard",
+      "es": "Acelgas"
     },
     "aliases": {
       "fr": ["bettes", "côtes de blettes"],
-      "en": ["Swiss chard", "silverbeet"]
+      "en": ["Swiss chard", "silverbeet"],
+      "es": []
     },
     "category": "legumes",
     "unit": "botte",
@@ -1143,11 +1376,13 @@
     "key": "topinambours",
     "name": {
       "fr": "Topinambours",
-      "en": "Jerusalem artichokes"
+      "en": "Jerusalem artichokes",
+      "es": "Tupinambos"
     },
     "aliases": {
       "fr": [],
-      "en": ["sunchokes"]
+      "en": ["sunchokes"],
+      "es": ["aguaturmas", "alcachofas de Jerusalén"]
     },
     "category": "legumes",
     "unit": "kg",
@@ -1163,11 +1398,13 @@
     "key": "persil",
     "name": {
       "fr": "Persil",
-      "en": "Parsley"
+      "en": "Parsley",
+      "es": "Perejil"
     },
     "types": {
       "fr": ["plat", "frisé"],
-      "en": ["flat-leaf", "curly"]
+      "en": ["flat-leaf", "curly"],
+      "es": ["liso", "rizado"]
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1181,11 +1418,13 @@
     "key": "coriandre",
     "name": {
       "fr": "Coriandre",
-      "en": "Coriander"
+      "en": "Coriander",
+      "es": "Cilantro"
     },
     "aliases": {
       "fr": [],
-      "en": ["cilantro"]
+      "en": ["cilantro"],
+      "es": ["culantro"]
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1199,7 +1438,8 @@
     "key": "basilic",
     "name": {
       "fr": "Basilic",
-      "en": "Basil"
+      "en": "Basil",
+      "es": "Albahaca"
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1213,7 +1453,13 @@
     "key": "menthe",
     "name": {
       "fr": "Menthe",
-      "en": "Mint"
+      "en": "Mint",
+      "es": "Menta"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["hierbabuena"]
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1227,7 +1473,13 @@
     "key": "ciboulette",
     "name": {
       "fr": "Ciboulette",
-      "en": "Chives"
+      "en": "Chives",
+      "es": "Cebollino"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["ciboulette"]
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1241,7 +1493,8 @@
     "key": "thym",
     "name": {
       "fr": "Thym",
-      "en": "Thyme"
+      "en": "Thyme",
+      "es": "Tomillo"
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1255,11 +1508,13 @@
     "key": "laurier",
     "name": {
       "fr": "Laurier",
-      "en": "Bay leaves"
+      "en": "Bay leaves",
+      "es": "Laurel"
     },
     "aliases": {
       "fr": [],
-      "en": ["bay"]
+      "en": ["bay"],
+      "es": ["hojas de laurel"]
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1273,7 +1528,8 @@
     "key": "romarin",
     "name": {
       "fr": "Romarin",
-      "en": "Rosemary"
+      "en": "Rosemary",
+      "es": "Romero"
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1287,7 +1543,8 @@
     "key": "aneth",
     "name": {
       "fr": "Aneth",
-      "en": "Dill"
+      "en": "Dill",
+      "es": "Eneldo"
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1301,7 +1558,8 @@
     "key": "estragon",
     "name": {
       "fr": "Estragon",
-      "en": "Tarragon"
+      "en": "Tarragon",
+      "es": "Estragón"
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1315,11 +1573,13 @@
     "key": "bouquet-garni",
     "name": {
       "fr": "Bouquet garni",
-      "en": "Bouquet garni"
+      "en": "Bouquet garni",
+      "es": "Ramillete de hierbas"
     },
     "aliases": {
       "fr": ["bouquet aromatique"],
-      "en": ["herb bundle"]
+      "en": ["herb bundle"],
+      "es": ["bouquet garni"]
     },
     "category": "herbes-aromatiques",
     "unit": "piece",
@@ -1329,7 +1589,8 @@
     "key": "cerfeuil",
     "name": {
       "fr": "Cerfeuil",
-      "en": "Chervil"
+      "en": "Chervil",
+      "es": "Perifollo"
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1344,7 +1605,8 @@
     "key": "sauge",
     "name": {
       "fr": "Sauge",
-      "en": "Sage"
+      "en": "Sage",
+      "es": "Salvia"
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1359,7 +1621,8 @@
     "key": "marjolaine",
     "name": {
       "fr": "Marjolaine",
-      "en": "Marjoram"
+      "en": "Marjoram",
+      "es": "Mejorana"
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1374,11 +1637,13 @@
     "key": "citronnelle",
     "name": {
       "fr": "Citronnelle",
-      "en": "Lemongrass"
+      "en": "Lemongrass",
+      "es": "Hierba limón"
     },
     "aliases": {
       "fr": ["lemongrass"],
-      "en": ["lemon grass"]
+      "en": ["lemon grass"],
+      "es": ["limoncillo", "citronela"]
     },
     "category": "herbes-aromatiques",
     "unit": "botte",
@@ -1389,15 +1654,18 @@
     "key": "baguette",
     "name": {
       "fr": "Baguette",
-      "en": "Baguette"
+      "en": "Baguette",
+      "es": "Barra de pan"
     },
     "aliases": {
       "fr": [],
-      "en": ["French stick"]
+      "en": ["French stick"],
+      "es": ["baguette", "pan francés", "barra"]
     },
     "types": {
       "fr": ["tradition", "classique"],
-      "en": ["traditional", "classic"]
+      "en": ["traditional", "classic"],
+      "es": ["de masa madre", "clásica"]
     },
     "category": "pain-viennoiseries",
     "unit": "piece",
@@ -1407,15 +1675,18 @@
     "key": "pain",
     "name": {
       "fr": "Pain",
-      "en": "Bread"
+      "en": "Bread",
+      "es": "Pan"
     },
     "aliases": {
       "fr": ["miche", "pistolets"],
-      "en": ["loaf"]
+      "en": ["loaf"],
+      "es": ["hogaza"]
     },
     "types": {
       "fr": ["complet", "de campagne", "aux céréales", "au levain"],
-      "en": ["wholemeal", "farmhouse", "multigrain", "sourdough"]
+      "en": ["wholemeal", "farmhouse", "multigrain", "sourdough"],
+      "es": ["integral", "de payés", "multicereales", "de masa madre"]
     },
     "category": "pain-viennoiseries",
     "unit": "piece",
@@ -1425,15 +1696,18 @@
     "key": "pain-de-mie",
     "name": {
       "fr": "Pain de mie",
-      "en": "Sliced bread"
+      "en": "Sliced bread",
+      "es": "Pan de molde"
     },
     "aliases": {
       "fr": ["pain tranché"],
-      "en": ["sandwich bread"]
+      "en": ["sandwich bread"],
+      "es": ["pan lactal", "pan Bimbo", "pan de caja"]
     },
     "types": {
       "fr": ["nature", "complet", "sans croûte"],
-      "en": ["white", "wholemeal", "crustless"]
+      "en": ["white", "wholemeal", "crustless"],
+      "es": ["blanco", "integral", "sin corteza"]
     },
     "category": "pain-viennoiseries",
     "unit": "paquet",
@@ -1443,7 +1717,13 @@
     "key": "croissants",
     "name": {
       "fr": "Croissants",
-      "en": "Croissants"
+      "en": "Croissants",
+      "es": "Cruasanes"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["croissants", "medialunas"]
     },
     "category": "pain-viennoiseries",
     "unit": "piece",
@@ -1453,11 +1733,13 @@
     "key": "pains-au-chocolat",
     "name": {
       "fr": "Pains au chocolat",
-      "en": "Pains au chocolat"
+      "en": "Pains au chocolat",
+      "es": "Napolitanas de chocolate"
     },
     "aliases": {
       "fr": ["chocolatines", "couques au chocolat"],
-      "en": ["chocolatines"]
+      "en": ["chocolatines"],
+      "es": ["napolitanas", "pain au chocolat"]
     },
     "category": "pain-viennoiseries",
     "unit": "piece",
@@ -1467,11 +1749,13 @@
     "key": "pains-aux-raisins",
     "name": {
       "fr": "Pains aux raisins",
-      "en": "Pains aux raisins"
+      "en": "Pains aux raisins",
+      "es": "Caracolas de pasas"
     },
     "aliases": {
       "fr": [],
-      "en": ["raisin swirls"]
+      "en": ["raisin swirls"],
+      "es": ["caracolas"]
     },
     "category": "pain-viennoiseries",
     "unit": "piece",
@@ -1481,7 +1765,13 @@
     "key": "brioche",
     "name": {
       "fr": "Brioche",
-      "en": "Brioche"
+      "en": "Brioche",
+      "es": "Brioche"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["bollo"]
     },
     "category": "pain-viennoiseries",
     "unit": "piece",
@@ -1491,7 +1781,13 @@
     "key": "viande",
     "name": {
       "fr": "Viande au choix",
-      "en": "Any meat"
+      "en": "Any meat",
+      "es": "Carne variada"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["carne"]
     },
     "category": "viande",
     "unit": "piece",
@@ -1502,15 +1798,18 @@
     "key": "boeuf",
     "name": {
       "fr": "Bœuf",
-      "en": "Beef"
+      "en": "Beef",
+      "es": "Ternera"
     },
     "aliases": {
       "fr": ["viande de bœuf"],
-      "en": []
+      "en": [],
+      "es": ["vacuno", "res", "carne de res"]
     },
     "types": {
       "fr": ["à bourguignon", "à griller", "rôti", "haché"],
-      "en": ["stewing", "for grilling", "roasting joint", "mince"]
+      "en": ["stewing", "for grilling", "roasting joint", "mince"],
+      "es": ["para guisar", "para la plancha", "para asar", "picada"]
     },
     "category": "viande",
     "unit": "g",
@@ -1521,15 +1820,18 @@
     "key": "steaks-haches",
     "name": {
       "fr": "Steaks hachés",
-      "en": "Beef burgers"
+      "en": "Beef burgers",
+      "es": "Hamburguesas"
     },
     "aliases": {
       "fr": ["steaks", "bœuf haché", "viande hachée"],
-      "en": ["burgers", "patties"]
+      "en": ["burgers", "patties"],
+      "es": ["burgers"]
     },
     "types": {
       "fr": ["5 %", "15 %", "20 %"],
-      "en": ["5% fat", "15% fat", "20% fat"]
+      "en": ["5% fat", "15% fat", "20% fat"],
+      "es": ["5 % de grasa", "15 % de grasa", "20 % de grasa"]
     },
     "category": "viande",
     "unit": "piece",
@@ -1540,15 +1842,18 @@
     "key": "porc",
     "name": {
       "fr": "Porc",
-      "en": "Pork"
+      "en": "Pork",
+      "es": "Cerdo"
     },
     "aliases": {
       "fr": ["viande de porc"],
-      "en": []
+      "en": [],
+      "es": ["chancho", "puerco"]
     },
     "types": {
       "fr": ["côtes", "rôti", "filet mignon", "échine"],
-      "en": ["chops", "roasting joint", "tenderloin", "shoulder"]
+      "en": ["chops", "roasting joint", "tenderloin", "shoulder"],
+      "es": ["chuletas", "para asar", "solomillo", "paleta"]
     },
     "category": "viande",
     "unit": "g",
@@ -1559,11 +1864,18 @@
     "key": "veau",
     "name": {
       "fr": "Veau",
-      "en": "Veal"
+      "en": "Veal",
+      "es": "Ternera lechal"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["ternera blanca"]
     },
     "types": {
       "fr": ["escalopes", "blanquette", "rôti"],
-      "en": ["escalopes", "stewing", "roasting joint"]
+      "en": ["escalopes", "stewing", "roasting joint"],
+      "es": ["filetes", "para guisar", "para asar"]
     },
     "category": "viande",
     "unit": "g",
@@ -1574,15 +1886,18 @@
     "key": "agneau",
     "name": {
       "fr": "Agneau",
-      "en": "Lamb"
+      "en": "Lamb",
+      "es": "Cordero"
     },
     "aliases": {
       "fr": ["gigot"],
-      "en": ["leg of lamb"]
+      "en": ["leg of lamb"],
+      "es": ["pierna de cordero"]
     },
     "types": {
       "fr": ["gigot", "côtelettes", "épaule"],
-      "en": ["leg", "chops", "shoulder"]
+      "en": ["leg", "chops", "shoulder"],
+      "es": ["pierna", "chuletas", "paletilla"]
     },
     "category": "viande",
     "unit": "g",
@@ -1593,15 +1908,18 @@
     "key": "saucisses",
     "name": {
       "fr": "Saucisses",
-      "en": "Sausages"
+      "en": "Sausages",
+      "es": "Salchichas"
     },
     "aliases": {
       "fr": ["chipolatas", "merguez"],
-      "en": ["chipolatas", "merguez"]
+      "en": ["chipolatas", "merguez"],
+      "es": ["chistorra", "merguez"]
     },
     "types": {
       "fr": ["chipolatas", "merguez", "de Toulouse", "de Strasbourg"],
-      "en": ["chipolatas", "merguez", "Toulouse", "frankfurters"]
+      "en": ["chipolatas", "merguez", "Toulouse", "frankfurters"],
+      "es": ["chipolatas", "merguez", "frescas", "de Frankfurt"]
     },
     "category": "viande",
     "unit": "piece",
@@ -1612,15 +1930,18 @@
     "key": "poulet",
     "name": {
       "fr": "Poulet",
-      "en": "Chicken"
+      "en": "Chicken",
+      "es": "Pollo"
     },
     "aliases": {
       "fr": ["poulet entier"],
-      "en": ["whole chicken"]
+      "en": ["whole chicken"],
+      "es": ["pollo entero"]
     },
     "types": {
       "fr": ["fermier", "label rouge"],
-      "en": ["free-range", "corn-fed"]
+      "en": ["free-range", "corn-fed"],
+      "es": ["de corral", "de maíz"]
     },
     "category": "volaille",
     "unit": "piece",
@@ -1630,11 +1951,13 @@
     "key": "blancs-de-poulet",
     "name": {
       "fr": "Blancs de poulet",
-      "en": "Chicken breasts"
+      "en": "Chicken breasts",
+      "es": "Pechugas de pollo"
     },
     "aliases": {
       "fr": ["filets de poulet", "escalopes de poulet"],
-      "en": ["chicken fillets"]
+      "en": ["chicken fillets"],
+      "es": ["filetes de pollo", "pechuga de pollo"]
     },
     "category": "volaille",
     "unit": "g",
@@ -1646,11 +1969,13 @@
     "key": "cuisses-de-poulet",
     "name": {
       "fr": "Cuisses de poulet",
-      "en": "Chicken legs"
+      "en": "Chicken legs",
+      "es": "Muslos de pollo"
     },
     "aliases": {
       "fr": ["pilons"],
-      "en": ["chicken thighs", "drumsticks"]
+      "en": ["chicken thighs", "drumsticks"],
+      "es": ["contramuslos", "jamoncitos"]
     },
     "category": "volaille",
     "unit": "piece",
@@ -1661,11 +1986,13 @@
     "key": "dinde",
     "name": {
       "fr": "Dinde",
-      "en": "Turkey"
+      "en": "Turkey",
+      "es": "Pavo"
     },
     "aliases": {
       "fr": ["escalopes de dinde"],
-      "en": ["turkey escalopes"]
+      "en": ["turkey escalopes"],
+      "es": ["filetes de pavo", "guajolote"]
     },
     "category": "volaille",
     "unit": "g",
@@ -1676,7 +2003,13 @@
     "key": "cordons-bleus",
     "name": {
       "fr": "Cordons bleus",
-      "en": "Cordon bleu"
+      "en": "Cordon bleu",
+      "es": "San Jacobos"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["cordon bleu"]
     },
     "category": "volaille",
     "unit": "piece",
@@ -1687,15 +2020,18 @@
     "key": "jambon-blanc",
     "name": {
       "fr": "Jambon blanc",
-      "en": "Ham"
+      "en": "Ham",
+      "es": "Jamón cocido"
     },
     "aliases": {
       "fr": ["jambon", "jambon de Paris"],
-      "en": ["cooked ham", "sliced ham"]
+      "en": ["cooked ham", "sliced ham"],
+      "es": ["jamón york", "jamón dulce", "jamón de pierna"]
     },
     "types": {
       "fr": ["supérieur", "découenné", "au torchon"],
-      "en": ["premium", "rindless", "thick-cut"]
+      "en": ["premium", "rindless", "thick-cut"],
+      "es": ["extra", "sin corteza", "en lonchas gruesas"]
     },
     "category": "charcuterie",
     "unit": "tranche",
@@ -1706,15 +2042,18 @@
     "key": "jambon-cru",
     "name": {
       "fr": "Jambon cru",
-      "en": "Cured ham"
+      "en": "Cured ham",
+      "es": "Jamón serrano"
     },
     "aliases": {
       "fr": ["jambon de pays", "jambon de Bayonne", "prosciutto"],
-      "en": ["Parma ham", "Serrano ham", "prosciutto"]
+      "en": ["Parma ham", "Serrano ham", "prosciutto"],
+      "es": ["jamón curado", "jamón ibérico", "jamón crudo", "prosciutto"]
     },
     "types": {
       "fr": ["de Bayonne", "Serrano", "de Parme"],
-      "en": ["Bayonne", "Serrano", "Parma"]
+      "en": ["Bayonne", "Serrano", "Parma"],
+      "es": ["de Bayona", "serrano", "de Parma"]
     },
     "category": "charcuterie",
     "unit": "tranche",
@@ -1725,15 +2064,18 @@
     "key": "lardons",
     "name": {
       "fr": "Lardons",
-      "en": "Lardons"
+      "en": "Lardons",
+      "es": "Taquitos de bacon"
     },
     "aliases": {
       "fr": [],
-      "en": ["bacon lardons", "diced bacon"]
+      "en": ["bacon lardons", "diced bacon"],
+      "es": ["tacos de bacon", "panceta en tacos", "lardones"]
     },
     "types": {
       "fr": ["fumés", "nature", "allumettes"],
-      "en": ["smoked", "unsmoked", "thin"]
+      "en": ["smoked", "unsmoked", "thin"],
+      "es": ["ahumados", "naturales", "finos"]
     },
     "category": "charcuterie",
     "unit": "paquet",
@@ -1743,11 +2085,13 @@
     "key": "saucisson",
     "name": {
       "fr": "Saucisson",
-      "en": "Saucisson"
+      "en": "Saucisson",
+      "es": "Salchichón"
     },
     "aliases": {
       "fr": ["rosette"],
-      "en": ["salami", "dry-cured sausage"]
+      "en": ["salami", "dry-cured sausage"],
+      "es": ["salami", "fuet"]
     },
     "category": "charcuterie",
     "unit": "piece",
@@ -1757,7 +2101,8 @@
     "key": "chorizo",
     "name": {
       "fr": "Chorizo",
-      "en": "Chorizo"
+      "en": "Chorizo",
+      "es": "Chorizo"
     },
     "category": "charcuterie",
     "unit": "piece",
@@ -1767,11 +2112,13 @@
     "key": "rillettes",
     "name": {
       "fr": "Rillettes",
-      "en": "Rillettes"
+      "en": "Rillettes",
+      "es": "Rillettes"
     },
     "aliases": {
       "fr": [],
-      "en": ["potted pork"]
+      "en": ["potted pork"],
+      "es": ["paté de cerdo"]
     },
     "category": "charcuterie",
     "unit": "pot",
@@ -1781,15 +2128,18 @@
     "key": "pate-de-campagne",
     "name": {
       "fr": "Pâté",
-      "en": "Pâté"
+      "en": "Pâté",
+      "es": "Paté"
     },
     "aliases": {
       "fr": ["terrine"],
-      "en": ["terrine"]
+      "en": ["terrine"],
+      "es": ["terrina"]
     },
     "types": {
       "fr": ["de campagne", "de foie", "en croûte", "au poivre"],
-      "en": ["country", "liver", "en croûte", "peppered"]
+      "en": ["country", "liver", "en croûte", "peppered"],
+      "es": ["de campaña", "de hígado", "en hojaldre", "a la pimienta"]
     },
     "category": "charcuterie",
     "unit": "pot",
@@ -1799,7 +2149,13 @@
     "key": "poisson",
     "name": {
       "fr": "Poisson au choix",
-      "en": "Any fish"
+      "en": "Any fish",
+      "es": "Pescado variado"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["pescado"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "piece",
@@ -1810,11 +2166,13 @@
     "key": "saumon",
     "name": {
       "fr": "Saumon",
-      "en": "Salmon"
+      "en": "Salmon",
+      "es": "Salmón"
     },
     "aliases": {
       "fr": ["pavés de saumon"],
-      "en": ["salmon fillets"]
+      "en": ["salmon fillets"],
+      "es": ["filetes de salmón"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "g",
@@ -1825,7 +2183,8 @@
     "key": "saumon-fume",
     "name": {
       "fr": "Saumon fumé",
-      "en": "Smoked salmon"
+      "en": "Smoked salmon",
+      "es": "Salmón ahumado"
     },
     "category": "poisson-fruits-de-mer",
     "unit": "paquet",
@@ -1835,11 +2194,13 @@
     "key": "cabillaud",
     "name": {
       "fr": "Cabillaud",
-      "en": "Cod"
+      "en": "Cod",
+      "es": "Bacalao fresco"
     },
     "aliases": {
       "fr": ["dos de cabillaud"],
-      "en": ["cod loins"]
+      "en": ["cod loins"],
+      "es": ["bacalao", "lomos de bacalao"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "g",
@@ -1850,15 +2211,18 @@
     "key": "crevettes",
     "name": {
       "fr": "Crevettes",
-      "en": "Prawns"
+      "en": "Prawns",
+      "es": "Gambas"
     },
     "aliases": {
       "fr": ["gambas"],
-      "en": ["shrimp", "king prawns"]
+      "en": ["shrimp", "king prawns"],
+      "es": ["langostinos", "camarones", "quisquillas"]
     },
     "types": {
       "fr": ["cuites", "crues", "décortiquées"],
-      "en": ["cooked", "raw", "peeled"]
+      "en": ["cooked", "raw", "peeled"],
+      "es": ["cocidas", "crudas", "peladas"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "g",
@@ -1869,7 +2233,13 @@
     "key": "moules",
     "name": {
       "fr": "Moules",
-      "en": "Mussels"
+      "en": "Mussels",
+      "es": "Mejillones"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["choros", "cholgas"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "kg",
@@ -1879,11 +2249,13 @@
     "key": "surimi",
     "name": {
       "fr": "Surimi",
-      "en": "Surimi"
+      "en": "Surimi",
+      "es": "Palitos de cangrejo"
     },
     "aliases": {
       "fr": ["bâtonnets de surimi"],
-      "en": ["crab sticks"]
+      "en": ["crab sticks"],
+      "es": ["surimi", "kanikama"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "paquet",
@@ -1893,15 +2265,18 @@
     "key": "brandade-de-morue",
     "name": {
       "fr": "Brandade de morue",
-      "en": "Salt cod brandade"
+      "en": "Salt cod brandade",
+      "es": "Brandada de bacalao"
     },
     "aliases": {
       "fr": ["brandade"],
-      "en": ["brandade"]
+      "en": ["brandade"],
+      "es": ["brandada"]
     },
     "types": {
       "fr": ["à tartiner", "parmentière"],
-      "en": ["spreadable", "parmentier"]
+      "en": ["spreadable", "parmentier"],
+      "es": ["para untar", "gratinada"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "pot",
@@ -1912,11 +2287,13 @@
     "key": "taboule",
     "name": {
       "fr": "Taboulé",
-      "en": "Tabbouleh"
+      "en": "Tabbouleh",
+      "es": "Tabulé"
     },
     "aliases": {
       "fr": [],
-      "en": ["tabouleh", "taboule"]
+      "en": ["tabouleh", "taboule"],
+      "es": ["tabule", "tabbouleh"]
     },
     "category": "traiteur",
     "unit": "barquette",
@@ -1926,7 +2303,8 @@
     "key": "pizza",
     "name": {
       "fr": "Pizza",
-      "en": "Pizza"
+      "en": "Pizza",
+      "es": "Pizza"
     },
     "category": "traiteur",
     "unit": "piece",
@@ -1936,11 +2314,13 @@
     "key": "quiche",
     "name": {
       "fr": "Quiche",
-      "en": "Quiche"
+      "en": "Quiche",
+      "es": "Quiche"
     },
     "aliases": {
       "fr": ["quiche lorraine"],
-      "en": ["quiche lorraine"]
+      "en": ["quiche lorraine"],
+      "es": ["quiche lorraine"]
     },
     "category": "traiteur",
     "unit": "piece",
@@ -1950,15 +2330,18 @@
     "key": "pate-a-tarte",
     "name": {
       "fr": "Pâte à tarte",
-      "en": "Pastry"
+      "en": "Pastry",
+      "es": "Masa para tarta"
     },
     "aliases": {
       "fr": ["pâte feuilletée", "pâte brisée", "pâte sablée"],
-      "en": ["puff pastry", "shortcrust pastry", "sweet pastry"]
+      "en": ["puff pastry", "shortcrust pastry", "sweet pastry"],
+      "es": ["hojaldre", "masa quebrada", "masa brisa"]
     },
     "types": {
       "fr": ["feuilletée", "brisée", "sablée"],
-      "en": ["puff", "shortcrust", "sweet shortcrust"]
+      "en": ["puff", "shortcrust", "sweet shortcrust"],
+      "es": ["hojaldre", "quebrada", "sablée"]
     },
     "category": "traiteur",
     "unit": "piece",
@@ -1968,11 +2351,13 @@
     "key": "houmous",
     "name": {
       "fr": "Houmous",
-      "en": "Hummus"
+      "en": "Hummus",
+      "es": "Hummus"
     },
     "aliases": {
       "fr": ["hummus"],
-      "en": ["houmous"]
+      "en": ["houmous"],
+      "es": ["humus"]
     },
     "category": "traiteur",
     "unit": "pot",
@@ -1982,11 +2367,13 @@
     "key": "tarama",
     "name": {
       "fr": "Tarama",
-      "en": "Taramasalata"
+      "en": "Taramasalata",
+      "es": "Taramasalata"
     },
     "aliases": {
       "fr": [],
-      "en": ["tarama"]
+      "en": ["tarama"],
+      "es": ["tarama"]
     },
     "category": "traiteur",
     "unit": "pot",
@@ -1996,11 +2383,13 @@
     "key": "croque-monsieur",
     "name": {
       "fr": "Croque-monsieur",
-      "en": "Croque-monsieur"
+      "en": "Croque-monsieur",
+      "es": "Sándwich mixto"
     },
     "aliases": {
       "fr": ["croques"],
-      "en": ["croques", "toasted ham and cheese"]
+      "en": ["croques", "toasted ham and cheese"],
+      "es": ["bikini", "croque-monsieur", "tostado de jamón y queso"]
     },
     "category": "traiteur",
     "unit": "piece",
@@ -2011,15 +2400,18 @@
     "key": "pates-fraiches",
     "name": {
       "fr": "Pâtes fraîches",
-      "en": "Fresh pasta"
+      "en": "Fresh pasta",
+      "es": "Pasta fresca"
     },
     "aliases": {
       "fr": ["raviolis", "tortellinis"],
-      "en": ["ravioli", "tortellini"]
+      "en": ["ravioli", "tortellini"],
+      "es": ["raviolis", "tortellini"]
     },
     "types": {
       "fr": ["raviolis", "tortellinis", "tagliatelles"],
-      "en": ["ravioli", "tortellini", "tagliatelle"]
+      "en": ["ravioli", "tortellini", "tagliatelle"],
+      "es": ["raviolis", "tortellini", "tallarines"]
     },
     "category": "traiteur",
     "unit": "paquet",
@@ -2029,11 +2421,13 @@
     "key": "gnocchis",
     "name": {
       "fr": "Gnocchis",
-      "en": "Gnocchi"
+      "en": "Gnocchi",
+      "es": "Ñoquis"
     },
     "aliases": {
       "fr": ["gnocchi"],
-      "en": []
+      "en": [],
+      "es": ["gnocchi"]
     },
     "category": "traiteur",
     "unit": "paquet",
@@ -2044,11 +2438,18 @@
     "key": "oeufs",
     "name": {
       "fr": "Œufs",
-      "en": "Eggs"
+      "en": "Eggs",
+      "es": "Huevos"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["blanquillos"]
     },
     "types": {
       "fr": ["plein air", "bio", "extra-frais"],
-      "en": ["free-range", "organic", "extra fresh"]
+      "en": ["free-range", "organic", "extra fresh"],
+      "es": ["camperos", "ecológicos", "extra frescos"]
     },
     "category": "lait-creme-beurre",
     "unit": "piece",
@@ -2059,11 +2460,13 @@
     "key": "lait",
     "name": {
       "fr": "Lait",
-      "en": "Milk"
+      "en": "Milk",
+      "es": "Leche"
     },
     "types": {
       "fr": ["entier", "demi-écrémé", "écrémé", "sans lactose"],
-      "en": ["whole", "semi-skimmed", "skimmed", "lactose-free"]
+      "en": ["whole", "semi-skimmed", "skimmed", "lactose-free"],
+      "es": ["entera", "semidesnatada", "desnatada", "sin lactosa"]
     },
     "category": "lait-creme-beurre",
     "unit": "l",
@@ -2074,7 +2477,8 @@
     "key": "lait-aromatise",
     "name": {
       "fr": "Lait aromatisé",
-      "en": "Flavoured milk"
+      "en": "Flavoured milk",
+      "es": "Batido"
     },
     "aliases": {
       "fr": [
@@ -2084,11 +2488,18 @@
         "lait au chocolat",
         "lait à la vanille"
       ],
-      "en": ["strawberry milk", "chocolate milk", "vanilla milk"]
+      "en": ["strawberry milk", "chocolate milk", "vanilla milk"],
+      "es": [
+        "batido de fresa",
+        "batido de chocolate",
+        "leche con cacao",
+        "malteada"
+      ]
     },
     "types": {
       "fr": ["fraise", "chocolat", "vanille"],
-      "en": ["strawberry", "chocolate", "vanilla"]
+      "en": ["strawberry", "chocolate", "vanilla"],
+      "es": ["de fresa", "de chocolate", "de vainilla"]
     },
     "category": "lait-creme-beurre",
     "unit": "pack",
@@ -2099,11 +2510,18 @@
     "key": "beurre",
     "name": {
       "fr": "Beurre",
-      "en": "Butter"
+      "en": "Butter",
+      "es": "Mantequilla"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["manteca"]
     },
     "types": {
       "fr": ["doux", "demi-sel"],
-      "en": ["unsalted", "salted"]
+      "en": ["unsalted", "salted"],
+      "es": ["sin sal", "con sal"]
     },
     "category": "lait-creme-beurre",
     "unit": "g",
@@ -2114,15 +2532,23 @@
     "key": "creme-fraiche",
     "name": {
       "fr": "Crème fraîche",
-      "en": "Cream"
+      "en": "Cream",
+      "es": "Nata"
     },
     "aliases": {
       "fr": ["crème", "crème fleurette"],
-      "en": ["crème fraîche", "double cream", "single cream"]
+      "en": ["crème fraîche", "double cream", "single cream"],
+      "es": [
+        "nata para cocinar",
+        "nata para montar",
+        "crema de leche",
+        "crème fraîche"
+      ]
     },
     "types": {
       "fr": ["épaisse", "liquide", "entière", "allégée"],
-      "en": ["crème fraîche", "double", "single", "reduced-fat"]
+      "en": ["crème fraîche", "double", "single", "reduced-fat"],
+      "es": ["crème fraîche", "para montar", "para cocinar", "ligera"]
     },
     "category": "lait-creme-beurre",
     "unit": "piece",
@@ -2132,7 +2558,13 @@
     "key": "dessert",
     "name": {
       "fr": "Dessert au choix",
-      "en": "Any dessert"
+      "en": "Any dessert",
+      "es": "Postre variado"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["postre"]
     },
     "category": "yaourts-desserts",
     "unit": "piece",
@@ -2143,15 +2575,18 @@
     "key": "yaourts",
     "name": {
       "fr": "Yaourts",
-      "en": "Yoghurts"
+      "en": "Yoghurts",
+      "es": "Yogures"
     },
     "aliases": {
       "fr": ["yogourts"],
-      "en": ["yogurts"]
+      "en": ["yogurts"],
+      "es": ["yogur", "yogurt"]
     },
     "types": {
       "fr": ["nature", "aux fruits", "à la grecque"],
-      "en": ["plain", "fruit", "Greek"]
+      "en": ["plain", "fruit", "Greek"],
+      "es": ["naturales", "de frutas", "griegos"]
     },
     "category": "yaourts-desserts",
     "unit": "piece",
@@ -2162,15 +2597,18 @@
     "key": "fromage-blanc",
     "name": {
       "fr": "Fromage blanc",
-      "en": "Fromage frais"
+      "en": "Fromage frais",
+      "es": "Queso fresco batido"
     },
     "aliases": {
       "fr": [],
-      "en": ["fromage blanc", "quark"]
+      "en": ["fromage blanc", "quark"],
+      "es": ["queso batido", "quark"]
     },
     "types": {
       "fr": ["0 %", "20 %", "40 %"],
-      "en": ["0%", "20%", "40%"]
+      "en": ["0%", "20%", "40%"],
+      "es": ["0 %", "20 %", "40 %"]
     },
     "category": "yaourts-desserts",
     "unit": "pot",
@@ -2180,15 +2618,18 @@
     "key": "cremes-dessert",
     "name": {
       "fr": "Crèmes dessert",
-      "en": "Dessert pots"
+      "en": "Dessert pots",
+      "es": "Natillas"
     },
     "aliases": {
       "fr": ["danette"],
-      "en": ["custard pots", "Danette"]
+      "en": ["custard pots", "Danette"],
+      "es": ["flanes de nata", "Danet"]
     },
     "types": {
       "fr": ["chocolat", "vanille", "caramel"],
-      "en": ["chocolate", "vanilla", "caramel"]
+      "en": ["chocolate", "vanilla", "caramel"],
+      "es": ["de chocolate", "de vainilla", "de caramelo"]
     },
     "category": "yaourts-desserts",
     "unit": "piece",
@@ -2199,11 +2640,13 @@
     "key": "compotes",
     "name": {
       "fr": "Compotes",
-      "en": "Fruit compote"
+      "en": "Fruit compote",
+      "es": "Compota"
     },
     "aliases": {
       "fr": ["gourdes de compote"],
-      "en": ["compote", "fruit pouches"]
+      "en": ["compote", "fruit pouches"],
+      "es": ["puré de frutas", "bolsitas de fruta"]
     },
     "types": {
       "fr": [
@@ -2221,6 +2664,14 @@
         "apple & banana",
         "apple & strawberry",
         "chestnut"
+      ],
+      "es": [
+        "de manzana",
+        "de pera",
+        "de albaricoque",
+        "de manzana y plátano",
+        "de manzana y fresa",
+        "de castaña"
       ]
     },
     "category": "yaourts-desserts",
@@ -2232,7 +2683,13 @@
     "key": "fromage",
     "name": {
       "fr": "Fromage au choix",
-      "en": "Any cheese"
+      "en": "Any cheese",
+      "es": "Queso variado"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["queso"]
     },
     "category": "fromages",
     "unit": "piece",
@@ -2243,15 +2700,18 @@
     "key": "fromage-rape",
     "name": {
       "fr": "Fromage râpé",
-      "en": "Grated cheese"
+      "en": "Grated cheese",
+      "es": "Queso rallado"
     },
     "aliases": {
       "fr": ["gruyère râpé", "emmental râpé", "râpé"],
-      "en": ["grated emmental", "shredded cheese"]
+      "en": ["grated emmental", "shredded cheese"],
+      "es": ["emmental rallado"]
     },
     "types": {
       "fr": ["emmental", "comté", "mozzarella"],
-      "en": ["emmental", "Comté", "mozzarella"]
+      "en": ["emmental", "Comté", "mozzarella"],
+      "es": ["emmental", "comté", "mozzarella"]
     },
     "category": "fromages",
     "unit": "sachet",
@@ -2261,7 +2721,8 @@
     "key": "comte",
     "name": {
       "fr": "Comté",
-      "en": "Comté"
+      "en": "Comté",
+      "es": "Comté"
     },
     "category": "fromages",
     "unit": "g",
@@ -2272,11 +2733,13 @@
     "key": "emmental",
     "name": {
       "fr": "Emmental",
-      "en": "Emmental"
+      "en": "Emmental",
+      "es": "Emmental"
     },
     "aliases": {
       "fr": ["gruyère"],
-      "en": ["Swiss cheese"]
+      "en": ["Swiss cheese"],
+      "es": ["queso suizo"]
     },
     "category": "fromages",
     "unit": "g",
@@ -2287,7 +2750,8 @@
     "key": "camembert",
     "name": {
       "fr": "Camembert",
-      "en": "Camembert"
+      "en": "Camembert",
+      "es": "Camembert"
     },
     "category": "fromages",
     "unit": "piece",
@@ -2297,11 +2761,13 @@
     "key": "mozzarella",
     "name": {
       "fr": "Mozzarella",
-      "en": "Mozzarella"
+      "en": "Mozzarella",
+      "es": "Mozzarella"
     },
     "aliases": {
       "fr": ["mozza"],
-      "en": ["mozza"]
+      "en": ["mozza"],
+      "es": ["mozarela"]
     },
     "category": "fromages",
     "unit": "piece",
@@ -2311,15 +2777,18 @@
     "key": "chevre",
     "name": {
       "fr": "Fromage de chèvre",
-      "en": "Goat's cheese"
+      "en": "Goat's cheese",
+      "es": "Queso de cabra"
     },
     "aliases": {
       "fr": ["chèvre", "bûche de chèvre"],
-      "en": ["goat cheese", "chèvre"]
+      "en": ["goat cheese", "chèvre"],
+      "es": ["rulo de cabra"]
     },
     "types": {
       "fr": ["bûche", "frais", "crottin"],
-      "en": ["log", "fresh", "crottin"]
+      "en": ["log", "fresh", "crottin"],
+      "es": ["rulo", "fresco", "crottin"]
     },
     "category": "fromages",
     "unit": "piece",
@@ -2329,11 +2798,13 @@
     "key": "parmesan",
     "name": {
       "fr": "Parmesan",
-      "en": "Parmesan"
+      "en": "Parmesan",
+      "es": "Parmesano"
     },
     "types": {
       "fr": ["râpé", "en copeaux", "en morceau"],
-      "en": ["grated", "shavings", "block"]
+      "en": ["grated", "shavings", "block"],
+      "es": ["rallado", "en lascas", "en cuña"]
     },
     "category": "fromages",
     "unit": "sachet",
@@ -2343,7 +2814,13 @@
     "key": "pates",
     "name": {
       "fr": "Pâtes",
-      "en": "Pasta"
+      "en": "Pasta",
+      "es": "Pasta"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["fideos"]
     },
     "types": {
       "fr": [
@@ -2361,6 +2838,14 @@
         "fusilli",
         "tagliatelle",
         "twists"
+      ],
+      "es": [
+        "espaguetis",
+        "macarrones",
+        "coditos",
+        "fusilli",
+        "tallarines",
+        "hélices"
       ]
     },
     "category": "pates-riz-feculents",
@@ -2371,11 +2856,13 @@
     "key": "riz",
     "name": {
       "fr": "Riz",
-      "en": "Rice"
+      "en": "Rice",
+      "es": "Arroz"
     },
     "types": {
       "fr": ["basmati", "thaï", "complet", "rond"],
-      "en": ["basmati", "jasmine", "brown", "pudding"]
+      "en": ["basmati", "jasmine", "brown", "pudding"],
+      "es": ["basmati", "jazmín", "integral", "redondo"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -2385,15 +2872,18 @@
     "key": "semoule",
     "name": {
       "fr": "Semoule",
-      "en": "Couscous"
+      "en": "Couscous",
+      "es": "Cuscús"
     },
     "aliases": {
       "fr": ["couscous"],
-      "en": ["semolina"]
+      "en": ["semolina"],
+      "es": ["sémola"]
     },
     "types": {
       "fr": ["fine", "moyenne", "grosse"],
-      "en": ["fine", "medium", "coarse"]
+      "en": ["fine", "medium", "coarse"],
+      "es": ["fino", "medio", "grueso"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -2403,11 +2893,13 @@
     "key": "lentilles",
     "name": {
       "fr": "Lentilles",
-      "en": "Lentils"
+      "en": "Lentils",
+      "es": "Lentejas"
     },
     "types": {
       "fr": ["vertes", "corail"],
-      "en": ["green", "red"]
+      "en": ["green", "red"],
+      "es": ["pardinas", "rojas"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -2417,7 +2909,13 @@
     "key": "quinoa",
     "name": {
       "fr": "Quinoa",
-      "en": "Quinoa"
+      "en": "Quinoa",
+      "es": "Quinoa"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["quinua"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -2427,11 +2925,13 @@
     "key": "puree-en-flocons",
     "name": {
       "fr": "Purée en flocons",
-      "en": "Instant mash"
+      "en": "Instant mash",
+      "es": "Puré de patatas en copos"
     },
     "aliases": {
       "fr": ["purée"],
-      "en": ["instant mashed potato", "potato flakes"]
+      "en": ["instant mashed potato", "potato flakes"],
+      "es": ["puré instantáneo", "copos de patata"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -2441,15 +2941,18 @@
     "key": "conserves",
     "name": {
       "fr": "Conserves au choix",
-      "en": "Any tinned food"
+      "en": "Any tinned food",
+      "es": "Conservas variadas"
     },
     "aliases": {
       "fr": ["conserve", "boîte de conserve"],
-      "en": ["tinned food", "canned food"]
+      "en": ["tinned food", "canned food"],
+      "es": ["conservas", "latas"]
     },
     "types": {
       "fr": ["légumes", "plats cuisinés", "poisson", "fruits au sirop"],
-      "en": ["vegetables", "ready meals", "fish", "fruit in syrup"]
+      "en": ["vegetables", "ready meals", "fish", "fruit in syrup"],
+      "es": ["verduras", "platos preparados", "pescado", "fruta en almíbar"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -2461,11 +2964,18 @@
     "key": "thon",
     "name": {
       "fr": "Thon",
-      "en": "Tuna"
+      "en": "Tuna",
+      "es": "Atún"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["bonito"]
     },
     "types": {
       "fr": ["au naturel", "à l'huile"],
-      "en": ["in brine", "in oil"]
+      "en": ["in brine", "in oil"],
+      "es": ["al natural", "en aceite"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -2475,11 +2985,13 @@
     "key": "mais",
     "name": {
       "fr": "Maïs",
-      "en": "Sweetcorn"
+      "en": "Sweetcorn",
+      "es": "Maíz"
     },
     "aliases": {
       "fr": ["blé d'Inde"],
-      "en": ["corn"]
+      "en": ["corn"],
+      "es": ["choclo", "elote"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -2489,11 +3001,13 @@
     "key": "tomates-concassees",
     "name": {
       "fr": "Tomates concassées",
-      "en": "Chopped tomatoes"
+      "en": "Chopped tomatoes",
+      "es": "Tomate triturado"
     },
     "aliases": {
       "fr": ["tomates pelées"],
-      "en": ["peeled tomatoes", "tinned tomatoes"]
+      "en": ["peeled tomatoes", "tinned tomatoes"],
+      "es": ["tomate en lata", "tomates pelados"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -2503,11 +3017,13 @@
     "key": "haricots-rouges",
     "name": {
       "fr": "Haricots rouges",
-      "en": "Kidney beans"
+      "en": "Kidney beans",
+      "es": "Alubias rojas"
     },
     "aliases": {
       "fr": [],
-      "en": ["red kidney beans"]
+      "en": ["red kidney beans"],
+      "es": ["frijoles rojos", "porotos rojos", "judías rojas"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -2517,7 +3033,8 @@
     "key": "pois-chiches",
     "name": {
       "fr": "Pois chiches",
-      "en": "Chickpeas"
+      "en": "Chickpeas",
+      "es": "Garbanzos"
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -2527,7 +3044,8 @@
     "key": "sardines",
     "name": {
       "fr": "Sardines",
-      "en": "Sardines"
+      "en": "Sardines",
+      "es": "Sardinas"
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -2537,11 +3055,13 @@
     "key": "moutarde",
     "name": {
       "fr": "Moutarde",
-      "en": "Mustard"
+      "en": "Mustard",
+      "es": "Mostaza"
     },
     "types": {
       "fr": ["forte", "à l'ancienne"],
-      "en": ["Dijon", "wholegrain"]
+      "en": ["Dijon", "wholegrain"],
+      "es": ["de Dijon", "a la antigua"]
     },
     "category": "sauces-condiments",
     "unit": "pot",
@@ -2551,11 +3071,13 @@
     "key": "mayonnaise",
     "name": {
       "fr": "Mayonnaise",
-      "en": "Mayonnaise"
+      "en": "Mayonnaise",
+      "es": "Mayonesa"
     },
     "aliases": {
       "fr": ["mayo"],
-      "en": ["mayo"]
+      "en": ["mayo"],
+      "es": ["mahonesa", "mayo"]
     },
     "category": "sauces-condiments",
     "unit": "pot",
@@ -2565,11 +3087,13 @@
     "key": "ketchup",
     "name": {
       "fr": "Ketchup",
-      "en": "Ketchup"
+      "en": "Ketchup",
+      "es": "Kétchup"
     },
     "aliases": {
       "fr": [],
-      "en": ["tomato ketchup"]
+      "en": ["tomato ketchup"],
+      "es": ["ketchup", "cátsup"]
     },
     "category": "sauces-condiments",
     "unit": "bouteille",
@@ -2579,11 +3103,13 @@
     "key": "sel",
     "name": {
       "fr": "Sel",
-      "en": "Salt"
+      "en": "Salt",
+      "es": "Sal"
     },
     "types": {
       "fr": ["fin", "gros", "fleur de sel"],
-      "en": ["table", "coarse", "fleur de sel"]
+      "en": ["table", "coarse", "fleur de sel"],
+      "es": ["fina", "gruesa", "en escamas"]
     },
     "category": "epices",
     "unit": "paquet",
@@ -2593,15 +3119,18 @@
     "key": "poivre",
     "name": {
       "fr": "Poivre",
-      "en": "Pepper"
+      "en": "Pepper",
+      "es": "Pimienta"
     },
     "aliases": {
       "fr": [],
-      "en": ["black pepper", "peppercorns"]
+      "en": ["black pepper", "peppercorns"],
+      "es": ["pimienta negra", "pimienta en grano"]
     },
     "types": {
       "fr": ["noir", "moulu", "en grains"],
-      "en": ["black", "ground", "whole"]
+      "en": ["black", "ground", "whole"],
+      "es": ["negra", "molida", "en grano"]
     },
     "category": "epices",
     "unit": "paquet",
@@ -2611,11 +3140,13 @@
     "key": "epices",
     "name": {
       "fr": "Épices",
-      "en": "Spices"
+      "en": "Spices",
+      "es": "Especias"
     },
     "types": {
       "fr": ["cumin", "curry", "paprika", "cannelle", "herbes de Provence"],
-      "en": ["cumin", "curry", "paprika", "cinnamon", "herbes de Provence"]
+      "en": ["cumin", "curry", "paprika", "cinnamon", "herbes de Provence"],
+      "es": ["comino", "curri", "pimentón", "canela", "hierbas provenzales"]
     },
     "category": "epices",
     "unit": "pot",
@@ -2625,11 +3156,13 @@
     "key": "sauce-tomate",
     "name": {
       "fr": "Sauce tomate",
-      "en": "Tomato sauce"
+      "en": "Tomato sauce",
+      "es": "Tomate frito"
     },
     "aliases": {
       "fr": ["coulis de tomate", "passata"],
-      "en": ["passata", "tomato coulis"]
+      "en": ["passata", "tomato coulis"],
+      "es": ["salsa de tomate", "passata"]
     },
     "category": "sauces-condiments",
     "unit": "pot",
@@ -2639,11 +3172,13 @@
     "key": "pesto",
     "name": {
       "fr": "Pesto",
-      "en": "Pesto"
+      "en": "Pesto",
+      "es": "Pesto"
     },
     "types": {
       "fr": ["vert", "rouge"],
-      "en": ["green", "red"]
+      "en": ["green", "red"],
+      "es": ["verde", "rojo"]
     },
     "category": "sauces-condiments",
     "unit": "pot",
@@ -2653,15 +3188,18 @@
     "key": "sauce-soja",
     "name": {
       "fr": "Sauce soja",
-      "en": "Soy sauce"
+      "en": "Soy sauce",
+      "es": "Salsa de soja"
     },
     "aliases": {
       "fr": [],
-      "en": ["soya sauce"]
+      "en": ["soya sauce"],
+      "es": ["salsa de soya", "sillao"]
     },
     "types": {
       "fr": ["salée", "sucrée"],
-      "en": ["light", "sweet"]
+      "en": ["light", "sweet"],
+      "es": ["clara", "dulce"]
     },
     "category": "cuisine-du-monde",
     "unit": "bouteille",
@@ -2671,7 +3209,8 @@
     "key": "lait-de-coco",
     "name": {
       "fr": "Lait de coco",
-      "en": "Coconut milk"
+      "en": "Coconut milk",
+      "es": "Leche de coco"
     },
     "category": "cuisine-du-monde",
     "unit": "boite",
@@ -2681,11 +3220,13 @@
     "key": "huile-d-olive",
     "name": {
       "fr": "Huile d'olive",
-      "en": "Olive oil"
+      "en": "Olive oil",
+      "es": "Aceite de oliva"
     },
     "types": {
       "fr": ["vierge extra"],
-      "en": ["extra virgin"]
+      "en": ["extra virgin"],
+      "es": ["virgen extra"]
     },
     "category": "huiles-vinaigres",
     "unit": "bouteille",
@@ -2695,11 +3236,13 @@
     "key": "huile-de-tournesol",
     "name": {
       "fr": "Huile de tournesol",
-      "en": "Sunflower oil"
+      "en": "Sunflower oil",
+      "es": "Aceite de girasol"
     },
     "aliases": {
       "fr": ["huile"],
-      "en": ["oil", "vegetable oil"]
+      "en": ["oil", "vegetable oil"],
+      "es": ["aceite", "aceite vegetal"]
     },
     "category": "huiles-vinaigres",
     "unit": "bouteille",
@@ -2709,11 +3252,13 @@
     "key": "vinaigre",
     "name": {
       "fr": "Vinaigre",
-      "en": "Vinegar"
+      "en": "Vinegar",
+      "es": "Vinagre"
     },
     "types": {
       "fr": ["balsamique", "de vin", "de cidre", "blanc"],
-      "en": ["balsamic", "wine", "cider", "white"]
+      "en": ["balsamic", "wine", "cider", "white"],
+      "es": ["balsámico", "de vino", "de manzana", "blanco"]
     },
     "category": "huiles-vinaigres",
     "unit": "bouteille",
@@ -2723,11 +3268,13 @@
     "key": "aperitif",
     "name": {
       "fr": "Apéritif au choix",
-      "en": "Any nibbles"
+      "en": "Any nibbles",
+      "es": "Aperitivo variado"
     },
     "aliases": {
       "fr": ["apéro"],
-      "en": ["nibbles", "snacks"]
+      "en": ["nibbles", "snacks"],
+      "es": ["aperitivos", "picoteo", "snacks", "botanas"]
     },
     "category": "aperitif",
     "unit": "piece",
@@ -2738,15 +3285,18 @@
     "key": "chips",
     "name": {
       "fr": "Chips",
-      "en": "Crisps"
+      "en": "Crisps",
+      "es": "Patatas fritas"
     },
     "aliases": {
       "fr": ["croustilles"],
-      "en": ["potato chips"]
+      "en": ["potato chips"],
+      "es": ["patatas chips", "papas fritas", "papitas"]
     },
     "types": {
       "fr": ["nature", "à l'ancienne", "paprika"],
-      "en": ["ready salted", "kettle", "paprika"]
+      "en": ["ready salted", "kettle", "paprika"],
+      "es": ["clásicas", "caseras", "al pimentón"]
     },
     "category": "aperitif",
     "unit": "sachet",
@@ -2756,11 +3306,13 @@
     "key": "cacahuetes",
     "name": {
       "fr": "Cacahuètes",
-      "en": "Peanuts"
+      "en": "Peanuts",
+      "es": "Cacahuetes"
     },
     "aliases": {
       "fr": ["arachides"],
-      "en": ["groundnuts"]
+      "en": ["groundnuts"],
+      "es": ["maní", "cacahuates"]
     },
     "category": "aperitif",
     "unit": "sachet",
@@ -2770,11 +3322,18 @@
     "key": "olives",
     "name": {
       "fr": "Olives",
-      "en": "Olives"
+      "en": "Olives",
+      "es": "Aceitunas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["olivas"]
     },
     "types": {
       "fr": ["vertes", "noires"],
-      "en": ["green", "black"]
+      "en": ["green", "black"],
+      "es": ["verdes", "negras"]
     },
     "category": "aperitif",
     "unit": "pot",
@@ -2784,11 +3343,13 @@
     "key": "biscuits-aperitif",
     "name": {
       "fr": "Biscuits apéritif",
-      "en": "Savoury biscuits"
+      "en": "Savoury biscuits",
+      "es": "Galletitas saladas"
     },
     "aliases": {
       "fr": ["crackers", "biscuits apéro"],
-      "en": ["crackers", "cocktail biscuits"]
+      "en": ["crackers", "cocktail biscuits"],
+      "es": ["crackers", "galletas saladas"]
     },
     "category": "aperitif",
     "unit": "sachet",
@@ -2798,11 +3359,13 @@
     "key": "tortillas",
     "name": {
       "fr": "Tortillas",
-      "en": "Tortillas"
+      "en": "Tortillas",
+      "es": "Tortillas de trigo"
     },
     "aliases": {
       "fr": ["wraps", "galettes de blé"],
-      "en": ["wraps", "flour tortillas"]
+      "en": ["wraps", "flour tortillas"],
+      "es": ["wraps", "tortillas mexicanas"]
     },
     "category": "cuisine-du-monde",
     "unit": "paquet",
@@ -2812,11 +3375,13 @@
     "key": "nouilles",
     "name": {
       "fr": "Nouilles",
-      "en": "Noodles"
+      "en": "Noodles",
+      "es": "Fideos orientales"
     },
     "aliases": {
       "fr": ["nouilles chinoises", "ramen"],
-      "en": ["egg noodles", "ramen"]
+      "en": ["egg noodles", "ramen"],
+      "es": ["fideos de huevo", "ramen", "noodles"]
     },
     "category": "cuisine-du-monde",
     "unit": "paquet",
@@ -2826,11 +3391,13 @@
     "key": "farine",
     "name": {
       "fr": "Farine",
-      "en": "Flour"
+      "en": "Flour",
+      "es": "Harina"
     },
     "types": {
       "fr": ["T45", "T55", "T65", "complète"],
-      "en": ["plain", "self-raising", "strong", "wholemeal"]
+      "en": ["plain", "self-raising", "strong", "wholemeal"],
+      "es": ["de trigo", "con levadura", "de fuerza", "integral"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -2840,11 +3407,13 @@
     "key": "sucre",
     "name": {
       "fr": "Sucre",
-      "en": "Sugar"
+      "en": "Sugar",
+      "es": "Azúcar"
     },
     "types": {
       "fr": ["en poudre", "en morceaux", "glace"],
-      "en": ["caster", "cubes", "icing"]
+      "en": ["caster", "cubes", "icing"],
+      "es": ["blanquilla", "en terrones", "glas"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -2854,15 +3423,18 @@
     "key": "levure",
     "name": {
       "fr": "Levure",
-      "en": "Yeast"
+      "en": "Yeast",
+      "es": "Levadura"
     },
     "aliases": {
       "fr": [],
-      "en": ["baking powder"]
+      "en": ["baking powder"],
+      "es": ["levadura química", "polvo de hornear", "Royal"]
     },
     "types": {
       "fr": ["chimique", "de boulanger"],
-      "en": ["baking powder", "dried yeast"]
+      "en": ["baking powder", "dried yeast"],
+      "es": ["química", "de panadería seca"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -2872,7 +3444,13 @@
     "key": "sucre-vanille",
     "name": {
       "fr": "Sucre vanillé",
-      "en": "Vanilla sugar"
+      "en": "Vanilla sugar",
+      "es": "Azúcar avainillado"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["azúcar de vainilla"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -2882,11 +3460,13 @@
     "key": "cereales",
     "name": {
       "fr": "Céréales",
-      "en": "Cereal"
+      "en": "Cereal",
+      "es": "Cereales"
     },
     "aliases": {
       "fr": [],
-      "en": ["breakfast cereal"]
+      "en": ["breakfast cereal"],
+      "es": ["cereales de desayuno"]
     },
     "category": "petit-dejeuner",
     "unit": "paquet",
@@ -2896,7 +3476,8 @@
     "key": "muesli",
     "name": {
       "fr": "Muesli",
-      "en": "Muesli"
+      "en": "Muesli",
+      "es": "Muesli"
     },
     "category": "petit-dejeuner",
     "unit": "paquet",
@@ -2906,11 +3487,13 @@
     "key": "biscottes",
     "name": {
       "fr": "Biscottes",
-      "en": "Melba toast"
+      "en": "Melba toast",
+      "es": "Biscotes"
     },
     "aliases": {
       "fr": [],
-      "en": ["rusks", "French toasts"]
+      "en": ["rusks", "French toasts"],
+      "es": ["tostadas", "pan tostado"]
     },
     "category": "petit-dejeuner",
     "unit": "paquet",
@@ -2920,15 +3503,18 @@
     "key": "biscuits",
     "name": {
       "fr": "Biscuits",
-      "en": "Biscuits"
+      "en": "Biscuits",
+      "es": "Galletas"
     },
     "aliases": {
       "fr": ["gâteaux secs"],
-      "en": []
+      "en": [],
+      "es": ["galletitas"]
     },
     "types": {
       "fr": ["secs", "au chocolat", "petits-beurre"],
-      "en": ["plain", "chocolate", "butter"]
+      "en": ["plain", "chocolate", "butter"],
+      "es": ["María", "de chocolate", "de mantequilla"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -2938,7 +3524,13 @@
     "key": "madeleines",
     "name": {
       "fr": "Madeleines",
-      "en": "Madeleines"
+      "en": "Madeleines",
+      "es": "Magdalenas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["madalenas"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -2948,15 +3540,18 @@
     "key": "chocolat",
     "name": {
       "fr": "Chocolat",
-      "en": "Chocolate"
+      "en": "Chocolate",
+      "es": "Chocolate"
     },
     "aliases": {
       "fr": ["tablette de chocolat"],
-      "en": ["bar of chocolate"]
+      "en": ["bar of chocolate"],
+      "es": ["tableta de chocolate"]
     },
     "types": {
       "fr": ["noir", "au lait", "blanc", "pâtissier"],
-      "en": ["dark", "milk", "white", "cooking"]
+      "en": ["dark", "milk", "white", "cooking"],
+      "es": ["negro", "con leche", "blanco", "para postres"]
     },
     "category": "chocolat-confiserie",
     "unit": "piece",
@@ -2966,11 +3561,13 @@
     "key": "bonbons",
     "name": {
       "fr": "Bonbons",
-      "en": "Sweets"
+      "en": "Sweets",
+      "es": "Caramelos"
     },
     "aliases": {
       "fr": [],
-      "en": ["candy"]
+      "en": ["candy"],
+      "es": ["chuches", "golosinas", "gominolas", "dulces"]
     },
     "category": "chocolat-confiserie",
     "unit": "sachet",
@@ -2980,15 +3577,18 @@
     "key": "confiture",
     "name": {
       "fr": "Confiture",
-      "en": "Jam"
+      "en": "Jam",
+      "es": "Mermelada"
     },
     "aliases": {
       "fr": [],
-      "en": ["preserve", "marmalade"]
+      "en": ["preserve", "marmalade"],
+      "es": ["confitura"]
     },
     "types": {
       "fr": ["fraise", "abricot", "framboise", "orange"],
-      "en": ["strawberry", "apricot", "raspberry", "orange"]
+      "en": ["strawberry", "apricot", "raspberry", "orange"],
+      "es": ["de fresa", "de albaricoque", "de frambuesa", "de naranja"]
     },
     "category": "confitures-tartiner",
     "unit": "pot",
@@ -2998,11 +3598,13 @@
     "key": "pate-a-tartiner",
     "name": {
       "fr": "Pâte à tartiner",
-      "en": "Chocolate spread"
+      "en": "Chocolate spread",
+      "es": "Crema de cacao"
     },
     "aliases": {
       "fr": ["nutella"],
-      "en": ["Nutella", "hazelnut spread"]
+      "en": ["Nutella", "hazelnut spread"],
+      "es": ["Nutella", "Nocilla", "crema de avellanas"]
     },
     "category": "confitures-tartiner",
     "unit": "pot",
@@ -3012,11 +3614,17 @@
     "key": "beurre-de-cacahuete",
     "name": {
       "fr": "Beurre de cacahuète",
-      "en": "Peanut butter"
+      "en": "Peanut butter",
+      "es": "Crema de cacahuete"
     },
     "aliases": {
       "fr": ["beurre d'arachide", "peanut butter"],
-      "en": []
+      "en": [],
+      "es": [
+        "mantequilla de cacahuete",
+        "mantequilla de maní",
+        "mantequilla de cacahuate"
+      ]
     },
     "category": "confitures-tartiner",
     "unit": "pot",
@@ -3026,7 +3634,8 @@
     "key": "miel",
     "name": {
       "fr": "Miel",
-      "en": "Honey"
+      "en": "Honey",
+      "es": "Miel"
     },
     "category": "confitures-tartiner",
     "unit": "pot",
@@ -3036,11 +3645,13 @@
     "key": "cafe",
     "name": {
       "fr": "Café",
-      "en": "Coffee"
+      "en": "Coffee",
+      "es": "Café"
     },
     "types": {
       "fr": ["moulu", "en grains", "capsules", "dosettes"],
-      "en": ["ground", "beans", "capsules", "pods"]
+      "en": ["ground", "beans", "capsules", "pods"],
+      "es": ["molido", "en grano", "en cápsulas", "en monodosis"]
     },
     "category": "cafe-the",
     "unit": "paquet",
@@ -3050,15 +3661,18 @@
     "key": "the",
     "name": {
       "fr": "Thé",
-      "en": "Tea"
+      "en": "Tea",
+      "es": "Té"
     },
     "aliases": {
       "fr": ["sachets de thé"],
-      "en": ["tea bags"]
+      "en": ["tea bags"],
+      "es": ["bolsitas de té"]
     },
     "types": {
       "fr": ["vert", "noir"],
-      "en": ["green", "black"]
+      "en": ["green", "black"],
+      "es": ["verde", "negro"]
     },
     "category": "cafe-the",
     "unit": "boite",
@@ -3068,11 +3682,13 @@
     "key": "infusion",
     "name": {
       "fr": "Infusion",
-      "en": "Herbal tea"
+      "en": "Herbal tea",
+      "es": "Infusión"
     },
     "aliases": {
       "fr": ["tisane"],
-      "en": ["infusion", "tisane"]
+      "en": ["infusion", "tisane"],
+      "es": ["manzanilla", "tila", "tisana"]
     },
     "category": "cafe-the",
     "unit": "boite",
@@ -3082,11 +3698,13 @@
     "key": "chocolat-en-poudre",
     "name": {
       "fr": "Chocolat en poudre",
-      "en": "Hot chocolate"
+      "en": "Hot chocolate",
+      "es": "Cacao soluble"
     },
     "aliases": {
       "fr": ["chocolat chaud"],
-      "en": ["drinking chocolate"]
+      "en": ["drinking chocolate"],
+      "es": ["Cola Cao", "Nesquik", "chocolate en polvo"]
     },
     "category": "cafe-the",
     "unit": "paquet",
@@ -3096,15 +3714,18 @@
     "key": "eau",
     "name": {
       "fr": "Eau",
-      "en": "Water"
+      "en": "Water",
+      "es": "Agua"
     },
     "aliases": {
       "fr": ["eau minérale", "bouteilles d'eau"],
-      "en": ["mineral water", "bottled water"]
+      "en": ["mineral water", "bottled water"],
+      "es": ["agua mineral", "agua embotellada"]
     },
     "types": {
       "fr": ["plate", "gazeuse"],
-      "en": ["still", "sparkling"]
+      "en": ["still", "sparkling"],
+      "es": ["sin gas", "con gas"]
     },
     "category": "eaux",
     "unit": "pack",
@@ -3114,11 +3735,13 @@
     "key": "boissons",
     "name": {
       "fr": "Boissons au choix",
-      "en": "Any drinks"
+      "en": "Any drinks",
+      "es": "Bebidas variadas"
     },
     "aliases": {
       "fr": ["breuvages", "boissons gazeuses"],
-      "en": []
+      "en": [],
+      "es": ["bebidas"]
     },
     "category": "jus-sodas",
     "unit": "piece",
@@ -3129,11 +3752,13 @@
     "key": "jus-de-fruits",
     "name": {
       "fr": "Jus de fruits",
-      "en": "Fruit juice"
+      "en": "Fruit juice",
+      "es": "Zumo"
     },
     "aliases": {
       "fr": ["jus"],
-      "en": ["juice"]
+      "en": ["juice"],
+      "es": ["jugo", "zumo de frutas"]
     },
     "types": {
       "fr": [
@@ -3151,6 +3776,14 @@
         "pineapple",
         "grapefruit",
         "multifruit"
+      ],
+      "es": [
+        "de naranja",
+        "de manzana",
+        "de uva",
+        "de piña",
+        "de pomelo",
+        "multifrutas"
       ]
     },
     "category": "jus-sodas",
@@ -3161,15 +3794,18 @@
     "key": "coca-cola",
     "name": {
       "fr": "Coca-Cola",
-      "en": "Coca-Cola"
+      "en": "Coca-Cola",
+      "es": "Coca-Cola"
     },
     "aliases": {
       "fr": ["coca", "cola"],
-      "en": ["Coke", "cola"]
+      "en": ["Coke", "cola"],
+      "es": ["coca", "cola"]
     },
     "types": {
       "fr": ["classique", "zéro"],
-      "en": ["classic", "zero"]
+      "en": ["classic", "zero"],
+      "es": ["clásica", "zero"]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
@@ -3179,15 +3815,18 @@
     "key": "sirop",
     "name": {
       "fr": "Sirop",
-      "en": "Cordial"
+      "en": "Cordial",
+      "es": "Sirope"
     },
     "aliases": {
       "fr": [],
-      "en": ["syrup", "fruit syrup"]
+      "en": ["syrup", "fruit syrup"],
+      "es": ["jarabe", "concentrado de frutas"]
     },
     "types": {
       "fr": ["grenadine", "menthe", "citron"],
-      "en": ["grenadine", "mint", "lemon"]
+      "en": ["grenadine", "mint", "lemon"],
+      "es": ["de granadina", "de menta", "de limón"]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
@@ -3197,7 +3836,13 @@
     "key": "limonade",
     "name": {
       "fr": "Limonade",
-      "en": "Lemonade"
+      "en": "Lemonade",
+      "es": "Gaseosa"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["limonada", "Sprite", "soda de limón"]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
@@ -3207,11 +3852,18 @@
     "key": "biere",
     "name": {
       "fr": "Bière",
-      "en": "Beer"
+      "en": "Beer",
+      "es": "Cerveza"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["birra", "chela"]
     },
     "types": {
       "fr": ["blonde", "blanche", "ambrée"],
-      "en": ["lager", "wheat", "amber"]
+      "en": ["lager", "wheat", "amber"],
+      "es": ["rubia", "de trigo", "tostada"]
     },
     "category": "alcools",
     "unit": "pack",
@@ -3221,11 +3873,13 @@
     "key": "vin",
     "name": {
       "fr": "Vin",
-      "en": "Wine"
+      "en": "Wine",
+      "es": "Vino"
     },
     "types": {
       "fr": ["rouge", "blanc", "rosé"],
-      "en": ["red", "white", "rosé"]
+      "en": ["red", "white", "rosé"],
+      "es": ["tinto", "blanco", "rosado"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -3235,11 +3889,13 @@
     "key": "champagne",
     "name": {
       "fr": "Champagne",
-      "en": "Champagne"
+      "en": "Champagne",
+      "es": "Champán"
     },
     "aliases": {
       "fr": ["crémant", "mousseux"],
-      "en": ["sparkling wine", "fizz"]
+      "en": ["sparkling wine", "fizz"],
+      "es": ["champaña", "cava", "espumoso"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -3249,11 +3905,13 @@
     "key": "frites-surgelees",
     "name": {
       "fr": "Frites surgelées",
-      "en": "Oven chips"
+      "en": "Oven chips",
+      "es": "Patatas fritas congeladas"
     },
     "aliases": {
       "fr": ["frites", "patates frites"],
-      "en": ["frozen chips", "chips", "fries"]
+      "en": ["frozen chips", "chips", "fries"],
+      "es": ["patatas para horno", "papas fritas congeladas"]
     },
     "category": "surgeles",
     "unit": "sachet",
@@ -3263,7 +3921,8 @@
     "key": "legumes-surgeles",
     "name": {
       "fr": "Légumes surgelés",
-      "en": "Frozen vegetables"
+      "en": "Frozen vegetables",
+      "es": "Verduras congeladas"
     },
     "types": {
       "fr": [
@@ -3289,6 +3948,18 @@
         "julienne",
         "ratatouille",
         "mixed vegetables"
+      ],
+      "es": [
+        "guisantes",
+        "judías verdes",
+        "espinacas",
+        "brócoli",
+        "coliflor",
+        "zanahorias",
+        "patatas",
+        "juliana",
+        "pisto",
+        "menestra"
       ]
     },
     "category": "surgeles",
@@ -3299,15 +3970,18 @@
     "key": "poelees-surgelees",
     "name": {
       "fr": "Poêlées surgelées",
-      "en": "Frozen stir-fry"
+      "en": "Frozen stir-fry",
+      "es": "Salteados congelados"
     },
     "aliases": {
       "fr": ["poêlées"],
-      "en": ["stir-fry mix"]
+      "en": ["stir-fry mix"],
+      "es": ["salteado"]
     },
     "types": {
       "fr": ["légumes", "champignons", "pommes de terre"],
-      "en": ["vegetables", "mushrooms", "potatoes"]
+      "en": ["vegetables", "mushrooms", "potatoes"],
+      "es": ["de verduras", "de setas", "de patatas"]
     },
     "category": "surgeles",
     "unit": "sachet",
@@ -3317,11 +3991,13 @@
     "key": "steaks-haches-surgeles",
     "name": {
       "fr": "Steaks hachés surgelés",
-      "en": "Frozen beef burgers"
+      "en": "Frozen beef burgers",
+      "es": "Hamburguesas congeladas"
     },
     "aliases": {
       "fr": [],
-      "en": ["frozen burgers"]
+      "en": ["frozen burgers"],
+      "es": []
     },
     "category": "surgeles",
     "unit": "boite",
@@ -3331,11 +4007,13 @@
     "key": "poisson-pane",
     "name": {
       "fr": "Poisson pané",
-      "en": "Fish fingers"
+      "en": "Fish fingers",
+      "es": "Varitas de pescado"
     },
     "aliases": {
       "fr": ["bâtonnets de poisson"],
-      "en": ["breaded fish"]
+      "en": ["breaded fish"],
+      "es": ["palitos de pescado", "merluza rebozada", "pescado empanado"]
     },
     "category": "surgeles",
     "unit": "boite",
@@ -3345,7 +4023,8 @@
     "key": "pizza-surgelee",
     "name": {
       "fr": "Pizza surgelée",
-      "en": "Frozen pizza"
+      "en": "Frozen pizza",
+      "es": "Pizza congelada"
     },
     "category": "surgeles",
     "unit": "piece",
@@ -3355,15 +4034,18 @@
     "key": "glace",
     "name": {
       "fr": "Glace",
-      "en": "Ice cream"
+      "en": "Ice cream",
+      "es": "Helado"
     },
     "aliases": {
       "fr": ["crème glacée"],
-      "en": []
+      "en": [],
+      "es": ["nieve"]
     },
     "types": {
       "fr": ["vanille", "chocolat", "fraise"],
-      "en": ["vanilla", "chocolate", "strawberry"]
+      "en": ["vanilla", "chocolate", "strawberry"],
+      "es": ["de vainilla", "de chocolate", "de fresa"]
     },
     "category": "glaces",
     "unit": "piece",
@@ -3373,11 +4055,13 @@
     "key": "cones-glaces",
     "name": {
       "fr": "Cônes glacés",
-      "en": "Ice cream cones"
+      "en": "Ice cream cones",
+      "es": "Cucuruchos helados"
     },
     "aliases": {
       "fr": ["cônes", "esquimaux"],
-      "en": ["cones", "choc ices"]
+      "en": ["cones", "choc ices"],
+      "es": ["conos", "cornetes"]
     },
     "category": "glaces",
     "unit": "boite",
@@ -3387,11 +4071,13 @@
     "key": "dentifrice",
     "name": {
       "fr": "Dentifrice",
-      "en": "Toothpaste"
+      "en": "Toothpaste",
+      "es": "Pasta de dientes"
     },
     "aliases": {
       "fr": ["pâte à dents"],
-      "en": []
+      "en": [],
+      "es": ["dentífrico", "crema dental"]
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -3401,7 +4087,8 @@
     "key": "brosses-a-dents",
     "name": {
       "fr": "Brosses à dents",
-      "en": "Toothbrushes"
+      "en": "Toothbrushes",
+      "es": "Cepillos de dientes"
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -3411,11 +4098,13 @@
     "key": "gel-douche",
     "name": {
       "fr": "Gel douche",
-      "en": "Shower gel"
+      "en": "Shower gel",
+      "es": "Gel de ducha"
     },
     "aliases": {
       "fr": ["savon douche"],
-      "en": ["body wash"]
+      "en": ["body wash"],
+      "es": ["gel de baño"]
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -3425,11 +4114,13 @@
     "key": "shampooing",
     "name": {
       "fr": "Shampooing",
-      "en": "Shampoo"
+      "en": "Shampoo",
+      "es": "Champú"
     },
     "aliases": {
       "fr": ["shampoing"],
-      "en": []
+      "en": [],
+      "es": ["shampoo"]
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -3439,7 +4130,13 @@
     "key": "savon",
     "name": {
       "fr": "Savon",
-      "en": "Soap"
+      "en": "Soap",
+      "es": "Jabón"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["pastilla de jabón", "jabón de manos"]
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -3449,15 +4146,18 @@
     "key": "deodorant",
     "name": {
       "fr": "Déodorant",
-      "en": "Deodorant"
+      "en": "Deodorant",
+      "es": "Desodorante"
     },
     "aliases": {
       "fr": ["déo"],
-      "en": ["deo"]
+      "en": ["deo"],
+      "es": []
     },
     "types": {
       "fr": ["spray", "bille", "stick"],
-      "en": ["spray", "roll-on", "stick"]
+      "en": ["spray", "roll-on", "stick"],
+      "es": ["spray", "roll-on", "en barra"]
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -3467,11 +4167,13 @@
     "key": "cotons",
     "name": {
       "fr": "Cotons",
-      "en": "Cotton pads"
+      "en": "Cotton pads",
+      "es": "Discos de algodón"
     },
     "aliases": {
       "fr": ["disques de coton"],
-      "en": ["cotton wool"]
+      "en": ["cotton wool"],
+      "es": ["algodón"]
     },
     "category": "hygiene-beaute",
     "unit": "sachet",
@@ -3481,11 +4183,13 @@
     "key": "cotons-tiges",
     "name": {
       "fr": "Cotons-tiges",
-      "en": "Cotton buds"
+      "en": "Cotton buds",
+      "es": "Bastoncillos"
     },
     "aliases": {
       "fr": [],
-      "en": ["Q-tips"]
+      "en": ["Q-tips"],
+      "es": ["bastoncillos de algodón", "hisopos", "cotonetes"]
     },
     "category": "hygiene-beaute",
     "unit": "boite",
@@ -3495,11 +4199,13 @@
     "key": "rasoirs",
     "name": {
       "fr": "Rasoirs",
-      "en": "Razors"
+      "en": "Razors",
+      "es": "Maquinillas de afeitar"
     },
     "aliases": {
       "fr": ["lames de rasoir"],
-      "en": ["razor blades"]
+      "en": ["razor blades"],
+      "es": ["cuchillas", "rastrillos"]
     },
     "category": "hygiene-beaute",
     "unit": "paquet",
@@ -3509,15 +4215,18 @@
     "key": "papier-toilette",
     "name": {
       "fr": "Papier toilette",
-      "en": "Toilet roll"
+      "en": "Toilet roll",
+      "es": "Papel higiénico"
     },
     "aliases": {
       "fr": ["pq", "papier wc", "papier hygiénique", "papier de toilette"],
-      "en": ["toilet paper", "loo roll"]
+      "en": ["toilet paper", "loo roll"],
+      "es": ["papel de váter", "papel sanitario"]
     },
     "types": {
       "fr": ["simple épaisseur", "double épaisseur", "triple épaisseur"],
-      "en": ["1-ply", "2-ply", "3-ply"]
+      "en": ["1-ply", "2-ply", "3-ply"],
+      "es": ["1 capa", "2 capas", "3 capas"]
     },
     "category": "papier-mouchoirs",
     "unit": "piece",
@@ -3528,11 +4237,13 @@
     "key": "essuie-tout",
     "name": {
       "fr": "Essuie-tout",
-      "en": "Kitchen roll"
+      "en": "Kitchen roll",
+      "es": "Papel de cocina"
     },
     "aliases": {
       "fr": ["sopalin", "papier essuie-tout"],
-      "en": ["paper towels"]
+      "en": ["paper towels"],
+      "es": ["rollo de cocina", "toallas de papel"]
     },
     "category": "papier-mouchoirs",
     "unit": "piece",
@@ -3543,11 +4254,13 @@
     "key": "mouchoirs",
     "name": {
       "fr": "Mouchoirs",
-      "en": "Tissues"
+      "en": "Tissues",
+      "es": "Pañuelos de papel"
     },
     "aliases": {
       "fr": ["kleenex", "mouchoirs en papier", "papiers-mouchoirs"],
-      "en": ["Kleenex", "paper tissues"]
+      "en": ["Kleenex", "paper tissues"],
+      "es": ["clínex", "kleenex", "pañuelos"]
     },
     "category": "papier-mouchoirs",
     "unit": "boite",
@@ -3557,15 +4270,18 @@
     "key": "lessive",
     "name": {
       "fr": "Lessive",
-      "en": "Laundry detergent"
+      "en": "Laundry detergent",
+      "es": "Detergente"
     },
     "aliases": {
       "fr": ["savon à lessive", "détergent à lessive"],
-      "en": ["washing powder", "washing liquid"]
+      "en": ["washing powder", "washing liquid"],
+      "es": ["detergente para ropa", "jabón para la ropa"]
     },
     "types": {
       "fr": ["liquide", "capsules", "poudre"],
-      "en": ["liquid", "capsules", "powder"]
+      "en": ["liquid", "capsules", "powder"],
+      "es": ["líquido", "en cápsulas", "en polvo"]
     },
     "category": "entretien",
     "unit": "bouteille",
@@ -3575,11 +4291,13 @@
     "key": "liquide-vaisselle",
     "name": {
       "fr": "Liquide vaisselle",
-      "en": "Washing-up liquid"
+      "en": "Washing-up liquid",
+      "es": "Lavavajillas a mano"
     },
     "aliases": {
       "fr": ["produit vaisselle", "savon à vaisselle"],
-      "en": ["dish soap"]
+      "en": ["dish soap"],
+      "es": ["Fairy", "jabón de platos", "lavaplatos"]
     },
     "category": "entretien",
     "unit": "bouteille",
@@ -3589,7 +4307,13 @@
     "key": "eponges",
     "name": {
       "fr": "Éponges",
-      "en": "Sponges"
+      "en": "Sponges",
+      "es": "Estropajos"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["esponjas"]
     },
     "category": "entretien",
     "unit": "piece",
@@ -3600,11 +4324,13 @@
     "key": "pastilles-lave-vaisselle",
     "name": {
       "fr": "Pastilles lave-vaisselle",
-      "en": "Dishwasher tablets"
+      "en": "Dishwasher tablets",
+      "es": "Pastillas para el lavavajillas"
     },
     "aliases": {
       "fr": ["tablettes lave-vaisselle"],
-      "en": ["dishwasher tabs"]
+      "en": ["dishwasher tabs"],
+      "es": ["pastillas lavavajillas"]
     },
     "category": "entretien",
     "unit": "paquet",
@@ -3614,11 +4340,13 @@
     "key": "nettoyant-menager",
     "name": {
       "fr": "Nettoyant ménager",
-      "en": "Household cleaner"
+      "en": "Household cleaner",
+      "es": "Limpiador multiusos"
     },
     "aliases": {
       "fr": ["nettoyant", "produit ménager"],
-      "en": ["cleaner", "multi-surface cleaner"]
+      "en": ["cleaner", "multi-surface cleaner"],
+      "es": ["limpiador", "limpiahogar"]
     },
     "category": "entretien",
     "unit": "bouteille",
@@ -3628,11 +4356,13 @@
     "key": "javel",
     "name": {
       "fr": "Eau de Javel",
-      "en": "Bleach"
+      "en": "Bleach",
+      "es": "Lejía"
     },
     "aliases": {
       "fr": ["javel"],
-      "en": []
+      "en": [],
+      "es": ["cloro", "lavandina"]
     },
     "category": "entretien",
     "unit": "bouteille",
@@ -3642,11 +4372,13 @@
     "key": "adoucissant",
     "name": {
       "fr": "Adoucissant",
-      "en": "Fabric softener"
+      "en": "Fabric softener",
+      "es": "Suavizante"
     },
     "aliases": {
       "fr": [],
-      "en": ["fabric conditioner"]
+      "en": ["fabric conditioner"],
+      "es": []
     },
     "category": "entretien",
     "unit": "bouteille",
@@ -3656,15 +4388,18 @@
     "key": "sacs-poubelle",
     "name": {
       "fr": "Sacs poubelle",
-      "en": "Bin bags"
+      "en": "Bin bags",
+      "es": "Bolsas de basura"
     },
     "aliases": {
       "fr": ["sacs à ordures", "sacs verts"],
-      "en": ["bin liners"]
+      "en": ["bin liners"],
+      "es": []
     },
     "types": {
       "fr": ["30 L", "50 L", "100 L"],
-      "en": ["30 L", "50 L", "100 L"]
+      "en": ["30 L", "50 L", "100 L"],
+      "es": ["30 l", "50 l", "100 l"]
     },
     "category": "cuisine-maison",
     "unit": "piece",
@@ -3674,11 +4409,13 @@
     "key": "papier-aluminium",
     "name": {
       "fr": "Papier aluminium",
-      "en": "Tin foil"
+      "en": "Tin foil",
+      "es": "Papel de aluminio"
     },
     "aliases": {
       "fr": ["alu", "papier alu"],
-      "en": ["aluminium foil", "foil"]
+      "en": ["aluminium foil", "foil"],
+      "es": ["papel albal", "papel de plata"]
     },
     "category": "cuisine-maison",
     "unit": "piece",
@@ -3688,11 +4425,13 @@
     "key": "film-alimentaire",
     "name": {
       "fr": "Film alimentaire",
-      "en": "Cling film"
+      "en": "Cling film",
+      "es": "Film transparente"
     },
     "aliases": {
       "fr": ["film étirable"],
-      "en": ["plastic wrap"]
+      "en": ["plastic wrap"],
+      "es": ["papel film", "plástico de cocina"]
     },
     "category": "cuisine-maison",
     "unit": "piece",
@@ -3702,11 +4441,13 @@
     "key": "papier-cuisson",
     "name": {
       "fr": "Papier cuisson",
-      "en": "Baking paper"
+      "en": "Baking paper",
+      "es": "Papel de horno"
     },
     "aliases": {
       "fr": ["papier sulfurisé"],
-      "en": ["greaseproof paper", "parchment paper"]
+      "en": ["greaseproof paper", "parchment paper"],
+      "es": ["papel vegetal", "papel sulfurizado"]
     },
     "category": "cuisine-maison",
     "unit": "piece",
@@ -3716,11 +4457,13 @@
     "key": "piles",
     "name": {
       "fr": "Piles",
-      "en": "Batteries"
+      "en": "Batteries",
+      "es": "Pilas"
     },
     "types": {
       "fr": ["AA", "AAA", "9 V", "bouton"],
-      "en": ["AA", "AAA", "9 V", "button"]
+      "en": ["AA", "AAA", "9 V", "button"],
+      "es": ["AA", "AAA", "9 V", "de botón"]
     },
     "category": "cuisine-maison",
     "unit": "piece",
@@ -3731,15 +4474,18 @@
     "key": "ampoules",
     "name": {
       "fr": "Ampoules",
-      "en": "Light bulbs"
+      "en": "Light bulbs",
+      "es": "Bombillas"
     },
     "aliases": {
       "fr": [],
-      "en": ["bulbs"]
+      "en": ["bulbs"],
+      "es": ["focos", "bombillos", "lamparitas"]
     },
     "types": {
       "fr": ["E27", "E14", "B22", "GU10", "standard", "flamme", "spot"],
-      "en": ["E27", "E14", "B22", "GU10", "standard", "candle", "spot"]
+      "en": ["E27", "E14", "B22", "GU10", "standard", "candle", "spot"],
+      "es": ["E27", "E14", "B22", "GU10", "estándar", "vela", "foco"]
     },
     "category": "cuisine-maison",
     "unit": "piece",
@@ -3749,11 +4495,13 @@
     "key": "couches",
     "name": {
       "fr": "Couches",
-      "en": "Nappies"
+      "en": "Nappies",
+      "es": "Pañales"
     },
     "aliases": {
       "fr": [],
-      "en": ["diapers"]
+      "en": ["diapers"],
+      "es": []
     },
     "types": {
       "fr": [
@@ -3764,7 +4512,8 @@
         "taille 5",
         "taille 6"
       ],
-      "en": ["size 1", "size 2", "size 3", "size 4", "size 5", "size 6"]
+      "en": ["size 1", "size 2", "size 3", "size 4", "size 5", "size 6"],
+      "es": ["talla 1", "talla 2", "talla 3", "talla 4", "talla 5", "talla 6"]
     },
     "category": "bebe",
     "unit": "paquet",
@@ -3774,11 +4523,13 @@
     "key": "lingettes",
     "name": {
       "fr": "Lingettes",
-      "en": "Baby wipes"
+      "en": "Baby wipes",
+      "es": "Toallitas de bebé"
     },
     "aliases": {
       "fr": ["lingettes bébé"],
-      "en": ["wipes"]
+      "en": ["wipes"],
+      "es": ["toallitas"]
     },
     "category": "bebe",
     "unit": "paquet",
@@ -3788,11 +4539,13 @@
     "key": "petits-pots",
     "name": {
       "fr": "Petits pots",
-      "en": "Baby food jars"
+      "en": "Baby food jars",
+      "es": "Potitos"
     },
     "aliases": {
       "fr": [],
-      "en": ["baby food"]
+      "en": ["baby food"],
+      "es": ["tarritos", "papillas"]
     },
     "category": "bebe",
     "unit": "piece",
@@ -3803,15 +4556,18 @@
     "key": "lait-infantile",
     "name": {
       "fr": "Lait infantile",
-      "en": "Baby formula"
+      "en": "Baby formula",
+      "es": "Leche infantil"
     },
     "aliases": {
       "fr": ["lait bébé", "lait 2e âge"],
-      "en": ["formula", "infant milk"]
+      "en": ["formula", "infant milk"],
+      "es": ["leche de fórmula"]
     },
     "types": {
       "fr": ["1er âge", "2e âge", "croissance"],
-      "en": ["first", "follow-on", "growing-up"]
+      "en": ["first", "follow-on", "growing-up"],
+      "es": ["de inicio", "de continuación", "de crecimiento"]
     },
     "category": "bebe",
     "unit": "boite",
@@ -3821,15 +4577,18 @@
     "key": "croquettes-chat",
     "name": {
       "fr": "Croquettes pour chat",
-      "en": "Dry cat food"
+      "en": "Dry cat food",
+      "es": "Pienso para gatos"
     },
     "aliases": {
       "fr": ["croquettes chat"],
-      "en": ["cat biscuits", "cat kibble"]
+      "en": ["cat biscuits", "cat kibble"],
+      "es": ["croquetas para gato"]
     },
     "types": {
       "fr": ["chaton", "adulte", "stérilisé"],
-      "en": ["kitten", "adult", "neutered"]
+      "en": ["kitten", "adult", "neutered"],
+      "es": ["gatitos", "adulto", "esterilizado"]
     },
     "category": "animaux",
     "unit": "sachet",
@@ -3839,11 +4598,13 @@
     "key": "croquettes-chien",
     "name": {
       "fr": "Croquettes pour chien",
-      "en": "Dry dog food"
+      "en": "Dry dog food",
+      "es": "Pienso para perros"
     },
     "aliases": {
       "fr": ["croquettes chien"],
-      "en": ["dog biscuits", "dog kibble"]
+      "en": ["dog biscuits", "dog kibble"],
+      "es": ["croquetas para perro"]
     },
     "category": "animaux",
     "unit": "sachet",
@@ -3853,11 +4614,13 @@
     "key": "patee",
     "name": {
       "fr": "Pâtée",
-      "en": "Wet pet food"
+      "en": "Wet pet food",
+      "es": "Comida húmeda"
     },
     "aliases": {
       "fr": ["sachets fraîcheur"],
-      "en": ["pet food pouches"]
+      "en": ["pet food pouches"],
+      "es": ["latas para mascotas", "sobres para mascotas"]
     },
     "category": "animaux",
     "unit": "piece",
@@ -3868,15 +4631,18 @@
     "key": "litiere",
     "name": {
       "fr": "Litière",
-      "en": "Cat litter"
+      "en": "Cat litter",
+      "es": "Arena para gatos"
     },
     "aliases": {
       "fr": [],
-      "en": ["litter"]
+      "en": ["litter"],
+      "es": ["arena", "lecho para gatos"]
     },
     "types": {
       "fr": ["agglomérante", "végétale", "silice"],
-      "en": ["clumping", "plant-based", "silica"]
+      "en": ["clumping", "plant-based", "silica"],
+      "es": ["aglomerante", "vegetal", "de sílice"]
     },
     "category": "animaux",
     "unit": "paquet",
@@ -3886,11 +4652,13 @@
     "key": "boulgour",
     "name": {
       "fr": "Boulgour",
-      "en": "Bulgur wheat"
+      "en": "Bulgur wheat",
+      "es": "Bulgur"
     },
     "aliases": {
       "fr": ["boulghour"],
-      "en": ["bulgur", "bulghur"]
+      "en": ["bulgur", "bulghur"],
+      "es": ["burgol"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -3901,7 +4669,8 @@
     "key": "polenta",
     "name": {
       "fr": "Polenta",
-      "en": "Polenta"
+      "en": "Polenta",
+      "es": "Polenta"
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -3912,11 +4681,13 @@
     "key": "feuilles-de-lasagne",
     "name": {
       "fr": "Feuilles de lasagne",
-      "en": "Lasagne sheets"
+      "en": "Lasagne sheets",
+      "es": "Placas de lasaña"
     },
     "aliases": {
       "fr": ["pâtes à lasagne"],
-      "en": ["lasagna sheets"]
+      "en": ["lasagna sheets"],
+      "es": ["láminas de lasaña"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -3927,11 +4698,13 @@
     "key": "flageolets",
     "name": {
       "fr": "Flageolets",
-      "en": "Flageolet beans"
+      "en": "Flageolet beans",
+      "es": "Alubias flageolet"
     },
     "aliases": {
       "fr": [],
-      "en": ["flageolets"]
+      "en": ["flageolets"],
+      "es": ["flageolets"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -3942,7 +4715,13 @@
     "key": "pois-casses",
     "name": {
       "fr": "Pois cassés",
-      "en": "Split peas"
+      "en": "Split peas",
+      "es": "Guisantes partidos"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["arvejas partidas"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -3953,11 +4732,13 @@
     "key": "vermicelles",
     "name": {
       "fr": "Vermicelles",
-      "en": "Vermicelli"
+      "en": "Vermicelli",
+      "es": "Fideos finos"
     },
     "aliases": {
       "fr": ["cheveux d'ange"],
-      "en": ["angel hair"]
+      "en": ["angel hair"],
+      "es": ["fideo cabello de ángel", "fideos para sopa"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -3968,7 +4749,13 @@
     "key": "petits-pois-carottes",
     "name": {
       "fr": "Petits pois-carottes",
-      "en": "Peas and carrots"
+      "en": "Peas and carrots",
+      "es": "Guisantes con zanahoria"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["menestra"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -3979,11 +4766,13 @@
     "key": "champignons-en-boite",
     "name": {
       "fr": "Champignons de Paris en boîte",
-      "en": "Tinned mushrooms"
+      "en": "Tinned mushrooms",
+      "es": "Champiñones en lata"
     },
     "aliases": {
       "fr": ["champignons en boîte"],
-      "en": ["canned mushrooms"]
+      "en": ["canned mushrooms"],
+      "es": ["champiñón laminado"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -3994,11 +4783,13 @@
     "key": "cassoulet",
     "name": {
       "fr": "Cassoulet",
-      "en": "Cassoulet"
+      "en": "Cassoulet",
+      "es": "Cassoulet"
     },
     "aliases": {
       "fr": [],
-      "en": ["bean stew"]
+      "en": ["bean stew"],
+      "es": ["fabada", "guiso de alubias"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -4009,11 +4800,13 @@
     "key": "raviolis-en-boite",
     "name": {
       "fr": "Raviolis en boîte",
-      "en": "Tinned ravioli"
+      "en": "Tinned ravioli",
+      "es": "Raviolis en lata"
     },
     "aliases": {
       "fr": [],
-      "en": ["canned ravioli"]
+      "en": ["canned ravioli"],
+      "es": []
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -4024,15 +4817,18 @@
     "key": "maquereaux",
     "name": {
       "fr": "Maquereaux",
-      "en": "Mackerel"
+      "en": "Mackerel",
+      "es": "Caballa"
     },
     "aliases": {
       "fr": ["filets de maquereau"],
-      "en": ["mackerel fillets"]
+      "en": ["mackerel fillets"],
+      "es": ["filetes de caballa", "jurel"]
     },
     "types": {
       "fr": ["au vin blanc", "à la moutarde", "à la tomate"],
-      "en": ["in white wine", "in mustard", "in tomato"]
+      "en": ["in white wine", "in mustard", "in tomato"],
+      "es": ["al vino blanco", "a la mostaza", "en tomate"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -4043,11 +4839,13 @@
     "key": "cornichons",
     "name": {
       "fr": "Cornichons",
-      "en": "Gherkins"
+      "en": "Gherkins",
+      "es": "Pepinillos"
     },
     "aliases": {
       "fr": [],
-      "en": ["cornichons", "pickles"]
+      "en": ["cornichons", "pickles"],
+      "es": ["encurtidos"]
     },
     "category": "conserves-bocaux",
     "unit": "pot",
@@ -4058,7 +4856,8 @@
     "key": "capres",
     "name": {
       "fr": "Câpres",
-      "en": "Capers"
+      "en": "Capers",
+      "es": "Alcaparras"
     },
     "category": "conserves-bocaux",
     "unit": "pot",
@@ -4069,11 +4868,13 @@
     "key": "concentre-de-tomate",
     "name": {
       "fr": "Concentré de tomate",
-      "en": "Tomato purée"
+      "en": "Tomato purée",
+      "es": "Tomate concentrado"
     },
     "aliases": {
       "fr": ["double concentré"],
-      "en": ["tomato paste"]
+      "en": ["tomato paste"],
+      "es": ["pasta de tomate", "puré de tomate"]
     },
     "category": "conserves-bocaux",
     "unit": "piece",
@@ -4084,11 +4885,13 @@
     "key": "chataignes",
     "name": {
       "fr": "Châtaignes",
-      "en": "Chestnuts"
+      "en": "Chestnuts",
+      "es": "Castañas"
     },
     "aliases": {
       "fr": ["marrons", "marrons entiers"],
-      "en": ["cooked chestnuts"]
+      "en": ["cooked chestnuts"],
+      "es": ["castañas cocidas"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -4099,11 +4902,13 @@
     "key": "haricots-blancs",
     "name": {
       "fr": "Haricots blancs",
-      "en": "White beans"
+      "en": "White beans",
+      "es": "Alubias blancas"
     },
     "aliases": {
       "fr": ["lingots", "cocos"],
-      "en": ["haricot beans", "cannellini beans"]
+      "en": ["haricot beans", "cannellini beans"],
+      "es": ["judías blancas", "porotos", "frijoles blancos", "fabes"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -4114,7 +4919,13 @@
     "key": "anchois",
     "name": {
       "fr": "Anchois",
-      "en": "Anchovies"
+      "en": "Anchovies",
+      "es": "Anchoas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["boquerones"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -4125,11 +4936,13 @@
     "key": "confit-de-canard",
     "name": {
       "fr": "Confit de canard",
-      "en": "Duck confit"
+      "en": "Duck confit",
+      "es": "Confit de pato"
     },
     "aliases": {
       "fr": ["cuisses de canard confites"],
-      "en": ["confit duck legs"]
+      "en": ["confit duck legs"],
+      "es": ["muslos de pato confitados"]
     },
     "category": "conserves-bocaux",
     "unit": "boite",
@@ -4140,7 +4953,8 @@
     "key": "tomates-sechees",
     "name": {
       "fr": "Tomates séchées",
-      "en": "Sun-dried tomatoes"
+      "en": "Sun-dried tomatoes",
+      "es": "Tomates secos"
     },
     "category": "conserves-bocaux",
     "unit": "pot",
@@ -4151,11 +4965,13 @@
     "key": "vinaigrette",
     "name": {
       "fr": "Vinaigrette",
-      "en": "Salad dressing"
+      "en": "Salad dressing",
+      "es": "Vinagreta"
     },
     "aliases": {
       "fr": [],
-      "en": ["vinaigrette", "French dressing"]
+      "en": ["vinaigrette", "French dressing"],
+      "es": ["aliño para ensalada"]
     },
     "category": "sauces-condiments",
     "unit": "bouteille",
@@ -4166,11 +4982,13 @@
     "key": "sauce-barbecue",
     "name": {
       "fr": "Sauce barbecue",
-      "en": "Barbecue sauce"
+      "en": "Barbecue sauce",
+      "es": "Salsa barbacoa"
     },
     "aliases": {
       "fr": ["barbecue", "bbq"],
-      "en": ["BBQ sauce", "barbecue"]
+      "en": ["BBQ sauce", "barbecue"],
+      "es": ["salsa BBQ"]
     },
     "category": "sauces-condiments",
     "unit": "bouteille",
@@ -4181,7 +4999,8 @@
     "key": "harissa",
     "name": {
       "fr": "Harissa",
-      "en": "Harissa"
+      "en": "Harissa",
+      "es": "Harissa"
     },
     "category": "sauces-condiments",
     "unit": "piece",
@@ -4192,11 +5011,13 @@
     "key": "sauce-bearnaise",
     "name": {
       "fr": "Sauce béarnaise",
-      "en": "Béarnaise sauce"
+      "en": "Béarnaise sauce",
+      "es": "Salsa bearnesa"
     },
     "aliases": {
       "fr": ["béarnaise"],
-      "en": ["béarnaise"]
+      "en": ["béarnaise"],
+      "es": ["bearnesa"]
     },
     "category": "sauces-condiments",
     "unit": "pot",
@@ -4207,15 +5028,18 @@
     "key": "bouillon",
     "name": {
       "fr": "Bouillon cube",
-      "en": "Stock cubes"
+      "en": "Stock cubes",
+      "es": "Pastillas de caldo"
     },
     "aliases": {
       "fr": ["bouillon", "cube de bouillon"],
-      "en": ["stock", "bouillon"]
+      "en": ["stock", "bouillon"],
+      "es": ["caldo en pastillas", "Avecrem", "cubitos de caldo"]
     },
     "types": {
       "fr": ["bœuf", "volaille", "légumes"],
-      "en": ["beef", "chicken", "vegetable"]
+      "en": ["beef", "chicken", "vegetable"],
+      "es": ["de carne", "de pollo", "de verduras"]
     },
     "category": "sauces-condiments",
     "unit": "paquet",
@@ -4226,11 +5050,13 @@
     "key": "fond-de-veau",
     "name": {
       "fr": "Fond de veau",
-      "en": "Veal stock"
+      "en": "Veal stock",
+      "es": "Fondo de ternera"
     },
     "aliases": {
       "fr": [],
-      "en": ["demi-glace"]
+      "en": ["demi-glace"],
+      "es": ["demi-glace"]
     },
     "category": "sauces-condiments",
     "unit": "pot",
@@ -4241,11 +5067,13 @@
     "key": "tabasco",
     "name": {
       "fr": "Tabasco",
-      "en": "Tabasco"
+      "en": "Tabasco",
+      "es": "Tabasco"
     },
     "aliases": {
       "fr": ["sauce piquante"],
-      "en": ["hot sauce"]
+      "en": ["hot sauce"],
+      "es": ["salsa picante"]
     },
     "category": "sauces-condiments",
     "unit": "bouteille",
@@ -4256,11 +5084,13 @@
     "key": "sauce-worcestershire",
     "name": {
       "fr": "Sauce Worcestershire",
-      "en": "Worcestershire sauce"
+      "en": "Worcestershire sauce",
+      "es": "Salsa Worcestershire"
     },
     "aliases": {
       "fr": ["worcester"],
-      "en": ["Worcester sauce"]
+      "en": ["Worcester sauce"],
+      "es": ["salsa inglesa", "salsa Perrins"]
     },
     "category": "sauces-condiments",
     "unit": "bouteille",
@@ -4271,7 +5101,8 @@
     "key": "cumin",
     "name": {
       "fr": "Cumin",
-      "en": "Cumin"
+      "en": "Cumin",
+      "es": "Comino"
     },
     "category": "epices",
     "unit": "pot",
@@ -4282,11 +5113,13 @@
     "key": "curry",
     "name": {
       "fr": "Curry",
-      "en": "Curry powder"
+      "en": "Curry powder",
+      "es": "Curri"
     },
     "aliases": {
       "fr": [],
-      "en": ["curry"]
+      "en": ["curry"],
+      "es": ["curry"]
     },
     "category": "epices",
     "unit": "pot",
@@ -4297,7 +5130,13 @@
     "key": "paprika",
     "name": {
       "fr": "Paprika",
-      "en": "Paprika"
+      "en": "Paprika",
+      "es": "Pimentón"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["paprika"]
     },
     "category": "epices",
     "unit": "pot",
@@ -4308,11 +5147,13 @@
     "key": "cannelle",
     "name": {
       "fr": "Cannelle",
-      "en": "Cinnamon"
+      "en": "Cinnamon",
+      "es": "Canela"
     },
     "types": {
       "fr": ["en poudre", "en bâtons"],
-      "en": ["ground", "sticks"]
+      "en": ["ground", "sticks"],
+      "es": ["molida", "en rama"]
     },
     "category": "epices",
     "unit": "pot",
@@ -4323,11 +5164,13 @@
     "key": "herbes-de-provence",
     "name": {
       "fr": "Herbes de Provence",
-      "en": "Herbes de Provence"
+      "en": "Herbes de Provence",
+      "es": "Hierbas provenzales"
     },
     "aliases": {
       "fr": [],
-      "en": ["mixed herbs"]
+      "en": ["mixed herbs"],
+      "es": ["finas hierbas"]
     },
     "category": "epices",
     "unit": "pot",
@@ -4338,11 +5181,13 @@
     "key": "muscade",
     "name": {
       "fr": "Muscade",
-      "en": "Nutmeg"
+      "en": "Nutmeg",
+      "es": "Nuez moscada"
     },
     "aliases": {
       "fr": ["noix de muscade"],
-      "en": []
+      "en": [],
+      "es": []
     },
     "category": "epices",
     "unit": "pot",
@@ -4353,7 +5198,8 @@
     "key": "curcuma",
     "name": {
       "fr": "Curcuma",
-      "en": "Turmeric"
+      "en": "Turmeric",
+      "es": "Cúrcuma"
     },
     "category": "epices",
     "unit": "pot",
@@ -4364,11 +5210,13 @@
     "key": "piment-d-espelette",
     "name": {
       "fr": "Piment d'Espelette",
-      "en": "Espelette pepper"
+      "en": "Espelette pepper",
+      "es": "Pimiento de Espelette"
     },
     "aliases": {
       "fr": [],
-      "en": ["piment d'Espelette"]
+      "en": ["piment d'Espelette"],
+      "es": ["piment d'Espelette", "guindilla molida"]
     },
     "category": "epices",
     "unit": "pot",
@@ -4379,7 +5227,8 @@
     "key": "origan",
     "name": {
       "fr": "Origan",
-      "en": "Oregano"
+      "en": "Oregano",
+      "es": "Orégano"
     },
     "category": "epices",
     "unit": "pot",
@@ -4390,11 +5239,13 @@
     "key": "clous-de-girofle",
     "name": {
       "fr": "Clous de girofle",
-      "en": "Cloves"
+      "en": "Cloves",
+      "es": "Clavo"
     },
     "aliases": {
       "fr": ["girofle"],
-      "en": []
+      "en": [],
+      "es": ["clavos de olor"]
     },
     "category": "epices",
     "unit": "pot",
@@ -4405,11 +5256,13 @@
     "key": "genievre",
     "name": {
       "fr": "Baies de genièvre",
-      "en": "Juniper berries"
+      "en": "Juniper berries",
+      "es": "Bayas de enebro"
     },
     "aliases": {
       "fr": ["genièvre"],
-      "en": ["juniper"]
+      "en": ["juniper"],
+      "es": ["enebro"]
     },
     "category": "epices",
     "unit": "pot",
@@ -4420,7 +5273,8 @@
     "key": "safran",
     "name": {
       "fr": "Safran",
-      "en": "Saffron"
+      "en": "Saffron",
+      "es": "Azafrán"
     },
     "category": "epices",
     "unit": "piece",
@@ -4431,11 +5285,13 @@
     "key": "quatre-epices",
     "name": {
       "fr": "Quatre-épices",
-      "en": "Mixed spice"
+      "en": "Mixed spice",
+      "es": "Cuatro especias"
     },
     "aliases": {
       "fr": [],
-      "en": ["quatre épices"]
+      "en": ["quatre épices"],
+      "es": ["mezcla de especias"]
     },
     "category": "epices",
     "unit": "pot",
@@ -4446,7 +5302,8 @@
     "key": "ras-el-hanout",
     "name": {
       "fr": "Ras el hanout",
-      "en": "Ras el hanout"
+      "en": "Ras el hanout",
+      "es": "Ras el hanout"
     },
     "category": "epices",
     "unit": "pot",
@@ -4457,7 +5314,8 @@
     "key": "cardamome",
     "name": {
       "fr": "Cardamome",
-      "en": "Cardamom"
+      "en": "Cardamom",
+      "es": "Cardamomo"
     },
     "category": "epices",
     "unit": "pot",
@@ -4468,11 +5326,13 @@
     "key": "badiane",
     "name": {
       "fr": "Badiane",
-      "en": "Star anise"
+      "en": "Star anise",
+      "es": "Anís estrellado"
     },
     "aliases": {
       "fr": ["anis étoilé", "anis"],
-      "en": ["anise"]
+      "en": ["anise"],
+      "es": ["badiana"]
     },
     "category": "epices",
     "unit": "pot",
@@ -4483,11 +5343,13 @@
     "key": "huile-de-colza",
     "name": {
       "fr": "Huile de colza",
-      "en": "Rapeseed oil"
+      "en": "Rapeseed oil",
+      "es": "Aceite de colza"
     },
     "aliases": {
       "fr": [],
-      "en": ["canola oil"]
+      "en": ["canola oil"],
+      "es": ["aceite de canola"]
     },
     "category": "huiles-vinaigres",
     "unit": "bouteille",
@@ -4498,7 +5360,8 @@
     "key": "huile-de-sesame",
     "name": {
       "fr": "Huile de sésame",
-      "en": "Sesame oil"
+      "en": "Sesame oil",
+      "es": "Aceite de sésamo"
     },
     "category": "huiles-vinaigres",
     "unit": "bouteille",
@@ -4509,11 +5372,13 @@
     "key": "huile-d-arachide",
     "name": {
       "fr": "Huile d'arachide",
-      "en": "Groundnut oil"
+      "en": "Groundnut oil",
+      "es": "Aceite de cacahuete"
     },
     "aliases": {
       "fr": [],
-      "en": ["peanut oil"]
+      "en": ["peanut oil"],
+      "es": ["aceite de maní"]
     },
     "category": "huiles-vinaigres",
     "unit": "bouteille",
@@ -4524,7 +5389,8 @@
     "key": "pistaches",
     "name": {
       "fr": "Pistaches",
-      "en": "Pistachios"
+      "en": "Pistachios",
+      "es": "Pistachos"
     },
     "category": "aperitif",
     "unit": "sachet",
@@ -4535,11 +5401,13 @@
     "key": "noix-de-cajou",
     "name": {
       "fr": "Noix de cajou",
-      "en": "Cashew nuts"
+      "en": "Cashew nuts",
+      "es": "Anacardos"
     },
     "aliases": {
       "fr": ["cajou"],
-      "en": ["cashews"]
+      "en": ["cashews"],
+      "es": ["castañas de cajú", "nueces de la India", "marañones"]
     },
     "category": "aperitif",
     "unit": "sachet",
@@ -4550,7 +5418,8 @@
     "key": "amandes",
     "name": {
       "fr": "Amandes",
-      "en": "Almonds"
+      "en": "Almonds",
+      "es": "Almendras"
     },
     "category": "aperitif",
     "unit": "sachet",
@@ -4561,7 +5430,13 @@
     "key": "tapenade",
     "name": {
       "fr": "Tapenade",
-      "en": "Tapenade"
+      "en": "Tapenade",
+      "es": "Olivada"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["tapenade"]
     },
     "category": "aperitif",
     "unit": "pot",
@@ -4572,11 +5447,13 @@
     "key": "gressins",
     "name": {
       "fr": "Gressins",
-      "en": "Breadsticks"
+      "en": "Breadsticks",
+      "es": "Picos de pan"
     },
     "aliases": {
       "fr": [],
-      "en": ["grissini"]
+      "en": ["grissini"],
+      "es": ["colines", "grisines", "palitos de pan", "regañás"]
     },
     "category": "aperitif",
     "unit": "paquet",
@@ -4587,11 +5464,13 @@
     "key": "nuoc-mam",
     "name": {
       "fr": "Nuoc-mâm",
-      "en": "Fish sauce"
+      "en": "Fish sauce",
+      "es": "Salsa de pescado"
     },
     "aliases": {
       "fr": ["sauce poisson", "nuoc mam"],
-      "en": ["nuoc mam", "nam pla"]
+      "en": ["nuoc mam", "nam pla"],
+      "es": ["nuoc mam", "nam pla"]
     },
     "category": "cuisine-du-monde",
     "unit": "bouteille",
@@ -4602,11 +5481,13 @@
     "key": "sauce-sweet-chili",
     "name": {
       "fr": "Sauce sweet chili",
-      "en": "Sweet chilli sauce"
+      "en": "Sweet chilli sauce",
+      "es": "Salsa de chile dulce"
     },
     "aliases": {
       "fr": ["sweet chili"],
-      "en": ["sweet chili"]
+      "en": ["sweet chili"],
+      "es": ["sweet chili"]
     },
     "category": "cuisine-du-monde",
     "unit": "bouteille",
@@ -4617,11 +5498,18 @@
     "key": "pate-de-curry",
     "name": {
       "fr": "Pâte de curry",
-      "en": "Curry paste"
+      "en": "Curry paste",
+      "es": "Pasta de curri"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["pasta de curry"]
     },
     "types": {
       "fr": ["rouge", "verte", "jaune"],
-      "en": ["red", "green", "yellow"]
+      "en": ["red", "green", "yellow"],
+      "es": ["roja", "verde", "amarilla"]
     },
     "category": "cuisine-du-monde",
     "unit": "pot",
@@ -4632,11 +5520,13 @@
     "key": "feuilles-de-riz",
     "name": {
       "fr": "Feuilles de riz",
-      "en": "Rice paper"
+      "en": "Rice paper",
+      "es": "Papel de arroz"
     },
     "aliases": {
       "fr": ["galettes de riz", "papier de riz"],
-      "en": ["rice wrappers"]
+      "en": ["rice wrappers"],
+      "es": ["obleas de arroz"]
     },
     "category": "cuisine-du-monde",
     "unit": "paquet",
@@ -4647,11 +5537,13 @@
     "key": "algues-nori",
     "name": {
       "fr": "Algues nori",
-      "en": "Nori"
+      "en": "Nori",
+      "es": "Alga nori"
     },
     "aliases": {
       "fr": ["nori"],
-      "en": ["nori seaweed", "seaweed"]
+      "en": ["nori seaweed", "seaweed"],
+      "es": ["algas", "nori"]
     },
     "category": "cuisine-du-monde",
     "unit": "paquet",
@@ -4662,7 +5554,8 @@
     "key": "wasabi",
     "name": {
       "fr": "Wasabi",
-      "en": "Wasabi"
+      "en": "Wasabi",
+      "es": "Wasabi"
     },
     "category": "cuisine-du-monde",
     "unit": "piece",
@@ -4673,11 +5566,13 @@
     "key": "kit-fajitas",
     "name": {
       "fr": "Kit fajitas",
-      "en": "Fajita kit"
+      "en": "Fajita kit",
+      "es": "Kit para fajitas"
     },
     "aliases": {
       "fr": ["fajitas"],
-      "en": ["fajitas"]
+      "en": ["fajitas"],
+      "es": ["fajitas"]
     },
     "category": "cuisine-du-monde",
     "unit": "piece",
@@ -4688,11 +5583,13 @@
     "key": "miso",
     "name": {
       "fr": "Miso",
-      "en": "Miso"
+      "en": "Miso",
+      "es": "Miso"
     },
     "aliases": {
       "fr": ["pâte de miso"],
-      "en": ["miso paste"]
+      "en": ["miso paste"],
+      "es": ["pasta de miso"]
     },
     "category": "cuisine-du-monde",
     "unit": "pot",
@@ -4703,11 +5600,13 @@
     "key": "tahini",
     "name": {
       "fr": "Tahini",
-      "en": "Tahini"
+      "en": "Tahini",
+      "es": "Tahini"
     },
     "aliases": {
       "fr": ["tahin", "crème de sésame", "purée de sésame"],
-      "en": ["tahina", "sesame paste"]
+      "en": ["tahina", "sesame paste"],
+      "es": ["tahina", "pasta de sésamo"]
     },
     "category": "cuisine-du-monde",
     "unit": "pot",
@@ -4718,7 +5617,8 @@
     "key": "creme-de-coco",
     "name": {
       "fr": "Crème de coco",
-      "en": "Coconut cream"
+      "en": "Coconut cream",
+      "es": "Crema de coco"
     },
     "category": "cuisine-du-monde",
     "unit": "boite",
@@ -4729,11 +5629,13 @@
     "key": "maizena",
     "name": {
       "fr": "Maïzena",
-      "en": "Cornflour"
+      "en": "Cornflour",
+      "es": "Maicena"
     },
     "aliases": {
       "fr": ["fécule de maïs"],
-      "en": ["cornstarch", "Maizena"]
+      "en": ["cornstarch", "Maizena"],
+      "es": ["almidón de maíz", "harina de maíz fina", "fécula de maíz"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -4744,11 +5646,13 @@
     "key": "poudre-d-amandes",
     "name": {
       "fr": "Poudre d'amandes",
-      "en": "Ground almonds"
+      "en": "Ground almonds",
+      "es": "Almendra molida"
     },
     "aliases": {
       "fr": ["amandes en poudre"],
-      "en": ["almond flour"]
+      "en": ["almond flour"],
+      "es": ["harina de almendra"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4759,7 +5663,13 @@
     "key": "pepites-de-chocolat",
     "name": {
       "fr": "Pépites de chocolat",
-      "en": "Chocolate chips"
+      "en": "Chocolate chips",
+      "es": "Pepitas de chocolate"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["chips de chocolate", "chispas de chocolate"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4770,11 +5680,13 @@
     "key": "arome-vanille",
     "name": {
       "fr": "Arôme vanille",
-      "en": "Vanilla extract"
+      "en": "Vanilla extract",
+      "es": "Extracto de vainilla"
     },
     "aliases": {
       "fr": ["extrait de vanille", "vanille"],
-      "en": ["vanilla essence", "vanilla"]
+      "en": ["vanilla essence", "vanilla"],
+      "es": ["aroma de vainilla", "esencia de vainilla"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "bouteille",
@@ -4785,11 +5697,13 @@
     "key": "gelatine",
     "name": {
       "fr": "Gélatine",
-      "en": "Gelatine"
+      "en": "Gelatine",
+      "es": "Gelatina"
     },
     "aliases": {
       "fr": ["feuilles de gélatine"],
-      "en": ["gelatin", "gelatine leaves"]
+      "en": ["gelatin", "gelatine leaves"],
+      "es": ["colas de pescado", "gelatina en hojas"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -4800,11 +5714,13 @@
     "key": "noix-de-coco-rapee",
     "name": {
       "fr": "Noix de coco râpée",
-      "en": "Desiccated coconut"
+      "en": "Desiccated coconut",
+      "es": "Coco rallado"
     },
     "aliases": {
       "fr": ["coco râpée"],
-      "en": ["shredded coconut"]
+      "en": ["shredded coconut"],
+      "es": []
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4815,7 +5731,13 @@
     "key": "preparation-gateau",
     "name": {
       "fr": "Préparation pour gâteau",
-      "en": "Cake mix"
+      "en": "Cake mix",
+      "es": "Preparado para bizcocho"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["preparado para tartas"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -4826,11 +5748,13 @@
     "key": "raisins-secs",
     "name": {
       "fr": "Raisins secs",
-      "en": "Raisins"
+      "en": "Raisins",
+      "es": "Pasas"
     },
     "aliases": {
       "fr": [],
-      "en": ["sultanas"]
+      "en": ["sultanas"],
+      "es": ["uvas pasas"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4841,11 +5765,13 @@
     "key": "cerneaux-de-noix",
     "name": {
       "fr": "Cerneaux de noix",
-      "en": "Walnuts"
+      "en": "Walnuts",
+      "es": "Nueces"
     },
     "aliases": {
       "fr": [],
-      "en": ["walnut halves"]
+      "en": ["walnut halves"],
+      "es": ["nueces peladas"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4856,11 +5782,13 @@
     "key": "cassonade",
     "name": {
       "fr": "Cassonade",
-      "en": "Brown sugar"
+      "en": "Brown sugar",
+      "es": "Azúcar moreno"
     },
     "aliases": {
       "fr": ["sucre roux", "vergeoise"],
-      "en": ["demerara", "soft brown sugar"]
+      "en": ["demerara", "soft brown sugar"],
+      "es": ["azúcar morena", "panela", "azúcar mascabado"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -4871,11 +5799,13 @@
     "key": "cacao",
     "name": {
       "fr": "Cacao non sucré",
-      "en": "Cocoa powder"
+      "en": "Cocoa powder",
+      "es": "Cacao puro"
     },
     "aliases": {
       "fr": ["cacao en poudre", "cacao amer"],
-      "en": ["cocoa"]
+      "en": ["cocoa"],
+      "es": ["cacao en polvo", "cacao sin azúcar"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "boite",
@@ -4886,11 +5816,13 @@
     "key": "noisettes",
     "name": {
       "fr": "Noisettes",
-      "en": "Hazelnuts"
+      "en": "Hazelnuts",
+      "es": "Avellanas"
     },
     "types": {
       "fr": ["entières", "en poudre", "concassées"],
-      "en": ["whole", "ground", "chopped"]
+      "en": ["whole", "ground", "chopped"],
+      "es": ["enteras", "molidas", "picadas"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4901,7 +5833,13 @@
     "key": "amandes-effilees",
     "name": {
       "fr": "Amandes effilées",
-      "en": "Flaked almonds"
+      "en": "Flaked almonds",
+      "es": "Almendra laminada"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["almendras fileteadas"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4912,11 +5850,13 @@
     "key": "pate-d-amande",
     "name": {
       "fr": "Pâte d'amande",
-      "en": "Marzipan"
+      "en": "Marzipan",
+      "es": "Mazapán"
     },
     "aliases": {
       "fr": ["massepain"],
-      "en": ["almond paste"]
+      "en": ["almond paste"],
+      "es": ["pasta de almendra"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -4927,11 +5867,13 @@
     "key": "fleur-d-oranger",
     "name": {
       "fr": "Fleur d'oranger",
-      "en": "Orange blossom water"
+      "en": "Orange blossom water",
+      "es": "Agua de azahar"
     },
     "aliases": {
       "fr": ["eau de fleur d'oranger"],
-      "en": ["orange flower water"]
+      "en": ["orange flower water"],
+      "es": []
     },
     "category": "farine-sucre-patisserie",
     "unit": "bouteille",
@@ -4942,11 +5884,13 @@
     "key": "fruits-confits",
     "name": {
       "fr": "Fruits confits",
-      "en": "Candied fruit"
+      "en": "Candied fruit",
+      "es": "Fruta confitada"
     },
     "aliases": {
       "fr": ["bigarreaux confits", "écorces d'orange confites"],
-      "en": ["glacé cherries", "candied peel"]
+      "en": ["glacé cherries", "candied peel"],
+      "es": ["guindas", "piel de naranja confitada"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4957,11 +5901,13 @@
     "key": "gousses-de-vanille",
     "name": {
       "fr": "Gousses de vanille",
-      "en": "Vanilla pods"
+      "en": "Vanilla pods",
+      "es": "Vainas de vainilla"
     },
     "aliases": {
       "fr": ["vanille en gousse"],
-      "en": ["vanilla beans"]
+      "en": ["vanilla beans"],
+      "es": []
     },
     "category": "farine-sucre-patisserie",
     "unit": "piece",
@@ -4972,7 +5918,13 @@
     "key": "pruneaux",
     "name": {
       "fr": "Pruneaux",
-      "en": "Prunes"
+      "en": "Prunes",
+      "es": "Ciruelas pasas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["ciruelas secas"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4983,7 +5935,13 @@
     "key": "abricots-secs",
     "name": {
       "fr": "Abricots secs",
-      "en": "Dried apricots"
+      "en": "Dried apricots",
+      "es": "Orejones"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["albaricoques secos", "damascos secos"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -4994,7 +5952,8 @@
     "key": "dattes",
     "name": {
       "fr": "Dattes",
-      "en": "Dates"
+      "en": "Dates",
+      "es": "Dátiles"
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -5005,11 +5964,13 @@
     "key": "pignons",
     "name": {
       "fr": "Pignons de pin",
-      "en": "Pine nuts"
+      "en": "Pine nuts",
+      "es": "Piñones"
     },
     "aliases": {
       "fr": ["pignons"],
-      "en": []
+      "en": [],
+      "es": []
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -5020,11 +5981,25 @@
     "key": "graines",
     "name": {
       "fr": "Graines",
-      "en": "Seeds"
+      "en": "Seeds",
+      "es": "Semillas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["pipas"]
     },
     "types": {
       "fr": ["courge", "tournesol", "lin", "sésame", "chia", "pavot"],
-      "en": ["pumpkin", "sunflower", "linseed", "sesame", "chia", "poppy"]
+      "en": ["pumpkin", "sunflower", "linseed", "sesame", "chia", "poppy"],
+      "es": [
+        "de calabaza",
+        "de girasol",
+        "de lino",
+        "de sésamo",
+        "de chía",
+        "de amapola"
+      ]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -5035,11 +6010,13 @@
     "key": "chapelure",
     "name": {
       "fr": "Chapelure",
-      "en": "Breadcrumbs"
+      "en": "Breadcrumbs",
+      "es": "Pan rallado"
     },
     "aliases": {
       "fr": ["panure"],
-      "en": ["panko"]
+      "en": ["panko"],
+      "es": ["panko"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -5050,11 +6027,13 @@
     "key": "noix-de-pecan",
     "name": {
       "fr": "Noix de pécan",
-      "en": "Pecans"
+      "en": "Pecans",
+      "es": "Nueces pecanas"
     },
     "aliases": {
       "fr": ["pécan"],
-      "en": ["pecan nuts"]
+      "en": ["pecan nuts"],
+      "es": ["pecanas"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -5065,11 +6044,13 @@
     "key": "pralin",
     "name": {
       "fr": "Pralin",
-      "en": "Praline"
+      "en": "Praline",
+      "es": "Praliné"
     },
     "aliases": {
       "fr": [],
-      "en": ["praline crumbs"]
+      "en": ["praline crumbs"],
+      "es": ["crocanti"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -5080,11 +6061,13 @@
     "key": "sucre-perle",
     "name": {
       "fr": "Sucre perlé",
-      "en": "Pearl sugar"
+      "en": "Pearl sugar",
+      "es": "Azúcar perlado"
     },
     "aliases": {
       "fr": ["sucre en grains"],
-      "en": ["nib sugar"]
+      "en": ["nib sugar"],
+      "es": ["azúcar en grano"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
@@ -5095,11 +6078,13 @@
     "key": "agar-agar",
     "name": {
       "fr": "Agar-agar",
-      "en": "Agar-agar"
+      "en": "Agar-agar",
+      "es": "Agar-agar"
     },
     "aliases": {
       "fr": ["agar"],
-      "en": ["agar"]
+      "en": ["agar"],
+      "es": ["agar"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "sachet",
@@ -5110,11 +6095,13 @@
     "key": "colorants-alimentaires",
     "name": {
       "fr": "Colorants alimentaires",
-      "en": "Food colouring"
+      "en": "Food colouring",
+      "es": "Colorantes alimentarios"
     },
     "aliases": {
       "fr": ["colorant"],
-      "en": ["food coloring"]
+      "en": ["food coloring"],
+      "es": ["colorante"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "piece",
@@ -5125,11 +6112,13 @@
     "key": "flocons-d-avoine",
     "name": {
       "fr": "Flocons d'avoine",
-      "en": "Porridge oats"
+      "en": "Porridge oats",
+      "es": "Copos de avena"
     },
     "aliases": {
       "fr": ["avoine", "porridge"],
-      "en": ["oats", "rolled oats", "porridge"]
+      "en": ["oats", "rolled oats", "porridge"],
+      "es": ["avena", "porridge", "gachas"]
     },
     "category": "petit-dejeuner",
     "unit": "paquet",
@@ -5140,7 +6129,8 @@
     "key": "granola",
     "name": {
       "fr": "Granola",
-      "en": "Granola"
+      "en": "Granola",
+      "es": "Granola"
     },
     "category": "petit-dejeuner",
     "unit": "sachet",
@@ -5151,11 +6141,13 @@
     "key": "pain-grille-suedois",
     "name": {
       "fr": "Pain grillé suédois",
-      "en": "Swedish crispbread"
+      "en": "Swedish crispbread",
+      "es": "Pan tostado sueco"
     },
     "aliases": {
       "fr": [],
-      "en": ["crispbread"]
+      "en": ["crispbread"],
+      "es": ["crackers suecos", "pan crujiente"]
     },
     "category": "petit-dejeuner",
     "unit": "paquet",
@@ -5166,11 +6158,13 @@
     "key": "barres-de-cereales",
     "name": {
       "fr": "Barres de céréales",
-      "en": "Cereal bars"
+      "en": "Cereal bars",
+      "es": "Barritas de cereales"
     },
     "aliases": {
       "fr": [],
-      "en": ["granola bars"]
+      "en": ["granola bars"],
+      "es": []
     },
     "category": "petit-dejeuner",
     "unit": "paquet",
@@ -5181,7 +6175,13 @@
     "key": "cookies",
     "name": {
       "fr": "Cookies",
-      "en": "Cookies"
+      "en": "Cookies",
+      "es": "Cookies"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["galletas con pepitas"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -5192,7 +6192,13 @@
     "key": "gaufres",
     "name": {
       "fr": "Gaufres",
-      "en": "Waffles"
+      "en": "Waffles",
+      "es": "Gofres"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["waffles", "barquillos"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -5203,11 +6209,13 @@
     "key": "crepes",
     "name": {
       "fr": "Crêpes",
-      "en": "Pancakes"
+      "en": "Pancakes",
+      "es": "Crepes"
     },
     "aliases": {
       "fr": [],
-      "en": ["crêpes"]
+      "en": ["crêpes"],
+      "es": ["tortitas", "panqueques", "filloas"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -5218,11 +6226,13 @@
     "key": "pain-d-epices",
     "name": {
       "fr": "Pain d'épices",
-      "en": "Gingerbread"
+      "en": "Gingerbread",
+      "es": "Pan de especias"
     },
     "aliases": {
       "fr": [],
-      "en": ["pain d'épices"]
+      "en": ["pain d'épices"],
+      "es": ["pan de jengibre"]
     },
     "category": "biscuits-gateaux",
     "unit": "piece",
@@ -5233,11 +6243,13 @@
     "key": "quatre-quarts",
     "name": {
       "fr": "Quatre-quarts",
-      "en": "Pound cake"
+      "en": "Pound cake",
+      "es": "Bizcocho"
     },
     "aliases": {
       "fr": [],
-      "en": ["quatre-quarts"]
+      "en": ["quatre-quarts"],
+      "es": ["cuatro cuartos", "queque", "pound cake"]
     },
     "category": "biscuits-gateaux",
     "unit": "piece",
@@ -5248,7 +6260,8 @@
     "key": "brownies",
     "name": {
       "fr": "Brownies",
-      "en": "Brownies"
+      "en": "Brownies",
+      "es": "Brownies"
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -5259,11 +6272,13 @@
     "key": "speculoos",
     "name": {
       "fr": "Spéculoos",
-      "en": "Speculoos"
+      "en": "Speculoos",
+      "es": "Galletas speculoos"
     },
     "aliases": {
       "fr": [],
-      "en": ["speculaas", "spiced biscuits"]
+      "en": ["speculaas", "spiced biscuits"],
+      "es": ["speculoos", "galletas de canela"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -5274,11 +6289,13 @@
     "key": "boudoirs",
     "name": {
       "fr": "Boudoirs",
-      "en": "Sponge fingers"
+      "en": "Sponge fingers",
+      "es": "Bizcochos de soletilla"
     },
     "aliases": {
       "fr": [],
-      "en": ["ladyfingers", "boudoirs"]
+      "en": ["ladyfingers", "boudoirs"],
+      "es": ["soletillas", "vainillas", "plantillas"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -5289,11 +6306,13 @@
     "key": "galettes-bretonnes",
     "name": {
       "fr": "Galettes bretonnes",
-      "en": "Breton butter biscuits"
+      "en": "Breton butter biscuits",
+      "es": "Galletas de mantequilla bretonas"
     },
     "aliases": {
       "fr": [],
-      "en": ["galettes"]
+      "en": ["galettes"],
+      "es": ["galettes bretonas"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -5304,11 +6323,13 @@
     "key": "biscuits-fourres",
     "name": {
       "fr": "Biscuits fourrés",
-      "en": "Sandwich biscuits"
+      "en": "Sandwich biscuits",
+      "es": "Galletas rellenas"
     },
     "aliases": {
       "fr": [],
-      "en": ["cream biscuits"]
+      "en": ["cream biscuits"],
+      "es": ["galletas de crema", "Príncipe"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -5319,7 +6340,13 @@
     "key": "barres-chocolatees",
     "name": {
       "fr": "Barres chocolatées",
-      "en": "Chocolate bars"
+      "en": "Chocolate bars",
+      "es": "Chocolatinas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["barritas de chocolate"]
     },
     "category": "chocolat-confiserie",
     "unit": "paquet",
@@ -5330,11 +6357,13 @@
     "key": "chewing-gums",
     "name": {
       "fr": "Chewing-gums",
-      "en": "Chewing gum"
+      "en": "Chewing gum",
+      "es": "Chicles"
     },
     "aliases": {
       "fr": ["chewing-gum", "gommes", "chiques"],
-      "en": ["gum"]
+      "en": ["gum"],
+      "es": ["goma de mascar"]
     },
     "category": "chocolat-confiserie",
     "unit": "paquet",
@@ -5345,11 +6374,13 @@
     "key": "caramels",
     "name": {
       "fr": "Caramels",
-      "en": "Toffees"
+      "en": "Toffees",
+      "es": "Caramelos blandos"
     },
     "aliases": {
       "fr": [],
-      "en": ["caramels"]
+      "en": ["caramels"],
+      "es": ["toffees"]
     },
     "category": "chocolat-confiserie",
     "unit": "sachet",
@@ -5360,11 +6391,13 @@
     "key": "guimauves",
     "name": {
       "fr": "Guimauves",
-      "en": "Marshmallows"
+      "en": "Marshmallows",
+      "es": "Nubes"
     },
     "aliases": {
       "fr": ["marshmallows"],
-      "en": []
+      "en": [],
+      "es": ["malvaviscos", "marshmallows", "esponjitas"]
     },
     "category": "chocolat-confiserie",
     "unit": "sachet",
@@ -5375,11 +6408,13 @@
     "key": "reglisse",
     "name": {
       "fr": "Réglisse",
-      "en": "Liquorice"
+      "en": "Liquorice",
+      "es": "Regaliz"
     },
     "aliases": {
       "fr": [],
-      "en": ["licorice"]
+      "en": ["licorice"],
+      "es": []
     },
     "category": "chocolat-confiserie",
     "unit": "sachet",
@@ -5390,11 +6425,13 @@
     "key": "bouchees-chocolat",
     "name": {
       "fr": "Bouchées au chocolat",
-      "en": "Boxed chocolates"
+      "en": "Boxed chocolates",
+      "es": "Bombones"
     },
     "aliases": {
       "fr": ["pralinés"],
-      "en": ["chocolate bonbons", "box of chocolates"]
+      "en": ["chocolate bonbons", "box of chocolates"],
+      "es": ["caja de bombones"]
     },
     "category": "chocolat-confiserie",
     "unit": "boite",
@@ -5405,11 +6442,13 @@
     "key": "creme-de-marrons",
     "name": {
       "fr": "Crème de marrons",
-      "en": "Chestnut spread"
+      "en": "Chestnut spread",
+      "es": "Crema de castañas"
     },
     "aliases": {
       "fr": [],
-      "en": ["chestnut purée"]
+      "en": ["chestnut purée"],
+      "es": ["puré de castañas"]
     },
     "category": "confitures-tartiner",
     "unit": "boite",
@@ -5420,7 +6459,13 @@
     "key": "sirop-d-erable",
     "name": {
       "fr": "Sirop d'érable",
-      "en": "Maple syrup"
+      "en": "Maple syrup",
+      "es": "Sirope de arce"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["jarabe de arce", "miel de maple"]
     },
     "category": "confitures-tartiner",
     "unit": "bouteille",
@@ -5431,11 +6476,13 @@
     "key": "chicoree",
     "name": {
       "fr": "Chicorée",
-      "en": "Ground chicory"
+      "en": "Ground chicory",
+      "es": "Achicoria soluble"
     },
     "aliases": {
       "fr": [],
-      "en": ["chicory coffee"]
+      "en": ["chicory coffee"],
+      "es": ["achicoria"]
     },
     "category": "cafe-the",
     "unit": "pot",
@@ -5446,11 +6493,13 @@
     "key": "bacon",
     "name": {
       "fr": "Bacon",
-      "en": "Bacon"
+      "en": "Bacon",
+      "es": "Bacon"
     },
     "aliases": {
       "fr": [],
-      "en": ["bacon rashers"]
+      "en": ["bacon rashers"],
+      "es": ["beicon", "panceta ahumada", "tocino"]
     },
     "category": "charcuterie",
     "unit": "paquet",
@@ -5461,15 +6510,18 @@
     "key": "boudin",
     "name": {
       "fr": "Boudin",
-      "en": "Black pudding"
+      "en": "Black pudding",
+      "es": "Morcilla"
     },
     "aliases": {
       "fr": [],
-      "en": ["boudin"]
+      "en": ["boudin"],
+      "es": ["butifarra blanca"]
     },
     "types": {
       "fr": ["noir", "blanc"],
-      "en": ["black", "white"]
+      "en": ["black", "white"],
+      "es": ["negra", "blanca"]
     },
     "category": "charcuterie",
     "unit": "piece",
@@ -5480,7 +6532,8 @@
     "key": "mortadelle",
     "name": {
       "fr": "Mortadelle",
-      "en": "Mortadella"
+      "en": "Mortadella",
+      "es": "Mortadela"
     },
     "category": "charcuterie",
     "unit": "paquet",
@@ -5491,7 +6544,13 @@
     "key": "foie-gras",
     "name": {
       "fr": "Foie gras",
-      "en": "Foie gras"
+      "en": "Foie gras",
+      "es": "Foie gras"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["foie"]
     },
     "category": "charcuterie",
     "unit": "piece",
@@ -5502,11 +6561,13 @@
     "key": "blanc-de-dinde",
     "name": {
       "fr": "Blanc de dinde",
-      "en": "Sliced turkey"
+      "en": "Sliced turkey",
+      "es": "Pechuga de pavo"
     },
     "aliases": {
       "fr": [],
-      "en": ["turkey breast slices"]
+      "en": ["turkey breast slices"],
+      "es": ["fiambre de pavo", "pavo en lonchas"]
     },
     "category": "charcuterie",
     "unit": "tranche",
@@ -5518,11 +6579,13 @@
     "key": "lasagnes",
     "name": {
       "fr": "Lasagnes",
-      "en": "Lasagne"
+      "en": "Lasagne",
+      "es": "Lasaña"
     },
     "aliases": {
       "fr": [],
-      "en": ["lasagna"]
+      "en": ["lasagna"],
+      "es": ["lasagna"]
     },
     "category": "traiteur",
     "unit": "barquette",
@@ -5533,11 +6596,13 @@
     "key": "hachis-parmentier",
     "name": {
       "fr": "Hachis parmentier",
-      "en": "Cottage pie"
+      "en": "Cottage pie",
+      "es": "Pastel de carne y patata"
     },
     "aliases": {
       "fr": [],
-      "en": ["shepherd's pie", "hachis parmentier"]
+      "en": ["shepherd's pie", "hachis parmentier"],
+      "es": ["hachis parmentier", "pastel de papa"]
     },
     "category": "traiteur",
     "unit": "barquette",
@@ -5548,11 +6613,13 @@
     "key": "sushis",
     "name": {
       "fr": "Sushis",
-      "en": "Sushi"
+      "en": "Sushi",
+      "es": "Sushi"
     },
     "aliases": {
       "fr": ["makis"],
-      "en": ["maki"]
+      "en": ["maki"],
+      "es": ["makis"]
     },
     "category": "traiteur",
     "unit": "barquette",
@@ -5563,11 +6630,13 @@
     "key": "nems",
     "name": {
       "fr": "Nems",
-      "en": "Spring rolls"
+      "en": "Spring rolls",
+      "es": "Rollitos de primavera"
     },
     "aliases": {
       "fr": [],
-      "en": ["nems"]
+      "en": ["nems"],
+      "es": ["nems", "arrolladitos primavera"]
     },
     "category": "traiteur",
     "unit": "barquette",
@@ -5578,11 +6647,13 @@
     "key": "samoussas",
     "name": {
       "fr": "Samoussas",
-      "en": "Samosas"
+      "en": "Samosas",
+      "es": "Samosas"
     },
     "aliases": {
       "fr": ["samosas"],
-      "en": ["samoussas"]
+      "en": ["samoussas"],
+      "es": []
     },
     "category": "traiteur",
     "unit": "barquette",
@@ -5593,11 +6664,13 @@
     "key": "carottes-rapees",
     "name": {
       "fr": "Carottes râpées",
-      "en": "Grated carrot salad"
+      "en": "Grated carrot salad",
+      "es": "Zanahoria rallada"
     },
     "aliases": {
       "fr": [],
-      "en": ["carottes râpées"]
+      "en": ["carottes râpées"],
+      "es": ["ensalada de zanahoria"]
     },
     "category": "traiteur",
     "unit": "barquette",
@@ -5608,7 +6681,13 @@
     "key": "celeri-remoulade",
     "name": {
       "fr": "Céleri rémoulade",
-      "en": "Celeriac remoulade"
+      "en": "Celeriac remoulade",
+      "es": "Apionabo en rémoulade"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["ensalada de apio"]
     },
     "category": "traiteur",
     "unit": "barquette",
@@ -5619,11 +6698,13 @@
     "key": "pate-a-pizza",
     "name": {
       "fr": "Pâte à pizza",
-      "en": "Pizza dough"
+      "en": "Pizza dough",
+      "es": "Masa de pizza"
     },
     "aliases": {
       "fr": [],
-      "en": ["pizza base"]
+      "en": ["pizza base"],
+      "es": ["base de pizza"]
     },
     "category": "traiteur",
     "unit": "piece",
@@ -5634,11 +6715,13 @@
     "key": "feuilles-de-brick",
     "name": {
       "fr": "Feuilles de brick",
-      "en": "Filo pastry"
+      "en": "Filo pastry",
+      "es": "Pasta filo"
     },
     "aliases": {
       "fr": ["brick", "pâte filo", "feuilles de filo"],
-      "en": ["brick pastry", "filo", "phyllo"]
+      "en": ["brick pastry", "filo", "phyllo"],
+      "es": ["masa filo", "hojas de brick"]
     },
     "category": "traiteur",
     "unit": "paquet",
@@ -5649,11 +6732,13 @@
     "key": "choucroute",
     "name": {
       "fr": "Choucroute",
-      "en": "Sauerkraut"
+      "en": "Sauerkraut",
+      "es": "Chucrut"
     },
     "aliases": {
       "fr": [],
-      "en": ["choucroute"]
+      "en": ["choucroute"],
+      "es": ["choucroute"]
     },
     "category": "traiteur",
     "unit": "g",
@@ -5665,15 +6750,23 @@
     "key": "boisson-vegetale",
     "name": {
       "fr": "Boisson végétale",
-      "en": "Plant milk"
+      "en": "Plant milk",
+      "es": "Bebida vegetal"
     },
     "aliases": {
       "fr": ["lait végétal", "lait de soja", "lait d'amande"],
-      "en": ["oat milk", "soya milk", "almond milk", "plant-based drink"]
+      "en": ["oat milk", "soya milk", "almond milk", "plant-based drink"],
+      "es": [
+        "leche de avena",
+        "leche de soja",
+        "leche de almendras",
+        "leche vegetal"
+      ]
     },
     "types": {
       "fr": ["soja", "amande", "avoine", "riz"],
-      "en": ["soya", "almond", "oat", "rice"]
+      "en": ["soya", "almond", "oat", "rice"],
+      "es": ["de soja", "de almendras", "de avena", "de arroz"]
     },
     "category": "lait-creme-beurre",
     "unit": "l",
@@ -5684,11 +6777,13 @@
     "key": "chantilly",
     "name": {
       "fr": "Chantilly",
-      "en": "Whipped cream"
+      "en": "Whipped cream",
+      "es": "Nata montada"
     },
     "aliases": {
       "fr": ["crème chantilly"],
-      "en": ["squirty cream", "Chantilly"]
+      "en": ["squirty cream", "Chantilly"],
+      "es": ["chantilly", "crema batida"]
     },
     "category": "lait-creme-beurre",
     "unit": "piece",
@@ -5699,7 +6794,8 @@
     "key": "margarine",
     "name": {
       "fr": "Margarine",
-      "en": "Margarine"
+      "en": "Margarine",
+      "es": "Margarina"
     },
     "category": "lait-creme-beurre",
     "unit": "barquette",
@@ -5710,15 +6806,18 @@
     "key": "lait-concentre",
     "name": {
       "fr": "Lait concentré",
-      "en": "Condensed milk"
+      "en": "Condensed milk",
+      "es": "Leche condensada"
     },
     "aliases": {
       "fr": [],
-      "en": ["evaporated milk"]
+      "en": ["evaporated milk"],
+      "es": ["leche evaporada"]
     },
     "types": {
       "fr": ["sucré", "non sucré"],
-      "en": ["sweetened", "unsweetened"]
+      "en": ["sweetened", "unsweetened"],
+      "es": ["azucarada", "sin azúcar"]
     },
     "category": "lait-creme-beurre",
     "unit": "piece",
@@ -5729,11 +6828,13 @@
     "key": "petits-suisses",
     "name": {
       "fr": "Petits-suisses",
-      "en": "Petits-suisses"
+      "en": "Petits-suisses",
+      "es": "Petit suisse"
     },
     "aliases": {
       "fr": [],
-      "en": ["petit suisse"]
+      "en": ["petit suisse"],
+      "es": ["petisuis"]
     },
     "category": "yaourts-desserts",
     "unit": "pack",
@@ -5744,7 +6845,8 @@
     "key": "skyr",
     "name": {
       "fr": "Skyr",
-      "en": "Skyr"
+      "en": "Skyr",
+      "es": "Skyr"
     },
     "category": "yaourts-desserts",
     "unit": "piece",
@@ -5755,11 +6857,13 @@
     "key": "faisselle",
     "name": {
       "fr": "Faisselle",
-      "en": "Faisselle"
+      "en": "Faisselle",
+      "es": "Requesón"
     },
     "aliases": {
       "fr": [],
-      "en": ["curd cheese"]
+      "en": ["curd cheese"],
+      "es": ["cuajada"]
     },
     "category": "yaourts-desserts",
     "unit": "piece",
@@ -5770,7 +6874,8 @@
     "key": "mousse-au-chocolat",
     "name": {
       "fr": "Mousse au chocolat",
-      "en": "Chocolate mousse"
+      "en": "Chocolate mousse",
+      "es": "Mousse de chocolate"
     },
     "category": "yaourts-desserts",
     "unit": "piece",
@@ -5782,7 +6887,8 @@
     "key": "riz-au-lait",
     "name": {
       "fr": "Riz au lait",
-      "en": "Rice pudding"
+      "en": "Rice pudding",
+      "es": "Arroz con leche"
     },
     "category": "yaourts-desserts",
     "unit": "piece",
@@ -5794,11 +6900,13 @@
     "key": "flan",
     "name": {
       "fr": "Flan",
-      "en": "Custard tart"
+      "en": "Custard tart",
+      "es": "Flan"
     },
     "aliases": {
       "fr": ["crème caramel"],
-      "en": ["flan", "crème caramel", "egg custard"]
+      "en": ["flan", "crème caramel", "egg custard"],
+      "es": ["tarta de flan", "flan pâtissier"]
     },
     "category": "yaourts-desserts",
     "unit": "piece",
@@ -5810,11 +6918,13 @@
     "key": "yaourts-a-boire",
     "name": {
       "fr": "Yaourts à boire",
-      "en": "Drinking yoghurts"
+      "en": "Drinking yoghurts",
+      "es": "Yogures líquidos"
     },
     "aliases": {
       "fr": [],
-      "en": ["yoghurt drinks", "yogurt drinks"]
+      "en": ["yoghurt drinks", "yogurt drinks"],
+      "es": ["yogur bebible", "yogur para beber"]
     },
     "category": "yaourts-desserts",
     "unit": "pack",
@@ -5825,7 +6935,8 @@
     "key": "brie",
     "name": {
       "fr": "Brie",
-      "en": "Brie"
+      "en": "Brie",
+      "es": "Brie"
     },
     "category": "fromages",
     "unit": "g",
@@ -5837,11 +6948,13 @@
     "key": "roquefort",
     "name": {
       "fr": "Roquefort",
-      "en": "Roquefort"
+      "en": "Roquefort",
+      "es": "Roquefort"
     },
     "aliases": {
       "fr": ["bleu", "fromage bleu"],
-      "en": ["blue cheese"]
+      "en": ["blue cheese"],
+      "es": ["queso azul"]
     },
     "category": "fromages",
     "unit": "g",
@@ -5853,7 +6966,8 @@
     "key": "reblochon",
     "name": {
       "fr": "Reblochon",
-      "en": "Reblochon"
+      "en": "Reblochon",
+      "es": "Reblochon"
     },
     "category": "fromages",
     "unit": "piece",
@@ -5864,11 +6978,13 @@
     "key": "raclette",
     "name": {
       "fr": "Fromage à raclette",
-      "en": "Raclette cheese"
+      "en": "Raclette cheese",
+      "es": "Queso para raclette"
     },
     "aliases": {
       "fr": ["raclette"],
-      "en": ["raclette"]
+      "en": ["raclette"],
+      "es": ["raclette"]
     },
     "category": "fromages",
     "unit": "g",
@@ -5880,7 +6996,8 @@
     "key": "feta",
     "name": {
       "fr": "Feta",
-      "en": "Feta"
+      "en": "Feta",
+      "es": "Feta"
     },
     "category": "fromages",
     "unit": "piece",
@@ -5891,7 +7008,8 @@
     "key": "ricotta",
     "name": {
       "fr": "Ricotta",
-      "en": "Ricotta"
+      "en": "Ricotta",
+      "es": "Ricotta"
     },
     "category": "fromages",
     "unit": "pot",
@@ -5902,7 +7020,8 @@
     "key": "mascarpone",
     "name": {
       "fr": "Mascarpone",
-      "en": "Mascarpone"
+      "en": "Mascarpone",
+      "es": "Mascarpone"
     },
     "category": "fromages",
     "unit": "pot",
@@ -5913,11 +7032,13 @@
     "key": "fromage-frais",
     "name": {
       "fr": "Fromage frais à tartiner",
-      "en": "Cream cheese"
+      "en": "Cream cheese",
+      "es": "Queso crema"
     },
     "aliases": {
       "fr": ["fromage à tartiner"],
-      "en": ["soft cheese", "spreadable cheese"]
+      "en": ["soft cheese", "spreadable cheese"],
+      "es": ["queso de untar", "queso Philadelphia"]
     },
     "category": "fromages",
     "unit": "piece",
@@ -5928,7 +7049,8 @@
     "key": "cantal",
     "name": {
       "fr": "Cantal",
-      "en": "Cantal"
+      "en": "Cantal",
+      "es": "Cantal"
     },
     "category": "fromages",
     "unit": "g",
@@ -5940,11 +7062,13 @@
     "key": "tomme",
     "name": {
       "fr": "Tomme",
-      "en": "Tomme"
+      "en": "Tomme",
+      "es": "Tomme"
     },
     "aliases": {
       "fr": [],
-      "en": ["tomme cheese"]
+      "en": ["tomme cheese"],
+      "es": []
     },
     "category": "fromages",
     "unit": "g",
@@ -5956,7 +7080,8 @@
     "key": "munster",
     "name": {
       "fr": "Munster",
-      "en": "Munster"
+      "en": "Munster",
+      "es": "Munster"
     },
     "category": "fromages",
     "unit": "piece",
@@ -5967,7 +7092,8 @@
     "key": "mimolette",
     "name": {
       "fr": "Mimolette",
-      "en": "Mimolette"
+      "en": "Mimolette",
+      "es": "Mimolette"
     },
     "category": "fromages",
     "unit": "g",
@@ -5979,7 +7105,8 @@
     "key": "beaufort",
     "name": {
       "fr": "Beaufort",
-      "en": "Beaufort"
+      "en": "Beaufort",
+      "es": "Beaufort"
     },
     "category": "fromages",
     "unit": "g",
@@ -5991,11 +7118,13 @@
     "key": "fromage-a-fondue",
     "name": {
       "fr": "Fromage à fondue",
-      "en": "Fondue cheese"
+      "en": "Fondue cheese",
+      "es": "Queso para fondue"
     },
     "aliases": {
       "fr": ["fondue savoyarde"],
-      "en": ["fondue"]
+      "en": ["fondue"],
+      "es": ["fondue"]
     },
     "category": "fromages",
     "unit": "paquet",
@@ -6006,11 +7135,13 @@
     "key": "mont-d-or",
     "name": {
       "fr": "Mont-d'or",
-      "en": "Mont d'Or"
+      "en": "Mont d'Or",
+      "es": "Mont d'Or"
     },
     "aliases": {
       "fr": ["vacherin"],
-      "en": ["vacherin"]
+      "en": ["vacherin"],
+      "es": ["vacherin"]
     },
     "category": "fromages",
     "unit": "piece",
@@ -6021,7 +7152,8 @@
     "key": "gorgonzola",
     "name": {
       "fr": "Gorgonzola",
-      "en": "Gorgonzola"
+      "en": "Gorgonzola",
+      "es": "Gorgonzola"
     },
     "category": "fromages",
     "unit": "g",
@@ -6033,7 +7165,8 @@
     "key": "burrata",
     "name": {
       "fr": "Burrata",
-      "en": "Burrata"
+      "en": "Burrata",
+      "es": "Burrata"
     },
     "category": "fromages",
     "unit": "piece",
@@ -6044,7 +7177,8 @@
     "key": "lapin",
     "name": {
       "fr": "Lapin",
-      "en": "Rabbit"
+      "en": "Rabbit",
+      "es": "Conejo"
     },
     "category": "viande",
     "unit": "piece",
@@ -6055,11 +7189,13 @@
     "key": "andouillettes",
     "name": {
       "fr": "Andouillettes",
-      "en": "Andouillettes"
+      "en": "Andouillettes",
+      "es": "Andouillettes"
     },
     "aliases": {
       "fr": [],
-      "en": ["chitterling sausages"]
+      "en": ["chitterling sausages"],
+      "es": []
     },
     "category": "viande",
     "unit": "piece",
@@ -6070,11 +7206,13 @@
     "key": "paupiettes",
     "name": {
       "fr": "Paupiettes",
-      "en": "Paupiettes"
+      "en": "Paupiettes",
+      "es": "Popietas"
     },
     "aliases": {
       "fr": [],
-      "en": ["meat parcels"]
+      "en": ["meat parcels"],
+      "es": ["rollitos de carne", "paupiettes"]
     },
     "category": "viande",
     "unit": "piece",
@@ -6085,11 +7223,13 @@
     "key": "canard",
     "name": {
       "fr": "Canard",
-      "en": "Duck"
+      "en": "Duck",
+      "es": "Pato"
     },
     "types": {
       "fr": ["magret", "cuisses"],
-      "en": ["breast", "legs"]
+      "en": ["breast", "legs"],
+      "es": ["magret", "muslos"]
     },
     "category": "volaille",
     "unit": "piece",
@@ -6100,11 +7240,13 @@
     "key": "nuggets",
     "name": {
       "fr": "Nuggets",
-      "en": "Chicken nuggets"
+      "en": "Chicken nuggets",
+      "es": "Nuggets de pollo"
     },
     "aliases": {
       "fr": [],
-      "en": ["nuggets"]
+      "en": ["nuggets"],
+      "es": ["nuggets"]
     },
     "category": "volaille",
     "unit": "paquet",
@@ -6115,7 +7257,13 @@
     "key": "pintade",
     "name": {
       "fr": "Pintade",
-      "en": "Guinea fowl"
+      "en": "Guinea fowl",
+      "es": "Pintada"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["gallina de Guinea"]
     },
     "category": "volaille",
     "unit": "piece",
@@ -6126,11 +7274,13 @@
     "key": "aiguillettes-de-poulet",
     "name": {
       "fr": "Aiguillettes de poulet",
-      "en": "Chicken mini fillets"
+      "en": "Chicken mini fillets",
+      "es": "Solomillos de pollo"
     },
     "aliases": {
       "fr": [],
-      "en": ["chicken strips"]
+      "en": ["chicken strips"],
+      "es": ["tiras de pollo"]
     },
     "category": "volaille",
     "unit": "g",
@@ -6142,11 +7292,13 @@
     "key": "foies-de-volaille",
     "name": {
       "fr": "Foies de volaille",
-      "en": "Chicken livers"
+      "en": "Chicken livers",
+      "es": "Higaditos de pollo"
     },
     "aliases": {
       "fr": ["foies de poulet"],
-      "en": []
+      "en": [],
+      "es": ["hígados de pollo"]
     },
     "category": "volaille",
     "unit": "barquette",
@@ -6157,11 +7309,13 @@
     "key": "gesiers",
     "name": {
       "fr": "Gésiers",
-      "en": "Gizzards"
+      "en": "Gizzards",
+      "es": "Mollejas"
     },
     "aliases": {
       "fr": ["gésiers confits"],
-      "en": ["confit gizzards"]
+      "en": ["confit gizzards"],
+      "es": ["mollejas confitadas"]
     },
     "category": "volaille",
     "unit": "barquette",
@@ -6172,11 +7326,13 @@
     "key": "truite",
     "name": {
       "fr": "Truite",
-      "en": "Trout"
+      "en": "Trout",
+      "es": "Trucha"
     },
     "types": {
       "fr": ["entière", "en filets", "fumée"],
-      "en": ["whole", "fillets", "smoked"]
+      "en": ["whole", "fillets", "smoked"],
+      "es": ["entera", "en filetes", "ahumada"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "piece",
@@ -6187,11 +7343,13 @@
     "key": "colin",
     "name": {
       "fr": "Colin",
-      "en": "Hake"
+      "en": "Hake",
+      "es": "Merluza"
     },
     "aliases": {
       "fr": ["lieu"],
-      "en": ["pollock"]
+      "en": ["pollock"],
+      "es": ["abadejo", "colín"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "g",
@@ -6203,11 +7361,13 @@
     "key": "dorade",
     "name": {
       "fr": "Dorade",
-      "en": "Sea bream"
+      "en": "Sea bream",
+      "es": "Dorada"
     },
     "aliases": {
       "fr": [],
-      "en": ["bream"]
+      "en": ["bream"],
+      "es": []
     },
     "category": "poisson-fruits-de-mer",
     "unit": "piece",
@@ -6218,11 +7378,13 @@
     "key": "bar",
     "name": {
       "fr": "Bar",
-      "en": "Sea bass"
+      "en": "Sea bass",
+      "es": "Lubina"
     },
     "aliases": {
       "fr": ["loup"],
-      "en": ["bass"]
+      "en": ["bass"],
+      "es": ["róbalo"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "piece",
@@ -6233,11 +7395,13 @@
     "key": "saint-jacques",
     "name": {
       "fr": "Noix de Saint-Jacques",
-      "en": "Scallops"
+      "en": "Scallops",
+      "es": "Vieiras"
     },
     "aliases": {
       "fr": ["coquilles Saint-Jacques"],
-      "en": []
+      "en": [],
+      "es": ["callos de hacha", "conchas de peregrino"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "g",
@@ -6250,7 +7414,13 @@
     "key": "huitres",
     "name": {
       "fr": "Huîtres",
-      "en": "Oysters"
+      "en": "Oysters",
+      "es": "Ostras"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["ostiones"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "piece",
@@ -6262,11 +7432,13 @@
     "key": "calamars",
     "name": {
       "fr": "Calamars",
-      "en": "Squid"
+      "en": "Squid",
+      "es": "Calamares"
     },
     "aliases": {
       "fr": ["encornets"],
-      "en": ["calamari"]
+      "en": ["calamari"],
+      "es": ["chipirones", "sepia"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "g",
@@ -6278,7 +7450,13 @@
     "key": "crabe",
     "name": {
       "fr": "Crabe",
-      "en": "Crab"
+      "en": "Crab",
+      "es": "Cangrejo"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["buey de mar", "jaiba"]
     },
     "category": "poisson-fruits-de-mer",
     "unit": "piece",
@@ -6289,11 +7467,13 @@
     "key": "pains-burger",
     "name": {
       "fr": "Pains burger",
-      "en": "Burger buns"
+      "en": "Burger buns",
+      "es": "Pan de hamburguesa"
     },
     "aliases": {
       "fr": ["buns"],
-      "en": ["buns"]
+      "en": ["buns"],
+      "es": ["panecillos de hamburguesa"]
     },
     "category": "pain-viennoiseries",
     "unit": "paquet",
@@ -6304,11 +7484,13 @@
     "key": "pains-au-lait",
     "name": {
       "fr": "Pains au lait",
-      "en": "Milk rolls"
+      "en": "Milk rolls",
+      "es": "Bollos de leche"
     },
     "aliases": {
       "fr": [],
-      "en": ["brioche rolls"]
+      "en": ["brioche rolls"],
+      "es": ["pan de leche", "suizos"]
     },
     "category": "pain-viennoiseries",
     "unit": "paquet",
@@ -6319,11 +7501,13 @@
     "key": "pains-pita",
     "name": {
       "fr": "Pains pita",
-      "en": "Pitta bread"
+      "en": "Pitta bread",
+      "es": "Pan de pita"
     },
     "aliases": {
       "fr": ["pita"],
-      "en": ["pitta", "pita"]
+      "en": ["pitta", "pita"],
+      "es": ["pita"]
     },
     "category": "pain-viennoiseries",
     "unit": "paquet",
@@ -6334,11 +7518,13 @@
     "key": "chouquettes",
     "name": {
       "fr": "Chouquettes",
-      "en": "Chouquettes"
+      "en": "Chouquettes",
+      "es": "Chouquettes"
     },
     "aliases": {
       "fr": [],
-      "en": ["sugar puffs"]
+      "en": ["sugar puffs"],
+      "es": ["lionesas"]
     },
     "category": "pain-viennoiseries",
     "unit": "sachet",
@@ -6349,7 +7535,13 @@
     "key": "pain-viennois",
     "name": {
       "fr": "Pain viennois",
-      "en": "Vienna bread"
+      "en": "Vienna bread",
+      "es": "Pan vienés"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["barra vienesa"]
     },
     "category": "pain-viennoiseries",
     "unit": "piece",
@@ -6360,7 +7552,13 @@
     "key": "eau-aromatisee",
     "name": {
       "fr": "Eau aromatisée",
-      "en": "Flavoured water"
+      "en": "Flavoured water",
+      "es": "Agua con sabor"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["agua saborizada"]
     },
     "category": "eaux",
     "unit": "pack",
@@ -6371,11 +7569,13 @@
     "key": "the-glace",
     "name": {
       "fr": "Thé glacé",
-      "en": "Iced tea"
+      "en": "Iced tea",
+      "es": "Té frío"
     },
     "aliases": {
       "fr": ["ice tea"],
-      "en": ["ice tea"]
+      "en": ["ice tea"],
+      "es": ["ice tea", "té helado"]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
@@ -6386,11 +7586,13 @@
     "key": "soda-orange",
     "name": {
       "fr": "Soda à l'orange",
-      "en": "Orange soda"
+      "en": "Orange soda",
+      "es": "Refresco de naranja"
     },
     "aliases": {
       "fr": ["orangeade"],
-      "en": ["orangeade"]
+      "en": ["orangeade"],
+      "es": ["Fanta", "naranjada"]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
@@ -6401,11 +7603,13 @@
     "key": "tonic",
     "name": {
       "fr": "Tonic",
-      "en": "Tonic water"
+      "en": "Tonic water",
+      "es": "Tónica"
     },
     "aliases": {
       "fr": [],
-      "en": ["tonic"]
+      "en": ["tonic"],
+      "es": ["agua tónica"]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
@@ -6416,7 +7620,13 @@
     "key": "boisson-energisante",
     "name": {
       "fr": "Boisson énergisante",
-      "en": "Energy drink"
+      "en": "Energy drink",
+      "es": "Bebida energética"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["Red Bull"]
     },
     "category": "jus-sodas",
     "unit": "piece",
@@ -6427,7 +7637,13 @@
     "key": "smoothie",
     "name": {
       "fr": "Smoothie",
-      "en": "Smoothie"
+      "en": "Smoothie",
+      "es": "Smoothie"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["batido de frutas"]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
@@ -6438,11 +7654,13 @@
     "key": "cidre",
     "name": {
       "fr": "Cidre",
-      "en": "Cider"
+      "en": "Cider",
+      "es": "Sidra"
     },
     "types": {
       "fr": ["brut", "doux"],
-      "en": ["dry", "sweet"]
+      "en": ["dry", "sweet"],
+      "es": ["natural", "dulce"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6453,7 +7671,8 @@
     "key": "rhum",
     "name": {
       "fr": "Rhum",
-      "en": "Rum"
+      "en": "Rum",
+      "es": "Ron"
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6464,11 +7683,13 @@
     "key": "whisky",
     "name": {
       "fr": "Whisky",
-      "en": "Whisky"
+      "en": "Whisky",
+      "es": "Whisky"
     },
     "aliases": {
       "fr": [],
-      "en": ["whiskey"]
+      "en": ["whiskey"],
+      "es": ["güisqui"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6479,7 +7700,8 @@
     "key": "vodka",
     "name": {
       "fr": "Vodka",
-      "en": "Vodka"
+      "en": "Vodka",
+      "es": "Vodka"
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6490,7 +7712,13 @@
     "key": "gin",
     "name": {
       "fr": "Gin",
-      "en": "Gin"
+      "en": "Gin",
+      "es": "Ginebra"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["gin"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6501,11 +7729,13 @@
     "key": "pastis",
     "name": {
       "fr": "Pastis",
-      "en": "Pastis"
+      "en": "Pastis",
+      "es": "Pastís"
     },
     "aliases": {
       "fr": [],
-      "en": ["aniseed liqueur"]
+      "en": ["aniseed liqueur"],
+      "es": ["anís", "pastis"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6516,7 +7746,8 @@
     "key": "cremant",
     "name": {
       "fr": "Crémant",
-      "en": "Crémant"
+      "en": "Crémant",
+      "es": "Crémant"
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6527,7 +7758,13 @@
     "key": "porto",
     "name": {
       "fr": "Porto",
-      "en": "Port"
+      "en": "Port",
+      "es": "Oporto"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["vino de Oporto"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6538,11 +7775,13 @@
     "key": "cognac",
     "name": {
       "fr": "Cognac",
-      "en": "Cognac"
+      "en": "Cognac",
+      "es": "Coñac"
     },
     "aliases": {
       "fr": ["armagnac"],
-      "en": ["armagnac", "brandy"]
+      "en": ["armagnac", "brandy"],
+      "es": ["brandy", "armañac"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6553,7 +7792,13 @@
     "key": "calvados",
     "name": {
       "fr": "Calvados",
-      "en": "Calvados"
+      "en": "Calvados",
+      "es": "Calvados"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["aguardiente de manzana"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6564,7 +7809,13 @@
     "key": "madere",
     "name": {
       "fr": "Madère",
-      "en": "Madeira"
+      "en": "Madeira",
+      "es": "Madeira"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["vino de Madeira"]
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6575,7 +7826,8 @@
     "key": "kirsch",
     "name": {
       "fr": "Kirsch",
-      "en": "Kirsch"
+      "en": "Kirsch",
+      "es": "Kirsch"
     },
     "category": "alcools",
     "unit": "bouteille",
@@ -6586,11 +7838,13 @@
     "key": "glacons",
     "name": {
       "fr": "Glaçons",
-      "en": "Ice cubes"
+      "en": "Ice cubes",
+      "es": "Cubitos de hielo"
     },
     "aliases": {
       "fr": [],
-      "en": ["ice"]
+      "en": ["ice"],
+      "es": ["hielo"]
     },
     "category": "surgeles",
     "unit": "sachet",
@@ -6601,11 +7855,13 @@
     "key": "fruits-rouges-surgeles",
     "name": {
       "fr": "Fruits rouges surgelés",
-      "en": "Frozen berries"
+      "en": "Frozen berries",
+      "es": "Frutos rojos congelados"
     },
     "aliases": {
       "fr": [],
-      "en": ["frozen red fruit"]
+      "en": ["frozen red fruit"],
+      "es": ["frutos del bosque congelados"]
     },
     "category": "surgeles",
     "unit": "sachet",
@@ -6616,7 +7872,8 @@
     "key": "herbes-surgelees",
     "name": {
       "fr": "Herbes surgelées",
-      "en": "Frozen herbs"
+      "en": "Frozen herbs",
+      "es": "Hierbas congeladas"
     },
     "category": "surgeles",
     "unit": "piece",
@@ -6627,7 +7884,8 @@
     "key": "plats-cuisines-surgeles",
     "name": {
       "fr": "Plats cuisinés surgelés",
-      "en": "Frozen ready meals"
+      "en": "Frozen ready meals",
+      "es": "Platos preparados congelados"
     },
     "category": "surgeles",
     "unit": "piece",
@@ -6638,7 +7896,13 @@
     "key": "crevettes-surgelees",
     "name": {
       "fr": "Crevettes surgelées",
-      "en": "Frozen prawns"
+      "en": "Frozen prawns",
+      "es": "Gambas congeladas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["langostinos congelados"]
     },
     "category": "surgeles",
     "unit": "sachet",
@@ -6649,11 +7913,13 @@
     "key": "viennoiseries-surgelees",
     "name": {
       "fr": "Viennoiseries surgelées",
-      "en": "Frozen pastries"
+      "en": "Frozen pastries",
+      "es": "Bollería congelada"
     },
     "aliases": {
       "fr": [],
-      "en": ["frozen croissants"]
+      "en": ["frozen croissants"],
+      "es": ["cruasanes congelados"]
     },
     "category": "surgeles",
     "unit": "sachet",
@@ -6664,11 +7930,13 @@
     "key": "sorbet",
     "name": {
       "fr": "Sorbet",
-      "en": "Sorbet"
+      "en": "Sorbet",
+      "es": "Sorbete"
     },
     "types": {
       "fr": ["citron", "framboise", "mangue"],
-      "en": ["lemon", "raspberry", "mango"]
+      "en": ["lemon", "raspberry", "mango"],
+      "es": ["de limón", "de frambuesa", "de mango"]
     },
     "category": "glaces",
     "unit": "piece",
@@ -6679,11 +7947,13 @@
     "key": "batonnets-glaces",
     "name": {
       "fr": "Bâtonnets glacés",
-      "en": "Ice lollies"
+      "en": "Ice lollies",
+      "es": "Polos"
     },
     "aliases": {
       "fr": [],
-      "en": ["lollies", "ice pops"]
+      "en": ["lollies", "ice pops"],
+      "es": ["paletas heladas", "helados de palo"]
     },
     "category": "glaces",
     "unit": "paquet",
@@ -6694,11 +7964,13 @@
     "key": "buche-glacee",
     "name": {
       "fr": "Bûche glacée",
-      "en": "Ice cream log"
+      "en": "Ice cream log",
+      "es": "Tronco helado"
     },
     "aliases": {
       "fr": [],
-      "en": ["frozen yule log"]
+      "en": ["frozen yule log"],
+      "es": ["tarta helada"]
     },
     "category": "glaces",
     "unit": "piece",
@@ -6709,7 +7981,13 @@
     "key": "apres-shampooing",
     "name": {
       "fr": "Après-shampooing",
-      "en": "Conditioner"
+      "en": "Conditioner",
+      "es": "Acondicionador"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["suavizante para el pelo", "bálsamo"]
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -6720,11 +7998,13 @@
     "key": "creme-hydratante",
     "name": {
       "fr": "Crème hydratante",
-      "en": "Moisturiser"
+      "en": "Moisturiser",
+      "es": "Crema hidratante"
     },
     "aliases": {
       "fr": [],
-      "en": ["moisturizer"]
+      "en": ["moisturizer"],
+      "es": []
     },
     "category": "hygiene-beaute",
     "unit": "pot",
@@ -6735,11 +8015,13 @@
     "key": "mousse-a-raser",
     "name": {
       "fr": "Mousse à raser",
-      "en": "Shaving foam"
+      "en": "Shaving foam",
+      "es": "Espuma de afeitar"
     },
     "aliases": {
       "fr": [],
-      "en": ["shaving cream"]
+      "en": ["shaving cream"],
+      "es": ["crema de afeitar"]
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -6750,7 +8032,13 @@
     "key": "bain-de-bouche",
     "name": {
       "fr": "Bain de bouche",
-      "en": "Mouthwash"
+      "en": "Mouthwash",
+      "es": "Enjuague bucal"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["colutorio"]
     },
     "category": "hygiene-beaute",
     "unit": "bouteille",
@@ -6761,11 +8049,13 @@
     "key": "fil-dentaire",
     "name": {
       "fr": "Fil dentaire",
-      "en": "Dental floss"
+      "en": "Dental floss",
+      "es": "Hilo dental"
     },
     "aliases": {
       "fr": [],
-      "en": ["floss"]
+      "en": ["floss"],
+      "es": []
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -6776,15 +8066,18 @@
     "key": "protections-hygieniques",
     "name": {
       "fr": "Protections hygiéniques",
-      "en": "Sanitary products"
+      "en": "Sanitary products",
+      "es": "Productos de higiene íntima"
     },
     "aliases": {
       "fr": [],
-      "en": ["sanitary pads", "tampons"]
+      "en": ["sanitary pads", "tampons"],
+      "es": ["compresas", "tampones", "toallas higiénicas"]
     },
     "types": {
       "fr": ["serviettes", "tampons", "protège-slips"],
-      "en": ["pads", "tampons", "panty liners"]
+      "en": ["pads", "tampons", "panty liners"],
+      "es": ["compresas", "tampones", "salvaslips"]
     },
     "category": "hygiene-beaute",
     "unit": "paquet",
@@ -6795,11 +8088,13 @@
     "key": "creme-solaire",
     "name": {
       "fr": "Crème solaire",
-      "en": "Sun cream"
+      "en": "Sun cream",
+      "es": "Protector solar"
     },
     "aliases": {
       "fr": [],
-      "en": ["sunscreen", "suncream"]
+      "en": ["sunscreen", "suncream"],
+      "es": ["crema solar", "bloqueador"]
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -6810,7 +8105,8 @@
     "key": "lingettes-demaquillantes",
     "name": {
       "fr": "Lingettes démaquillantes",
-      "en": "Make-up remover wipes"
+      "en": "Make-up remover wipes",
+      "es": "Toallitas desmaquillantes"
     },
     "category": "hygiene-beaute",
     "unit": "paquet",
@@ -6821,11 +8117,13 @@
     "key": "gel-hydroalcoolique",
     "name": {
       "fr": "Gel hydroalcoolique",
-      "en": "Hand sanitiser"
+      "en": "Hand sanitiser",
+      "es": "Gel hidroalcohólico"
     },
     "aliases": {
       "fr": [],
-      "en": ["hand gel"]
+      "en": ["hand gel"],
+      "es": ["gel desinfectante"]
     },
     "category": "hygiene-beaute",
     "unit": "piece",
@@ -6836,11 +8134,13 @@
     "key": "pansements",
     "name": {
       "fr": "Pansements",
-      "en": "Plasters"
+      "en": "Plasters",
+      "es": "Tiritas"
     },
     "aliases": {
       "fr": [],
-      "en": ["band-aids"]
+      "en": ["band-aids"],
+      "es": ["curitas", "apósitos"]
     },
     "category": "hygiene-beaute",
     "unit": "boite",
@@ -6851,11 +8151,13 @@
     "key": "serviettes-en-papier",
     "name": {
       "fr": "Serviettes en papier",
-      "en": "Paper napkins"
+      "en": "Paper napkins",
+      "es": "Servilletas de papel"
     },
     "aliases": {
       "fr": [],
-      "en": ["serviettes"]
+      "en": ["serviettes"],
+      "es": ["servilletas"]
     },
     "category": "papier-mouchoirs",
     "unit": "paquet",
@@ -6866,7 +8168,8 @@
     "key": "biscuits-bebe",
     "name": {
       "fr": "Biscuits bébé",
-      "en": "Baby biscuits"
+      "en": "Baby biscuits",
+      "es": "Galletas para bebé"
     },
     "category": "bebe",
     "unit": "paquet",
@@ -6877,11 +8180,13 @@
     "key": "creme-pour-le-change",
     "name": {
       "fr": "Crème pour le change",
-      "en": "Nappy cream"
+      "en": "Nappy cream",
+      "es": "Crema para el culito"
     },
     "aliases": {
       "fr": [],
-      "en": ["barrier cream"]
+      "en": ["barrier cream"],
+      "es": ["crema del pañal", "pomada para el pañal"]
     },
     "category": "bebe",
     "unit": "piece",
@@ -6892,11 +8197,13 @@
     "key": "serum-physiologique",
     "name": {
       "fr": "Sérum physiologique",
-      "en": "Saline solution"
+      "en": "Saline solution",
+      "es": "Suero fisiológico"
     },
     "aliases": {
       "fr": [],
-      "en": ["saline"]
+      "en": ["saline"],
+      "es": ["monodosis de suero"]
     },
     "category": "bebe",
     "unit": "boite",
@@ -6907,7 +8214,8 @@
     "key": "sel-lave-vaisselle",
     "name": {
       "fr": "Sel lave-vaisselle",
-      "en": "Dishwasher salt"
+      "en": "Dishwasher salt",
+      "es": "Sal para el lavavajillas"
     },
     "category": "entretien",
     "unit": "paquet",
@@ -6918,7 +8226,13 @@
     "key": "liquide-de-rincage",
     "name": {
       "fr": "Liquide de rinçage",
-      "en": "Rinse aid"
+      "en": "Rinse aid",
+      "es": "Abrillantador"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["abrillantador lavavajillas"]
     },
     "category": "entretien",
     "unit": "bouteille",
@@ -6929,11 +8243,13 @@
     "key": "nettoyant-vitres",
     "name": {
       "fr": "Nettoyant vitres",
-      "en": "Glass cleaner"
+      "en": "Glass cleaner",
+      "es": "Limpiacristales"
     },
     "aliases": {
       "fr": [],
-      "en": ["window cleaner"]
+      "en": ["window cleaner"],
+      "es": ["limpiavidrios"]
     },
     "category": "entretien",
     "unit": "bouteille",
@@ -6944,11 +8260,13 @@
     "key": "gel-wc",
     "name": {
       "fr": "Gel WC",
-      "en": "Toilet gel"
+      "en": "Toilet gel",
+      "es": "Gel para el inodoro"
     },
     "aliases": {
       "fr": ["nettoyant WC"],
-      "en": ["toilet cleaner"]
+      "en": ["toilet cleaner"],
+      "es": ["limpiador WC", "pato WC"]
     },
     "category": "entretien",
     "unit": "bouteille",
@@ -6959,7 +8277,8 @@
     "key": "detachant",
     "name": {
       "fr": "Détachant",
-      "en": "Stain remover"
+      "en": "Stain remover",
+      "es": "Quitamanchas"
     },
     "category": "entretien",
     "unit": "bouteille",
@@ -6970,11 +8289,13 @@
     "key": "sacs-aspirateur",
     "name": {
       "fr": "Sacs aspirateur",
-      "en": "Vacuum bags"
+      "en": "Vacuum bags",
+      "es": "Bolsas de aspiradora"
     },
     "aliases": {
       "fr": [],
-      "en": ["hoover bags"]
+      "en": ["hoover bags"],
+      "es": []
     },
     "category": "entretien",
     "unit": "paquet",
@@ -6985,11 +8306,13 @@
     "key": "gants-de-menage",
     "name": {
       "fr": "Gants de ménage",
-      "en": "Rubber gloves"
+      "en": "Rubber gloves",
+      "es": "Guantes de limpieza"
     },
     "aliases": {
       "fr": [],
-      "en": ["washing-up gloves"]
+      "en": ["washing-up gloves"],
+      "es": ["guantes de goma"]
     },
     "category": "entretien",
     "unit": "piece",
@@ -7000,7 +8323,8 @@
     "key": "lingettes-menageres",
     "name": {
       "fr": "Lingettes ménagères",
-      "en": "Cleaning wipes"
+      "en": "Cleaning wipes",
+      "es": "Toallitas de limpieza"
     },
     "category": "entretien",
     "unit": "paquet",
@@ -7011,11 +8335,13 @@
     "key": "bicarbonate",
     "name": {
       "fr": "Bicarbonate",
-      "en": "Bicarbonate of soda"
+      "en": "Bicarbonate of soda",
+      "es": "Bicarbonato"
     },
     "aliases": {
       "fr": ["bicarbonate de soude"],
-      "en": ["baking soda", "bicarb"]
+      "en": ["baking soda", "bicarb"],
+      "es": ["bicarbonato sódico", "bicarbonato de sodio"]
     },
     "category": "entretien",
     "unit": "paquet",
@@ -7026,7 +8352,13 @@
     "key": "allumettes",
     "name": {
       "fr": "Allumettes",
-      "en": "Matches"
+      "en": "Matches",
+      "es": "Cerillas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["fósforos"]
     },
     "category": "cuisine-maison",
     "unit": "boite",
@@ -7037,7 +8369,8 @@
     "key": "bougies",
     "name": {
       "fr": "Bougies",
-      "en": "Candles"
+      "en": "Candles",
+      "es": "Velas"
     },
     "category": "cuisine-maison",
     "unit": "paquet",
@@ -7048,7 +8381,13 @@
     "key": "sacs-congelation",
     "name": {
       "fr": "Sacs congélation",
-      "en": "Freezer bags"
+      "en": "Freezer bags",
+      "es": "Bolsas de congelación"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["bolsas zip"]
     },
     "category": "cuisine-maison",
     "unit": "paquet",
@@ -7059,11 +8398,13 @@
     "key": "boites-de-conservation",
     "name": {
       "fr": "Boîtes de conservation",
-      "en": "Food containers"
+      "en": "Food containers",
+      "es": "Táperes"
     },
     "aliases": {
       "fr": [],
-      "en": ["storage boxes"]
+      "en": ["storage boxes"],
+      "es": ["tuppers", "recipientes herméticos", "fiambreras"]
     },
     "category": "cuisine-maison",
     "unit": "piece",
@@ -7074,11 +8415,13 @@
     "key": "assiettes-jetables",
     "name": {
       "fr": "Assiettes jetables",
-      "en": "Paper plates"
+      "en": "Paper plates",
+      "es": "Platos desechables"
     },
     "aliases": {
       "fr": [],
-      "en": ["disposable plates"]
+      "en": ["disposable plates"],
+      "es": ["platos de plástico", "platos de cartón"]
     },
     "category": "cuisine-maison",
     "unit": "paquet",
@@ -7089,11 +8432,13 @@
     "key": "gobelets-jetables",
     "name": {
       "fr": "Gobelets jetables",
-      "en": "Disposable cups"
+      "en": "Disposable cups",
+      "es": "Vasos desechables"
     },
     "aliases": {
       "fr": [],
-      "en": ["plastic cups", "paper cups"]
+      "en": ["plastic cups", "paper cups"],
+      "es": ["vasos de plástico", "vasos de papel"]
     },
     "category": "cuisine-maison",
     "unit": "paquet",
@@ -7104,11 +8449,13 @@
     "key": "insecticide",
     "name": {
       "fr": "Insecticide",
-      "en": "Insect spray"
+      "en": "Insect spray",
+      "es": "Insecticida"
     },
     "aliases": {
       "fr": [],
-      "en": ["insecticide"]
+      "en": ["insecticide"],
+      "es": ["matamosquitos"]
     },
     "category": "cuisine-maison",
     "unit": "piece",
@@ -7119,7 +8466,13 @@
     "key": "friandises-animaux",
     "name": {
       "fr": "Friandises pour animaux",
-      "en": "Pet treats"
+      "en": "Pet treats",
+      "es": "Premios para mascotas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["snacks para mascotas", "chuches para perros"]
     },
     "category": "animaux",
     "unit": "sachet",
@@ -7130,7 +8483,8 @@
     "key": "nourriture-poissons",
     "name": {
       "fr": "Nourriture pour poissons",
-      "en": "Fish food"
+      "en": "Fish food",
+      "es": "Comida para peces"
     },
     "category": "animaux",
     "unit": "boite",
@@ -7141,7 +8495,13 @@
     "key": "graines-oiseaux",
     "name": {
       "fr": "Graines pour oiseaux",
-      "en": "Bird seed"
+      "en": "Bird seed",
+      "es": "Alpiste"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["semillas para pájaros", "comida para pájaros"]
     },
     "category": "animaux",
     "unit": "sachet",

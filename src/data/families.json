@@ -3,70 +3,80 @@
     "key": "fruits-legumes",
     "name": {
       "fr": "Fruits & légumes",
-      "en": "Fruit & vegetables"
+      "en": "Fruit & vegetables",
+      "es": "Frutas y verduras"
     }
   },
   {
     "key": "boulangerie",
     "name": {
       "fr": "Boulangerie",
-      "en": "Bakery"
+      "en": "Bakery",
+      "es": "Panadería"
     }
   },
   {
     "key": "viandes-poissons",
     "name": {
       "fr": "Viandes & poissons",
-      "en": "Meat & fish"
+      "en": "Meat & fish",
+      "es": "Carnes y pescados"
     }
   },
   {
     "key": "frais",
     "name": {
       "fr": "Frais",
-      "en": "Fresh"
+      "en": "Fresh",
+      "es": "Frescos"
     }
   },
   {
     "key": "epicerie-salee",
     "name": {
       "fr": "Épicerie salée",
-      "en": "Savoury groceries"
+      "en": "Savoury groceries",
+      "es": "Alimentación salada"
     }
   },
   {
     "key": "epicerie-sucree",
     "name": {
       "fr": "Épicerie sucrée",
-      "en": "Sweet groceries"
+      "en": "Sweet groceries",
+      "es": "Alimentación dulce"
     }
   },
   {
     "key": "boissons",
     "name": {
       "fr": "Boissons",
-      "en": "Drinks"
+      "en": "Drinks",
+      "es": "Bebidas"
     }
   },
   {
     "key": "surgeles",
     "name": {
       "fr": "Surgelés",
-      "en": "Frozen"
+      "en": "Frozen",
+      "es": "Congelados"
     }
   },
   {
     "key": "hygiene",
     "name": {
       "fr": "Hygiène",
-      "en": "Health & beauty"
+      "en": "Health & beauty",
+      "es": "Higiene y belleza"
     }
   },
   {
     "key": "maison",
     "name": {
       "fr": "Maison",
-      "en": "Household"
+      "en": "Household",
+      "es": "Hogar"
     }
   }
 ]
