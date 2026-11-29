@@ -61,7 +61,7 @@ Trois niveaux à distinguer :
 
 Conséquence : **tant que les articles viennent du catalogue, le multilingue est automatique** (même clé, chacun lit sa langue). La seule difficulté concerne les articles créés à la main, traitée en § 9.
 
-L'app est **en français ou en anglais** (interface et catalogue, [03 I3](03-fonctionnalites.md#i3-anglais--v13)). Un article créé depuis le catalogue prend le libellé, les alias et les types de la langue de l'app ; changer de langue renomme ceux qui n'ont jamais été renommés.
+L'app est **en français, en anglais ou en espagnol** (interface et catalogue, [03 I3](03-fonctionnalites.md#i3-anglais--v13), [I4](03-fonctionnalites.md#i4-espagnol--v15)). Un article créé depuis le catalogue prend le libellé, les alias et les types de la langue de l'app ; changer de langue renomme ceux qui n'ont jamais été renommés.
 
 ### Règles d'unicité
 
@@ -72,7 +72,7 @@ L'app est **en français ou en anglais** (interface et catalogue, [03 I3](03-fon
 
 ### Recherche (distinct du slug)
 
-Pour la recherche, on utilise en plus une **clé de recherche** plus tolérante : slug + singulier approximatif de chaque mot, selon la langue de l'app (en français, suppression d'un `s` ou `x` final ; en anglais, `cherry` et `cherries` ont la même clé, 07 § 7.1). Ainsi `tomate` trouve _Tomates_, `oeuf` trouve _Œufs_, `cherry` trouve _Cherries_. Cette clé n'est jamais utilisée pour l'unicité.
+Pour la recherche, on utilise en plus une **clé de recherche** plus tolérante : slug + singulier approximatif de chaque mot, selon la langue de l'app (en français, suppression d'un `s` ou `x` final ; en anglais, `cherry` et `cherries` ont la même clé ; en espagnol, `limón` et `limones`, 07 § 7.1). Ainsi `tomate` trouve _Tomates_, `oeuf` trouve _Œufs_, `cherry` trouve _Cherries_, `nuez` trouve _Nueces_. Cette clé n'est jamais utilisée pour l'unicité.
 
 ---
 
@@ -109,7 +109,7 @@ Les alias évitent les doublons et rendent la recherche naturelle. Exemples :
 | Sauce nuoc-mâm   | nuoc mam, sauce poisson |
 
 - Ils sont fournis par le catalogue de départ et **s'enrichissent automatiquement** : quand, lors d'un import, l'utilisateur indique qu'un article reçu « est le même que » un des siens, le libellé reçu devient un alias de son article (§ 9).
-- Les alias sont ceux de la langue de l'app, pas des traductions : les anglicismes courants (cookies, chips, ketchup) sont déjà des libellés français ; en anglais, les mots américains sont des alias (_Aubergine_ → eggplant).
+- Les alias sont ceux de la langue de l'app, pas des traductions : les anglicismes courants (cookies, chips, ketchup) sont déjà des libellés français ; en anglais, les mots américains sont des alias (_Aubergine_ → eggplant) ; en espagnol, ceux d'Amérique latine (_Patatas_ → papas).
 - Une marque précise que l'on veut **vraiment** (« Nutella, pas une autre ») se gère plutôt comme un **type** de l'article (_Pâte à tartiner_ → type _Nutella_).
 
 **Suppression** : possible ; si l'article est utilisé dans des listes ou des recettes, l'app le signale et propose de le retirer de celles-ci ou d'annuler.

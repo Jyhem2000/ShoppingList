@@ -9,6 +9,7 @@ Chaque fonctionnalité a un identifiant (`A1`, `B2`…) réutilisé dans le plan
 | **v1.2** | Anti-oubli et saisonnalité | D1-D3                                          |
 | **v1.3** | Anglais                    | I3                                             |
 | **v1.4** | Saisons selon la région    | D4                                             |
+| **v1.5** | Espagnol                   | I4                                             |
 
 Les règles métier citées sont détaillées dans [02](02-modele-metier.md).
 
@@ -42,6 +43,7 @@ Barre de saisie fixée en bas de l'écran Liste, accessible au pouce. Son libell
 
 - Nombres en lettres jusqu'à vingt, « une douzaine », « une demi-douzaine ».
 - **En anglais** (I3), les mêmes règles avec les mots anglais : `and`, `then` entre deux articles, `some` et `of` ignorés (« 2 tins of tomatoes »), nombres en lettres (`a` vaut un), « a dozen », « half a dozen » ; `cherry` trouve _Cherries_.
+- **En espagnol** (I4) : `y`, `e`, `luego` entre deux articles, `de`, `del` et les articles (`el`, `la`, `los`, `las`, `unos`, `unas`) ignorés en tête (« 2 latas de tomate »), nombres en lettres (`un`, `uno`, `una` valent un), « una docena », « media docena » ; `limón` trouve _Limones_, `papas` trouve _Patatas_.
 - Plusieurs articles séparés par `,`, `;`, `et`, `puis`, retour à la ligne, une puce entourée d'espaces (`- beurre - lait`, `• pain`) ou collée au mot d'avant quand le retour à la ligne a disparu (`beurre- lait`), ou un point de fin de phrase suivi d'une majuscule (`Des pommes. Du lait.`, ajouté par la dictée) ; `et` et `puis` ne coupent pas le nom ou l'alias d'un article connu (_Peas and carrots_) ; jamais la virgule ou le point d'un nombre (`1,5 kg`) ni le point d'une abréviation (`2 tr. de jambon`). Articles partitifs ignorés (`du`, `de la`, `des`, `d'`), comme une puce ou une case à cocher en tête (`- [ ] œufs`).
 - **Liste collée** : une liste à puces ou numérotée collée dans la barre (Notes, une autre app) y arrive en une ligne, ses articles séparés par des virgules, sans puces ni numéros ; le champ n'a qu'une ligne et perdrait sinon les retours à la ligne.
 - **Unités de cuisine** (cuillère, pincée, verre, décilitre) : elles ne s'achètent pas. Dans une liste, « 1 verre de vin » ajoute le vin avec sa quantité habituelle (1 bouteille) ; l'unité n'est lue que devant « de » (« 6 verres en plastique » reste 6 verres en plastique) ou abrégée (« 2 cas beurre », « 2 tbsp sugar »). Dans une recette, elles se lisent comme les autres unités.
@@ -221,12 +223,12 @@ Après « À racheter », un écran par catégorie (dans l'ordre du catalogue)
 
 ### D4. Saisons selon la région — _v1.4_
 
-- Réglages → Préférences → **Région des saisons** : France métropolitaine, Sud-Est de la France, Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande, hémisphère sud. L'endroit où l'on fait ses courses, indépendant de la langue. Une installation d'avant la 1.4, sans région, reste en France métropolitaine.
+- Réglages → Préférences → **Région des saisons** : France métropolitaine, Sud-Est de la France, Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande, Espagne, Portugal, Italie, hémisphère sud. L'endroit où l'on fait ses courses, indépendant de la langue. Une installation d'avant la 1.4, sans région, reste en France métropolitaine.
 - Les saisons dépendent du **climat**, pas des frontières : chaque région est rattachée à une zone, et les mois ne s'écrivent qu'une fois par zone (06 § 4).
   - **tempérée** : France métropolitaine, Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande ;
-  - **méditerranéenne**, plus précoce : Sud-Est de la France ;
+  - **méditerranéenne**, plus précoce : Sud-Est de la France, Espagne, Portugal, Italie ;
   - **hémisphère sud** : les mois de la zone tempérée décalés de six mois (des fraises d'avril à septembre deviennent d'octobre à mars).
-- **Premier lancement** : la région se déduit du fuseau horaire du téléphone (`Europe/Brussels` → Belgique, `Australia/Sydney` → hémisphère sud), plus fiable que la langue, dont la région suit souvent la langue choisie plutôt que le pays ; à défaut, du pays d'une langue du téléphone (`fr-CH`, `en-IE`), sinon la France métropolitaine. Le Sud-Est de la France ne se devine pas (même fuseau) : il se choisit.
+- **Premier lancement** : la région se déduit du fuseau horaire du téléphone (`Europe/Brussels` → Belgique, `Australia/Sydney` → hémisphère sud), plus fiable que la langue, dont la région suit souvent la langue choisie plutôt que le pays ; à défaut, du pays d'une langue du téléphone (`fr-CH`, `en-IE`), sinon l'Espagne pour un téléphone en espagnol (Mexique, Colombie…) et la France métropolitaine pour les autres. Le Sud-Est de la France ne se devine pas (même fuseau) : il se choisit.
 - **Changer de région** pour une autre zone ouvre une confirmation : les mois de la nouvelle zone remplacent ceux des articles du catalogue qui ont une saison connue, même changés à la main dans leur fiche ; un article sans mois dans la nouvelle zone n'en a plus. Les articles créés à la main, et ceux du catalogue sans saison (bananes), gardent les leurs. Dans la même zone (France → Belgique), rien n'est recopié ni demandé.
 
 **Critères** : à la mi-novembre, passer à l'hémisphère sud fait entrer les fraises dans le filtre « De saison » et en sortir les poireaux ; passer de la France à la Belgique ne demande rien et ne change aucun mois.
@@ -372,7 +374,7 @@ Une bulle, montrée **une seule fois**, sur un écran assombri sauf l'élément 
 
 Mémorisées sur le téléphone (préférences de l'appareil, hors sauvegarde) ; Réglages → Aide → **« Revoir les conseils »** les fait revenir.
 
-## I. Langues — _v1.3_
+## I. Langues — _v1.3, v1.5_
 
 ### I3. Anglais — _v1.3_
 
@@ -380,8 +382,21 @@ Interface et catalogue de départ en anglais, langue choisie dans les réglages.
 
 - Interface : un fichier de textes par langue (`src/i18n/en.ts` à côté de `fr.ts`).
 - Catalogue : ajout des libellés, alias et types anglais aux entrées existantes (même clé), ainsi qu'aux catégories et unités.
-- Anglais britannique ; les mots américains sont des alias. Au premier lancement, l'anglais si le téléphone est en anglais, sinon le français. Réglages → Préférences → **Langue** (Français · English) ; l'app redémarre dans la langue choisie.
+- Anglais britannique ; les mots américains sont des alias. Au premier lancement, l'anglais si le téléphone est en anglais, sinon le français. Réglages → Préférences → **Langue** (Français · English · Español) ; l'app redémarre dans la langue choisie.
 - Changer de langue renomme ce qui vient du catalogue et n'a jamais été renommé (articles, catégories, unités), après un message qui le précise ; le reste garde son nom.
 - Les articles du catalogue s'affichent alors dans la langue de chacun et se reconnaissent par leur clé lors d'un partage ; les articles créés à la main gardent le libellé tapé (voir [02 § 1](02-modele-metier.md#langues--libellé-slug-et-clé) et [§ 9](02-modele-metier.md#9-partage-dune-liste)).
 - Saisie naturelle avec les mots anglais (A2). Dates, nombres, tri alphabétique et pluriels suivent la langue.
-- Les données n'ont qu'une langue à la fois : le catalogue de départ a ses textes dans les deux (06 § 4), et la langue est un réglage (07 § 5).
+- Les données n'ont qu'une langue à la fois : le catalogue de départ a ses textes dans chaque langue (06 § 4), et la langue est un réglage (07 § 5).
+
+### I4. Espagnol — _v1.5_
+
+Interface et catalogue de départ en espagnol, comme l'anglais (I3) : `src/i18n/es.ts`, textes espagnols des articles, catégories, familles, unités et mots-clés du catalogue.
+
+- **Espagnol d'Espagne** (`es-ES` pour les dates, les nombres et le tri : le `ñ` se range après le `n`, la virgule sépare les décimales) ; les mots d'Amérique latine sont des alias (papa, jugo, durazno, ejotes, frutilla, palta, porotos, choclo). Unités métriques.
+- **Ton** : tutoiement (`tú`), jamais `vosotros` ; points d'interrogation et d'exclamation ouvrants (¿ ¡), guillemets «» sans espace.
+- **Premier lancement** : l'espagnol si la première langue du téléphone est l'espagnol (`es`, `es-MX`…). Réglages → Préférences → Langue : chaque langue est écrite dans la sienne.
+- **Changer de langue** et les partages entre langues : comme en I3.
+- **Pluriel** : tout sauf 1 (« 1,5 kilos »). **Rendement d'une recette** : le premier mot s'accorde (« 1 ración », « 2 raciones », « 3 peces »).
+- **Recherche** : singulier et pluriel ont la même clé (`tomates`, `tomate` ; `limones`, `limón` ; `nueces`, `nuez`).
+
+**Critères** : passer en espagnol renomme les articles du catalogue (_Tomates concassées_ → _Tomate triturado_, « 2 boîtes » → « 2 latas ») ; « 2 latas de garbanzos y media docena de huevos » donne deux lignes.

@@ -8,7 +8,7 @@ No more walking back to the dairy aisle because you forgot the butter: the app s
 
 ## What it does
 
-- ⚡ **Quick add**: type `3 tom`, press Enter, done. Understands "500 g of flour", "half a dozen eggs", "apples gala" (and the same in French).
+- ⚡ **Quick add**: type `3 tom`, press Enter, done. Understands "500 g of flour", "half a dozen eggs", "apples gala" (and the same in French and Spanish).
 - 🗺️ **Sorted by aisle** for the store you pick: its aisles are created during your first trips, the way they really are.
 - 🧠 **Learns the aisle order** from the order in which you tick your items.
 - 🛒 **Shopping mode**: big rows, aisles that fold up once done, screen that stays on, a warning when you add an item from an aisle you already passed, end of shopping (and reopening if you forgot something at the checkout).
@@ -16,7 +16,7 @@ No more walking back to the dairy aisle because you forgot the butter: the app s
 - 🍲 **Recipes**: add a recipe for 6 people or 2 cakes, the ingredients are scaled and added to your list.
 - 📤 **Sharing**: send a list or a recipe to someone who imports it into their app (iPhone ↔ Android). You can also paste a list written by hand.
 - 💡 **Don't forget** _(v1.2)_: the app reminds you of what you usually buy, and shows which fruit and vegetables are in season.
-- 🌍 **English or French**: the interface and the starter catalogue, in British English (American words such as eggplant or zucchini work too). The app starts in your phone's language; Settings → Preferences → Language switches it.
+- 🌍 **English, French or Spanish**: the interface and the starter catalogue, in British English (American words such as eggplant or zucchini work too) and the Spanish of Spain (Latin American words work too). The app starts in your phone's language; Settings → Preferences → Language switches it.
 - 🔒 **No account, no server, no ads, free.** Your data stays on your phone and the app works offline.
 
 ## How to use it
@@ -63,7 +63,7 @@ Optimised for **Chrome** on iPhone and Android. Address: **https://shoppinglist.
 
 ## Project status
 
-Available today: list, catalogue, shopping mode, stores built while shopping, recipes, sharing, don't forget, seasonal produce, English and French. Coming next: seasons by region ([roadmap](docs/09-feuille-de-route.md)). Specification in [`docs/`](docs/README.md) (in French).
+Available today: list, catalogue, shopping mode, stores built while shopping, recipes, sharing, don't forget, seasonal produce by region, English, French and Spanish. Coming next: see the [roadmap](docs/09-feuille-de-route.md). Specification in [`docs/`](docs/README.md) (in French).
 
 ## For developers
 
