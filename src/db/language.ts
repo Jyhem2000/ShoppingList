@@ -7,7 +7,7 @@ import {
   type Language,
 } from "@/domain/language";
 import { languageChanges, type DefaultNames } from "@/domain/languageChange";
-import { textsByLanguage } from "@/i18n";
+import { textsByLanguage } from "@/i18n/all";
 import type { ID } from "@/domain/model";
 import type { ShoppingDatabase } from "./database";
 import { getSettings, updateSettings } from "./settings";

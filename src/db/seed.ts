@@ -16,7 +16,7 @@ import {
   type Region,
 } from "@/domain/season";
 import { articleTexts, categoryTexts, unitTexts } from "@/domain/catalogTexts";
-import { textsByLanguage } from "@/i18n";
+import { textsByLanguage } from "@/i18n/all";
 import type { ShoppingDatabase } from "./database";
 
 /**

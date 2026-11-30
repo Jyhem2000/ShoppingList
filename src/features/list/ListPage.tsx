@@ -1,5 +1,5 @@
 import { RotateCcw, ShoppingCart } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { routes } from "@/app/routes";
 import { db } from "@/db/database";
@@ -21,7 +21,6 @@ import { LineSheet } from "./LineSheet";
 import { ListHeader } from "./ListHeader";
 import { ListLines } from "./ListLines";
 import { ListMenuSheet } from "./ListMenuSheet";
-import { ListsSheet } from "./ListsSheet";
 import { MergeListsSheet } from "./MergeListsSheet";
 import { PendingAddSheets } from "@/common/PendingAddSheets";
 import { useAddToList } from "@/common/useAddToList";
@@ -31,6 +30,13 @@ import { TourButton } from "./TourButton";
 
 import { useNow } from "@/ui/useNow";
 const t = texts.list;
+
+// Les listes se réordonnent en glissant (dnd-kit) : ce panneau forme un fichier à part,
+// chargé juste après le premier affichage de la liste.
+const loadListsSheet = () => import("./ListsSheet");
+const ListsSheet = lazy(async () => ({
+  default: (await loadListsSheet()).ListsSheet,
+}));
 
 type Panel =
   | { kind: "line"; itemId: ID }
@@ -52,6 +58,9 @@ export function ListPage() {
   const close = () => {
     setPanel(null);
   };
+  useEffect(() => {
+    void loadListsSheet();
+  }, []);
 
   if (!data) return <Loading>{t.loading}</Loading>;
 
@@ -222,15 +231,17 @@ export function ListPage() {
         />
       )}
       {panel?.kind === "lists" && (
-        <ListsSheet
-          data={data}
-          onClose={close}
-          onCreated={(_, include) => {
-            setPanel(
-              include.length ? { kind: "merge", sources: include } : null,
-            );
-          }}
-        />
+        <Suspense fallback={null}>
+          <ListsSheet
+            data={data}
+            onClose={close}
+            onCreated={(_, include) => {
+              setPanel(
+                include.length ? { kind: "merge", sources: include } : null,
+              );
+            }}
+          />
+        </Suspense>
       )}
       {panel?.kind === "merge" && (
         <MergeListsSheet

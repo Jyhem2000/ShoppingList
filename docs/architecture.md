@@ -11,7 +11,7 @@ Comment l'app est construite, où regarder dans le code, et les choix qui ne se 
 
 ## 2. Stack
 
-Vite · React 19 · TypeScript strict · Tailwind CSS v4 · shadcn/ui (Radix, Vaul pour les panneaux) · React Router 8 en `createHashRouter` (aucune configuration serveur) · Dexie + `dexie-react-hooks` (`useLiveQuery`) · Motion (animations, gestes) · dnd-kit (réordonner) · lucide-react · TipTap (étapes de recette, chargé seulement à la modification) · lz-string (lien de partage) · vite-plugin-pwa (Workbox) · police Plus Jakarta Sans embarquée · Vitest · Playwright · ESLint (typescript-eslint strict avec les types) · Prettier. Node : `.node-version` (seule source). La recherche est maison (`src/domain/search.ts`) : 500 articles n'ont pas besoin de bibliothèque.
+Vite · React 19 · TypeScript strict · Tailwind CSS v4 · shadcn/ui (Radix, Vaul pour les panneaux) · React Router 8 en `createHashRouter` (aucune configuration serveur) · Dexie + `dexie-react-hooks` (`useLiveQuery`) · Motion (animations, gestes) · dnd-kit (réordonner, chargé à part) · lucide-react · TipTap (étapes de recette, chargé seulement à la modification) · lz-string (lien de partage) · vite-plugin-pwa (Workbox) · police Plus Jakarta Sans embarquée · Vitest · Playwright · ESLint (typescript-eslint strict avec les types) · Prettier. Node : `.node-version` (seule source). La recherche est maison (`src/domain/search.ts`) : 500 articles n'ont pas besoin de bibliothèque.
 
 ## 3. Où regarder
 
@@ -62,7 +62,7 @@ Chaque adresse (production, préproduction) est une app distincte, avec ses prop
 - **Courses** : une session garde, à la clôture, un instantané de l'ordre des rayons et des articles (`learningSnapshot`) pour pouvoir rouvrir ; les lignes achetées sont archivées (`closedInSessionId`) puis supprimées au démarrage des courses suivantes ; les achats (`purchases`) restent pour l'historique.
 - **Réglages** (`Settings`, dans la base et la sauvegarde) : langue, région, version du catalogue, liste courante, suggestions écartées. **Préférences de l'appareil** (sons, écran allumé, thème, bulles vues) : `localStorage` (`src/app/preferences.ts`), hors sauvegarde.
 - **Sauvegarde** : un fichier JSON de toutes les tables ; l'import remplace tout en une transaction, après une copie automatique. Les copies (`copies`, `copyBackups`) sont hors du fichier.
-- **Langue** : un réglage des données, car les noms copiés du catalogue sont dans cette langue. `main.tsx` la lit avant de charger le reste (les textes se lisent au chargement des modules). `changeLanguage` (`src/db/language.ts`, logique dans `src/domain/languageChange.ts`) renomme en une transaction ce dont le nom est encore celui du catalogue dans l'ancienne langue, puis recharge l'app.
+- **Langue** : un réglage des données, car les noms copiés du catalogue sont dans cette langue. `main.tsx` la lit, puis charge les textes de cette langue seule (`src/i18n/load.ts`, un fichier par langue) avant le reste de l'app (les textes se lisent au chargement des modules) ; les fichiers du démarrage (`start.tsx` et ses imports) sont annoncés dans la page (`modulepreload`, `vite.config.ts`) pour être lus pendant l'ouverture de la base. Toutes les langues à la fois (`src/i18n/all.ts`) : seulement dans des modules chargés à la demande (données de départ, changement de langue). `changeLanguage` (`src/db/language.ts`, logique dans `src/domain/languageChange.ts`) renomme en une transaction ce dont le nom est encore celui du catalogue dans l'ancienne langue, puis recharge l'app.
 
 ## 6. Catalogue de départ
 

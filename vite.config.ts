@@ -79,6 +79,52 @@ function versionFile(): Plugin {
 }
 
 /**
+ * `src/main.tsx` lit la langue dans la base avant de charger le reste de l'app
+ * (`src/app/start.tsx`) : ses fichiers sont annoncés dans la page (`modulepreload`), pour
+ * que le navigateur les lise pendant l'ouverture de la base plutôt qu'après.
+ */
+function preloadStart(): Plugin {
+  return {
+    name: "shoppinglist-preload-start",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, { bundle }) {
+        if (!bundle) return;
+        const chunks = Object.values(bundle).filter(
+          (output) => output.type === "chunk",
+        );
+        const start = chunks.find((chunk) =>
+          chunk.facadeModuleId
+            ?.replaceAll("\\", "/")
+            .endsWith("/app/start.tsx"),
+        );
+        if (!start) throw new Error("Fichier de démarrage introuvable");
+        const files = new Set<string>();
+        const visit = (fileName: string) => {
+          if (files.has(fileName)) return;
+          files.add(fileName);
+          for (const imported of chunks.find((c) => c.fileName === fileName)
+            ?.imports ?? [])
+            visit(imported);
+        };
+        visit(start.fileName);
+        // Déjà dans la page : le point d'entrée et ce qu'il importe.
+        for (const entry of chunks.filter((chunk) => chunk.isEntry)) {
+          files.delete(entry.fileName);
+          for (const imported of entry.imports) files.delete(imported);
+        }
+        return [...files].map((file) => ({
+          tag: "link",
+          attrs: { rel: "modulepreload", crossorigin: true, href: `/${file}` },
+          injectTo: "head" as const,
+        }));
+      },
+    },
+  };
+}
+
+/**
  * Publie `licences.json` (écran Réglages → À propos → Licences) : chaque bibliothèque réellement
  * incluse dans l'app, avec sa version, sa licence et son texte (exigence des licences MIT, ISC,
  * OFL…). Les paquets au texte identique (les 18 de Radix…) forment un seul groupe, texte écrit
@@ -253,6 +299,7 @@ export default defineConfig({
     tailwindcss(),
     iconSvg(),
     appNameInHtml(),
+    preloadStart(),
     versionFile(),
     licencesFile(),
     VitePWA({

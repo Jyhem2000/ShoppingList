@@ -5,13 +5,14 @@ import {
   setAppLanguage,
   type Language,
 } from "@/domain/language";
+import { loadTexts } from "@/i18n/load";
 import { phoneLanguages } from "@/platform/phone";
 import "@/styles/index.css";
 
 /**
  * La langue d'abord : les textes de l'interface se lisent au chargement
  * des modules, donc rien ici n'importe de texte, et le reste de l'app n'est chargé
- * qu'une fois la langue posée. Celle des réglages ; au premier lancement (pas encore
+ * qu'une fois la langue posée et ses textes chargés (seulement les siens). Celle des réglages ; au premier lancement (pas encore
  * de réglages), celle du téléphone ; une installation d'avant le choix de la langue
  * reste en français.
  */
@@ -24,8 +25,9 @@ void db.meta
     // Base inaccessible : le démarrage affichera l'écran d'erreur, dans cette langue.
     phone,
   )
-  .then((language) => {
+  .then(async (language) => {
     setAppLanguage(language);
     document.documentElement.lang = language;
+    await loadTexts(language);
     return import("@/app/start");
   });

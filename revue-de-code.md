@@ -8,7 +8,7 @@ Les correctifs pourront partir ensuite dans une version `patch` (ne publier que 
 
 - [x] **1. Bugs non vus** (effort élevé). D'abord `src/domain` et `src/db` : logique, apprentissage de l'ordre des rayons, clôture et réouverture, partage et import, sauvegarde et restauration, changement de langue et de région. Ensuite `src/features`. Chaque bug confirmé reçoit un test s'il est du type listé dans docs/qualite-et-publication.md (tests utiles).
 - [x] **2. Factoriser et simplifier** (élevé) : code dupliqué entre écrans, composants à déplacer dans `src/ui` ou `src/common`, code mort, exports inutilisés, textes i18n que plus rien n'utilise.
-- [ ] **3. Optimiser** (élevé) : taille du bundle et découpage du code, temps de démarrage, requêtes Dexie (index, lectures en trop), rendus React inutiles.
+- [x] **3. Optimiser** (élevé) : taille du bundle et découpage du code, temps de démarrage, requêtes Dexie (index, lectures en trop), rendus React inutiles.
 - [ ] **4. Expérience utilisateur** (élevé) : écran par écran dans l'aperçu à 390×844, dans les deux thèmes et les trois langues ; textes, retours visuels, cibles tactiles, cas vides et erreurs.
 - [ ] **5. Autres** (moyen) : accessibilité (libellés, contrastes, focus), dépendances obsolètes et `npm audit`, tests utiles qui manqueraient.
 
@@ -50,3 +50,23 @@ Laissé de côté :
 - Types exportés mais lus seulement dans leur fichier : ils décrivent la signature des fonctions exportées, on les garde. `SCHEMA_V3`…`V7` gardés exportés comme `SCHEMA_V1` (historique du schéma).
 - Pour la passe 4 (écarts visuels, pas des doublons) : icône des catégories en `size-6` dans Réglages → Catégories contre `size-5` ailleurs ; intro de « Faire le tour » en px-4 alors que les autres intros d'écran sont en px-5 ; note de Réglages → Sons (icône + texte) à part.
 - Les mises en page répétées (`flex flex-col gap-4`…) ne sont pas des doublons à factoriser.
+
+### Passe 3
+
+Méthode : contenu de chaque fichier du build (modules et taille), puis ce que le démarrage charge avant le premier affichage ; lecture des hooks Dexie, de `useListData` et du mode courses.
+
+Fait (JavaScript lu au démarrage : 1 078 ko → 952 ko, avant compression) :
+
+- Textes : un fichier par langue, seul celui de la langue de l'app est chargé (`src/i18n/load.ts`, avant `start.tsx`). Les trois langues ensemble (`src/i18n/all.ts`) ne servent qu'aux données de départ et au changement de langue, chargés à la demande. Les tests unitaires chargent le français (`tests/unit/setup.ts`).
+- Panneau « Mes listes » chargé à part, juste après le premier affichage de la liste : dnd-kit (100 ko) sort du démarrage.
+- Les fichiers de `start.tsx` sont annoncés dans la page (`modulepreload`, plugin `preloadStart` de `vite.config.ts`) : le navigateur les lit pendant que `main.tsx` ouvre la base pour lire la langue, plutôt qu'après.
+
+Vu, rien à changer :
+
+- Dexie : chaque écran lit ses données une fois (`useListData`) et les passe aux panneaux ; les dérivées sont refaites table par table ; les lectures chaudes passent par des index (dernière session, achats des courses terminées, fin des dernières courses). Une coche ne relit que les lignes et les achats de la session.
+- Pack d'icônes (920 ko, chargé à part) : arrondir les nombres des dessins ne gagne que 2 %.
+
+Laissé de côté :
+
+- Mode courses : chaque coche refait le rendu de toutes les lignes (pas de `memo` ; il faudrait des fonctions stables partout). Rien de lent constaté ; à revoir seulement si une longue liste rame sur le téléphone (passe 4).
+- lz-string et le partage (30 ko) restent au démarrage : sur iPhone, `navigator.share` doit partir du toucher, sans attendre un chargement.
