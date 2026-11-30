@@ -398,7 +398,8 @@ export const fr = {
       "Glisser vers la gauche : pas pris · appui long : changer de rayon",
     unavailable: "Pas pris",
     moveAisle: "Changer de rayon",
-    changeQuantity: (name: string) => `Changer la quantité de ${name}`,
+    changeQuantity: (name: string, quantity: string) =>
+      `${quantity}, changer la quantité de ${name}`,
     unavailableToast: (name: string) => `${name} : pas pris`,
     screenOnFailed:
       "L'écran pourra se mettre en veille : ce téléphone ne permet pas de le garder allumé.",

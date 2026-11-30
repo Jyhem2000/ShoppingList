@@ -395,7 +395,8 @@ export const en: Texts = {
     swipeHint: "Swipe left: not taken · long press: change aisle",
     unavailable: "Not taken",
     moveAisle: "Change aisle",
-    changeQuantity: (name: string) => `Change the quantity of ${name}`,
+    changeQuantity: (name: string, quantity: string) =>
+      `${quantity}, change the quantity of ${name}`,
     unavailableToast: (name: string) => `${name}: not taken`,
     screenOnFailed: "The screen may go to sleep: this phone can't keep it on.",
     allDone: "Everything's in the trolley!",

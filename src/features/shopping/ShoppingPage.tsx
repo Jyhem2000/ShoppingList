@@ -238,6 +238,7 @@ function Shopping({
     if (!article) return null;
     const category = data.categoryById.get(article.categoryId);
     const isUnavailable = item.status === "unavailable";
+    const quantity = lineQuantity(item, data.unitById);
     const line = (
       <ItemRow
         shopping
@@ -245,7 +246,7 @@ function Shopping({
         icon={article.icon}
         color={category?.color}
         details={joinDetails(isUnavailable && t.unavailable, lineDetails(item))}
-        quantity={lineQuantity(item, data.unitById)}
+        quantity={quantity}
         checked={item.status === "checked"}
         unavailable={isUnavailable}
         onClick={() => {
@@ -258,7 +259,7 @@ function Shopping({
             aisleId: view.aisleOf.get(item.id)?.id,
           });
         }}
-        quantityLabel={t.changeQuantity(article.name)}
+        quantityLabel={quantity && t.changeQuantity(article.name, quantity)}
         onQuantityClick={() => {
           setPanel({ kind: "quantity", itemId: item.id });
         }}

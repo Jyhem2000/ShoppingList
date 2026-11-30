@@ -40,7 +40,7 @@ export function InstallScreen({
   );
 
   return (
-    <div className="flex h-full flex-col overflow-y-auto">
+    <main className="flex h-full flex-col overflow-y-auto">
       <div className="mx-auto flex w-full max-w-xl flex-1 flex-col px-6 pt-8 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
         <img
           src="/logo.svg"
@@ -100,6 +100,6 @@ export function InstallScreen({
           {texts.install.continue}
         </Button>
       </div>
-    </div>
+    </main>
   );
 }

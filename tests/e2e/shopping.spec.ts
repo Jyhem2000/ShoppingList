@@ -100,7 +100,10 @@ test("4 bis. pas pris : la ligne reste, et on peut repartir la chercher", async 
 
   // « Pas pris » depuis la fiche de quantité (le geste, en bouton).
   await page
-    .getByRole("button", { name: fr.shopping.changeQuantity("Pommes") })
+    .getByRole("button", {
+      // Le nom commence par la quantité affichée.
+      name: new RegExp(`${fr.shopping.changeQuantity("Pommes", "")}$`),
+    })
     .click();
   await page
     .getByRole("dialog")

@@ -10,7 +10,7 @@ Les correctifs pourront partir ensuite dans une version `patch` (ne publier que 
 - [x] **2. Factoriser et simplifier** (élevé) : code dupliqué entre écrans, composants à déplacer dans `src/ui` ou `src/common`, code mort, exports inutilisés, textes i18n que plus rien n'utilise.
 - [x] **3. Optimiser** (élevé) : taille du bundle et découpage du code, temps de démarrage, requêtes Dexie (index, lectures en trop), rendus React inutiles.
 - [x] **4. Expérience utilisateur** (élevé) : écran par écran dans l'aperçu à 390×844, dans les deux thèmes et les trois langues ; textes, retours visuels, cibles tactiles, cas vides et erreurs.
-- [ ] **5. Autres** (moyen) : accessibilité (libellés, contrastes, focus), dépendances obsolètes et `npm audit`, tests utiles qui manqueraient.
+- [x] **5. Autres** (moyen) : accessibilité (libellés, contrastes, focus), dépendances obsolètes et `npm audit`, tests utiles qui manqueraient.
 
 ## Notes des passes
 
@@ -87,3 +87,25 @@ Vu, rien à changer :
 - Erreurs `<path> d="MNaN…"` dans la console : seulement en développement après des rechargements à chaud, jamais dans l'app construite ni sur les écrans parcourus ensuite.
 
 Pas vu (pour la passe 5 ou plus tard) : l'anglais en entier (plus court que l'espagnol, peu de risque), l'écran d'import, la fiche d'un magasin avec ses rayons, la fiche d'un article, l'écran d'installation, le mode courses sur une longue liste sur un vrai téléphone (voir passe 3).
+
+### Passe 5
+
+Méthode : contrastes des tokens calculés (texte, icônes, aplats, dans les deux thèmes) ; audit axe-core (outil installé à part, test Playwright temporaire effacé ensuite) sur 23 écrans × 2 thèmes, avec une liste, une recette, un magasin et le mode courses ; `npm outdated` et `npm audit` ; liste des tests utiles de docs/qualite-et-publication.md comparée aux tests. Puis, dans l'aperçu à 390×844, en anglais : préférences, magasin et ses rayons, articles, fiche d'un article (sombre et clair), mode courses, lien d'import illisible.
+
+Corrigé :
+
+- Puce choisie (`Chip` : thème, langue, types) en sombre : violet sur violet à 4,25:1, sous les 4,5 demandés ; le fond passe de 15 % à 10 % de violet (4,6:1).
+- Mode courses : le nom du bouton de quantité commence par la quantité affichée (« 2 L, changer la quantité de Lait ») ; la lecture d'écran n'annonçait pas la quantité.
+- Écran d'installation dans un `<main>` : il était hors de tout repère.
+- Dépendances à jour dans leurs plages (`npm update`, navigateurs de Playwright 1.65.1 installés) : 12 alertes modérées → 4.
+
+Vu, rien à changer :
+
+- Contrastes : tous les textes ≥ 4,5:1 et les icônes ≥ 3:1 sur leurs fonds réels ; l'or n'est jamais du texte en clair. Langue de la page suivie, zoom permis, champs et cases tous nommés.
+- Tests : chaque sujet de la liste des tests utiles a le sien ; rien ne manque.
+
+Laissé de côté :
+
+- `npm audit` : 4 alertes modérées (glob et minimatch, via `workbox-build` de `vite-plugin-pwa`) : outil de build seulement, rien dans l'app publiée, et aucun correctif sauf revenir à une ancienne version. Attendre une version de `vite-plugin-pwa`.
+- TypeScript 7 (nouvelle version majeure) : pas adopté ; attendre que `typescript-eslint` le prenne en charge.
+- Toujours pas vu sur un vrai téléphone : le mode courses sur une longue liste (passe 3).

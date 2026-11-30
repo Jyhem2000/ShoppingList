@@ -39,7 +39,10 @@ export function ItemRow({
   onClick?: () => void;
   onLongPress?: () => void;
   onQuantityClick?: () => void;
-  /** Nom accessible du bouton de quantité (« Changer la quantité de Lait »). */
+  /**
+   * Nom accessible du bouton de quantité : commence par la quantité affichée
+   * (« 2 L, changer la quantité de Lait »).
+   */
   quantityLabel?: string;
   inSeason?: boolean;
 }) {

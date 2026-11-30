@@ -401,7 +401,8 @@ export const es: Texts = {
       "Desliza a la izquierda: no cogido · mantén pulsado: cambiar de pasillo",
     unavailable: "No cogido",
     moveAisle: "Cambiar de pasillo",
-    changeQuantity: (name: string) => `Cambiar la cantidad de ${name}`,
+    changeQuantity: (name: string, quantity: string) =>
+      `${quantity}, cambiar la cantidad de ${name}`,
     unavailableToast: (name: string) => `${name}: no cogido`,
     screenOnFailed:
       "La pantalla puede apagarse: este teléfono no puede mantenerla encendida.",
