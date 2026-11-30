@@ -1150,72 +1150,61 @@ export const fr = {
     version: (version: string) => `Version ${version}`,
     versions: [
       {
+        version: "1.5.1",
+        date: "2026-11-30",
+        items: [
+          "Démarrage plus rapide, corrections de bugs, améliorations de l'accessibilité et de l'expérience utilisateur.",
+        ],
+      },
+      {
         version: "1.5.0",
         date: "2026-11-29",
         items: [
-          "L'app parle espagnol : l'interface et le catalogue de départ, en espagnol d'Espagne (les mots d'Amérique latine marchent aussi : papas, jugo, durazno). Elle démarre dans la langue de ton téléphone ; Réglages → Préférences → Langue la change.",
-          "La barre d'ajout comprend l'espagnol : «\u00a02 latas de tomate y media docena de huevos\u00a0».",
+          "L'app existe en espagnol.",
           "Nouvelles régions des saisons : Espagne, Portugal et Italie.",
         ],
       },
       {
         version: "1.4.0",
         date: "2026-11-28",
-        items: [
-          "Les mois de saison suivent la région où tu fais tes courses : France métropolitaine, Sud-Est de la France (plus précoce), Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande ou hémisphère sud. L'app la devine au premier lancement ; Réglages → Préférences → Région des saisons la change.",
-          "Changer pour une région au climat différent donne aux fruits, légumes et herbes du catalogue les mois de cette région ; les articles que tu as créés gardent les leurs.",
-        ],
+        items: ["Les mois de saison suivent la région où tu fais tes courses."],
       },
       {
         version: "1.3.0",
         date: "2026-11-27",
-        items: [
-          "L'app existe en anglais : l'interface et le catalogue de départ, en anglais britannique (les mots américains marchent aussi : eggplant, zucchini). Elle démarre dans la langue du téléphone ; Réglages → Préférences → Langue la change.",
-          "Changer de langue renomme les articles, catégories et unités du catalogue que tu n'as pas renommés ; ce que tu as créé ou renommé garde son nom.",
-          "En anglais, la barre d'ajout comprend «\u00a02 tins of tomatoes and half a dozen eggs\u00a0» ou «\u00a02 tbsp sugar\u00a0». En français aussi, une cuillère abrégée se lit sans «\u00a0de\u00a0» : «\u00a02 cas beurre\u00a0» ajoute le beurre.",
-        ],
+        items: ["L'app existe en anglais."],
       },
       {
         version: "1.2.2",
         date: "2026-11-24",
-        items: [
-          "Corrections de bugs et améliorations de l'expérience utilisateur.",
-          "Améliorations graphiques des thèmes clair et sombre.",
-        ],
+        items: ["Corrections de bugs et améliorations graphiques."],
       },
       {
         version: "1.2.1",
         date: "2026-11-23",
-        items: [
-          "Le glissé pour supprimer une ligne ne fait plus défiler la page une fois la ligne partie vers la gauche, et un long glissé supprime même si le doigt a un peu dévié.",
-        ],
+        items: ["Glissé pour supprimer une ligne plus fiable."],
       },
       {
         version: "1.2.0",
         date: "2026-11-23",
         items: [
-          "«\u00a0Rien oublié\u00a0? Faire le tour\u00a0», au-dessus de la liste : d'abord ce qu'il est temps de racheter d'après le rythme de tes achats («\u00a0Pas cette fois\u00a0» le met de côté jusqu'aux prochaines courses), puis tes articles habituels, catégorie par catégorie.",
-          "Saisonnalité : une feuille verte signale les fruits, légumes et herbes de saison ce mois-ci, et la puce «\u00a0De saison\u00a0» du Catalogue les montre tous. Les mois se changent dans la fiche de l'article.",
-          "Un article ajouté sans unité prend celle que tu achètes le plus pour lui, à partir de 3 achats («\u00a01 kg de pommes\u00a0» si c'est ton habitude). Une unité ou une quantité choisie dans sa fiche l'emporte.",
-          "Plus besoin de faire défiler : «\u00a0C'est parti\u00a0» est en haut de la liste, et le récapitulatif de fin de courses commence par «\u00a0Retour à la liste\u00a0». Le glissé pour supprimer une ligne demande un geste plus franc, pour ne plus supprimer en faisant défiler.",
+          "«\u00a0Rien oublié\u00a0? Faire le tour\u00a0» : ce qu'il est temps de racheter, puis tes articles habituels.",
+          "Les fruits, légumes et herbes de saison sont signalés.",
+          "Un article ajouté prend l'unité que tu achètes le plus pour lui.",
         ],
       },
       {
         version: "1.1.1",
         date: "2026-11-19",
         items: [
-          "Recettes : nouvelles unités «\u00a0verre\u00a0» et «\u00a0décilitre\u00a0». Une cuillère, une pincée ou un verre ne s'achète pas : à l'ajout à une liste, l'article arrive dans son unité habituelle (1 bouteille de vin blanc) et la quantité de la recette passe en note. Tapé dans la liste, «\u00a01 verre de vin\u00a0» ajoute aussi le vin dans son unité habituelle.",
-          "Une liste à puces copiée depuis Notes ou une autre app se colle d'un coup dans la barre d'ajout : un article par puce.",
-          "Recettes : «\u00a0Nouvelle recette\u00a0» et «\u00a0Coller une recette\u00a0» passent dans le menu ⋯, pour laisser la place aux recettes.",
+          "Recettes : nouvelles unités et ajout à la liste plus juste.",
+          "Une liste à puces se colle d'un coup dans la barre d'ajout.",
         ],
       },
       {
         version: "1.1.0",
         date: "2026-11-19",
-        items: [
-          "Partage d'une liste ou d'une recette : envoie-la par message, la personne la colle dans son app (⋯ → «\u00a0Coller une liste\u00a0», ou Recettes → «\u00a0Coller une recette\u00a0»).",
-          "Optimisation du code.",
-        ],
+        items: ["Partage d'une liste ou d'une recette par message."],
       },
       {
         version: "1.0.1",
@@ -1228,12 +1217,10 @@ export const fr = {
         version: "1.0.0",
         date: "2026-11-16",
         items: [
-          "Ta liste de courses, rangée par catégorie à la maison et par rayon en magasin, dans l'ordre de ton parcours.",
-          "Ajout éclair : «\u00a03 tomates, du beurre et 6 œufs\u00a0», au clavier ou en dictée.",
-          "483 articles, chacun avec son icône dessinée pour l'app. Tout se modifie : articles, catégories, rayons, magasins, unités.",
-          "Chaque magasin se construit pendant tes courses : coche dans l'ordre, «\u00a0Rayon suivant\u00a0» quand tu changes de rayon. La fois suivante, la liste suit ce parcours.",
-          "Recettes : note une recette une fois, puis ajoute ses ingrédients à ta liste pour le nombre de personnes voulu. Les quantités sont recalculées et s'ajoutent à celles déjà dans la liste.",
-          "Plusieurs listes, sauvegarde et copies automatiques dans le téléphone, thème sombre ou clair, et l'app marche sans connexion.",
+          "Ta liste de courses, rangée par rayon dans l'ordre de ton parcours en magasin.",
+          "Ajout rapide au clavier ou en dictée.",
+          "Recettes : leurs ingrédients s'ajoutent à la liste.",
+          "Plusieurs listes, thème sombre ou clair, et l'app marche sans connexion.",
         ],
       },
     ],
