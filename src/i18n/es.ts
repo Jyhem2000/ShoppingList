@@ -1124,6 +1124,7 @@ export const es: Texts = {
     intro:
       "ShoppingList está hecha con estas bibliotecas de código abierto. Toca una línea para leer su licencia.",
     unknown: "licencia no indicada",
+    packages: (count: number) => `${count} bibliotecas`,
     noText: "Texto de la licencia no proporcionado por la biblioteca.",
     unavailable: "Lista disponible en la versión instalada de la app.",
   },

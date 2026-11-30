@@ -453,7 +453,7 @@ Il n'y a pas d'autre branche : pas de branche de travail ni de pull request. Seu
 - Format **SemVer** `MAJEUR.MINEUR.CORRECTIF` : `1.0.0`, `1.1.0` (partage), `1.0.1` (correctif).
 - **Source unique : `version` dans `package.json`.** Au build, Vite injecte des constantes (`define`) lues par `src/version.ts` : version, empreinte du commit, date, canal (`production` / `preprod` / `preview` / `dev`). Hors production, l'app affiche par exemple `1.1.0 · préproduction · a1b2c3d`.
 - **Le type de version est donné à la publication**, jamais déduit des messages de commit (un message mal formé donnerait un mauvais numéro) : `npm run release -- patch` (corrections : 1.1.0 → 1.1.1), `minor` (nouvelle fonctionnalité : 1.1.0 → 1.2.0) ou `major` (changement incompatible : 1.1.0 → 2.0.0). Sans type, le script refuse de partir.
-- Le build génère aussi `licences.json` (bibliothèques incluses et texte de leur licence), affiché dans Réglages → À propos → Licences.
+- Le build génère aussi `licences.json` (bibliothèques incluses et texte de leur licence, un seul texte pour les paquets dont la licence est identique), affiché dans Réglages → À propos → Licences.
 
 ### Nouveautés
 

@@ -1137,6 +1137,7 @@ export const fr = {
     intro:
       "ShoppingList est construite avec ces bibliothèques libres. Touche une ligne pour lire sa licence.",
     unknown: "licence non précisée",
+    packages: (count: number) => `${count} bibliothèques`,
     noText: "Texte de licence non fourni par la bibliothèque.",
     unavailable: "Liste disponible dans la version installée de l'app.",
   },

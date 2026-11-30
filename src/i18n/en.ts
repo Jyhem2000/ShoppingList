@@ -1103,6 +1103,7 @@ export const en: Texts = {
     intro:
       "ShoppingList is built with these open-source libraries. Tap a line to read its licence.",
     unknown: "licence not specified",
+    packages: (count: number) => `${count} libraries`,
     noText: "Licence text not provided by the library.",
     unavailable: "List available in the installed version of the app.",
   },
