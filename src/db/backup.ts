@@ -9,7 +9,7 @@ import { ensureUnsortedAisle } from "./stores";
  * Les copies automatiques (copies.ts) ne font pas partie du fichier et ne sont pas touchées.
  */
 
-export const BACKUP_FORMAT = 1;
+const BACKUP_FORMAT = 1;
 
 const TABLES = [
   "units",

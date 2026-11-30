@@ -111,7 +111,7 @@ const ZONES: Record<Region, SeasonZone> = {
   south: "southern",
 };
 
-export function isRegion(value: unknown): value is Region {
+function isRegion(value: unknown): value is Region {
   return regions.includes(value as Region);
 }
 

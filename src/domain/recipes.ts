@@ -41,7 +41,7 @@ function roundUpToStep(quantity: number, step: number): number {
  * (750 g reste 750 g, 1500 g → 1,5 kg). Pour le rendement de la recette, les quantités
  * restent celles de la fiche.
  */
-export function scaleIngredient(
+function scaleIngredient(
   ingredient: Pick<Ingredient, "quantity" | "unitId" | "fixed">,
   requested: number,
   reference: number,

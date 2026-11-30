@@ -30,7 +30,7 @@ import { canCopyText, copyText } from "@/platform/clipboard";
 import { shareOrDownload } from "@/platform/share";
 import { Button } from "@/ui/button";
 import { ConfirmActions, Field, TextArea } from "@/ui/form";
-import { EmptyHint, PageHeader, Section } from "@/ui/Page";
+import { EmptyHint, Intro, PageHeader, Section } from "@/ui/Page";
 import { Sheet } from "@/ui/Sheet";
 import { showToast } from "@/ui/toast";
 import { RowButton } from "@/ui/RowButton";
@@ -137,10 +137,10 @@ export function BackupPage() {
   return (
     <>
       <PageHeader title={t.section} backTo={routes.settings} />
-      <p className="px-5 text-sm text-muted-foreground">
+      <Intro page>
         {/* Rien tant que les réglages ne sont pas lus : sinon « Aucune sauvegarde » s'affiche un instant. */}
         {settings ? t.last(days) : "\u00a0"}
-      </p>
+      </Intro>
 
       <Section title={t.keep}>
         <div className="flex flex-col gap-3 px-4 py-4">
@@ -192,9 +192,7 @@ export function BackupPage() {
       </Section>
 
       <Section title={t.copies.section} className="pb-6">
-        <p className="px-4 pt-4 pb-2 text-sm text-muted-foreground">
-          {t.copies.hint}
-        </p>
+        <Intro className="pt-4 pb-2">{t.copies.hint}</Intro>
         {copies?.length === 0 && <EmptyHint inset>{t.copies.none}</EmptyHint>}
         {copies?.map((copy) => (
           <RowButton

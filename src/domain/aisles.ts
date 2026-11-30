@@ -43,16 +43,6 @@ export function aisleResolver<A extends Aisle>(
     overrideOf.get(article.id) ?? primaryOf.get(article.categoryId) ?? unsorted;
 }
 
-/** Rayon effectif d'un seul article (voir `aisleResolver`). */
-export function effectiveAisle<A extends Aisle>(
-  article: AisleArticle,
-  storeId: ID,
-  aisles: readonly A[],
-  overrides: readonly ArticleAisleOverride[],
-): A | undefined {
-  return aisleResolver(storeId, aisles, overrides)(article);
-}
-
 export interface AisleGroup<A extends Aisle, I extends ListItem> {
   aisle: A;
   items: I[];

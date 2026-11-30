@@ -9,7 +9,7 @@ export type Language = (typeof languages)[number];
 export type ByLanguage<T> = Record<Language, T>;
 
 /** Langue des installations d'avant le choix de la langue : elles restent en français. */
-export const DEFAULT_LANGUAGE: Language = "fr";
+const DEFAULT_LANGUAGE: Language = "fr";
 
 /** Pour `Intl` : français de France, anglais britannique, espagnol d'Espagne. */
 const locales: Record<Language, string> = {

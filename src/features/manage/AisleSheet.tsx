@@ -107,13 +107,7 @@ export function AisleSheet({
               <li key={target.id}>
                 <RowButton
                   inset="sheet"
-                  icon={
-                    <GroupIcon
-                      name={target.icon}
-                      palette={target.color}
-                      className="size-5 shrink-0"
-                    />
-                  }
+                  group={target}
                   title={targetText.label}
                   detail={targetText.contents}
                   onClick={() => {

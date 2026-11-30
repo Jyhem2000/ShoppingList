@@ -30,7 +30,7 @@ function ranked<P extends Coche>(
     .map((purchase, rank) => ({ ...purchase, rank }));
 }
 
-export function median(values: readonly number[]): number {
+function median(values: readonly number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
   if (sorted.length === 0) return Number.NaN;
@@ -148,7 +148,7 @@ export function countToBuy(items: readonly Pick<ListItem, "status">[]): number {
 }
 
 /** Compteur « 12 / 18 » : lignes dans le caddie sur l'ensemble des lignes. */
-export function shoppingProgress(items: readonly Pick<ListItem, "status">[]): {
+function shoppingProgress(items: readonly Pick<ListItem, "status">[]): {
   checked: number;
   total: number;
 } {

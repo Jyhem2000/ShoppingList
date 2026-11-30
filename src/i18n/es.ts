@@ -523,7 +523,6 @@ export const es: Texts = {
       invalid: "Este archivo no es una copia de seguridad de ShoppingList.",
       newer:
         "Esta copia viene de una versión más reciente de la app: actualiza primero la app.",
-      imported: "Datos importados",
       replaceFailed: "La sustitución ha fallado: tus datos no han cambiado.",
       copies: {
         section: "Copias automáticas",
@@ -803,9 +802,7 @@ export const es: Texts = {
     name: "Nombre",
     namePlaceholder: "Bizcocho de limón",
     yield: "Para",
-    yieldQuantity: "Número",
     yieldUnit: "Unidad",
-    yieldHint: "Personas, raciones, bizcocho…: lo que da la receta.",
     yieldUnits: ["personas", "raciones", "bizcocho", "tarta", "pan", "piezas"],
     createSubmit: "Crear la receta",
     missing: "Esta receta ya no existe.",

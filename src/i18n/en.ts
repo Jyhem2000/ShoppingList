@@ -512,7 +512,6 @@ export const en: Texts = {
       invalid: "This file isn't a ShoppingList backup.",
       newer:
         "This backup comes from a newer version of the app: update the app first.",
-      imported: "Data imported",
       replaceFailed: "Replacing failed: your data hasn't changed.",
       copies: {
         section: "Automatic copies",
@@ -792,9 +791,7 @@ export const en: Texts = {
     name: "Name",
     namePlaceholder: "Olive loaf",
     yield: "Serves",
-    yieldQuantity: "Number",
     yieldUnit: "Unit",
-    yieldHint: "People, servings, loaf…: what the recipe makes.",
     yieldUnits: ["people", "servings", "loaf", "tart", "cake", "pieces"],
     createSubmit: "Create the recipe",
     missing: "This recipe no longer exists.",

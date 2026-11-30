@@ -525,7 +525,6 @@ export const fr = {
       invalid: "Ce fichier n'est pas une sauvegarde de ShoppingList.",
       newer:
         "Cette sauvegarde vient d'une version plus récente de l'app : mets l'app à jour d'abord.",
-      imported: "Données importées",
       replaceFailed: "Le remplacement a échoué : tes données n'ont pas changé.",
       copies: {
         section: "Copies automatiques",
@@ -813,9 +812,7 @@ export const fr = {
     name: "Nom",
     namePlaceholder: "Cake aux olives",
     yield: "Pour",
-    yieldQuantity: "Nombre",
     yieldUnit: "Unité",
-    yieldHint: "Personnes, parts, cake… : ce que la recette donne.",
     yieldUnits: ["personnes", "parts", "cake", "tarte", "gâteau", "pièces"],
     createSubmit: "Créer la recette",
     missing: "Cette recette n'existe plus.",

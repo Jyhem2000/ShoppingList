@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
+import { GroupIcon } from "@/ui/GroupIcon";
 import { NavButton } from "@/ui/NavButton";
 import { type RowInset, rowClass } from "@/ui/rowClass";
 import { cn } from "@/ui/utils";
@@ -8,10 +9,12 @@ import { cn } from "@/ui/utils";
  * Ligne touchable, la même partout (articles, catégories, rayons, suggestions,
  * choix dans un panneau) : icône, titre et détail sur une ligne chacun, élément à
  * droite, chevron si elle mène à un autre écran. `to` : mène à un autre écran.
+ * `group` : une catégorie ou un rayon, dont l'icône (à sa couleur) tient lieu d'`icon`.
  */
 export function RowButton({
   to,
   inset = "section",
+  group,
   icon,
   title,
   detail,
@@ -23,6 +26,7 @@ export function RowButton({
 }: Omit<ComponentProps<"button">, "title"> & {
   to?: string;
   inset?: RowInset;
+  group?: { icon?: string; color: string };
   icon?: ReactNode;
   title?: ReactNode;
   detail?: ReactNode;
@@ -31,7 +35,15 @@ export function RowButton({
 }) {
   const content = (
     <>
-      {icon}
+      {group ? (
+        <GroupIcon
+          name={group.icon}
+          palette={group.color}
+          className="size-5 shrink-0"
+        />
+      ) : (
+        icon
+      )}
       {title !== undefined ? <RowText title={title} detail={detail} /> : null}
       {children}
       {trailing}

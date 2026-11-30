@@ -208,13 +208,7 @@ function CategorySheet({
             <li key={target.id}>
               <RowButton
                 inset="sheet"
-                icon={
-                  <GroupIcon
-                    name={target.icon}
-                    palette={target.color}
-                    className="size-5 shrink-0"
-                  />
-                }
+                group={target}
                 title={target.name}
                 onClick={() => {
                   void mergeCategoryInto(db, category.id, target.id).then(

@@ -25,7 +25,7 @@ import { showToast } from "@/ui/toast";
 const t = texts.share;
 
 /** Adresse de l'app, sans `#` : base du lien d'import. */
-export function appAddress(): string {
+function appAddress(): string {
   return new URL(import.meta.env.BASE_URL, window.location.origin).href;
 }
 

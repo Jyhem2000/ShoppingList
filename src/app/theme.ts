@@ -11,7 +11,7 @@ import {
  */
 export type Theme = "dark" | "light";
 
-export function resolveTheme(
+function resolveTheme(
   preference: ThemePreference,
   systemPrefersDark: boolean,
 ): Theme {

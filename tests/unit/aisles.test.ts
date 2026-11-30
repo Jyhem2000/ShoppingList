@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { categoryShortName } from "@/common/format";
-import { effectiveAisle, groupListForStore } from "@/domain/aisles";
+import { aisleResolver, groupListForStore } from "@/domain/aisles";
 import { placingAisle } from "@/domain/shopping";
 import {
   type CategoryLabel,
@@ -9,6 +9,8 @@ import {
   placementScope,
 } from "@/domain/stores";
 import type {
+  Aisle,
+  Article,
   ArticleAisleOverride,
   ItemStatus,
   ListItem,
@@ -44,7 +46,15 @@ function item(
 
 const articleMap = new Map(articles.map((a) => [a.id, a]));
 
-describe("effectiveAisle", () => {
+/** Rayon effectif d'un seul article. */
+const effectiveAisle = (
+  item: Pick<Article, "id" | "categoryId">,
+  storeId: string,
+  all: readonly Aisle[],
+  overrides: readonly ArticleAisleOverride[],
+) => aisleResolver(storeId, all, overrides)(item);
+
+describe("aisleResolver", () => {
   it("va dans le rayon principal de la catégorie", () => {
     expect(effectiveAisle(article("Bœuf"), store.id, aisles, [])?.name).toBe(
       "Boucherie",

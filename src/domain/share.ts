@@ -150,7 +150,7 @@ export interface SharedUnit {
   st: number;
 }
 
-export const SHARE_VERSION = 1;
+const SHARE_VERSION = 1;
 
 /** Ce qu'on partage d'une liste : les lignes qui restent à acheter. */
 export function sharedItems<I extends Pick<ListItem, "status">>(

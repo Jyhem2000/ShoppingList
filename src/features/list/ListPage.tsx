@@ -11,20 +11,19 @@ import type { ID, ListItem } from "@/domain/model";
 import { feedback } from "@/feedback";
 import { formatClock } from "@/common/time";
 import { StaleSessionPrompt } from "@/common/StaleSessionPrompt";
-import { StartShoppingSheet } from "@/common/StartShoppingSheet";
+import { StartShoppingSheet } from "./StartShoppingSheet";
 import { texts } from "@/i18n";
 import { Button } from "@/ui/button";
 import { EmptyState, Loading } from "@/ui/Page";
 import { showToast } from "@/ui/toast";
 import { AddArticleBar } from "@/common/AddArticleBar";
-import { CreateArticleSheet } from "@/common/CreateArticleSheet";
-import { ExistsSheet } from "@/common/ExistsSheet";
 import { LineSheet } from "./LineSheet";
 import { ListHeader } from "./ListHeader";
 import { ListLines } from "./ListLines";
 import { ListMenuSheet } from "./ListMenuSheet";
 import { ListsSheet } from "./ListsSheet";
 import { MergeListsSheet } from "./MergeListsSheet";
+import { PendingAddSheets } from "@/common/PendingAddSheets";
 import { useAddToList } from "@/common/useAddToList";
 import { useListData } from "@/common/useListData";
 import { useRestockSuggestions, useTourCategories } from "@/common/useRestock";
@@ -88,7 +87,6 @@ export function ListPage() {
     panel?.kind === "line"
       ? data.items.find((item) => item.id === panel.itemId)
       : undefined;
-  const pending = adding.pending;
 
   return (
     <>
@@ -197,31 +195,7 @@ export function ListPage() {
         onCreate={adding.create}
       />
 
-      {pending?.kind === "exists" && (
-        <ExistsSheet
-          key={pending.item.id}
-          pending={pending}
-          data={data}
-          onDone={adding.next}
-          onAddType={(type) => {
-            adding.next();
-            void adding.addType(pending.article, type, pending.entry);
-          }}
-        />
-      )}
-      {pending?.kind === "create" && (
-        <CreateArticleSheet
-          key={pending.entry.text}
-          entry={pending.entry}
-          data={data}
-          onCancel={adding.next}
-          onCreated={(article) => {
-            const entry = pending.entry;
-            adding.next();
-            void adding.pick(article, entry);
-          }}
-        />
-      )}
+      <PendingAddSheets adding={adding} data={data} />
 
       {lineItem && (
         <LineSheet

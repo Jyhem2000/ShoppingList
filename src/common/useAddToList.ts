@@ -34,6 +34,8 @@ const toCreate = (entry: ParsedEntry): PendingAdd => ({
  * réponse (« Déjà dans la liste », « Créer… »), un panneau à la fois.
  * `onAdded` : appelé pour chaque nouvelle ligne (mode courses).
  */
+export type AddToList = ReturnType<typeof useAddToList>;
+
 export function useAddToList(
   data: ListData | undefined,
   onAdded?: (item: ListItem, article: Article) => void,
@@ -106,7 +108,10 @@ export function useAddToList(
     toCreate,
   );
 
-  /** Ajout d'un article choisi (suggestion, catalogue). */
+  /**
+   * Ajout d'un article choisi (suggestion, catalogue). `acceptedTypes` : [type] pour
+   * « Une autre sorte », une ligne à part pour ce type.
+   */
   const pick = useCallback(
     async (
       article: Article,
@@ -115,22 +120,6 @@ export function useAddToList(
     ) => {
       try {
         const waiting = await addArticle(article, entry, acceptedTypes);
-        if (waiting) enqueue(waiting);
-      } catch {
-        reportSaveError();
-      }
-    },
-    [addArticle, enqueue],
-  );
-
-  /**
-   * « Une autre sorte » : ligne à part pour ce type, avec la quantité
-   * demandée (ou celle de l'article).
-   */
-  const addType = useCallback(
-    async (article: Article, type: string, entry?: ParsedEntry) => {
-      try {
-        const waiting = await addArticle(article, entry, [type]);
         if (waiting) enqueue(waiting);
       } catch {
         reportSaveError();
@@ -151,8 +140,6 @@ export function useAddToList(
     submit,
     pick,
     create,
-    addArticle,
-    addType,
     pending,
     next,
   };

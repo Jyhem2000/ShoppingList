@@ -139,9 +139,7 @@ export function StorePage() {
       </Section>
 
       <Section title={t.aisles}>
-        <p className="px-4 pt-3 pb-3 text-sm text-muted-foreground">
-          {t.aislesHint}
-        </p>
+        <Intro className="py-3">{t.aislesHint}</Intro>
         <SortableList
           ariaLabel={t.aisles}
           className="py-1"
@@ -172,13 +170,7 @@ export function StorePage() {
             {unattached.map((category) => (
               <li key={category.id}>
                 <RowButton
-                  icon={
-                    <GroupIcon
-                      name={category.icon}
-                      palette={category.color}
-                      className="size-5"
-                    />
-                  }
+                  group={category}
                   title={category.name}
                   chevron
                   onClick={() => {
@@ -271,13 +263,7 @@ export function StorePage() {
                 <li key={aisle.id}>
                   <RowButton
                     inset="sheet"
-                    icon={
-                      <GroupIcon
-                        name={aisle.icon}
-                        palette={aisle.color}
-                        className="size-5 shrink-0"
-                      />
-                    }
+                    group={aisle}
                     title={text.label}
                     detail={text.contents}
                     onClick={() => {

@@ -35,7 +35,7 @@ export function useCatalogPick(data: ListData) {
         setOpen(null);
       }}
       onAddType={(type) => {
-        void adding.addType(openArticle, type);
+        void adding.pick(openArticle, undefined, [type]);
       }}
     />
   );

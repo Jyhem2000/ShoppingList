@@ -36,7 +36,7 @@ export interface DevicePreferences {
   seenTips: string[];
 }
 
-export const defaultPreferences: DevicePreferences = {
+const defaultPreferences: DevicePreferences = {
   sounds: true,
   soundEvents: {
     add: true,
@@ -52,10 +52,10 @@ export const defaultPreferences: DevicePreferences = {
 };
 
 /** Lue aussi par le petit script d'index.html qui pose le thème avant l'affichage. */
-export const STORAGE_KEY = "shoppinglist.preferences";
+const STORAGE_KEY = "shoppinglist.preferences";
 
 /** Fusionne une valeur lue (éventuellement ancienne ou abîmée) avec les valeurs par défaut. */
-export function parsePreferences(raw: string | null): DevicePreferences {
+function parsePreferences(raw: string | null): DevicePreferences {
   if (!raw) return defaultPreferences;
   try {
     const data = JSON.parse(raw) as Partial<DevicePreferences>;

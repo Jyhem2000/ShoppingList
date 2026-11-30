@@ -6,7 +6,7 @@ import { db } from "@/db/database";
 import { startSession } from "@/db/sessions";
 import { createEmptyStore } from "@/db/stores";
 import type { ID } from "@/domain/model";
-import type { ListData } from "./useListData";
+import type { ListData } from "@/common/useListData";
 import { texts } from "@/i18n";
 import { reportSaveError } from "@/ui/toast";
 import { Button } from "@/ui/button";

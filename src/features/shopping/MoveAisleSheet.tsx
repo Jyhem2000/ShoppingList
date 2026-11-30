@@ -6,7 +6,6 @@ import { sortAisles } from "@/domain/stores";
 import { aisleText } from "@/common/format";
 import type { ListData } from "@/common/useListData";
 import { texts } from "@/i18n";
-import { GroupIcon } from "@/ui/GroupIcon";
 import { Sheet } from "@/ui/Sheet";
 import { showToast } from "@/ui/toast";
 import { RowButton } from "@/ui/RowButton";
@@ -88,13 +87,7 @@ export function MoveAisleSheet({
       <li key={aisle.id}>
         <RowButton
           inset="sheet"
-          icon={
-            <GroupIcon
-              name={aisle.icon}
-              palette={aisle.color}
-              className="size-5 shrink-0"
-            />
-          }
+          group={aisle}
           title={text.label}
           detail={text.contents ?? text.description}
           trailing={

@@ -7,7 +7,7 @@ Les correctifs pourront partir ensuite dans une version `patch` (ne publier que 
 ## Passes
 
 - [x] **1. Bugs non vus** (effort élevé). D'abord `src/domain` et `src/db` : logique, apprentissage de l'ordre des rayons, clôture et réouverture, partage et import, sauvegarde et restauration, changement de langue et de région. Ensuite `src/features`. Chaque bug confirmé reçoit un test s'il est du type listé dans docs/qualite-et-publication.md (tests utiles).
-- [ ] **2. Factoriser et simplifier** (élevé) : code dupliqué entre écrans, composants à déplacer dans `src/ui` ou `src/common`, code mort, exports inutilisés, textes i18n que plus rien n'utilise.
+- [x] **2. Factoriser et simplifier** (élevé) : code dupliqué entre écrans, composants à déplacer dans `src/ui` ou `src/common`, code mort, exports inutilisés, textes i18n que plus rien n'utilise.
 - [ ] **3. Optimiser** (élevé) : taille du bundle et découpage du code, temps de démarrage, requêtes Dexie (index, lectures en trop), rendus React inutiles.
 - [ ] **4. Expérience utilisateur** (élevé) : écran par écran dans l'aperçu à 390×844, dans les deux thèmes et les trois langues ; textes, retours visuels, cibles tactiles, cas vides et erreurs.
 - [ ] **5. Autres** (moyen) : accessibilité (libellés, contrastes, focus), dépendances obsolètes et `npm audit`, tests utiles qui manqueraient.
@@ -31,3 +31,22 @@ Corrigé (avec test) :
 - Supprimer une liste pendant ses courses les clôt sans date de fin : « Pas cette fois » n'est plus levé comme après de vraies courses.
 - Fusion d'articles : l'article gardé ne figure plus dans sa propre liste « pas des doublons ».
 - Une sauvegarde sans réglages est refusée à la lecture.
+
+### Passe 2
+
+Méthode : recherche outillée (exports utilisés hors de leur fichier via le service de langage TypeScript, clés i18n jamais lues, fichiers jamais importés, classes et blocs de lignes recopiés d'un fichier à l'autre), puis lecture des cas trouvés. Les règles de dossiers (`features` ↛ `features`, `common` ↛ `features`) sont respectées partout.
+
+Fait :
+
+- Code mort : textes `manage.backup.imported`, `recipes.yieldQuantity`, `recipes.yieldHint` (trois langues) ; type `Channel` ; `effectiveAisle` (ne servait qu'aux tests, qui passent par `aisleResolver`) ; `addArticle` et `addType` d'`useAddToList` (`addType` = `pick` avec `[type]`).
+- `PendingAddSheets` (`src/common`) : « Déjà dans la liste » et « Créer … », recopiés dans Liste et Courses.
+- `StartShoppingSheet` ne sert qu'à la Liste : déplacé dans `features/list`.
+- `Intro` gagne `page` (sous le titre d'écran, px-5) : remplace les phrases d'intro recopiées (Sauvegarde, Licences, maquette, magasin).
+- `RowButton` gagne `group` (icône d'une catégorie ou d'un rayon, à sa couleur) : cinq lignes recopiées dans les panneaux (fusion de rayon et de catégorie, placer une catégorie, changer de rayon, catégories non rattachées).
+- `export` retiré des valeurs utilisées seulement dans leur fichier.
+
+Laissé de côté :
+
+- Types exportés mais lus seulement dans leur fichier : ils décrivent la signature des fonctions exportées, on les garde. `SCHEMA_V3`…`V7` gardés exportés comme `SCHEMA_V1` (historique du schéma).
+- Pour la passe 4 (écarts visuels, pas des doublons) : icône des catégories en `size-6` dans Réglages → Catégories contre `size-5` ailleurs ; intro de « Faire le tour » en px-4 alors que les autres intros d'écran sont en px-5 ; note de Réglages → Sons (icône + texte) à part.
+- Les mises en page répétées (`flex flex-col gap-4`…) ne sont pas des doublons à factoriser.

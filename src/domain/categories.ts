@@ -14,7 +14,7 @@ import { byName } from "./slug";
  * qu'une fois (une friteuse) y est rangé sans encombrer le catalogue ; il passe en
  * article normal en recevant une vraie catégorie.
  */
-export const ONE_OFF_CATEGORY = "achats-ponctuels";
+const ONE_OFF_CATEGORY = "achats-ponctuels";
 
 export function isOneOff(
   category: Pick<Category, "catalogKey"> | undefined,

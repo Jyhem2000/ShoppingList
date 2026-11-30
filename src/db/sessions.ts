@@ -356,7 +356,7 @@ export const markUnavailable = (
 ) => setUnbought(database, sessionId, item, "unavailable", now);
 
 /** Retire l'achat de cette ligne dans la session (`isPurchaseOf`). */
-export async function removePurchases(
+async function removePurchases(
   database: ShoppingDatabase,
   sessionId: ID,
   item: Pick<ListItem, "id" | "articleId">,
