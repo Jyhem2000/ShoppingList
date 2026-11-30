@@ -765,4 +765,30 @@ describe("partage d'une recette", () => {
     ).toBeUndefined();
     expect(findShared(link({ ...list, type: "list" }))?.type).toBe("list");
   });
+
+  it("une catégorie ou une unité trafiquée est écartée", () => {
+    const link = (value: unknown) =>
+      shareLink("https://exemple.fr/", value as Shared);
+    const unit = { r: "pot", s: "pot", p: "pots", d: "other", st: 1 };
+    const category = { r: "maison", n: "Maison", co: "gris" };
+    const received = (c: unknown[], u: unknown[]) =>
+      findShared(
+        link({ v: 1, type: "list", l: "fr", n: "Courses", i: [], c, u }),
+      );
+    expect(received([category], [unit])).toMatchObject({
+      c: [category],
+      u: [unit],
+    });
+    expect(
+      received(
+        [{ ...category, i: 5 }],
+        [
+          { ...unit, ab: {} },
+          { ...unit, g: "carton" },
+          { ...unit, d: "mass", f: -1000 },
+          { ...unit, d: "mass", f: 0 },
+        ],
+      ),
+    ).toMatchObject({ c: [], u: [] });
+  });
 });

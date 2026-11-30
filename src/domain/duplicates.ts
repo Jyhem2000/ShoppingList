@@ -83,7 +83,7 @@ export function findLikelyDuplicates<A extends DuplicateCandidate>(
 export function mergedArticleFields(
   keep: Pick<
     Article,
-    "name" | "aliases" | "types" | "notDuplicateOf" | "favorite"
+    "id" | "name" | "aliases" | "types" | "notDuplicateOf" | "favorite"
   >,
   removed: Pick<
     Article,
@@ -97,7 +97,7 @@ export function mergedArticleFields(
   const types = mergeTypes(keep.types, removed.types);
   const notDuplicateOf: ID[] = [
     ...new Set([...keep.notDuplicateOf, ...removed.notDuplicateOf]),
-  ].filter((id) => id !== removed.id);
+  ].filter((id) => id !== removed.id && id !== keep.id);
   return {
     aliases,
     types,

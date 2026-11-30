@@ -12,6 +12,7 @@ import { lineQuantity } from "./format";
 import type { PendingAdd } from "./useAddToList";
 import type { ListData } from "./useListData";
 import { addQuantityNote } from "@/domain/listMerge";
+import { warnInCart } from "./inCartToast";
 
 const t = texts.list.exists;
 
@@ -48,11 +49,17 @@ export function ExistsSheet({
   };
   const added = formatQuantity(amount.quantity, amount.unit, "long");
 
+  /** `more` : on en ajoute ; une ligne déjà dans le caddie le reste, on prévient. */
   const apply = async (
     changes: Parameters<typeof updateItem>[2],
+    more = true,
   ): Promise<void> => {
     await updateItem(db, item.id, changes);
-    feedback.add();
+    const warned =
+      more &&
+      item.status === "checked" &&
+      warnInCart([item], () => article.name);
+    if (!warned) feedback.add();
     done();
   };
 
@@ -83,10 +90,10 @@ export function ExistsSheet({
             <Button
               variant="outline"
               onClick={() =>
-                void apply({
-                  quantity: amount.quantity,
-                  unitId: amount.unit.id,
-                })
+                void apply(
+                  { quantity: amount.quantity, unitId: amount.unit.id },
+                  false,
+                )
               }
             >
               {t.replace(added)}

@@ -184,6 +184,8 @@ export interface ShoppingSession {
   startedAt: number;
   status: "open" | "closed";
   closedAt?: number;
+  /** Dernière réouverture : elle compte comme une activité (session oubliée). */
+  reopenedAt?: number;
   /**
    * Rayon ouvert par « Rayon suivant » et quand : il devient le rayon en
    * cours tant qu'aucune coche plus récente n'en désigne un autre.

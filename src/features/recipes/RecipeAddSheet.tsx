@@ -8,6 +8,7 @@ import { stepCount } from "@/domain/quantity";
 import { feedback } from "@/feedback";
 import { ingredientDetails, lineDetails, lineQuantity } from "@/common/format";
 import type { ListData } from "@/common/useListData";
+import { warnInCart } from "@/common/inCartToast";
 import { texts } from "@/i18n";
 import { ArticleIcon } from "@/ui/ArticleIcon";
 import { Button } from "@/ui/button";
@@ -64,9 +65,11 @@ export function RecipeAddSheet({
 
   const add = () => {
     addRecipeToList(db, recipe.id, listId, requested, lines).then(
-      () => {
-        feedback.add();
-        showToast(a.done(count, list.name), { tone: "success" });
+      ({ inCart }) => {
+        if (!warnInCart(inCart, (id) => data.articleById.get(id)?.name)) {
+          feedback.add();
+          showToast(a.done(count, list.name), { tone: "success" });
+        }
         onClose();
       },
       () => {

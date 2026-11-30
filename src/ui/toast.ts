@@ -20,12 +20,17 @@ export interface Toast {
 export interface ToastOptions {
   tone?: ToastTone;
   action?: Toast["action"];
+  /** Message long, à lire en entier : affiché aussi longtemps qu'avec une action. */
+  long?: boolean;
   duration?: number;
 }
 
-/** Un message à lire : 2,5 s ; avec une action (« Annuler »), le temps de la toucher : 4 s. */
+/**
+ * Un message bref : 2,5 s ; un message long (`long`), ou avec une action (« Annuler »),
+ * le temps de le lire ou de la toucher : 4 s.
+ */
 const DURATION_MS = 2500;
-const ACTION_DURATION_MS = 4000;
+const LONG_DURATION_MS = 4000;
 
 let current: Toast | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -46,7 +51,8 @@ export function showToast(message: string, options: ToastOptions = {}): void {
   const {
     tone = "neutral",
     action,
-    duration = action ? ACTION_DURATION_MS : DURATION_MS,
+    long = false,
+    duration = action || long ? LONG_DURATION_MS : DURATION_MS,
   } = options;
   clearTimeout(timer);
   current = { id: nextId++, message, tone, action };

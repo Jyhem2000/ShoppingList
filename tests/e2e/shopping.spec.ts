@@ -90,3 +90,30 @@ test("4. mode courses : rayon replié, « À récupérer », clôture, réouvert
   await finishShopping(page);
   await expect(page.getByText(fr.shopping.recap.bought(3))).toBeVisible();
 });
+
+test("4 bis. pas pris : la ligne reste, et on peut repartir la chercher", async ({
+  page,
+}) => {
+  await enterApp(page);
+  await addToList(page, "pommes");
+  await startShopping(page, "Supermarché", { create: true });
+
+  // « Pas pris » depuis la fiche de quantité (le geste, en bouton).
+  await page
+    .getByRole("button", { name: fr.shopping.changeQuantity("Pommes") })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: fr.shopping.unavailable })
+    .click();
+  await expect(
+    page.getByText(fr.shopping.unavailableToast("Pommes")),
+  ).toBeVisible();
+  await finishShopping(page);
+  await backToList(page);
+
+  // Plus rien à prendre, mais une ligne pas prise : « C'est parti » est là.
+  await expect(line(page, "Pommes")).toContainText(fr.list.unavailableLastTime);
+  await startShopping(page, "Supermarché");
+  await expect(page.getByTestId("shopping-progress")).toHaveText("0 / 1");
+});

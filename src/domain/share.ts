@@ -34,7 +34,7 @@ import type {
   Unit,
   UnitGroup,
 } from "./model";
-import { type Amount, PIECE_UNIT } from "./quantity";
+import { type Amount, PIECE_UNIT, UNIT_GROUPS } from "./quantity";
 import {
   capitalize,
   mergeTypes,
@@ -323,6 +323,8 @@ const isLabel = (value: unknown): value is string =>
   isString(value) && /[\p{L}\p{N}]/u.test(value);
 
 const isFlag = (value: unknown) => value === 1;
+const isUnitGroup = (value: unknown) =>
+  UNIT_GROUPS.includes(value as UnitGroup);
 const isObject = (value: unknown): value is object =>
   typeof value === "object" && value !== null;
 
@@ -375,7 +377,11 @@ function validShared(value: unknown): Shared | undefined {
   });
   const categories = (Array.isArray(list.c) ? list.c : []).filter(
     (c: Partial<SharedCategory> | null) =>
-      isObject(c) && isString(c.r) && isLabel(c.n) && isString(c.co),
+      isObject(c) &&
+      isString(c.r) &&
+      isLabel(c.n) &&
+      isString(c.co) &&
+      optional(c.i, isString),
   );
   const units = (Array.isArray(list.u) ? list.u : []).filter(
     (u: Partial<SharedUnit> | null) =>
@@ -383,10 +389,12 @@ function validShared(value: unknown): Shared | undefined {
       isString(u.r) &&
       isLabel(u.s) &&
       isLabel(u.p) &&
+      optional(u.ab, isString) &&
       (u.d === "mass" || u.d === "volume" || u.d === "other") &&
+      optional(u.g, isUnitGroup) &&
       isNumber(u.st) &&
       u.st > 0 &&
-      optional(u.f, isNumber),
+      optional(u.f, (f) => isNumber(f) && f > 0),
   );
   const common = {
     v: SHARE_VERSION,

@@ -5,7 +5,11 @@ import { createArticle } from "@/db/catalog";
 import { ShoppingDatabase } from "@/db/database";
 import { addListItem } from "@/db/items";
 import { buildInitialData, seedDatabase } from "@/db/seed";
-import { editDistance, findLikelyDuplicates } from "@/domain/duplicates";
+import {
+  editDistance,
+  findLikelyDuplicates,
+  mergedArticleFields,
+} from "@/domain/duplicates";
 import type { Article } from "@/domain/model";
 
 function article(
@@ -110,6 +114,13 @@ describe("fiche article", () => {
     expect((await db.articles.get(pommes.id))?.aliases).toContain(
       "pomme-rouge",
     );
+    // « Pas des doublons » : l'article gardé n'y figure jamais lui-même.
+    expect(
+      mergedArticleFields(
+        article("a", "Pommes", { notDuplicateOf: ["c"] }),
+        article("b", "Pomme", { notDuplicateOf: ["a", "d"] }),
+      ).notDuplicateOf,
+    ).toEqual(["c", "d"]);
     // Nom en cours de saisie enregistré en quittant la page de l'article fusionné.
     expect(
       await updateArticle(db, created.article.id, { name: "Pommes" }),

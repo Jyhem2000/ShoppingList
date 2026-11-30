@@ -46,6 +46,14 @@ function wellFormed(name: TableName, record: unknown): boolean {
   );
 }
 
+/** Les réglages de l'app : sans eux, elle se croirait au premier lancement. */
+function hasSettings(meta: readonly unknown[]): boolean {
+  return meta.some((row) => {
+    const { key, value } = row as { key?: unknown; value?: unknown };
+    return key === "settings" && typeof value === "object" && value !== null;
+  });
+}
+
 export interface Backup {
   app: "ShoppingList";
   format: number;
@@ -107,7 +115,8 @@ export function readBackup(text: string, schema: number): ReadBackupResult {
         Array.isArray(records) &&
         records.every((record) => wellFormed(name, record))
       );
-    })
+    }) ||
+    !hasSettings(backup.tables.meta)
   )
     return { kind: "invalid" };
   // Fichier venant d'une version plus récente de l'app : on ne sait pas le lire.

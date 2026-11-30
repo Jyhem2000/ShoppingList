@@ -63,7 +63,7 @@ describe("sauvegarde", () => {
     expect(readBackup(JSON.stringify({ app: "Autre" }), 1).kind).toBe(
       "invalid",
     );
-    const tables = Object.fromEntries(
+    const tables: Record<string, unknown[]> = Object.fromEntries(
       [
         "units",
         "categories",
@@ -76,9 +76,14 @@ describe("sauvegarde", () => {
         "recipes",
         "sessions",
         "purchases",
-        "meta",
       ].map((name) => [name, []]),
     );
+    tables.meta = [
+      {
+        key: "settings",
+        value: { catalogVersion: 1, dismissedSuggestions: [] },
+      },
+    ];
     const future = {
       app: "ShoppingList",
       format: 1,
@@ -94,6 +99,12 @@ describe("sauvegarde", () => {
       tables: { ...tables, items: [{ id: "x", listId: "l" }] },
     };
     expect(readBackup(JSON.stringify(broken), 1).kind).toBe("invalid");
+    // Sans réglages : l'app se croirait au premier lancement.
+    const bare = { ...future, schema: 1, tables: { ...tables, meta: [] } };
+    expect(readBackup(JSON.stringify(bare), 1).kind).toBe("invalid");
+    expect(readBackup(JSON.stringify({ ...future, schema: 1 }), 1).kind).toBe(
+      "ok",
+    );
   });
 });
 

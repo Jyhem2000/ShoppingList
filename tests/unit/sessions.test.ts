@@ -19,6 +19,7 @@ import {
   uncheckItem,
 } from "@/db/sessions";
 import {
+  applyListMerge,
   createList,
   deleteItems,
   deleteList,
@@ -275,13 +276,15 @@ describe("réouverture", () => {
     expect(active[0]?.quantity).toBe(2);
   });
 
-  it("supprimer la liste termine ses courses ouvertes : le magasin reste supprimable", async () => {
+  it("supprimer la liste clôt ses courses ouvertes : le magasin reste supprimable", async () => {
     const { db, store } = await setup();
     const other = await createList(db, "Liste 2");
     const session = await startSession(db, other.id, store.id, 0);
-    await deleteList(db, other.id, 1000);
+    await deleteList(db, other.id);
     expect((await db.sessions.get(session.id))?.status).toBe("closed");
     expect(await deleteStore(db, store.id)).toBe("deleted");
+    // Pas terminées pour autant : « Pas cette fois » n'est pas levé.
+    expect((await closedPurchases(db)).lastClosedAt).toBeUndefined();
   });
 
   it("n'est plus possible une fois de nouvelles courses commencées", async () => {
@@ -574,6 +577,67 @@ describe("deux lignes d'un même article (types différents)", () => {
     expect(restored?.listId).toBe(list.id);
   });
 
+  it("« Annuler » après la fin des courses et le début d'autres : à acheter", async () => {
+    const { db, list, store, article, shop } = await setup();
+    const session = await shop(["lait"], ["Crèmerie"], 1000);
+    const lait = await article("lait");
+    const line = await db.items.where("articleId").equals(lait.id).first();
+    if (!line) throw new Error("lait");
+    const removed = await deleteItems(db, [line.id]);
+    await closeSession(db, session.id, 5000);
+    await startSession(db, list.id, store.id, 6000);
+    await restoreItems(db, removed);
+    expect((await db.items.get(line.id))?.status).toBe("todo");
+    expect(await db.purchases.where("articleId").equals(lait.id).count()).toBe(
+      0,
+    );
+  });
+
+  it("« Pas pris » rend le rayon où la ligne avait été prise (« Annuler »)", async () => {
+    const { db, list, store, article, aisleOf } = await setup();
+    const lait = await article("lait");
+    const { item } = await addListItem(db, {
+      listId: list.id,
+      articleId: lait.id,
+      quantity: 1,
+      unitId: lait.defaultUnitId,
+    });
+    const session = await startSession(db, list.id, store.id, 1000);
+    // Pris ailleurs que dans son rayon.
+    const elsewhere = await aisleOf("Fruits & Légumes");
+    await checkItem(db, session, item, elsewhere.id, 2000);
+    expect(await markUnavailable(db, session.id, item, 3000)).toBe(
+      elsewhere.id,
+    );
+    expect(await markUnavailable(db, session.id, item, 4000)).toBeUndefined();
+  });
+
+  it("ajouter à une ligne déjà dans le caddie : elle le reste, son achat suit", async () => {
+    const { db, list, store, article, aisleOf } = await setup();
+    const lait = await article("lait");
+    const { item } = await addListItem(db, {
+      listId: list.id,
+      articleId: lait.id,
+      quantity: 1,
+      unitId: lait.defaultUnitId,
+    });
+    const session = await startSession(db, list.id, store.id, 1000);
+    await checkItem(db, session, item, (await aisleOf("Crèmerie")).id, 2000);
+    const inCart = await applyListMerge(db, list.id, [
+      {
+        articleId: lait.id,
+        existingId: item.id,
+        quantity: 3,
+        unitId: lait.defaultUnitId,
+        acceptedTypes: [],
+        kind: "merged",
+      },
+    ]);
+    expect(inCart.map((line) => line.id)).toEqual([item.id]);
+    expect((await db.items.get(item.id))?.status).toBe("checked");
+    expect((await db.purchases.toArray()).map((p) => p.quantity)).toEqual([3]);
+  });
+
   it("« Annuler » après avoir remis le même article : une seule ligne", async () => {
     const { db, list, article } = await setup();
     const lait = await article("lait");
@@ -647,6 +711,7 @@ describe("rouvrir depuis le bilan", () => {
     expect((await getSettings(db))?.currentListId).toBe(other.id);
     expect(await reopenSession(db, session.id, 3000)).toBe(true);
     expect((await getSettings(db))?.currentListId).toBe(list.id);
+    expect((await db.sessions.get(session.id))?.reopenedAt).toBe(3000);
   });
 });
 

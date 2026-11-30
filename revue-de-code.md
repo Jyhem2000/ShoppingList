@@ -6,7 +6,7 @@ Les correctifs pourront partir ensuite dans une version `patch` (ne publier que 
 
 ## Passes
 
-- [ ] **1. Bugs non vus** (effort élevé). D'abord `src/domain` et `src/db` : logique, apprentissage de l'ordre des rayons, clôture et réouverture, partage et import, sauvegarde et restauration, changement de langue et de région. Ensuite `src/features`. Chaque bug confirmé reçoit un test s'il est du type listé dans docs/qualite-et-publication.md (tests utiles).
+- [x] **1. Bugs non vus** (effort élevé). D'abord `src/domain` et `src/db` : logique, apprentissage de l'ordre des rayons, clôture et réouverture, partage et import, sauvegarde et restauration, changement de langue et de région. Ensuite `src/features`. Chaque bug confirmé reçoit un test s'il est du type listé dans docs/qualite-et-publication.md (tests utiles).
 - [ ] **2. Factoriser et simplifier** (élevé) : code dupliqué entre écrans, composants à déplacer dans `src/ui` ou `src/common`, code mort, exports inutilisés, textes i18n que plus rien n'utilise.
 - [ ] **3. Optimiser** (élevé) : taille du bundle et découpage du code, temps de démarrage, requêtes Dexie (index, lectures en trop), rendus React inutiles.
 - [ ] **4. Expérience utilisateur** (élevé) : écran par écran dans l'aperçu à 390×844, dans les deux thèmes et les trois langues ; textes, retours visuels, cibles tactiles, cas vides et erreurs.
@@ -15,3 +15,19 @@ Les correctifs pourront partir ensuite dans une version `patch` (ne publier que 
 ## Notes des passes
 
 _(Chaque passe note ici ce qu'elle a trouvé et laissé de côté, pour les suivantes.)_
+
+### Passe 1
+
+Relu en détail : tout `src/db` et `src/domain` sauf `entry`, `search`, `quantity`, `markdown`, `slug` (déjà très testés, survolés) ; dans `src/features`, le mode courses, le bilan, la liste, la fiche ligne, l'import et la sauvegarde. Le reste de `src/features` (gestion, catalogue, recettes, réglages) n'a été que parcouru : la passe 4 le verra écran par écran.
+
+Corrigé (avec test) :
+
+- Une liste où il ne reste que des lignes « pas prises » n'affichait plus « C'est parti » (et ses catégories comptaient 0) : elles redeviennent à prendre au départ suivant (`countToBuy`). E2E « 4 bis ».
+- Courses rouvertes plus de 3 heures après la dernière coche : « Tu as terminé tes courses de … ? » s'affichait aussitôt. La réouverture compte maintenant comme une activité (`reopenedAt`, `lastActivity`).
+- Lien de partage trafiqué : l'abréviation et le groupe d'une unité, l'icône d'une catégorie n'étaient pas vérifiés, ni le signe du facteur ; une valeur d'un autre type pouvait casser la saisie après l'import.
+- Ajout dans une ligne déjà cochée pendant les courses (fiche « déjà dans la liste », recette, liste ajoutée, import) : la ligne reste cochée (choix retenu), un toast d'avertissement long dit d'en reprendre (`warnInCart`) ; l'achat suit maintenant la quantité (`applyListMerge`).
+- Annuler « Pas pris » recoche la ligne dans le rayon où elle avait été prise, plus dans son rayon habituel.
+- « Annuler » une suppression de ligne cochée après la fin des courses et le début d'autres : la ligne revient à acheter, plus cochée sans achat.
+- Supprimer une liste pendant ses courses les clôt sans date de fin : « Pas cette fois » n'est plus levé comme après de vraies courses.
+- Fusion d'articles : l'article gardé ne figure plus dans sa propre liste « pas des doublons ».
+- Une sauvegarde sans réglages est refusée à la lecture.

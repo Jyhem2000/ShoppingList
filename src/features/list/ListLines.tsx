@@ -19,7 +19,7 @@ import {
 } from "@/common/format";
 import type { ListData } from "@/common/useListData";
 import { withMember } from "@/domain/collections";
-import { countTodo } from "@/domain/shopping";
+import { countToBuy } from "@/domain/shopping";
 
 /**
  * Lignes de la liste groupées par catégorie : une liste ne dépend d'aucun
@@ -59,7 +59,7 @@ export function ListLines({
     <div className="flex flex-col gap-4 px-3">
       {groups.map(({ category, items }) => {
         const expanded = !collapsed.has(category.id);
-        const remaining = countTodo(items);
+        const remaining = countToBuy(items);
         return (
           <AisleSection
             key={category.id}

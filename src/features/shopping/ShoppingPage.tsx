@@ -220,12 +220,13 @@ function Shopping({
   const unavailable = (item: ListItem) => {
     const previous = item.status;
     const name = data.articleById.get(item.articleId)?.name ?? "";
-    void markUnavailable(db, session.id, item).then(() => {
+    void markUnavailable(db, session.id, item).then((takenIn) => {
       showToast(t.unavailableToast(name), {
         action: {
           label: texts.list.undo,
           run: () => {
-            if (previous === "checked") check(item);
+            // Recochée dans le rayon où elle avait été prise.
+            if (previous === "checked") check(item, takenIn);
             else void uncheckItem(db, session.id, item);
           },
         },

@@ -392,7 +392,9 @@ describe("recettes dans la base", () => {
       await db.units.toArray(),
       await db.articles.toArray(),
     );
-    expect(await addRecipeToList(db, recipeId, list.id, 2, preview)).toBe(2);
+    expect(
+      (await addRecipeToList(db, recipeId, list.id, 2, preview)).count,
+    ).toBe(2);
 
     const items = await db.items.where("listId").equals(list.id).toArray();
     const flour = items.find((item) => item.articleId === farine.id);

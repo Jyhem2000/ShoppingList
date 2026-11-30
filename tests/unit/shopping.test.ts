@@ -5,6 +5,7 @@ import {
   checkAction,
   currentAisle,
   isStale,
+  lastActivity,
   learnAislePositions,
   learnArticleOrder,
   passedAisles,
@@ -153,6 +154,16 @@ describe("pendant les courses", () => {
   it("une session est oubliée après 3 heures sans coche", () => {
     expect(isStale(0, STALE_AFTER_MS - 1)).toBe(false);
     expect(isStale(0, STALE_AFTER_MS)).toBe(true);
+  });
+
+  it("rouvrir les courses compte comme une activité", () => {
+    const purchases = [{ at: 1000 }, { at: 5000 }];
+    expect(lastActivity({ startedAt: 0 }, purchases)).toBe(5000);
+    expect(lastActivity({ startedAt: 0 }, [])).toBe(0);
+    // Courses terminées le matin, rouvertes le soir : pas de « Tu as terminé ? ».
+    expect(
+      lastActivity({ startedAt: 0, reopenedAt: STALE_AFTER_MS * 2 }, purchases),
+    ).toBe(STALE_AFTER_MS * 2);
   });
 });
 

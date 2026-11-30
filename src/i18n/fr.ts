@@ -152,6 +152,8 @@ export const fr = {
     undo: "Annuler",
     saveError: "Impossible d'enregistrer. Réessaie dans un instant.",
     converted: (quantity: string) => `Converti en ${quantity}`,
+    inCart: (names: readonly string[]) =>
+      `Déjà dans le caddie : ${names.join(", ")}. Quantité augmentée, pense à en reprendre.`,
     swipeHint: "Glisser vers la gauche pour retirer",
     exists: {
       text: (quantity: string) => `Déjà dans la liste : ${quantity}.`,

@@ -154,6 +154,8 @@ export const en: Texts = {
     undo: "Undo",
     saveError: "Couldn't save. Try again in a moment.",
     converted: (quantity: string) => `Converted to ${quantity}`,
+    inCart: (names: readonly string[]) =>
+      `Already in the trolley: ${names.join(", ")}. Quantity increased, remember to take more.`,
     swipeHint: "Swipe left to remove",
     exists: {
       text: (quantity: string) => `Already in the list: ${quantity}.`,

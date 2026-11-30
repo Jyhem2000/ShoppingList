@@ -6,7 +6,7 @@ import { db } from "@/db/database";
 import { useLatestSession } from "@/db/hooks";
 import { deleteItems, restoreItems } from "@/db/lists";
 import { reopenSession } from "@/db/sessions";
-import { canReopen } from "@/domain/shopping";
+import { canReopen, countToBuy } from "@/domain/shopping";
 import type { ID, ListItem } from "@/domain/model";
 import { feedback } from "@/feedback";
 import { formatClock } from "@/common/time";
@@ -117,7 +117,7 @@ export function ListPage() {
           </Button>
         </div>
       ) : (
-        data.items.some((item) => item.status === "todo") && (
+        countToBuy(data.items) > 0 && (
           <div className="px-3 pb-3">
             <Button
               size="lg"

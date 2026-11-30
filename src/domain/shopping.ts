@@ -139,6 +139,14 @@ export function countTodo(items: readonly Pick<ListItem, "status">[]): number {
   return items.filter((item) => item.status === "todo").length;
 }
 
+/**
+ * Lignes encore à acheter, vues de la liste : à prendre ou pas prises la dernière fois
+ * (elles redeviennent à prendre au prochain « C'est parti »).
+ */
+export function countToBuy(items: readonly Pick<ListItem, "status">[]): number {
+  return items.filter((item) => item.status !== "checked").length;
+}
+
 /** Compteur « 12 / 18 » : lignes dans le caddie sur l'ensemble des lignes. */
 export function shoppingProgress(items: readonly Pick<ListItem, "status">[]): {
   checked: number;
@@ -245,6 +253,21 @@ export const STALE_AFTER_MS = 3 * 60 * 60 * 1000;
 
 export function isStale(lastActivity: number, now: number): boolean {
   return now - lastActivity >= STALE_AFTER_MS;
+}
+
+/**
+ * Dernière activité des courses : la dernière coche, le départ ou la dernière
+ * réouverture, la plus récente. `purchases` : dans l'ordre des coches.
+ */
+export function lastActivity(
+  session: Pick<ShoppingSession, "startedAt" | "reopenedAt">,
+  purchases: readonly Pick<Purchase, "at">[],
+): number {
+  return Math.max(
+    session.startedAt,
+    session.reopenedAt ?? 0,
+    purchases.at(-1)?.at ?? 0,
+  );
 }
 
 export interface ShoppingGroup extends AisleGroup<Aisle, ListItem> {

@@ -307,25 +307,34 @@ export async function placeAndCheck(
   );
 }
 
-/** Ligne non prise : son achat dans la session est retiré. */
+/**
+ * Ligne non prise : son achat dans la session est retiré. Renvoie le rayon où elle
+ * avait été cochée, pour la recocher au même endroit (« Annuler »).
+ */
 async function setUnbought(
   database: ShoppingDatabase,
   sessionId: ID,
   item: Pick<ListItem, "id" | "articleId">,
   status: "todo" | "unavailable",
   now: number,
-): Promise<void> {
-  await database.transaction(
+): Promise<ID | undefined> {
+  return database.transaction(
     "rw",
     database.items,
     database.purchases,
     async () => {
+      const removed = await database.purchases
+        .where("sessionId")
+        .equals(sessionId)
+        .filter(isPurchaseOf(item))
+        .toArray();
       await removePurchases(database, sessionId, item);
       await database.items.update(item.id, {
         status,
         checkedAt: undefined,
         updatedAt: now,
       });
+      return removed.at(-1)?.aisleId;
     },
   );
 }
@@ -501,6 +510,7 @@ export async function reopenSession(
       await database.sessions.update(sessionId, {
         status: "open",
         closedAt: undefined,
+        reopenedAt: now,
         learningSnapshot: undefined,
       });
       await updateSettings(database, { currentListId: session.listId });

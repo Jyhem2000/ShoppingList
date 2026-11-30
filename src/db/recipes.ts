@@ -1,4 +1,4 @@
-import type { ID, Recipe } from "@/domain/model";
+import type { ID, ListItem, Recipe } from "@/domain/model";
 import { stepAmount } from "@/domain/quantity";
 import { recipeMerge, type RecipeAddLine } from "@/domain/recipes";
 import type { ShoppingDatabase } from "./database";
@@ -201,7 +201,8 @@ export async function deleteRecipe(
 /**
  * Ajoute les ingrédients cochés de l'aperçu à la liste : nouvelles lignes, ou quantités
  * fusionnées avec les lignes aux mêmes types. Chaque ligne touchée garde
- * l'origine « via <recette> ». Renvoie le nombre de lignes ajoutées ou complétées.
+ * l'origine « via <recette> ». Renvoie le nombre de lignes ajoutées ou complétées, et
+ * celles déjà dans le caddie (`applyListMerge`).
  */
 export async function addRecipeToList(
   database: ShoppingDatabase,
@@ -210,10 +211,10 @@ export async function addRecipeToList(
   requested: number,
   lines: readonly RecipeAddLine[],
   now = Date.now(),
-): Promise<number> {
+): Promise<{ count: number; inCart: ListItem[] }> {
   return database.transaction(
     "rw",
-    [database.items, database.units],
+    [database.items, database.units, database.purchases, database.sessions],
     async () => {
       // La liste a pu changer depuis l'aperçu : la fusion repart de son état actuel.
       const [target, units] = await Promise.all([
@@ -221,11 +222,11 @@ export async function addRecipeToList(
         database.units.toArray(),
       ]);
       const merge = recipeMerge(lines, target, units);
-      await applyListMerge(database, listId, merge, now, {
+      const inCart = await applyListMerge(database, listId, merge, now, {
         recipeId,
         amount: requested,
       });
-      return merge.length;
+      return { count: merge.length, inCart };
     },
   );
 }

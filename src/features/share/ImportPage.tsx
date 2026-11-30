@@ -51,6 +51,7 @@ import { MarkdownText } from "@/ui/Markdown";
 import { EmptyState, Loading, PageHeader, Section } from "@/ui/Page";
 import { PreviewRow } from "@/ui/PreviewRow";
 import { showToast, reportSaveError } from "@/ui/toast";
+import { warnInCart } from "@/common/inCartToast";
 import { ImportChoiceSheet } from "./ImportChoiceSheet";
 import { byId, withMember } from "@/domain/collections";
 
@@ -493,7 +494,7 @@ export function ImportPage() {
                   chosen,
                 ).then(
                   (result) =>
-                    [t.recipeDone(result.name), routes.recipes] as const,
+                    [t.recipeDone(result.name), routes.recipes, []] as const,
                 )
               : applyImport(
                   db,
@@ -504,12 +505,18 @@ export function ImportPage() {
                     : { kind: "new", name: preview.name },
                 ).then(
                   (result) =>
-                    [t.done(result.count, listName), routes.list] as const,
+                    [
+                      t.done(result.count, listName),
+                      routes.list,
+                      result.inCart,
+                    ] as const,
                 );
             saved.then(
-              ([message, path]) => {
-                feedback.add();
-                showToast(message, { tone: "success" });
+              ([message, path, inCart]) => {
+                if (!warnInCart(inCart, (id) => articleById.get(id)?.name)) {
+                  feedback.add();
+                  showToast(message, { tone: "success" });
+                }
                 void navigate(path, { replace: true });
               },
               () => {

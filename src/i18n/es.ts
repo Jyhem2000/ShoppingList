@@ -157,6 +157,8 @@ export const es: Texts = {
     undo: "Deshacer",
     saveError: "No se ha podido guardar. Inténtalo de nuevo en un momento.",
     converted: (quantity: string) => `Convertido a ${quantity}`,
+    inCart: (names: readonly string[]) =>
+      `Ya en el carro: ${names.join(", ")}. Cantidad aumentada, acuérdate de coger más.`,
     swipeHint: "Desliza a la izquierda para quitar",
     exists: {
       text: (quantity: string) => `Ya en la lista: ${quantity}.`,

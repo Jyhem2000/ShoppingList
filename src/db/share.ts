@@ -1,5 +1,5 @@
 import { planListMerge, type MergeSource } from "@/domain/listMerge";
-import type { Article, Category, ID, Unit } from "@/domain/model";
+import type { Article, Category, ID, ListItem, Unit } from "@/domain/model";
 import {
   defaultChoice,
   findCategory,
@@ -49,7 +49,7 @@ export async function applyImport(
   choices: readonly (ImportChoice | undefined)[],
   target: ImportTarget,
   now = Date.now(),
-): Promise<{ listId: ID; count: number }> {
+): Promise<{ listId: ID; count: number; inCart: ListItem[] }> {
   return database.transaction(
     "rw",
     [
@@ -96,8 +96,8 @@ export async function applyImport(
         sources,
         await database.units.toArray(),
       );
-      await applyListMerge(database, listId, plan, now);
-      return { listId, count: sources.length };
+      const inCart = await applyListMerge(database, listId, plan, now);
+      return { listId, count: sources.length, inCart };
     },
   );
 }
