@@ -186,7 +186,7 @@ export function Section({
 
 /**
  * Titre d'écran (Liste, Catalogue, Réglages, magasin en mode courses…) : le même partout,
- * en violet.
+ * en violet. Un nom long (recette, magasin…) passe sur deux lignes avant d'être coupé.
  */
 export function PageTitle({
   children,
@@ -198,7 +198,7 @@ export function PageTitle({
   return (
     <h1
       className={cn(
-        "truncate text-2xl font-extrabold tracking-tight text-primary",
+        "line-clamp-2 text-2xl font-extrabold tracking-tight wrap-break-word text-primary",
         className,
       )}
     >

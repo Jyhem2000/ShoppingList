@@ -21,7 +21,6 @@ import {
   MergeDeleteActions,
 } from "@/ui/form";
 import { CategorySelect } from "@/ui/CategorySelect";
-import { GroupIcon } from "@/ui/GroupIcon";
 import { PageHeader, Section } from "@/ui/Page";
 import { type PaletteColor, paletteColor } from "@/ui/palette";
 import { Sheet } from "@/ui/Sheet";
@@ -61,13 +60,7 @@ export function CategoriesPage() {
           {sorted.map((category) => (
             <li key={category.id}>
               <RowButton
-                icon={
-                  <GroupIcon
-                    name={category.icon}
-                    palette={category.color}
-                    className="size-6 shrink-0"
-                  />
-                }
+                group={category}
                 title={category.name}
                 detail={t.count(counts.get(category.id) ?? 0)}
                 chevron

@@ -4,15 +4,17 @@ import { texts } from "@/i18n";
 import { keepScreenOn } from "@/platform/wakeLock";
 import { showToast } from "@/ui/toast";
 
+/** Le refus du téléphone n'est dit qu'une fois par lancement de l'app. */
+let warned = false;
+
 /**
  * Écran allumé pendant les courses et sur une recette, si le réglage
- * est actif. Si le téléphone refuse, un message discret le dit, une fois.
+ * est actif. Si le téléphone refuse, un message discret le dit.
  */
 export function useWakeLock(): void {
   const { keepScreenOn: wanted } = usePreferences();
   useEffect(() => {
     if (!wanted) return;
-    let warned = false;
     let release: (() => Promise<void>) | undefined;
     let cancelled = false;
     void keepScreenOn((state) => {

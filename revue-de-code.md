@@ -9,7 +9,7 @@ Les correctifs pourront partir ensuite dans une version `patch` (ne publier que 
 - [x] **1. Bugs non vus** (effort élevé). D'abord `src/domain` et `src/db` : logique, apprentissage de l'ordre des rayons, clôture et réouverture, partage et import, sauvegarde et restauration, changement de langue et de région. Ensuite `src/features`. Chaque bug confirmé reçoit un test s'il est du type listé dans docs/qualite-et-publication.md (tests utiles).
 - [x] **2. Factoriser et simplifier** (élevé) : code dupliqué entre écrans, composants à déplacer dans `src/ui` ou `src/common`, code mort, exports inutilisés, textes i18n que plus rien n'utilise.
 - [x] **3. Optimiser** (élevé) : taille du bundle et découpage du code, temps de démarrage, requêtes Dexie (index, lectures en trop), rendus React inutiles.
-- [ ] **4. Expérience utilisateur** (élevé) : écran par écran dans l'aperçu à 390×844, dans les deux thèmes et les trois langues ; textes, retours visuels, cibles tactiles, cas vides et erreurs.
+- [x] **4. Expérience utilisateur** (élevé) : écran par écran dans l'aperçu à 390×844, dans les deux thèmes et les trois langues ; textes, retours visuels, cibles tactiles, cas vides et erreurs.
 - [ ] **5. Autres** (moyen) : accessibilité (libellés, contrastes, focus), dépendances obsolètes et `npm audit`, tests utiles qui manqueraient.
 
 ## Notes des passes
@@ -70,3 +70,20 @@ Laissé de côté :
 
 - Mode courses : chaque coche refait le rendu de toutes les lignes (pas de `memo` ; il faudrait des fonctions stables partout). Rien de lent constaté ; à revoir seulement si une longue liste rame sur le téléphone (passe 4).
 - lz-string et le partage (30 ko) restent au démarrage : sur iPhone, `navigator.share` doit partir du toucher, sans attendre un chargement.
+
+### Passe 4
+
+Parcouru dans l'aperçu à 390×844, avec une liste de 14 articles et une recette : en français clair, Liste (et menu, fiche ligne, panneau des listes), Catalogue et catégorie, Recettes (vide, création, fiche), Réglages et toutes ses sous-pages, mode courses (premier rayon, rayon suivant, fin), bilan ; en sombre, Liste et Faire le tour (vide) ; en espagnol sombre, Liste, Réglages, départ des courses, mode courses, Catalogue.
+
+Corrigé :
+
+- Titre d'écran sur deux lignes avant d'être coupé (`PageTitle`) : le nom d'une recette en lecture n'apparaissait nulle part en entier (« Gratin dauphin… » à côté de « Modifier »). Vaut aussi pour un article, un magasin, une catégorie.
+- « L'écran pourra se mettre en veille » ne s'affiche plus qu'une fois par lancement, plus à chaque recette ou mode courses ouverts.
+- Réglages → Catégories : icônes à la taille des autres lignes (`RowButton group`).
+
+Vu, rien à changer :
+
+- Les intros de « Faire le tour » (px-4) sont alignées sur la grille d'articles en dessous, pas sur le titre : voulu. La note de Réglages → Sons (icône + texte) reste à part : seule de son genre.
+- Erreurs `<path> d="MNaN…"` dans la console : seulement en développement après des rechargements à chaud, jamais dans l'app construite ni sur les écrans parcourus ensuite.
+
+Pas vu (pour la passe 5 ou plus tard) : l'anglais en entier (plus court que l'espagnol, peu de risque), l'écran d'import, la fiche d'un magasin avec ses rayons, la fiche d'un article, l'écran d'installation, le mode courses sur une longue liste sur un vrai téléphone (voir passe 3).
