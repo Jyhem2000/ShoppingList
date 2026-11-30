@@ -14,7 +14,7 @@ import {
 import { texts } from "@/i18n";
 import type { ShoppingDatabase } from "./database";
 
-// ——— Édition des magasins et des rayons (docs/03 G3) ———
+// ——— Édition des magasins et des rayons ———
 
 /** Rayons d'un magasin, dans l'ordre de la base. */
 export function storeAisles(
@@ -25,7 +25,7 @@ export function storeAisles(
 }
 
 /**
- * Exception par article dans un magasin (docs/02 § 4) : l'ancienne est supprimée ; avec
+ * Exception par article dans un magasin : l'ancienne est supprimée ; avec
  * `target`, une nouvelle vise ce rayon, sauf s'il est déjà le rayon principal de sa
  * catégorie (`target.aisles` : rayons du magasin).
  */
@@ -52,7 +52,7 @@ export async function setArticleOverride(
 }
 
 /**
- * Magasin vide (docs/02 § 4) : un seul rayon « À placer », qui reçoit les catégories système ; les autres rayons se créent pendant
+ * Magasin vide : un seul rayon « À placer », qui reçoit les catégories système ; les autres rayons se créent pendant
  * les courses.
  */
 export function buildEmptyStore(

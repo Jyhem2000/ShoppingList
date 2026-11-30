@@ -5,8 +5,8 @@ import { cn } from "@/ui/utils";
 import { RecipeIcon } from "./RecipeIcon";
 
 /**
- * En-tête d'une recette (docs/04 § 2.6) : sa grande icône et son rendement, et son nom
- * quand le titre de l'écran ne le donne pas (recette reçue, docs/03 E3).
+ * En-tête d'une recette : sa grande icône et son rendement, et son nom
+ * quand le titre de l'écran ne le donne pas (recette reçue).
  */
 export function RecipeHeader({
   recipe,

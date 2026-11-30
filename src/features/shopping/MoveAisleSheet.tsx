@@ -6,14 +6,13 @@ import { sortAisles } from "@/domain/stores";
 import { aisleText } from "@/common/format";
 import type { ListData } from "@/common/useListData";
 import { texts } from "@/i18n";
-import { GroupIcon } from "@/ui/GroupIcon";
 import { Sheet } from "@/ui/Sheet";
 import { showToast } from "@/ui/toast";
 import { RowButton } from "@/ui/RowButton";
 const t = texts.shopping.move;
 
 /**
- * Changer un article de rayon dans ce magasin (docs/03 C5, docs/02 § 4), en deux étapes :
+ * Changer un article de rayon dans ce magasin, en deux étapes :
  * le rayon (d'abord celui où l'on est, puis ceux où l'on trouve sa catégorie, puis les
  * autres), puis « seulement cet article » ou « toute la catégorie », avec retour possible.
  * `currentAisleId` : rayon actuel de l'article ; `hereAisleId` : rayon de la dernière coche.
@@ -88,13 +87,7 @@ export function MoveAisleSheet({
       <li key={aisle.id}>
         <RowButton
           inset="sheet"
-          icon={
-            <GroupIcon
-              name={aisle.icon}
-              palette={aisle.color}
-              className="size-5 shrink-0"
-            />
-          }
+          group={aisle}
           title={text.label}
           detail={text.contents ?? text.description}
           trailing={

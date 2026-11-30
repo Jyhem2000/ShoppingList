@@ -31,7 +31,7 @@ afterEach(async () => {
   database = undefined;
 });
 
-describe("données initiales (docs/06)", () => {
+describe("données initiales", () => {
   const data = buildInitialData(0);
 
   it("contient au moins ~150 articles, chacun avec une clé catalogue unique", () => {
@@ -52,7 +52,7 @@ describe("données initiales (docs/06)", () => {
       for (const article of data.articles) {
         for (const name of [article.name, ...article.aliases]) {
           // « Pâté » et « Pâtes » ne diffèrent que par les accents : permis, la saisie
-          // les départage (docs/07 § 7.2).
+          // les départage.
           const key = accentKey(name);
           const previous = owner.get(key);
           expect(
@@ -95,7 +95,7 @@ describe("données initiales (docs/06)", () => {
   });
 
   it("donne les types d'un article dans le même nombre et le même ordre dans chaque langue", () => {
-    // Le changement de langue et l'import traduisent un type par sa place (docs/06 § 4).
+    // Le changement de langue et l'import traduisent un type par sa place.
     const uneven = catalogData
       .filter(
         (a) =>
@@ -171,7 +171,7 @@ describe("premier lancement", () => {
     expect(await seedDatabase(db)).toBe(false);
 
     expect(await db.articles.count()).toBe(catalogData.length);
-    // Aucun magasin : le premier se crée au premier « C'est parti » (docs/03 B5).
+    // Aucun magasin : le premier se crée au premier « C'est parti ».
     expect(await db.stores.count()).toBe(0);
     expect(await db.aisles.count()).toBe(0);
     const lists = await db.lists.toArray();
@@ -191,7 +191,7 @@ describe("premier lancement", () => {
   });
 });
 
-describe("une seule ligne par article et par choix de types dans une liste (docs/02 § 6)", () => {
+describe("une seule ligne par article et par choix de types dans une liste", () => {
   it("n'ajoute pas un article déjà présent et renvoie la ligne existante", async () => {
     const db = open();
     await seedDatabase(db);

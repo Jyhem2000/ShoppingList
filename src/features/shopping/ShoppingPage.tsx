@@ -43,8 +43,6 @@ import type {
 import { feedback } from "@/feedback";
 import { QuantitySheet } from "@/common/QuantitySheet";
 import { AddArticleBar } from "@/common/AddArticleBar";
-import { CreateArticleSheet } from "@/common/CreateArticleSheet";
-import { ExistsSheet } from "@/common/ExistsSheet";
 import {
   aisleText,
   catalogOrder,
@@ -52,6 +50,7 @@ import {
   lineDetails,
   lineQuantity,
 } from "@/common/format";
+import { PendingAddSheets } from "@/common/PendingAddSheets";
 import { useAddToList } from "@/common/useAddToList";
 import { type ListData, useListDataOf } from "@/common/useListData";
 import { texts } from "@/i18n";
@@ -89,7 +88,7 @@ type Panel =
   | { kind: "quantity"; itemId: ID };
 
 /**
- * Mode courses (docs/03 C1 à C6, docs/04 § 2.3) : grandes lignes par rayon, tap =
+ * Mode courses : grandes lignes par rayon, tap =
  * dans le caddie, glisser = pas pris, appui long = changer de rayon, tap sur la
  * quantité = la changer ; le rayon
  * terminé se replie, le rayon en cours est mis en évidence. ✕ quitte sans clôturer.
@@ -146,7 +145,7 @@ function Shopping({
     setExpanded((current) => new Map(current).set(key, open));
   };
 
-  // Une ligne qui doit se montrer (article déjà dans la liste, docs/05 § 6) : son bloc
+  // Une ligne qui doit se montrer (article déjà dans la liste) : son bloc
   // et sa catégorie de « À placer » se déplient.
   useOnPulse((id) => {
     const item = data.items.find((i) => i.id === id);
@@ -189,7 +188,7 @@ function Shopping({
   }, []);
   const adding = useAddToList(data, onAdded);
 
-  /** Cocher un article de « À placer » : il est rangé dans le rayon en cours (C4). */
+  /** Cocher un article de « À placer » : il est rangé dans le rayon en cours. */
   const place = (item: ListItem) => {
     const article = data.articleById.get(item.articleId);
     if (!article) return;
@@ -220,12 +219,13 @@ function Shopping({
   const unavailable = (item: ListItem) => {
     const previous = item.status;
     const name = data.articleById.get(item.articleId)?.name ?? "";
-    void markUnavailable(db, session.id, item).then(() => {
+    void markUnavailable(db, session.id, item).then((takenIn) => {
       showToast(t.unavailableToast(name), {
         action: {
           label: texts.list.undo,
           run: () => {
-            if (previous === "checked") check(item);
+            // Recochée dans le rayon où elle avait été prise.
+            if (previous === "checked") check(item, takenIn);
             else void uncheckItem(db, session.id, item);
           },
         },
@@ -238,6 +238,7 @@ function Shopping({
     if (!article) return null;
     const category = data.categoryById.get(article.categoryId);
     const isUnavailable = item.status === "unavailable";
+    const quantity = lineQuantity(item, data.unitById);
     const line = (
       <ItemRow
         shopping
@@ -245,7 +246,7 @@ function Shopping({
         icon={article.icon}
         color={category?.color}
         details={joinDetails(isUnavailable && t.unavailable, lineDetails(item))}
-        quantity={lineQuantity(item, data.unitById)}
+        quantity={quantity}
         checked={item.status === "checked"}
         unavailable={isUnavailable}
         onClick={() => {
@@ -258,7 +259,7 @@ function Shopping({
             aisleId: view.aisleOf.get(item.id)?.id,
           });
         }}
-        quantityLabel={t.changeQuantity(article.name)}
+        quantityLabel={quantity && t.changeQuantity(article.name, quantity)}
         onQuantityClick={() => {
           setPanel({ kind: "quantity", itemId: item.id });
         }}
@@ -355,7 +356,6 @@ function Shopping({
       : undefined;
   const moving =
     panel?.kind === "move" ? data.articleById.get(panel.articleId) : undefined;
-  const pending = adding.pending;
   const quantityItem =
     panel?.kind === "quantity"
       ? data.items.find((item) => item.id === panel.itemId)
@@ -514,7 +514,7 @@ function Shopping({
         }
       />
 
-      {/* Bulles d'aide de la première course (docs/03 H12), une à la fois. */}
+      {/* Bulles d'aide de la première course, une à la fois. */}
       <HelpTip
         id="shopping-place"
         text={texts.tips.place}
@@ -529,31 +529,7 @@ function Shopping({
         show={!panel && toPlace > 0 && view.placing !== undefined}
       />
 
-      {pending?.kind === "exists" && (
-        <ExistsSheet
-          key={pending.item.id}
-          pending={pending}
-          data={data}
-          onDone={adding.next}
-          onAddType={(type) => {
-            adding.next();
-            void adding.addType(pending.article, type, pending.entry);
-          }}
-        />
-      )}
-      {pending?.kind === "create" && (
-        <CreateArticleSheet
-          key={pending.entry.text}
-          entry={pending.entry}
-          data={data}
-          onCancel={adding.next}
-          onCreated={(article) => {
-            const entry = pending.entry;
-            adding.next();
-            void adding.pick(article, entry);
-          }}
-        />
-      )}
+      <PendingAddSheets adding={adding} data={data} />
 
       {added?.item && added.article && (
         <AddedInStoreSheet
@@ -626,7 +602,7 @@ function Shopping({
           data={data}
           onClose={close}
           onAddType={(type) => {
-            void adding.addType(quantityArticle, type);
+            void adding.pick(quantityArticle, undefined, [type]);
           }}
           actions={
             // Les gestes de la ligne (glisser, appui long), en boutons (VoiceOver).

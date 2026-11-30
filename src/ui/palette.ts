@@ -1,5 +1,5 @@
 /**
- * Palette des rayons et catégories (docs/05 § 2). Les classes sont écrites en entier
+ * Palette des rayons et catégories. Les classes sont écrites en entier
  * pour que Tailwind les génère.
  */
 export const paletteColors = [

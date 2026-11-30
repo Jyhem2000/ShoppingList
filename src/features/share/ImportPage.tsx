@@ -51,6 +51,7 @@ import { MarkdownText } from "@/ui/Markdown";
 import { EmptyState, Loading, PageHeader, Section } from "@/ui/Page";
 import { PreviewRow } from "@/ui/PreviewRow";
 import { showToast, reportSaveError } from "@/ui/toast";
+import { warnInCart } from "@/common/inCartToast";
 import { ImportChoiceSheet } from "./ImportChoiceSheet";
 import { byId, withMember } from "@/domain/collections";
 
@@ -94,12 +95,12 @@ const errors = {
 } as const;
 
 /**
- * Aperçu d'une liste ou d'une recette reçue, ou d'une liste collée (docs/02 § 9,
- * docs/03 E3, F2 et A8) : pour une liste, la liste cible (nouvelle liste ou une liste
+ * Aperçu d'une liste ou d'une recette reçue, ou d'une liste collée : pour
+ * une liste, la liste cible (nouvelle liste ou une liste
  * existante) ; pour une recette, son nom et son rendement. Puis le décompte, les lignes
  * à vérifier puis les lignes reconnues, chacune à cocher ; toucher une ligne choisit son
  * article. Le lien décide de ce qu'on importe ; un texte collé doit contenir un lien du
- * type attendu (sauf une liste en texte, docs/03 A8).
+ * type attendu (sauf une liste en texte).
  * Ouvert depuis un lien dans le navigateur de l'iPhone, il explique d'abord comment
  * l'ouvrir dans l'app installée (elle n'a pas les mêmes données).
  */
@@ -493,7 +494,7 @@ export function ImportPage() {
                   chosen,
                 ).then(
                   (result) =>
-                    [t.recipeDone(result.name), routes.recipes] as const,
+                    [t.recipeDone(result.name), routes.recipes, []] as const,
                 )
               : applyImport(
                   db,
@@ -504,12 +505,18 @@ export function ImportPage() {
                     : { kind: "new", name: preview.name },
                 ).then(
                   (result) =>
-                    [t.done(result.count, listName), routes.list] as const,
+                    [
+                      t.done(result.count, listName),
+                      routes.list,
+                      result.inCart,
+                    ] as const,
                 );
             saved.then(
-              ([message, path]) => {
-                feedback.add();
-                showToast(message, { tone: "success" });
+              ([message, path, inCart]) => {
+                if (!warnInCart(inCart, (id) => articleById.get(id)?.name)) {
+                  feedback.add();
+                  showToast(message, { tone: "success" });
+                }
                 void navigate(path, { replace: true });
               },
               () => {

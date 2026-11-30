@@ -16,16 +16,16 @@ import {
   type Region,
 } from "@/domain/season";
 import { articleTexts, categoryTexts, unitTexts } from "@/domain/catalogTexts";
-import { textsByLanguage } from "@/i18n";
+import { textsByLanguage } from "@/i18n/all";
 import type { ShoppingDatabase } from "./database";
 
 /**
- * Premier lancement (docs/02 § 10, docs/04 § 2.11) : copie des données initiales
+ * Premier lancement : copie des données initiales
  * dans la base et création de la liste « Courses ». Aucun magasin : le premier se crée
  * au premier « C'est parti », et ses rayons pendant les courses.
  * Ensuite, ce sont les données de l'utilisateur : rien n'est jamais recopié par-dessus.
  * Les noms du catalogue sont ceux de la langue de l'app ; les mois de saison, ceux de
- * la zone de la région (docs/03 D3, D4).
+ * la zone de la région.
  */
 export interface InitialData {
   units: Unit[];

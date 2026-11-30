@@ -5,7 +5,11 @@ import { createArticle } from "@/db/catalog";
 import { ShoppingDatabase } from "@/db/database";
 import { addListItem } from "@/db/items";
 import { buildInitialData, seedDatabase } from "@/db/seed";
-import { editDistance, findLikelyDuplicates } from "@/domain/duplicates";
+import {
+  editDistance,
+  findLikelyDuplicates,
+  mergedArticleFields,
+} from "@/domain/duplicates";
 import type { Article } from "@/domain/model";
 
 function article(
@@ -30,7 +34,7 @@ function article(
   };
 }
 
-describe("doublons probables (docs/07 § 7.12)", () => {
+describe("doublons probables", () => {
   it("compte les lettres d'écart", () => {
     expect(editDistance("pomme", "pomm")).toBe(1);
     expect(editDistance("pomme", "pome")).toBe(1);
@@ -80,7 +84,7 @@ async function setup() {
   return { db, list, pommes, kg, g };
 }
 
-describe("fiche article (docs/03 G1)", () => {
+describe("fiche article", () => {
   it("fusionner : les lignes s'additionnent, le nom fusionné devient un autre nom", async () => {
     const { db, list, pommes, kg, g } = await setup();
     const created = await createArticle(db, {
@@ -110,6 +114,13 @@ describe("fiche article (docs/03 G1)", () => {
     expect((await db.articles.get(pommes.id))?.aliases).toContain(
       "pomme-rouge",
     );
+    // « Pas des doublons » : l'article gardé n'y figure jamais lui-même.
+    expect(
+      mergedArticleFields(
+        article("a", "Pommes", { notDuplicateOf: ["c"] }),
+        article("b", "Pomme", { notDuplicateOf: ["a", "d"] }),
+      ).notDuplicateOf,
+    ).toEqual(["c", "d"]);
     // Nom en cours de saisie enregistré en quittant la page de l'article fusionné.
     expect(
       await updateArticle(db, created.article.id, { name: "Pommes" }),

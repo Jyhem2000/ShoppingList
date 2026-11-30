@@ -44,7 +44,7 @@ import {
 } from "lucide-react";
 
 /**
- * Icônes des catégories et des rayons (docs/05 § 4) : Lucide, au trait, dans la
+ * Icônes des catégories et des rayons : Lucide, au trait, dans la
  * couleur de la catégorie ou du rayon. Les articles gardent leurs icônes colorées
  * du pack. Une catégorie ou un rayon ne stocke que le nom (`apple`).
  * Lucide n'a pas d'icône de fromage : `triangle` en tient lieu.
@@ -78,7 +78,7 @@ export const groupIcons: Record<string, LucideIcon> = {
   "ice-cream-cone": IceCreamCone,
   milk: Milk,
   "paw-print": PawPrint,
-  // Groupe « À récupérer » du mode courses (docs/03 C4).
+  // Groupe « À récupérer » du mode courses.
   "rotate-ccw": RotateCcw,
   popcorn: Popcorn,
   "shopping-basket": ShoppingBasket,

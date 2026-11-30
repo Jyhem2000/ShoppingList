@@ -12,7 +12,7 @@ import {
 } from "./app";
 import { aisle, category, fr } from "./texts";
 
-/** Scénarios de bout en bout de la liste (docs/08 § 3 : 1, 2, 3 et 6). */
+/** Scénarios de bout en bout de la liste. */
 
 test("1. premier lancement : données de départ créées, liste vide", async ({
   page,
@@ -29,7 +29,7 @@ test("2. ajout éclair, article déjà présent, création d'un article inconnu"
 }) => {
   await enterApp(page);
 
-  // Un nombre seul compte des objets : 3 tomates, pas 3 kg (docs/03 A2).
+  // Un nombre seul compte des objets : 3 tomates, pas 3 kg.
   await addToList(page, "3 tom");
   await expect(line(page, "Tomates")).toContainText("× 3");
 

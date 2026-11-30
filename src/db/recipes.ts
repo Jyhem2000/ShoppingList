@@ -1,4 +1,4 @@
-import type { ID, Recipe } from "@/domain/model";
+import type { ID, ListItem, Recipe } from "@/domain/model";
 import { stepAmount } from "@/domain/quantity";
 import { recipeMerge, type RecipeAddLine } from "@/domain/recipes";
 import type { ShoppingDatabase } from "./database";
@@ -7,7 +7,7 @@ import { activeItems } from "./items";
 import { applyListMerge } from "./lists";
 
 /**
- * Recettes (docs/02 § 7, docs/03 E1 et E2). Une recette ne garde que des identifiants
+ * Recettes. Une recette ne garde que des identifiants
  * d'articles et d'unités, jamais de libellé. L'ajouter à une liste crée ou complète des
  * lignes ; ce qui arrive ensuite à ces lignes ne touche jamais la recette.
  */
@@ -72,7 +72,7 @@ async function editIngredients(
   });
 }
 
-/** Ajoute un ingrédient en fin de recette (barre d'ajout, docs/03 E1). */
+/** Ajoute un ingrédient en fin de recette (barre d'ajout). */
 export async function addIngredient(
   database: ShoppingDatabase,
   recipeId: ID,
@@ -107,7 +107,7 @@ export async function updateIngredient(
 }
 
 /**
- * − / + d'un ingrédient, comme une ligne (docs/02 § 5) : un pas de son unité, qui
+ * − / + d'un ingrédient, comme une ligne : un pas de son unité, qui
  * change au besoin (950 g → 1 kg). Calculé depuis la recette enregistrée : des appuis
  * rapprochés s'enchaînent sans se perdre.
  */
@@ -200,8 +200,9 @@ export async function deleteRecipe(
 
 /**
  * Ajoute les ingrédients cochés de l'aperçu à la liste : nouvelles lignes, ou quantités
- * fusionnées avec les lignes aux mêmes types (docs/02 § 6). Chaque ligne touchée garde
- * l'origine « via <recette> ». Renvoie le nombre de lignes ajoutées ou complétées.
+ * fusionnées avec les lignes aux mêmes types. Chaque ligne touchée garde
+ * l'origine « via <recette> ». Renvoie le nombre de lignes ajoutées ou complétées, et
+ * celles déjà dans le caddie (`applyListMerge`).
  */
 export async function addRecipeToList(
   database: ShoppingDatabase,
@@ -210,10 +211,10 @@ export async function addRecipeToList(
   requested: number,
   lines: readonly RecipeAddLine[],
   now = Date.now(),
-): Promise<number> {
+): Promise<{ count: number; inCart: ListItem[] }> {
   return database.transaction(
     "rw",
-    [database.items, database.units],
+    [database.items, database.units, database.purchases, database.sessions],
     async () => {
       // La liste a pu changer depuis l'aperçu : la fusion repart de son état actuel.
       const [target, units] = await Promise.all([
@@ -221,11 +222,11 @@ export async function addRecipeToList(
         database.units.toArray(),
       ]);
       const merge = recipeMerge(lines, target, units);
-      await applyListMerge(database, listId, merge, now, {
+      const inCart = await applyListMerge(database, listId, merge, now, {
         recipeId,
         amount: requested,
       });
-      return merge.length;
+      return { count: merge.length, inCart };
     },
   );
 }

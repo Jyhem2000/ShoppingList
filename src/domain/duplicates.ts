@@ -2,7 +2,7 @@ import type { Article, ID } from "./model";
 import { mergeTypes, searchKey, slugify } from "./slug";
 
 /**
- * Doublons probables (docs/03 G1, docs/07 § 7.12) : paires d'articles de même catégorie
+ * Doublons probables : paires d'articles de même catégorie
  * et même icône, dont les noms sont proches (au plus 2 lettres d'écart, ou l'un contient
  * l'autre) ou qui partagent un nom alternatif. Les paires écartées par l'utilisateur
  * (« Ce ne sont pas des doublons », `notDuplicateOf`) ne reviennent jamais.
@@ -83,7 +83,7 @@ export function findLikelyDuplicates<A extends DuplicateCandidate>(
 export function mergedArticleFields(
   keep: Pick<
     Article,
-    "name" | "aliases" | "types" | "notDuplicateOf" | "favorite"
+    "id" | "name" | "aliases" | "types" | "notDuplicateOf" | "favorite"
   >,
   removed: Pick<
     Article,
@@ -97,7 +97,7 @@ export function mergedArticleFields(
   const types = mergeTypes(keep.types, removed.types);
   const notDuplicateOf: ID[] = [
     ...new Set([...keep.notDuplicateOf, ...removed.notDuplicateOf]),
-  ].filter((id) => id !== removed.id);
+  ].filter((id) => id !== removed.id && id !== keep.id);
   return {
     aliases,
     types,

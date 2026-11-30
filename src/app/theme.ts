@@ -5,13 +5,13 @@ import {
 } from "./preferences";
 
 /**
- * Thème de l'app (docs/03 H11, docs/05 § 2) : posé sur `<html data-theme>`, avec la
+ * Thème de l'app : posé sur `<html data-theme>`, avec la
  * couleur de la barre d'état (`theme-color`). « Automatique » suit le téléphone et
  * change avec lui. index.html pose déjà le bon thème avant l'affichage (pas de flash).
  */
 export type Theme = "dark" | "light";
 
-export function resolveTheme(
+function resolveTheme(
   preference: ThemePreference,
   systemPrefersDark: boolean,
 ): Theme {

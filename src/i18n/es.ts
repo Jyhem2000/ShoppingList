@@ -2,7 +2,7 @@ import type { Texts } from "./index";
 
 /**
  * Tous les textes de l'interface en espagnol (d'Espagne, tutoiement, jamais
- * « vosotros » ; docs/03 I4). Même forme que `fr.ts`, vérifiée par le type `Texts` :
+ * « vosotros »). Même forme que `fr.ts`, vérifiée par le type `Texts` :
  * aucun texte ne peut manquer. Guillemets « » sans espace, points ¿ ? et ¡ !.
  */
 
@@ -157,6 +157,8 @@ export const es: Texts = {
     undo: "Deshacer",
     saveError: "No se ha podido guardar. Inténtalo de nuevo en un momento.",
     converted: (quantity: string) => `Convertido a ${quantity}`,
+    inCart: (names: readonly string[]) =>
+      `Ya en el carro: ${names.join(", ")}. Cantidad aumentada, acuérdate de coger más.`,
     swipeHint: "Desliza a la izquierda para quitar",
     exists: {
       text: (quantity: string) => `Ya en la lista: ${quantity}.`,
@@ -399,7 +401,8 @@ export const es: Texts = {
       "Desliza a la izquierda: no cogido · mantén pulsado: cambiar de pasillo",
     unavailable: "No cogido",
     moveAisle: "Cambiar de pasillo",
-    changeQuantity: (name: string) => `Cambiar la cantidad de ${name}`,
+    changeQuantity: (name: string, quantity: string) =>
+      `${quantity}, cambiar la cantidad de ${name}`,
     unavailableToast: (name: string) => `${name}: no cogido`,
     screenOnFailed:
       "La pantalla puede apagarse: este teléfono no puede mantenerla encendida.",
@@ -521,7 +524,6 @@ export const es: Texts = {
       invalid: "Este archivo no es una copia de seguridad de ShoppingList.",
       newer:
         "Esta copia viene de una versión más reciente de la app: actualiza primero la app.",
-      imported: "Datos importados",
       replaceFailed: "La sustitución ha fallado: tus datos no han cambiado.",
       copies: {
         section: "Copias automáticas",
@@ -801,9 +803,7 @@ export const es: Texts = {
     name: "Nombre",
     namePlaceholder: "Bizcocho de limón",
     yield: "Para",
-    yieldQuantity: "Número",
     yieldUnit: "Unidad",
-    yieldHint: "Personas, raciones, bizcocho…: lo que da la receta.",
     yieldUnits: ["personas", "raciones", "bizcocho", "tarta", "pan", "piezas"],
     createSubmit: "Crear la receta",
     missing: "Esta receta ya no existe.",
@@ -1137,72 +1137,61 @@ export const es: Texts = {
     version: (version: string) => `Versión ${version}`,
     versions: [
       {
+        version: "1.5.1",
+        date: "2026-11-30",
+        items: [
+          "Inicio más rápido, correcciones de errores y mejoras de la accesibilidad y de la experiencia de uso.",
+        ],
+      },
+      {
         version: "1.5.0",
         date: "2026-11-29",
         items: [
-          "La app habla español: la interfaz y el catálogo inicial, en español de España (las palabras de América Latina también funcionan: papas, jugo, durazno). Arranca en el idioma de tu teléfono; Ajustes → Preferencias → Idioma lo cambia.",
-          "La barra para añadir entiende el español: «2 latas de tomate y media docena de huevos».",
+          "La app habla español.",
           "Nuevas regiones de las temporadas: España, Portugal e Italia.",
         ],
       },
       {
         version: "1.4.0",
         date: "2026-11-28",
-        items: [
-          "Los meses de temporada siguen la región donde compras: Francia metropolitana, sureste de Francia (más temprano), Bélgica, Luxemburgo, Suiza, Reino Unido, Irlanda o hemisferio sur. La app la adivina en el primer inicio; Ajustes → Preferencias → Región de las temporadas la cambia.",
-          "Pasar a una región de otro clima da a las frutas, verduras y hierbas del catálogo los meses de esa región; los artículos que has creado conservan los suyos.",
-        ],
+        items: ["Los meses de temporada siguen la región donde compras."],
       },
       {
         version: "1.3.0",
         date: "2026-11-27",
-        items: [
-          "La app habla inglés: la interfaz y el catálogo inicial, en inglés británico (las palabras americanas también funcionan). Arranca en el idioma de tu teléfono; Ajustes → Preferencias → Idioma lo cambia.",
-          "Cambiar de idioma renombra los artículos, categorías y unidades del catálogo a los que no has cambiado el nombre; lo que has creado o renombrado conserva su nombre.",
-          "La barra para añadir entiende el inglés: «2 tins of tomatoes and half a dozen eggs».",
-        ],
+        items: ["La app habla inglés."],
       },
       {
         version: "1.2.2",
         date: "2026-11-24",
-        items: [
-          "Correcciones de errores y mejoras de la experiencia de uso.",
-          "Mejoras visuales de los temas claro y oscuro.",
-        ],
+        items: ["Correcciones de errores y mejoras visuales."],
       },
       {
         version: "1.2.1",
         date: "2026-11-23",
-        items: [
-          "Deslizar para eliminar una línea ya no desplaza la página cuando la línea ha salido por la izquierda, y un deslizamiento largo elimina aunque el dedo se desvíe un poco.",
-        ],
+        items: ["Deslizar para borrar una línea es más fiable."],
       },
       {
         version: "1.2.0",
         date: "2026-11-23",
         items: [
-          "«¿Se te olvida algo? Repasa», encima de la lista: primero lo que toca volver a comprar según cada cuánto lo compras («Esta vez no» lo aparta hasta tu próxima compra), luego tus artículos habituales, categoría por categoría.",
-          "Temporadas: una hoja verde señala las frutas, verduras y hierbas de temporada este mes, y el filtro «De temporada» del Catálogo las muestra todas. Los meses se cambian en la ficha del artículo.",
-          "Un artículo añadido sin unidad toma la que más compras para él, tras 3 compras («1 kg de manzanas» si es tu costumbre). Una unidad o una cantidad elegida en su ficha tiene prioridad.",
-          "Menos desplazamiento: «Vamos» está arriba de la lista, y el resumen de fin de compra empieza por «Volver a la lista». Deslizar para eliminar una línea pide un gesto más firme, para no eliminar al desplazarte.",
+          "«¿Se te olvida algo? Repasa»: lo que toca volver a comprar y luego tus artículos habituales.",
+          "Las frutas, verduras y hierbas de temporada están señaladas.",
+          "Un artículo añadido toma la unidad que más compras para él.",
         ],
       },
       {
         version: "1.1.1",
         date: "2026-11-19",
         items: [
-          "Recetas: unidades nuevas «vaso» y «decilitro». Una cucharada, una pizca o un vaso no se compran: al añadirlo a una lista, el artículo llega en su unidad habitual (1 botella de vino blanco) y la cantidad de la receta va en la nota. Escrito en la lista, «1 vaso de vino» también añade el vino en su unidad habitual.",
-          "Una lista con viñetas copiada de Notas o de otra app se pega de una vez en la barra para añadir: un artículo por viñeta.",
-          "Recetas: «Receta nueva» y «Pegar una receta» pasan al menú ⋯, para dejar sitio a las recetas.",
+          "Recetas: nuevas unidades y un añadido a la lista más acertado.",
+          "Una lista con viñetas se pega de una vez en la barra para añadir.",
         ],
       },
       {
         version: "1.1.0",
         date: "2026-11-19",
-        items: [
-          "Compartir una lista o una receta: envíala por mensaje y la otra persona la pega en su app (⋯ → «Pegar una lista», o Recetas → «Pegar una receta»).",
-          "Optimización del código.",
-        ],
+        items: ["Compartir una lista o una receta por mensaje."],
       },
       {
         version: "1.0.1",
@@ -1213,12 +1202,10 @@ export const es: Texts = {
         version: "1.0.0",
         date: "2026-11-16",
         items: [
-          "Tu lista de la compra, ordenada por categoría en casa y por pasillo en la tienda, en el orden de tu recorrido.",
-          "Añadir a toda velocidad: «3 tomates, mantequilla y 6 huevos», con el teclado o el dictado.",
-          "483 artículos, cada uno con su propio icono dibujado para la app. Todo se puede cambiar: artículos, categorías, pasillos, tiendas, unidades.",
-          "Cada tienda se construye mientras compras: marca en orden, y «Pasillo siguiente» al cambiar de pasillo. La próxima vez, la lista sigue ese recorrido.",
-          "Recetas: escribe una receta una vez y luego añade sus ingredientes a tu lista para el número de personas que quieras. Las cantidades se recalculan y se suman a las que ya están en la lista.",
-          "Varias listas, copia de seguridad y copias automáticas en el teléfono, tema oscuro o claro, y la app funciona sin conexión.",
+          "Tu lista de la compra, ordenada por pasillo en el orden de tu recorrido por la tienda.",
+          "Añadir rápido con el teclado o el dictado.",
+          "Recetas: sus ingredientes se añaden a tu lista.",
+          "Varias listas, tema oscuro o claro, y la app funciona sin conexión.",
         ],
       },
     ],

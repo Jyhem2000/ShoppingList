@@ -1,6 +1,6 @@
 import { updatePreferences } from "@/app/preferences";
 
-/** Les bulles d'aide (docs/03 H12). */
+/** Les bulles d'aide. */
 export type TipId = "shopping-place" | "shopping-next" | "shopping-stored";
 
 /** Marquer une bulle comme vue : elle ne revient plus. */

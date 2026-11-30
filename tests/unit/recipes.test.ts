@@ -52,7 +52,7 @@ const amounts = (scaled: { quantity: number; unitId: string }[]) =>
     units.find((candidate) => candidate.id === unitId)?.slug,
   ]);
 
-describe("recalcul d'une recette (docs/03 E2)", () => {
+describe("recalcul d'une recette", () => {
   const tart = recipe(4, "personnes", [
     ingredient("oignons", 2, "piece"),
     ingredient("farine", 500, "g"),
@@ -104,7 +104,7 @@ describe("recalcul d'une recette (docs/03 E2)", () => {
   });
 });
 
-describe("rendement en clair (docs/02 § 7)", () => {
+describe("rendement en clair", () => {
   it("accorde l'unité au nombre demandé", () => {
     expect(yieldLabel(4, "personnes")).toBe("4 personnes");
     expect(yieldLabel(1, "personnes")).toBe("1 personne");
@@ -158,7 +158,7 @@ describe("rendement en clair (docs/02 § 7)", () => {
   });
 });
 
-describe("nom d'une recette reçue (docs/03 E3)", () => {
+describe("nom d'une recette reçue", () => {
   it("garde le nom s'il est libre, sinon prend le premier numéro libre", () => {
     expect(uniqueRecipeName("Cake", ["Tarte"])).toBe("Cake");
     expect(uniqueRecipeName("Cake", ["Cake"])).toBe("Cake (2)");
@@ -176,7 +176,7 @@ describe("nom d'une recette reçue (docs/03 E3)", () => {
   });
 });
 
-describe("aperçu de l'ajout à une liste (docs/02 § 7)", () => {
+describe("aperçu de l'ajout à une liste", () => {
   const tart = recipe(4, "personnes", [
     ingredient("oignons", 2, "piece"),
     ingredient("farine", 500, "g"),
@@ -320,7 +320,7 @@ describe("aperçu de l'ajout à une liste (docs/02 § 7)", () => {
   });
 });
 
-describe("recettes dans la base (docs/02 § 7)", () => {
+describe("recettes dans la base", () => {
   let database: ShoppingDatabase | undefined;
   afterEach(async () => {
     await database?.delete();
@@ -392,7 +392,9 @@ describe("recettes dans la base (docs/02 § 7)", () => {
       await db.units.toArray(),
       await db.articles.toArray(),
     );
-    expect(await addRecipeToList(db, recipeId, list.id, 2, preview)).toBe(2);
+    expect(
+      (await addRecipeToList(db, recipeId, list.id, 2, preview)).count,
+    ).toBe(2);
 
     const items = await db.items.where("listId").equals(list.id).toArray();
     const flour = items.find((item) => item.articleId === farine.id);

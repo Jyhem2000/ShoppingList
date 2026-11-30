@@ -8,7 +8,7 @@ import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { iconSvg } from "./scripts/iconSvg.ts";
 
-/** Informations de version injectées dans l'app (docs/07 § 9). */
+/** Informations de version injectées dans l'app. */
 const pkg = JSON.parse(
   readFileSync(new URL("./package.json", import.meta.url), "utf8"),
 ) as {
@@ -31,7 +31,7 @@ function gitCommit(): string {
 }
 
 /**
- * Canal de déploiement (docs/07 § 9), déduit de la branche construite par Cloudflare :
+ * Canal de déploiement, déduit de la branche construite par Cloudflare :
  * `main` → production, `dev` → préproduction, autre branche → aperçu ; en local → dev.
  */
 function channel(): string {
@@ -52,7 +52,7 @@ const buildInfo = {
 
 /**
  * Nom de l'app installée : « ShoppingList DEV » hors production, pour distinguer
- * les deux apps installées côte à côte sur le téléphone (docs/07 § 9).
+ * les deux apps installées côte à côte sur le téléphone.
  */
 const appName =
   buildInfo.channel === "production" ? "ShoppingList" : "ShoppingList DEV";
@@ -74,6 +74,52 @@ function versionFile(): Plugin {
         fileName: "version.json",
         source: JSON.stringify(buildInfo, null, 2),
       });
+    },
+  };
+}
+
+/**
+ * `src/main.tsx` lit la langue dans la base avant de charger le reste de l'app
+ * (`src/app/start.tsx`) : ses fichiers sont annoncés dans la page (`modulepreload`), pour
+ * que le navigateur les lise pendant l'ouverture de la base plutôt qu'après.
+ */
+function preloadStart(): Plugin {
+  return {
+    name: "shoppinglist-preload-start",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, { bundle }) {
+        if (!bundle) return;
+        const chunks = Object.values(bundle).filter(
+          (output) => output.type === "chunk",
+        );
+        const start = chunks.find((chunk) =>
+          chunk.facadeModuleId
+            ?.replaceAll("\\", "/")
+            .endsWith("/app/start.tsx"),
+        );
+        if (!start) throw new Error("Fichier de démarrage introuvable");
+        const files = new Set<string>();
+        const visit = (fileName: string) => {
+          if (files.has(fileName)) return;
+          files.add(fileName);
+          for (const imported of chunks.find((c) => c.fileName === fileName)
+            ?.imports ?? [])
+            visit(imported);
+        };
+        visit(start.fileName);
+        // Déjà dans la page : le point d'entrée et ce qu'il importe.
+        for (const entry of chunks.filter((chunk) => chunk.isEntry)) {
+          files.delete(entry.fileName);
+          for (const imported of entry.imports) files.delete(imported);
+        }
+        return [...files].map((file) => ({
+          tag: "link",
+          attrs: { rel: "modulepreload", crossorigin: true, href: `/${file}` },
+          injectTo: "head" as const,
+        }));
+      },
     },
   };
 }
@@ -253,6 +299,7 @@ export default defineConfig({
     tailwindcss(),
     iconSvg(),
     appNameInHtml(),
+    preloadStart(),
     versionFile(),
     licencesFile(),
     VitePWA({

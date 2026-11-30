@@ -13,13 +13,14 @@ import { Sheet } from "@/ui/Sheet";
 import { showToast } from "@/ui/toast";
 import { lineDetails, lineQuantity } from "@/common/format";
 import type { ListData } from "@/common/useListData";
+import { warnInCart } from "@/common/inCartToast";
 import { ArticleIcon } from "@/ui/ArticleIcon";
 import { EmptyHint } from "@/ui/Page";
 import { withMember } from "@/domain/collections";
 const t = texts.list.merge;
 
 /**
- * Compléter la liste courante avec le contenu d'autres listes (docs/02 § 6) :
+ * Compléter la liste courante avec le contenu d'autres listes :
  * choix des listes, aperçu des lignes (cases à cocher), puis fusion.
  */
 export function MergeListsSheet({
@@ -117,9 +118,11 @@ export function MergeListsSheet({
         <Button
           disabled={chosen.length === 0}
           onClick={() => {
-            void applyListMerge(db, data.list.id, chosen).then(() => {
-              feedback.add();
-              showToast(t.done(chosen.length), { tone: "success" });
+            void applyListMerge(db, data.list.id, chosen).then((inCart) => {
+              if (!warnInCart(inCart, (id) => data.articleById.get(id)?.name)) {
+                feedback.add();
+                showToast(t.done(chosen.length), { tone: "success" });
+              }
               onClose();
             });
           }}

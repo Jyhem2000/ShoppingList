@@ -15,7 +15,7 @@ import { cn } from "@/ui/utils";
  * toucher). `leading` : un bouton à gauche du titre (quitter les courses), `action`
  * un bouton à droite, `below` une ligne en dessous (barre de progression).
  * `backTo` : la flèche revient à l'écran précédent ; cet écran-ci seulement si
- * l'on n'en a pas (docs/04 § 1).
+ * l'on n'en a pas.
  */
 export function PageHeader({
   title,
@@ -111,28 +111,37 @@ export function EmptyState({
 }
 
 /**
- * Rien à montrer dans une partie d'écran ou un panneau (recherche sans résultat,
- * section vide) : une phrase discrète, centrée. `inset` : dans une section (marges
- * latérales) plutôt que dans un panneau (qui a les siennes).
- */
-/**
- * Phrase d'introduction discrète, en tête d'un écran ou d'une section. `className` :
- * son espacement vertical.
+ * Phrase d'introduction discrète, en tête d'un écran ou d'une section. `page` : sous
+ * le titre de l'écran, alignée sur les titres de section (sinon, dans une section).
+ * `className` : son espacement vertical.
  */
 export function Intro({
+  page = false,
   children,
   className,
 }: {
+  page?: boolean;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <p className={cn("px-4 text-sm text-muted-foreground", className)}>
+    <p
+      className={cn(
+        "text-sm text-muted-foreground",
+        page ? "px-5" : "px-4",
+        className,
+      )}
+    >
       {children}
     </p>
   );
 }
 
+/**
+ * Rien à montrer dans une partie d'écran ou un panneau (recherche sans résultat,
+ * section vide) : une phrase discrète, centrée. `inset` : dans une section (marges
+ * latérales) plutôt que dans un panneau (qui a les siennes).
+ */
 export function EmptyHint({
   children,
   inset = false,
@@ -177,7 +186,7 @@ export function Section({
 
 /**
  * Titre d'écran (Liste, Catalogue, Réglages, magasin en mode courses…) : le même partout,
- * en violet (docs/05 § 2).
+ * en violet. Un nom long (recette, magasin…) passe sur deux lignes avant d'être coupé.
  */
 export function PageTitle({
   children,
@@ -189,7 +198,7 @@ export function PageTitle({
   return (
     <h1
       className={cn(
-        "truncate text-2xl font-extrabold tracking-tight text-primary",
+        "line-clamp-2 text-2xl font-extrabold tracking-tight wrap-break-word text-primary",
         className,
       )}
     >
@@ -200,7 +209,7 @@ export function PageTitle({
 
 /**
  * Sous-titre d'une partie d'écran (Mes données, Application, Favoris…) : le même partout.
- * Un trait or le signale, dans les deux thèmes (aplat `--gold`, docs/05 § 2) ; le texte reste sobre.
+ * Un trait or le signale, dans les deux thèmes (aplat `--gold`) ; le texte reste sobre.
  */
 export function SectionTitle({
   children,

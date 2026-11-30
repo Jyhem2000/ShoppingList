@@ -2,7 +2,7 @@ import { Ellipsis } from "lucide-react";
 import { Button } from "@/ui/button";
 
 /**
- * Bouton « ⋯ » d'un en-tête d'écran (docs/05 § 5) : ouvre le menu des actions sur ce
+ * Bouton « ⋯ » d'un en-tête d'écran : ouvre le menu des actions sur ce
  * que l'écran affiche (la liste, les recettes). Pas de menu « burger » : il désigne
  * d'habitude la navigation, que porte ici la barre d'onglets.
  */

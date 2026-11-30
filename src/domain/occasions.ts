@@ -1,5 +1,5 @@
 /**
- * Occasions d'achat (docs/07 § 7.7, § 7.14) : brique commune du rythme d'achat
+ * Occasions d'achat : brique commune du rythme d'achat
  * (anti-oubli) et de l'unité selon l'usage.
  */
 

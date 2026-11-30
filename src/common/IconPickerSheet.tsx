@@ -12,7 +12,7 @@ import { EmptyHint, SectionTitle } from "@/ui/Page";
 const t = texts.manage.icon;
 
 /**
- * Choix de l'icône d'un article ou d'une recette (docs/03 G5) : la grille des icônes
+ * Choix de l'icône d'un article ou d'une recette : la grille des icônes
  * dessinées, avec une recherche par mots-clés français, et « Aucune » (les initiales).
  * `featuredCategories` : catégories dont les icônes passent en tête, dans cet ordre et
  * sous leur propre titre (plats puis desserts pour une recette).

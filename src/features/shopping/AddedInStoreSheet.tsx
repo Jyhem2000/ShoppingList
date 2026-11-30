@@ -8,7 +8,7 @@ import { Sheet } from "@/ui/Sheet";
 const t = texts.shopping;
 
 /**
- * Article ajouté pendant les courses (docs/03 C4) : à prendre (dans son rayon, ou dans
+ * Article ajouté pendant les courses : à prendre (dans son rayon, ou dans
  * « À récupérer » si son rayon est passé), déjà dans le caddie, ou rangé dans un autre
  * rayon pour les prochaines fois.
  *

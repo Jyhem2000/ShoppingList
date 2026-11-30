@@ -1,5 +1,5 @@
 /**
- * Prochain numéro de version (docs/07 § 9) : le type de version est donné à
+ * Prochain numéro de version : le type de version est donné à
  * `npm run release`, jamais déduit des messages de commit.
  * - `major` : changement incompatible → 2.0.0 ;
  * - `minor` : nouvelle fonctionnalité → 1.1.0 ;

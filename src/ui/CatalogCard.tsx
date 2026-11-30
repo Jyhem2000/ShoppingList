@@ -4,9 +4,9 @@ import { SeasonBadge } from "@/ui/SeasonBadge";
 import { useLongPress } from "@/ui/useLongPress";
 
 /**
- * Carte du catalogue (docs/05 § 5.4) : grande icône, libellé sur 2 lignes au plus,
+ * Carte du catalogue : grande icône, libellé sur 2 lignes au plus,
  * pastille or de quantité si l'article est déjà dans la liste, feuille verte en haut à
- * gauche s'il est de saison (docs/03 D3). Sans bordure ni fond,
+ * gauche s'il est de saison. Sans bordure ni fond,
  * dans les deux thèmes.
  */
 export function CatalogCard({
@@ -24,7 +24,7 @@ export function CatalogCard({
   quantity?: string;
   inSeason?: boolean;
   onClick?: () => void;
-  /** Appui long : la fiche de l'article (docs/04 § 2.5). */
+  /** Appui long : la fiche de l'article. */
   onLongPress?: () => void;
 }) {
   const { handlers, wrapClick } = useLongPress(onLongPress);

@@ -5,7 +5,7 @@ import { catalogOrder } from "./format";
 import type { ListData } from "./useListData";
 
 /**
- * Anti-oubli (docs/03 D1) pour la liste courante : les articles qu'il est temps de
+ * Anti-oubli pour la liste courante : les articles qu'il est temps de
  * racheter, les plus en retard d'abord. Le bouton de la liste, le tour et les
  * « Habituels » du catalogue lisent les mêmes.
  */
@@ -25,7 +25,7 @@ export function useRestockSuggestions(data: ListData | undefined, now: number) {
 }
 
 /**
- * Tour de la cuisine (docs/03 D2) : les catégories avec leurs articles habituels, dans
+ * Tour de la cuisine : les catégories avec leurs articles habituels, dans
  * l'ordre du catalogue. Ne dépend pas de la liste : une coche ne refait pas le tour.
  */
 export function useTourCategories(data: ListData | undefined) {

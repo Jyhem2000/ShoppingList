@@ -2,14 +2,14 @@ import type { ShoppingDatabase } from "./database";
 import { ensureUnsortedAisle } from "./stores";
 
 /**
- * Sauvegarde (docs/03 H4, docs/07 § 5) : toutes les données de l'app dans un fichier
+ * Sauvegarde : toutes les données de l'app dans un fichier
  * JSON — listes, magasins et rayons, articles, catégories, unités, historique, réglages
  * de l'app. Les préférences de l'appareil (sons, thème…) n'en font pas partie.
  * Import en **remplacement** : la base est vidée puis remplie, en une seule transaction.
  * Les copies automatiques (copies.ts) ne font pas partie du fichier et ne sont pas touchées.
  */
 
-export const BACKUP_FORMAT = 1;
+const BACKUP_FORMAT = 1;
 
 const TABLES = [
   "units",
@@ -44,6 +44,14 @@ function wellFormed(name: TableName, record: unknown): boolean {
   return (ARRAY_FIELDS[name] ?? []).every((field) =>
     Array.isArray(fields[field]),
   );
+}
+
+/** Les réglages de l'app : sans eux, elle se croirait au premier lancement. */
+function hasSettings(meta: readonly unknown[]): boolean {
+  return meta.some((row) => {
+    const { key, value } = row as { key?: unknown; value?: unknown };
+    return key === "settings" && typeof value === "object" && value !== null;
+  });
 }
 
 export interface Backup {
@@ -107,7 +115,8 @@ export function readBackup(text: string, schema: number): ReadBackupResult {
         Array.isArray(records) &&
         records.every((record) => wellFormed(name, record))
       );
-    })
+    }) ||
+    !hasSettings(backup.tables.meta)
   )
     return { kind: "invalid" };
   // Fichier venant d'une version plus récente de l'app : on ne sait pas le lire.

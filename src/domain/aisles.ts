@@ -8,7 +8,7 @@ import type {
 import { compareLines } from "./lines";
 
 /**
- * Tri de la liste par rayon (docs/02 § 4, docs/07 § 7.4 et 7.5).
+ * Tri de la liste par rayon.
  */
 type AisleArticle = Pick<Article, "id" | "categoryId">;
 
@@ -41,16 +41,6 @@ export function aisleResolver<A extends Aisle>(
   }
   return (article) =>
     overrideOf.get(article.id) ?? primaryOf.get(article.categoryId) ?? unsorted;
-}
-
-/** Rayon effectif d'un seul article (voir `aisleResolver`). */
-export function effectiveAisle<A extends Aisle>(
-  article: AisleArticle,
-  storeId: ID,
-  aisles: readonly A[],
-  overrides: readonly ArticleAisleOverride[],
-): A | undefined {
-  return aisleResolver(storeId, aisles, overrides)(article);
 }
 
 export interface AisleGroup<A extends Aisle, I extends ListItem> {

@@ -18,7 +18,7 @@ import { openSession } from "./sessions";
 import { getSettings, updateSettings } from "./settings";
 
 /**
- * Listes et lignes (docs/02 § 6, docs/03 B2 à B6). Une seule ligne par article et
+ * Listes et lignes. Une seule ligne par article et
  * par choix de types dans une liste : voir `addListItem` (items.ts).
  */
 const newId = () => crypto.randomUUID();
@@ -88,14 +88,14 @@ export async function duplicateList(
 
 /**
  * Supprime une liste et ses lignes ; la liste courante passe à la première restante.
- * Des courses restées ouvertes pour cette liste sont terminées (sans apprentissage) :
- * sinon leur magasin ne pourrait plus jamais être supprimé. Les achats restent dans
- * l'historique.
+ * Des courses restées ouvertes pour cette liste sont closes (sans apprentissage) :
+ * sinon leur magasin ne pourrait plus jamais être supprimé. Sans date de fin : elles
+ * n'ont pas été terminées, « Pas cette fois » ne s'en trouve pas levé. Les achats
+ * restent dans l'historique.
  */
 export async function deleteList(
   database: ShoppingDatabase,
   id: ID,
-  now = Date.now(),
 ): Promise<void> {
   await database.transaction(
     "rw",
@@ -105,7 +105,7 @@ export async function deleteList(
         .where("listId")
         .equals(id)
         .filter((session) => session.status === "open")
-        .modify({ status: "closed", closedAt: now });
+        .modify({ status: "closed" });
       await database.items.where("listId").equals(id).delete();
       await database.lists.delete(id);
       const settings = await getSettings(database);
@@ -146,7 +146,7 @@ export async function updateItem(
 }
 
 /**
- * − / + d'une ligne (docs/02 § 5) : un pas de son unité, qui change au besoin
+ * − / + d'une ligne : un pas de son unité, qui change au besoin
  * (950 g → 1 kg → 1,5 kg ; 1 kg → 950 g, vers l'unité de l'article). Calculé depuis
  * la ligne enregistrée : des appuis rapprochés s'enchaînent sans se perdre.
  */
@@ -204,7 +204,7 @@ async function applyItemChanges(
 
 /**
  * Fusionne `line` dans `twin`, l'autre ligne active du même article avec les mêmes
- * types (docs/02 § 6), comme l'ajout d'une liste dans une autre (`planListMerge`) :
+ * types, comme l'ajout d'une liste dans une autre (`planListMerge`) :
  * quantités additionnées, ou ajoutées en note si les unités ne se convertissent pas ;
  * notes et recettes d'origine réunies. `line` disparaît ; la ligne réunie garde l'état
  * de `twin` et, cochée, un seul achat avec la quantité réunie.
@@ -368,10 +368,20 @@ export async function restoreItems(
       );
       const units = await database.units.toArray();
       for (const removedItem of removed.items) {
+        // Cochée : elle ne le reste que si son achat revient (mêmes courses, encore
+        // ouvertes) ; sinon (courses terminées, d'autres commencées) à acheter.
+        const session = await openSession(database, removedItem.listId);
+        const bought =
+          session !== undefined &&
+          removed.purchases.some(
+            (purchase) =>
+              purchase.sessionId === session.id &&
+              isPurchaseOf(removedItem)(purchase),
+          );
         const item: ListItem =
           removedItem.status === "checked" &&
           !removedItem.closedInSessionId &&
-          !(await openSession(database, removedItem.listId))
+          !bought
             ? { ...removedItem, status: "todo", checkedAt: undefined }
             : removedItem;
         const twin = item.closedInSessionId
@@ -402,7 +412,9 @@ export async function previewListMerge(
 
 /**
  * Applique les lignes choisies dans l'aperçu. `recipe` : ajout d'une recette, noté
- * comme origine de chaque ligne touchée (« via Raclette »).
+ * comme origine de chaque ligne touchée (« via Raclette »). Une ligne déjà dans le
+ * caddie (courses en cours) le reste ; son achat suit la quantité. Renvoie ces lignes,
+ * pour prévenir qu'il faut en reprendre.
  */
 export async function applyListMerge(
   database: ShoppingDatabase,
@@ -410,10 +422,12 @@ export async function applyListMerge(
   lines: readonly MergeLine[],
   now = Date.now(),
   recipe?: ListItem["fromRecipes"][number],
-): Promise<void> {
+): Promise<ListItem[]> {
   const withRecipe = (from: ListItem["fromRecipes"]) =>
     mergeRecipeOrigins(from, recipe ? [recipe] : []);
-  await database.transaction("rw", database.items, async () => {
+  const tables = [database.items, database.purchases, database.sessions];
+  return database.transaction("rw", tables, async () => {
+    const inCart: ListItem[] = [];
     for (const line of lines) {
       const changes = {
         quantity: line.quantity,
@@ -428,6 +442,14 @@ export async function applyListMerge(
           ...changes,
           fromRecipes: withRecipe(existing?.fromRecipes ?? []),
         });
+        if (existing?.status === "checked") {
+          inCart.push(existing);
+          for (const purchase of await linePurchases(database, existing))
+            await database.purchases.update(purchase.id, {
+              quantity: line.quantity,
+              unitId: line.unitId,
+            });
+        }
       } else {
         await database.items.add({
           ...changes,
@@ -440,5 +462,6 @@ export async function applyListMerge(
         });
       }
     }
+    return inCart;
   });
 }

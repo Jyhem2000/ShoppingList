@@ -1,30 +1,28 @@
 import { RotateCcw, ShoppingCart } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { routes } from "@/app/routes";
 import { db } from "@/db/database";
 import { useLatestSession } from "@/db/hooks";
 import { deleteItems, restoreItems } from "@/db/lists";
 import { reopenSession } from "@/db/sessions";
-import { canReopen } from "@/domain/shopping";
+import { canReopen, countToBuy } from "@/domain/shopping";
 import type { ID, ListItem } from "@/domain/model";
 import { feedback } from "@/feedback";
 import { formatClock } from "@/common/time";
 import { StaleSessionPrompt } from "@/common/StaleSessionPrompt";
-import { StartShoppingSheet } from "@/common/StartShoppingSheet";
+import { StartShoppingSheet } from "./StartShoppingSheet";
 import { texts } from "@/i18n";
 import { Button } from "@/ui/button";
 import { EmptyState, Loading } from "@/ui/Page";
 import { showToast } from "@/ui/toast";
 import { AddArticleBar } from "@/common/AddArticleBar";
-import { CreateArticleSheet } from "@/common/CreateArticleSheet";
-import { ExistsSheet } from "@/common/ExistsSheet";
 import { LineSheet } from "./LineSheet";
 import { ListHeader } from "./ListHeader";
 import { ListLines } from "./ListLines";
 import { ListMenuSheet } from "./ListMenuSheet";
-import { ListsSheet } from "./ListsSheet";
 import { MergeListsSheet } from "./MergeListsSheet";
+import { PendingAddSheets } from "@/common/PendingAddSheets";
 import { useAddToList } from "@/common/useAddToList";
 import { useListData } from "@/common/useListData";
 import { useRestockSuggestions, useTourCategories } from "@/common/useRestock";
@@ -33,6 +31,13 @@ import { TourButton } from "./TourButton";
 import { useNow } from "@/ui/useNow";
 const t = texts.list;
 
+// Les listes se réordonnent en glissant (dnd-kit) : ce panneau forme un fichier à part,
+// chargé juste après le premier affichage de la liste.
+const loadListsSheet = () => import("./ListsSheet");
+const ListsSheet = lazy(async () => ({
+  default: (await loadListsSheet()).ListsSheet,
+}));
+
 type Panel =
   | { kind: "line"; itemId: ID }
   | { kind: "menu" }
@@ -40,7 +45,7 @@ type Panel =
   | { kind: "merge"; sources: ID[] }
   | { kind: "start" };
 
-/** Écran Liste (docs/04 § 2.1) : la liste courante triée par rayon, et la barre d'ajout. */
+/** Écran Liste : la liste courante triée par rayon, et la barre d'ajout. */
 export function ListPage() {
   const data = useListData();
   const navigate = useNavigate();
@@ -53,10 +58,13 @@ export function ListPage() {
   const close = () => {
     setPanel(null);
   };
+  useEffect(() => {
+    void loadListsSheet();
+  }, []);
 
   if (!data) return <Loading>{t.loading}</Loading>;
 
-  /** Retire des lignes, avec « Annuler » pendant 4 secondes (docs/03 B4). */
+  /** Retire des lignes, avec « Annuler » pendant 4 secondes. */
   const removeItems = (ids: ID[]) => {
     void deleteItems(db, ids).then((removed) => {
       const { items } = removed;
@@ -88,7 +96,6 @@ export function ListPage() {
     panel?.kind === "line"
       ? data.items.find((item) => item.id === panel.itemId)
       : undefined;
-  const pending = adding.pending;
 
   return (
     <>
@@ -117,7 +124,7 @@ export function ListPage() {
           </Button>
         </div>
       ) : (
-        data.items.some((item) => item.status === "todo") && (
+        countToBuy(data.items) > 0 && (
           <div className="px-3 pb-3">
             <Button
               size="lg"
@@ -163,7 +170,7 @@ export function ListPage() {
           onRemove={removeItem}
         />
       )}
-      {/* Oubli à la caisse (C8) : sous les lignes, la liste est courte après les courses. */}
+      {/* Oubli à la caisse : sous les lignes, la liste est courte après les courses. */}
       {session?.closedAt &&
         canReopen(
           session,
@@ -197,31 +204,7 @@ export function ListPage() {
         onCreate={adding.create}
       />
 
-      {pending?.kind === "exists" && (
-        <ExistsSheet
-          key={pending.item.id}
-          pending={pending}
-          data={data}
-          onDone={adding.next}
-          onAddType={(type) => {
-            adding.next();
-            void adding.addType(pending.article, type, pending.entry);
-          }}
-        />
-      )}
-      {pending?.kind === "create" && (
-        <CreateArticleSheet
-          key={pending.entry.text}
-          entry={pending.entry}
-          data={data}
-          onCancel={adding.next}
-          onCreated={(article) => {
-            const entry = pending.entry;
-            adding.next();
-            void adding.pick(article, entry);
-          }}
-        />
-      )}
+      <PendingAddSheets adding={adding} data={data} />
 
       {lineItem && (
         <LineSheet
@@ -248,15 +231,17 @@ export function ListPage() {
         />
       )}
       {panel?.kind === "lists" && (
-        <ListsSheet
-          data={data}
-          onClose={close}
-          onCreated={(_, include) => {
-            setPanel(
-              include.length ? { kind: "merge", sources: include } : null,
-            );
-          }}
-        />
+        <Suspense fallback={null}>
+          <ListsSheet
+            data={data}
+            onClose={close}
+            onCreated={(_, include) => {
+              setPanel(
+                include.length ? { kind: "merge", sources: include } : null,
+              );
+            }}
+          />
+        </Suspense>
       )}
       {panel?.kind === "merge" && (
         <MergeListsSheet

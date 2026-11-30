@@ -1,5 +1,5 @@
 /**
- * Langue de l'app (docs/03 I3) : celle de l'interface, des dates, des nombres et du
+ * Langue de l'app : celle de l'interface, des dates, des nombres et du
  * tri alphabétique. Enregistrée dans les réglages (`Settings.language`).
  */
 export const languages = ["fr", "en", "es"] as const;
@@ -9,7 +9,7 @@ export type Language = (typeof languages)[number];
 export type ByLanguage<T> = Record<Language, T>;
 
 /** Langue des installations d'avant le choix de la langue : elles restent en français. */
-export const DEFAULT_LANGUAGE: Language = "fr";
+const DEFAULT_LANGUAGE: Language = "fr";
 
 /** Pour `Intl` : français de France, anglais britannique, espagnol d'Espagne. */
 const locales: Record<Language, string> = {

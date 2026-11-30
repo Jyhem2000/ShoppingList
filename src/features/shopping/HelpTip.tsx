@@ -3,7 +3,7 @@ import { dismissTip, type TipId } from "@/app/tips";
 import { Tip } from "@/ui/Tip";
 
 /**
- * Bulle d'aide de l'app (docs/03 H12) : montrée tant qu'elle n'a pas été vue, puis
+ * Bulle d'aide de l'app : montrée tant qu'elle n'a pas été vue, puis
  * plus jamais (Réglages → « Revoir les conseils » la fait revenir).
  */
 export function HelpTip({

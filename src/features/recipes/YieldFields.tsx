@@ -8,7 +8,7 @@ import { QuantityInput } from "@/ui/QuantityInput";
 const t = texts.recipes;
 
 /**
- * Rendement d'une recette (docs/04 § 2.6) : un nombre (− / +) et une unité, choisie
+ * Rendement d'une recette : un nombre (− / +) et une unité, choisie
  * parmi les propositions ou saisie librement (« 24 cookies »).
  */
 export function YieldFields({

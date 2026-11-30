@@ -1,5 +1,5 @@
 /**
- * Slug et clé de recherche (docs/02 § 1, docs/07 § 7.1).
+ * Slug et clé de recherche.
  *
  * Le slug sert à l'unicité et à reconnaître un objet ; il ne traduit rien. La clé
  * de recherche, plus tolérante (singulier approximatif), ne sert qu'à la recherche.
@@ -158,7 +158,7 @@ function typeKey(type: string): string {
 
 /**
  * Types réunis sans doublon (même slug) : ceux de `added` qui manquent à `types`,
- * dans l'ordre, après eux (docs/02 § 6). Un type vide est ignoré.
+ * dans l'ordre, après eux. Un type vide est ignoré.
  */
 export function mergeTypes(
   types: readonly string[],

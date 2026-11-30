@@ -4,7 +4,7 @@ import { purchaseOccasions } from "./occasions";
 import { unitGroup } from "./quantity";
 
 /**
- * Unité selon l'usage (docs/03 A2, 07 § 7.14) : un article ajouté sans unité précisée
+ * Unité selon l'usage : un article ajouté sans unité précisée
  * prend celle qu'on achète le plus pour lui, d'après l'historique, sans compteur stocké.
  */
 

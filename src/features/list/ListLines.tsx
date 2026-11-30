@@ -19,10 +19,10 @@ import {
 } from "@/common/format";
 import type { ListData } from "@/common/useListData";
 import { withMember } from "@/domain/collections";
-import { countTodo } from "@/domain/shopping";
+import { countToBuy } from "@/domain/shopping";
 
 /**
- * Lignes de la liste groupées par catégorie (docs/03 B1) : une liste ne dépend d'aucun
+ * Lignes de la liste groupées par catégorie : une liste ne dépend d'aucun
  * magasin ; les rayons n'apparaissent qu'en mode courses. Tap sur une ligne : sa fiche ;
  * glisser à gauche : retirer.
  */
@@ -59,7 +59,7 @@ export function ListLines({
     <div className="flex flex-col gap-4 px-3">
       {groups.map(({ category, items }) => {
         const expanded = !collapsed.has(category.id);
-        const remaining = countTodo(items);
+        const remaining = countToBuy(items);
         return (
           <AisleSection
             key={category.id}
@@ -74,7 +74,7 @@ export function ListLines({
               );
             }}
           >
-            {/* Nouvelle ligne : apparition avec un léger rebond (docs/05 § 6). */}
+            {/* Nouvelle ligne : apparition avec un léger rebond. */}
             <AnimatePresence initial={false}>
               {items.map((item) => {
                 const article = data.articleById.get(item.articleId);

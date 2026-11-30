@@ -17,7 +17,7 @@ const initial = buildInitialData(0);
 /**
  * Le magasin des tests : un supermarché aux rayons nommés, chacun avec ses catégories
  * (clés du catalogue ; « ? » = secondaire). L'app n'a plus de modèle de magasin : les
- * rayons se construisent pendant les courses (docs/03 C4).
+ * rayons se construisent pendant les courses.
  */
 const layout: [string, string[]][] = [
   ["Fruits & Légumes", ["fruits", "legumes", "herbes-aromatiques"]],

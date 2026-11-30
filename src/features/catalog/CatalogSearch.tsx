@@ -45,7 +45,7 @@ function highlight(label: string, query: string): ReactNode {
 }
 
 /**
- * Recherche du catalogue avec suggestions (docs/03 A5) : dès la première lettre, les
+ * Recherche du catalogue avec suggestions : dès la première lettre, les
  * articles qui correspondent (nom, alias, sans tenir compte des accents) s'affichent
  * sous le champ ; tap ou Entrée sur le premier = ajout à la liste (ou réglage de la
  * quantité s'il y est déjà). « Voir les N résultats » ouvre la grille complète.

@@ -4,7 +4,7 @@ import { formatQuantity, mergeQuantity } from "./quantity";
 import { byId } from "./collections";
 
 /**
- * Ajout du contenu d'autres listes à une liste (docs/02 § 6, « Ajouter une liste
+ * Ajout du contenu d'autres listes à une liste (« Ajouter une liste
  * dans une autre ») : une ligne par article et par choix de types, quantités
  * fusionnées.
  */
@@ -14,7 +14,7 @@ export type MergeSource = Pick<
 > & {
   /**
    * Quantité à créer seulement s'il n'y a pas encore de ligne (ingrédient en unité de
-   * cuisine, docs/02 § 7) : une ligne déjà là garde sa quantité et reçoit `note`.
+   * cuisine) : une ligne déjà là garde sa quantité et reçoit `note`.
    */
   onlyIfNew?: boolean;
 };
@@ -32,7 +32,7 @@ export interface MergeLine {
 }
 
 /** Deux notes réunies sans doublon : « bio » et « bio » restent « bio ». */
-export function mergeNotes(a?: string, b?: string): string | undefined {
+function mergeNotes(a?: string, b?: string): string | undefined {
   const notes = [a, b].filter((note): note is string => Boolean(note?.trim()));
   return notes.length ? [...new Set(notes)].join(" · ") : undefined;
 }
@@ -50,7 +50,7 @@ export function addQuantityNote(
 }
 
 /**
- * Recettes d'où vient une ligne, après l'ajout de `added` (docs/03 E2) : une recette
+ * Recettes d'où vient une ligne, après l'ajout de `added` : une recette
  * déjà présente garde sa place avec la nouvelle valeur, les autres suivent.
  */
 export function mergeRecipeOrigins(

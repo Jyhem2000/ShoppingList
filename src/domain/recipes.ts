@@ -16,7 +16,7 @@ import {
 } from "./quantity";
 
 /**
- * Recettes (docs/02 § 7, docs/03 E2) : quantités recalculées pour le rendement demandé,
+ * Recettes : quantités recalculées pour le rendement demandé,
  * puis aperçu de l'ajout à une liste.
  */
 export type Ingredient = Recipe["ingredients"][number];
@@ -41,7 +41,7 @@ function roundUpToStep(quantity: number, step: number): number {
  * (750 g reste 750 g, 1500 g → 1,5 kg). Pour le rendement de la recette, les quantités
  * restent celles de la fiche.
  */
-export function scaleIngredient(
+function scaleIngredient(
   ingredient: Pick<Ingredient, "quantity" | "unitId" | "fixed">,
   requested: number,
   reference: number,
@@ -83,7 +83,7 @@ export type ShoppingArticle = Pick<
 >;
 
 /**
- * Ce qui part sur la liste pour un ingrédient (docs/02 § 7) : sa quantité, sauf en unité
+ * Ce qui part sur la liste pour un ingrédient : sa quantité, sauf en unité
  * de cuisine (cuillère, verre, décilitre, pincée), qui ne s'achète pas. La ligne prend
  * alors la quantité par défaut de l'article (1 bouteille de vin blanc) et la quantité de
  * la recette passe en note (« 1 verre ») ; une ligne déjà dans la liste garde la sienne
@@ -97,7 +97,7 @@ function shoppingAmount(
   unitById: ReadonlyMap<ID, Unit>,
 ): Pick<MergeSource, "quantity" | "unitId" | "note" | "onlyIfNew"> {
   const unit = unitById.get(unitId);
-  // Quantité habituelle de l'article : celle d'un article tapé sans quantité (A2).
+  // Quantité habituelle de l'article : celle d'un article tapé sans quantité.
   const usual = article && entryAmount({ text: "" }, article, units, false);
   if (
     !unit ||
@@ -114,7 +114,7 @@ function shoppingAmount(
   };
 }
 
-/** Une ligne de l'aperçu « Ajouter à une liste » (docs/02 § 7, étape 3). */
+/** Une ligne de l'aperçu « Ajouter à une liste » (étape 3). */
 export interface RecipeAddLine {
   /** Rang de l'ingrédient dans la recette. */
   index: number;
@@ -140,8 +140,7 @@ export interface RecipeAddLine {
 
 /**
  * Aperçu de l'ajout d'une recette à une liste. `target` : les lignes actives (non
- * archivées) de la liste. Seule une ligne aux mêmes types reçoit l'ingrédient (docs/02
- * § 6) ; « 2 Golden » ne fusionne pas avec « Pommes, peu importe ».
+ * archivées) de la liste. Seule une ligne aux mêmes types reçoit l'ingrédient ; « 2 Golden » ne fusionne pas avec « Pommes, peu importe ».
  */
 export function planRecipeAdd(
   recipe: Pick<Recipe, "yield" | "ingredients">,
@@ -344,7 +343,7 @@ const AGREE: ByLanguage<(word: string, plural: boolean) => string> = {
 };
 
 /**
- * Rendement en clair, accordé au nombre (docs/02 § 7) : « 4 personnes », « 1 personne »,
+ * Rendement en clair, accordé au nombre : « 4 personnes », « 1 personne »,
  * « 1 cake », « 2 cakes », « 12 gâteaux ». Seul le premier mot de l'unité s'accorde
  * (« 2 parts de tarte »). Une unité vide donne le nombre seul.
  */
@@ -357,7 +356,7 @@ export function yieldLabel(quantity: number, unit: string): string {
 }
 
 /**
- * Nom d'une recette reçue (docs/03 E3) : le sien, ou « Raclette (2) » si une recette
+ * Nom d'une recette reçue : le sien, ou « Raclette (2) » si une recette
  * porte déjà ce nom (rien n'est remplacé). Un numéro déjà là est repris : la copie de
  * « Raclette (2) » est « Raclette (3) » (premier numéro libre), pas « Raclette (2) (2) ».
  */

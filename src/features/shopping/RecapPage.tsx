@@ -26,8 +26,8 @@ import { byId } from "@/domain/collections";
 const t = texts.shopping.recap;
 
 /**
- * Bilan de fin de courses (docs/04 § 2.4) : articles achetés, introuvables restés dans
- * la liste, durée, ordre des rayons appris. « Retour à la liste » et « Rouvrir » (C8)
+ * Bilan de fin de courses : articles achetés, introuvables restés dans
+ * la liste, durée, ordre des rayons appris. « Retour à la liste » et « Rouvrir »
  * en haut, sous le titre.
  */
 export function RecapPage() {

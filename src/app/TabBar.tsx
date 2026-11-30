@@ -29,7 +29,7 @@ const tabs = [
 ];
 
 /**
- * Barre d'onglets du bas (docs/04 § 1) : Liste, Catalogue, Recettes, Réglages.
+ * Barre d'onglets du bas : Liste, Catalogue, Recettes, Réglages.
  * Sur iPhone, les deux tiers de la zone de la barre d'accueil sont ajoutés à la
  * hauteur des onglets : icônes et libellés restent centrés sans toucher la barre.
  */

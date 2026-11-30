@@ -3,7 +3,7 @@ import type { CatalogSeason } from "@/domain/season";
 import catalogJson from "./catalog.json";
 
 /**
- * Catalogue de départ (docs/06 § 4), à part des autres données initiales : il n'est
+ * Catalogue de départ, à part des autres données initiales : il n'est
  * chargé qu'au premier lancement, pour ne pas alourdir le démarrage.
  */
 export interface CatalogArticleData {
@@ -15,7 +15,7 @@ export interface CatalogArticleData {
   unit: string;
   /** Quantité par défaut ; absente : 1 (ou le pas de l'unité). */
   quantity?: number;
-  /** Vendu au poids, se compte à la pièce (docs/06 § 1). */
+  /** Vendu au poids, se compte à la pièce. */
   countable?: boolean;
   /** Article générique (« Fruits au choix »). */
   generic?: boolean;
@@ -23,7 +23,7 @@ export interface CatalogArticleData {
   /** Version du catalogue qui l'a ajouté (absente : 1), pour la mise à jour sans réinstaller. */
   since?: number;
   /**
-   * Mois de saison (1 à 12) par zone climatique écrite (docs/06 § 4) : fruits, légumes
+   * Mois de saison (1 à 12) par zone climatique écrite : fruits, légumes
    * et herbes aromatiques. Absent : pas de saison connue (produit importé, article
    * générique). L'hémisphère sud lit ceux de la zone tempérée, décalés de six mois.
    */
@@ -32,14 +32,14 @@ export interface CatalogArticleData {
 
 /**
  * Version du catalogue qui a apporté les mois de saison : copiés à la mise à jour dans
- * les articles du catalogue qui n'en ont pas encore (docs/06 § 7).
+ * les articles du catalogue qui n'en ont pas encore.
  */
 export const SEASONS_SINCE = 10;
 
 export { CATALOG_VERSION } from "./catalogVersion";
 
 /**
- * Corrections d'articles déjà livrés (docs/06 § 7) : appliquées à la mise à jour du
+ * Corrections d'articles déjà livrés : appliquées à la mise à jour du
  * catalogue, seulement sur un article que l'utilisateur n'a jamais modifié.
  */
 export interface CatalogFix {
@@ -54,7 +54,7 @@ export interface CatalogFix {
   countable?: boolean;
 }
 
-/** Un nombre seul compte des objets (docs/03 A2, décision du 16 novembre 2026). */
+/** Un nombre seul compte des objets (décision du 16 novembre 2026). */
 const COUNTABLE = [
   "pommes",
   "poires",

@@ -17,7 +17,7 @@ import {
 } from "./app";
 import { fr } from "./texts";
 
-/** Scénarios de bout en bout du partage (docs/08 § 3 : 8 et 9). */
+/** Scénarios de bout en bout du partage. */
 
 const t = fr.share;
 

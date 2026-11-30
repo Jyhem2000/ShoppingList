@@ -4,7 +4,7 @@ import { slugify } from "@/domain/slug";
 import type { ShoppingDatabase } from "./database";
 
 /**
- * Unités (docs/02 § 5, docs/03 G4) : créer, modifier (libellés, dimension, facteur, pas),
+ * Unités : créer, modifier (libellés, dimension, facteur, pas),
  * supprimer en choisissant une unité de remplacement.
  */
 

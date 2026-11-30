@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { routes } from "@/app/routes";
 import { texts } from "@/i18n";
-import { PageHeader, Section } from "@/ui/Page";
+import { Intro, PageHeader, Section } from "@/ui/Page";
 
 /** Paquets au même texte de licence (`licences.json`, regroupés au build). */
 interface Licence {
@@ -36,11 +36,11 @@ export function LicencesPage() {
   return (
     <>
       <PageHeader title={t.title} backTo={routes.about} />
-      <p className="px-5 text-sm text-muted-foreground">{t.intro}</p>
+      <Intro page>{t.intro}</Intro>
       {licences === "error" && (
-        <p className="px-5 pt-4 text-sm text-muted-foreground">
+        <Intro page className="pt-4">
           {t.unavailable}
-        </p>
+        </Intro>
       )}
       {Array.isArray(licences) && (
         <Section className="pb-6">

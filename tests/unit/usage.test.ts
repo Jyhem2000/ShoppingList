@@ -36,7 +36,7 @@ const bought = (
   at: ++at * DAY,
 });
 
-describe("unité selon l'usage (docs/03 A2)", () => {
+describe("unité selon l'usage", () => {
   it("l'unité la plus achetée, seulement à partir de 3 achats", () => {
     const usual = usualAmounts(
       [

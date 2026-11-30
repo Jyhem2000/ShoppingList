@@ -16,7 +16,7 @@ import { SeasonLabel } from "@/ui/SeasonBadge";
 const t = texts.tour;
 
 /**
- * Articles à racheter (docs/03 D1) : icône, nom, rythme d'achat et dernier achat. Un
+ * Articles à racheter : icône, nom, rythme d'achat et dernier achat. Un
  * toucher ajoute l'article (déjà dans la liste : le réglage de sa quantité, comme au
  * catalogue) ; « Pas cette fois » l'écarte jusqu'aux prochaines courses terminées.
  */

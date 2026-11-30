@@ -1,5 +1,5 @@
 import { planListMerge, type MergeSource } from "@/domain/listMerge";
-import type { Article, Category, ID, Unit } from "@/domain/model";
+import type { Article, Category, ID, ListItem, Unit } from "@/domain/model";
 import {
   defaultChoice,
   findCategory,
@@ -26,8 +26,8 @@ import { closedPurchases } from "./sessions";
 import { updateSettings } from "./settings";
 
 /**
- * Import d'une liste ou d'une recette partagée, ou d'un texte collé (docs/02 § 9,
- * docs/03 E3, docs/07 § 7.9), en une transaction : catégories, unités et articles
+ * Import d'une liste ou d'une recette partagée, ou d'un texte collé, en une
+ * transaction : catégories, unités et articles
  * manquants créés, associations mémorisées (le libellé reçu devient un alias), puis
  * les lignes ajoutées à la liste choisie comme l'ajout d'une liste dans une autre
  * (quantités fusionnées), ou la recette créée avec ses ingrédients.
@@ -49,7 +49,7 @@ export async function applyImport(
   choices: readonly (ImportChoice | undefined)[],
   target: ImportTarget,
   now = Date.now(),
-): Promise<{ listId: ID; count: number }> {
+): Promise<{ listId: ID; count: number; inCart: ListItem[] }> {
   return database.transaction(
     "rw",
     [
@@ -63,7 +63,7 @@ export async function applyImport(
       database.purchases,
     ],
     async () => {
-      // Unité selon l'usage (docs/07 § 7.14), comme pour un ajout depuis la liste.
+      // Unité selon l'usage, comme pour un ajout depuis la liste.
       const usual = usualAmounts(
         (await closedPurchases(database)).purchases,
         await database.units.toArray(),
@@ -96,8 +96,8 @@ export async function applyImport(
         sources,
         await database.units.toArray(),
       );
-      await applyListMerge(database, listId, plan, now);
-      return { listId, count: sources.length };
+      const inCart = await applyListMerge(database, listId, plan, now);
+      return { listId, count: sources.length, inCart };
     },
   );
 }

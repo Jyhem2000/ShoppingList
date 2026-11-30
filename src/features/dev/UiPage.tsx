@@ -10,7 +10,7 @@ import { AisleSection } from "@/ui/AisleHeader";
 import { Button } from "@/ui/button";
 import { CatalogCard } from "@/ui/CatalogCard";
 import { ItemRow } from "@/ui/ItemRow";
-import { PageHeader, SectionTitle } from "@/ui/Page";
+import { Intro, PageHeader, SectionTitle } from "@/ui/Page";
 import { palette, paletteColors } from "@/ui/palette";
 import { ProductIcon } from "@/ui/ProductIcon";
 import { Sheet } from "@/ui/Sheet";
@@ -88,7 +88,7 @@ function Aisle({ aisle, large }: { aisle: MockAisle; large?: boolean }) {
 }
 
 /**
- * Maquette des composants (docs/05 § 5) : à ouvrir sur l'iPhone pour valider
+ * Maquette des composants : à ouvrir sur l'iPhone pour valider
  * couleurs, tailles, icônes et sons avant de construire les fonctionnalités.
  */
 export function UiPage() {
@@ -100,7 +100,7 @@ export function UiPage() {
   return (
     <>
       <PageHeader title={t.title} backTo={routes.about} />
-      <p className="px-5 text-sm text-muted-foreground">{t.intro}</p>
+      <Intro page>{t.intro}</Intro>
 
       <Block title={t.colors}>
         <div className="grid grid-cols-2 gap-2 px-4">
@@ -179,9 +179,9 @@ export function UiPage() {
       </Block>
 
       <Block title={t.shopping}>
-        <p className="px-5 pb-2 text-sm text-muted-foreground">
+        <Intro page className="pb-2">
           {t.shoppingHint}
-        </p>
+        </Intro>
         <div className="px-3">
           <Aisle aisle={mockShoppingAisle} large />
         </div>
@@ -230,9 +230,9 @@ export function UiPage() {
       </Block>
 
       <Block title={t.sounds}>
-        <p className="px-5 pb-3 text-sm text-muted-foreground">
+        <Intro page className="pb-3">
           {t.soundsHint}
-        </p>
+        </Intro>
         <div className="space-y-2 px-3">
           {soundEvents.map((name) => (
             <div
@@ -260,7 +260,9 @@ export function UiPage() {
       </Block>
 
       <Block title={t.icons(pack ? Object.keys(pack).length : 0)}>
-        <p className="px-5 pb-3 text-sm text-muted-foreground">{t.iconsHint}</p>
+        <Intro page className="pb-3">
+          {t.iconsHint}
+        </Intro>
         <div className="grid grid-cols-5 gap-x-1 gap-y-3 px-3">
           {pack &&
             Object.entries(pack).map(([name, icon]) => (

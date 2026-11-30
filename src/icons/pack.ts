@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Pack d'icônes d'articles (docs/05 § 4) : les icônes dessinées pour l'app, une par
+ * Pack d'icônes d'articles : les icônes dessinées pour l'app, une par
  * article du catalogue, réunies au build par `packData.ts`, rangées par libellé.
  * Chargé à part (fichier séparé, mis en cache pour le hors-ligne par le service
  * worker) pour ne pas alourdir le premier affichage.

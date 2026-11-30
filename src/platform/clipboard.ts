@@ -1,7 +1,7 @@
 /**
- * Presse-papiers (docs/03 H4) : copier et coller une sauvegarde en texte, en plus du
+ * Presse-papiers : copier et coller une sauvegarde en texte, en plus du
  * fichier. Fonctionnalité de confort : détectée, jamais d'erreur là où elle manque
- * (docs/01, règle d'utilisation des fonctionnalités du navigateur).
+ * (règle d'utilisation des fonctionnalités du navigateur).
  */
 
 export function canCopyText(): boolean {

@@ -1,5 +1,5 @@
 /**
- * Publication d'une version (docs/07 § 9) : `npm run release -- <major|minor|patch> [--dry-run]`.
+ * Publication d'une version : `npm run release -- <major|minor|patch> [--dry-run]`.
  *
  * 1. Vérifie qu'on est sur `dev`, à jour, sans modification en cours.
  * 2. Calcule la version à partir du type demandé (jamais des messages de commit).

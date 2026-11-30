@@ -29,7 +29,7 @@ const t = texts.share;
 const MAX_RESULTS = 8;
 
 /**
- * Choisir l'article d'une ligne reçue (docs/02 § 9, « Aider à trouver un article qu'on
+ * Choisir l'article d'une ligne reçue (« Aider à trouver un article qu'on
  * ne sait pas avoir ») : les candidats « Peut-être chez toi », tous les articles de sa
  * catégorie, une recherche libre ; « C'est celui-là » en un tap, ou « Créer » avec un
  * libellé modifiable.

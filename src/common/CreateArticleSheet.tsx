@@ -24,7 +24,7 @@ import { UnitSelect } from "@/ui/UnitSelect";
 import type { ListData } from "./useListData";
 const t = texts.list.createSheet;
 /**
- * Fiche rapide de création d'un article inconnu (docs/03 A4) : catégorie, unité et
+ * Fiche rapide de création d'un article inconnu : catégorie, unité et
  * icône devinées par le dictionnaire de mots-clés, toujours remplies (au pire
  * « Autres » et « pièce »). Si l'écriture correspond à un article existant, c'est
  * lui qui est retenu (`existed`). `submitLabel` : « Créer et ajouter » par défaut ;

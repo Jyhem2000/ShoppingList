@@ -3,7 +3,7 @@ import { fr, type Texts } from "./texts";
 
 /**
  * Passe l'écran d'installation, comme le ferait « Continuer dans le navigateur ».
- * Les bulles d'aide (docs/03 H12) sont marquées vues, sauf `tips: true` : le scénario
+ * Les bulles d'aide sont marquées vues, sauf `tips: true` : le scénario
  * qui les vérifie. `t` : les textes de la langue attendue (celle du téléphone émulé).
  */
 export async function enterApp(
@@ -44,7 +44,7 @@ export async function enterApp(
  * Premier lancement : une écriture IndexedDB par unité, catégorie et article (environ
  * 540). Le WebKit de Playwright sous Windows met environ 15,6 ms par écriture, un tic
  * de l'horloge de Windows, quelle que soit la taille de l'objet : environ 8,5 s
- * d'écritures, 11 s en tout, au-delà des 10 s d'une attente ordinaire (docs/08 § 3).
+ * d'écritures, 11 s en tout, au-delà des 10 s d'une attente ordinaire.
  * Quelques millisecondes sous Chromium. 30 s laissent de la marge au catalogue.
  */
 const FIRST_LAUNCH_TIMEOUT = 30_000;
@@ -78,8 +78,8 @@ export async function aisleNames(page: Page): Promise<string[]> {
 /**
  * Toucher jusqu'à obtenir l'effet attendu. Sous WebKit, un toucher peut se perdre : la
  * ligne visée bouge juste après que Playwright l'a jugée immobile (une ligne qui change
- * de rayon, un rayon qui s'ouvre), ou la page cesse un moment de se redessiner (docs/08
- * § 3). À réserver aux actions qu'un second toucher ne défait pas.
+ * de rayon, un rayon qui s'ouvre), ou la page cesse un moment de se redessiner.
+ * À réserver aux actions qu'un second toucher ne défait pas.
  */
 export async function tapUntil(
   tap: () => Promise<unknown>,

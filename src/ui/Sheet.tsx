@@ -12,7 +12,7 @@ const CLOSE_DISTANCE = 90;
 
 /**
  * Toujours ouvert : on l’affiche ou non ; `onClose` à la fermeture.
- * Panneau glissant du bas (docs/05 § 5.6) : fond --surface, poignée en haut, coins
+ * Panneau glissant du bas : fond --surface, poignée en haut, coins
  * supérieurs arrondis, au-dessus de la barre d'accueil de l'iPhone.
  * Se ferme par ✕ (toujours visible, même clavier ouvert), en glissant la poignée ou
  * l'en-tête vers le bas, ou en touchant à côté. `onBack` : panneau à étapes, bouton

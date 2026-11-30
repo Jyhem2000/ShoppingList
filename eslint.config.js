@@ -1,4 +1,4 @@
-// Analyse du code (docs/08 § 4) : règles recommandées JavaScript, TypeScript strict
+// Analyse du code : règles recommandées JavaScript, TypeScript strict
 // avec les types, règles des hooks React. Le formatage est laissé à Prettier.
 import js from "@eslint/js";
 import prettier from "eslint-config-prettier";

@@ -25,8 +25,8 @@ import { YieldFields } from "./YieldFields";
 const t = texts.recipes;
 
 /**
- * Onglet Recettes (docs/04 § 2.6) : les recettes (icône, nom, rendement), une recherche,
- * et le menu ⋯ : « Nouvelle recette » et « Coller une recette » (docs/03 E3 : lit le
+ * Onglet Recettes : les recettes (icône, nom, rendement), une recherche,
+ * et le menu ⋯ : « Nouvelle recette » et « Coller une recette » (lit le
  * presse-papiers ; s'il est refusé, un champ où coller à la main). Sans recette, les deux
  * actions sont aussi des boutons de l'écran vide.
  */

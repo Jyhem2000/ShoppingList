@@ -12,7 +12,7 @@ import {
 } from "./app";
 import { aisle, category, fr, short } from "./texts";
 
-/** Scénario de bout en bout de l'édition d'un magasin (docs/08 § 3 : 5). */
+/** Scénario de bout en bout de l'édition d'un magasin. */
 
 test("5. modifier un magasin : réordonner les rayons, rendre un rayon principal pour une catégorie → les courses suivent", async ({
   page,

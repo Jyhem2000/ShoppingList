@@ -11,7 +11,7 @@ import { searchArticles } from "./search";
 import { accentKey, coreWords, searchKey, slugify } from "./slug";
 
 /**
- * Saisie naturelle (docs/03 § A2, docs/07 § 7.3) : « 2 baguettes, du beurre et
+ * Saisie naturelle : « 2 baguettes, du beurre et
  * 6 œufs » → trois lignes. `parseEntry` découpe et lit quantités et unités ;
  * `resolveEntry` trouve ensuite l'article et ses types.
  */
@@ -348,7 +348,7 @@ function parseSegment(
   if (!text) return undefined;
   const entry: ParsedEntry = { text };
   // Unité de cuisine : on n'achète pas « 1 verre » de vin, la ligne prend la quantité
-  // habituelle de l'article (comme l'ajout d'une recette, docs/02 § 7).
+  // habituelle de l'article (comme l'ajout d'une recette).
   if (found?.unitSlug && units.kitchen.has(found.unitSlug)) return entry;
   if (found) entry.quantity = found.quantity;
   if (found?.unitSlug) entry.unitSlug = found.unitSlug;
@@ -480,7 +480,7 @@ function labelIndex<A extends ResolvableArticle>(
 }
 
 /**
- * Suggestions par type (docs/03 A2) : quand la saisie commence par le nom d'un article
+ * Suggestions par type : quand la saisie commence par le nom d'un article
  * et continue par le début d'un de ses types (`pommes g`), les types qui conviennent
  * (« Pommes · Gala », « Pommes · Golden »). Rien tant que l'on ne tape que le nom :
  * la liste des suggestions reste courte.
@@ -572,7 +572,7 @@ export function exactEntry<A extends ResolvableArticle>(
  * réglage est actif (1200 g → 1,2 kg) ; la quantité par défaut de l'article, jamais
  * (0,5 kg reste 0,5 kg).
  *
- * Un nombre tapé seul compte des objets (docs/03 A2) : pour un article au poids, des
+ * Un nombre tapé seul compte des objets : pour un article au poids, des
  * pièces s'il se compte à la pièce, sinon N portions de sa quantité par défaut
  * (« 2 beurres » → 500 g) ; pour les autres unités, N de cette unité.
  */

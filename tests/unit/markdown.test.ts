@@ -8,7 +8,7 @@ import {
   parseMarkdown,
 } from "@/domain/markdown";
 
-describe("étapes mises en forme (docs/03 E1)", () => {
+describe("étapes mises en forme", () => {
   it("lit le gras, et laisse un ** sans pendant tel quel", () => {
     expect(parseInline("Cuire **20 min** à 180 °C")).toEqual([
       { text: "Cuire ", bold: false },
@@ -113,7 +113,7 @@ describe("étapes mises en forme (docs/03 E1)", () => {
   });
 });
 
-describe("étapes dans un message de partage (docs/03 E3)", () => {
+describe("étapes dans un message de partage", () => {
   it("donne un texte simple : sans gras ni dièse, listes gardées", () => {
     expect(
       markdownToText(

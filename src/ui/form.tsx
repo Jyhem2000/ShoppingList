@@ -277,7 +277,7 @@ export function Chip({
       className={cn(
         "min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors",
         selected
-          ? "border-primary bg-primary/15 text-primary"
+          ? "border-primary bg-primary/10 text-primary"
           : "border-border text-muted-foreground active:bg-raised",
         className,
       )}
@@ -322,7 +322,7 @@ export function ChipRadios<T extends string>({
 }
 
 /**
- * « Juste cette fois » (docs/03 A4) : une puce à cocher et l'explication de ce qu'elle
+ * « Juste cette fois » : une puce à cocher et l'explication de ce qu'elle
  * change dessous (création d'un article, import d'une liste).
  */
 export function ChipChoice({

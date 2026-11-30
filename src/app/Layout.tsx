@@ -12,13 +12,13 @@ import { routes } from "./routes";
 import { TabBar } from "./TabBar";
 
 /**
- * Coquille de l'app (docs/04 § 1), dans le cadre fixe posé par App : le contenu qui
+ * Coquille de l'app, dans le cadre fixe posé par App : le contenu qui
  * défile à l'intérieur et la barre d'onglets en bas, dans le flux.
  * La page elle-même ne défile jamais : dans l'app installée sur iPhone, le défilement
  * de la page déplace la zone visible au lancement et laissait une bande sous les onglets.
  * La barre de défilement du contenu est masquée : iOS la dessinait au-dessus du
  * titre, sous la barre d'état.
- * En mode courses, la barre d'onglets est masquée (docs/04 § 1).
+ * En mode courses, la barre d'onglets est masquée.
  *
  * Défilement : chaque écran s'ouvre en haut, sauf au retour (bouton « Retour » de
  * l'en-tête, retour d'Android) où il retrouve la position qu'il avait. Le contenu se
@@ -96,7 +96,7 @@ export function Layout() {
   }, []);
 
   return (
-    // Animations toujours, sauf si le téléphone demande de les réduire (docs/03 H1).
+    // Animations toujours, sauf si le téléphone demande de les réduire.
     <MotionConfig reducedMotion="user">
       <div className="flex h-full flex-col">
         <div className="relative min-h-0 flex-1">

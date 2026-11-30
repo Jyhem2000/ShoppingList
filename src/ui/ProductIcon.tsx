@@ -4,7 +4,7 @@ import { palette, paletteColor } from "@/ui/palette";
 import { cn } from "@/ui/utils";
 
 /**
- * Icône d'un article, d'une catégorie ou d'un rayon (docs/05 § 4) : l'icône du pack
+ * Icône d'un article, d'une catégorie ou d'un rayon : l'icône du pack
  * si elle existe, sinon le monogramme coloré. Taille en pixels (40 par défaut).
  */
 export function ProductIcon({

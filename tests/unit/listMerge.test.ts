@@ -15,7 +15,7 @@ const line = (
   note: extra.note,
 });
 
-describe("ajouter une liste dans une autre (docs/02 § 6)", () => {
+describe("ajouter une liste dans une autre", () => {
   it("ajoute les articles absents, fusionne les autres", () => {
     const target = [{ id: "t1", ...line("farine", 300, "g") }];
     const plan = planListMerge(

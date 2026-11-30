@@ -8,7 +8,7 @@ import type {
 } from "./model";
 
 /**
- * Édition des magasins et des rayons (docs/02 § 4, docs/03 G3). Fonctions pures : elles
+ * Édition des magasins et des rayons. Fonctions pures : elles
  * renvoient les rayons modifiés, la base n'enregistre que ceux qui changent.
  * Invariant : dans un magasin, une catégorie a au plus UN rayon où elle est principale.
  */
@@ -66,8 +66,8 @@ export function isFreshEmptyAisle(
 }
 
 /**
- * Le rayon devient le rayon principal de la catégorie (rangement en cochant, docs/03
- * C4). Un rayon neuf qui reçoit sa première catégorie prend son icône et sa couleur.
+ * Le rayon devient le rayon principal de la catégorie (rangement en
+ * cochant). Un rayon neuf qui reçoit sa première catégorie prend son icône et sa couleur.
  */
 export function withPrimaryCategory(
   aisle: Pick<Aisle, "categories" | "icon" | "color">,
@@ -87,7 +87,7 @@ export function withPrimaryCategory(
   };
 }
 
-/** Ordre manuel : positions réparties uniformément sur [0, 1] (docs/07 § 7.6). */
+/** Ordre manuel : positions réparties uniformément sur [0, 1]. */
 export function spreadPositions(ids: readonly ID[]): Record<ID, number> {
   return Object.fromEntries(
     ids.map((id, index) => [id, ids.length > 1 ? index / (ids.length - 1) : 0]),
@@ -125,7 +125,7 @@ export interface CategoryLabel {
 }
 
 /**
- * Titre d'un rayon sans nom, d'après ses catégories principales (docs/02 § 4), sans
+ * Titre d'un rayon sans nom, d'après ses catégories principales, sans
  * jamais de titre à rallonge :
  * 1. une seule catégorie : son nom court (« Fromages ») ;
  * 2. toutes de la même famille : le nom de la famille (« Épicerie sucrée ») ;
@@ -156,7 +156,7 @@ export function aisleTitle(
 }
 
 /**
- * Rangement d'un article coché dans « À placer » (docs/03 C4) : toute sa catégorie va
+ * Rangement d'un article coché dans « À placer » : toute sa catégorie va
  * dans le rayon en cours, sauf une catégorie système (« Autres ») ou déjà rangée dans
  * un autre rayon de ce magasin : alors l'article seul (exception par article).
  */
@@ -204,7 +204,7 @@ export function categoryRole(
 
 /**
  * Donne à une catégorie un rôle dans un rayon. Devenir principale dans ce rayon fait
- * de l'ancien rayon principal un rayon secondaire (docs/02 § 4 « Déplacer un article »).
+ * de l'ancien rayon principal un rayon secondaire.
  * Renvoie seulement les rayons qui changent.
  */
 export function setCategoryRole<A extends AisleLike>(
@@ -243,7 +243,7 @@ export function setCategoryRole<A extends AisleLike>(
 
 /**
  * Catégories rattachées à aucun rayon du magasin : leurs articles vont dans
- * « À placer » (docs/02 § 4). Les catégories système y sont rangées exprès.
+ * « À placer ». Les catégories système y sont rangées exprès.
  */
 export function unattachedCategories<C extends { id: ID; isSystem: boolean }>(
   aisles: readonly Pick<Aisle, "categories">[],
@@ -258,7 +258,7 @@ export function unattachedCategories<C extends { id: ID; isSystem: boolean }>(
 /**
  * Supprimer un rayon : les catégories dont il était le rayon principal vont dans
  * « À placer », ou deviennent principales dans un de leurs rayons secondaires si
- * `promoteSecondary` (docs/02 § 4). Renvoie les autres rayons qui changent.
+ * `promoteSecondary`. Renvoie les autres rayons qui changent.
  */
 export function removeAisle<A extends AisleLike>(
   aisles: readonly A[],
@@ -320,7 +320,7 @@ export function mergeAisles<A extends AisleLike>(
 }
 
 /**
- * Une catégorie disparaît dans une autre (fusion ou suppression, docs/02 § 3) : dans un
+ * Une catégorie disparaît dans une autre (fusion ou suppression) : dans un
  * magasin, ses rayons deviennent ceux de la catégorie gardée ; si celle-ci n'avait pas
  * de rayon principal, elle prend celui de la catégorie fusionnée. Renvoie les rayons
  * modifiés d'un même magasin.

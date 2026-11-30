@@ -4,7 +4,7 @@ import { takePulse, usePulse } from "@/ui/pulse";
 
 /**
  * Enveloppe une ligne de liste : quand `pulse(id)` la désigne, elle défile jusqu'à
- * l'écran et grossit un instant (docs/05 § 6) — tout de suite si elle est affichée,
+ * l'écran et grossit un instant — tout de suite si elle est affichée,
  * sinon dès que l'écran a déplié son groupe.
  */
 export function PulseLine({

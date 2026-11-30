@@ -17,7 +17,7 @@ const HOURLY = 60 * 60 * 1000;
 const RELOAD_FALLBACK_MS = 3000;
 
 /**
- * Mise à jour de l'app (docs/07 § 6) : la nouvelle version est téléchargée en
+ * Mise à jour de l'app : la nouvelle version est téléchargée en
  * arrière-plan et n'est activée qu'à la demande.
  * - `UpdateWatcher`, toujours monté (App), enregistre le service worker et guette les versions ;
  * - `UpdateBanner`, dans la coquille (Layout), affiche le bandeau en bas, au-dessus des onglets.

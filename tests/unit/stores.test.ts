@@ -31,7 +31,7 @@ function aisle(id: string, categories: Aisle["categories"]): Aisle {
   };
 }
 
-describe("rôle d'une catégorie dans un rayon (docs/02 § 4)", () => {
+describe("rôle d'une catégorie dans un rayon", () => {
   const aisles = [
     aisle("boucherie", [{ categoryId: "viande", primary: true }]),
     aisle("frais", [{ categoryId: "viande", primary: false }]),
@@ -100,7 +100,7 @@ async function setup() {
   return { db, store, byName, category };
 }
 
-describe("édition d'un magasin (docs/03 G3)", () => {
+describe("édition d'un magasin", () => {
   it("supprimer un rayon : ses catégories principales vont dans un rayon secondaire si demandé", async () => {
     const { db, store, byName, category } = await setup();
     const viande = await category("viande");

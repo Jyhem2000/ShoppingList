@@ -70,7 +70,7 @@ export interface MetaRow {
 }
 
 /**
- * Base de données locale (docs/07 § 5). La version du schéma est indépendante de
+ * Base de données locale. La version du schéma est indépendante de
  * la version de l'app : toute évolution = nouvelle `version(n)` + `upgrade` + test.
  */
 export class ShoppingDatabase extends Dexie {
@@ -96,11 +96,11 @@ export class ShoppingDatabase extends Dexie {
     // migration des noms de rayons, retirée depuis (les magasins se construisent pendant
     // les courses) ; elle reste déclarée pour les bases déjà passées en version 2.
     this.version(2).stores(SCHEMA_V1);
-    // Version 3 : table des copies automatiques (docs/03 H4). Nouvelle table vide, rien à
+    // Version 3 : table des copies automatiques. Nouvelle table vide, rien à
     // migrer : les données existantes restent telles quelles.
     this.version(3).stores(SCHEMA_V3);
     // Version 4 : nouvelle table des données complètes des copies. Pas de reprise des
-    // anciennes copies : seulement des données d'essai avant la 0.9.0 (docs/07 § 5).
+    // anciennes copies : seulement des données d'essai avant la 0.9.0.
     this.version(4).stores(SCHEMA_V4);
     // Version 5 : nouvel index des sessions par liste et date ; aucune donnée modifiée.
     this.version(5).stores(SCHEMA_V5);

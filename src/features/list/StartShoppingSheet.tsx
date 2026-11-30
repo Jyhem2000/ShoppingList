@@ -6,7 +6,7 @@ import { db } from "@/db/database";
 import { startSession } from "@/db/sessions";
 import { createEmptyStore } from "@/db/stores";
 import type { ID } from "@/domain/model";
-import type { ListData } from "./useListData";
+import type { ListData } from "@/common/useListData";
 import { texts } from "@/i18n";
 import { reportSaveError } from "@/ui/toast";
 import { Button } from "@/ui/button";
@@ -20,9 +20,9 @@ const t = texts.shopping;
 const NEW = "new";
 
 /**
- * « C'est parti » (docs/03 B5, C1) : le magasin, puis le mode courses. Sans magasin
+ * « C'est parti » : le magasin, puis le mode courses. Sans magasin
  * (premier lancement), ou en choisissant « Un autre magasin », on en crée un vide : ses
- * rayons se rangent pendant les courses (C4).
+ * rayons se rangent pendant les courses.
  */
 export function StartShoppingSheet({
   data,

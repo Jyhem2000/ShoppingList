@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = 4173;
 
 /**
- * Scénarios de bout en bout (docs/08) : chaque test tourne sur
+ * Scénarios de bout en bout : chaque test tourne sur
  * - un iPhone émulé avec WebKit (moteur de tous les navigateurs iPhone),
  * - un téléphone Android émulé avec Chromium.
  */
@@ -14,7 +14,7 @@ export default defineConfig({
   fullyParallel: true,
   // Trois scénarios à la fois : à quatre (la moitié des 8 cœurs), WebKit sous Windows
   // cesse plus souvent de redessiner la page et les scénarios iPhone dépassent leur
-  // délai ; à trois, la suite est verte et plus rapide (docs/08 § 3, 17 novembre 2026).
+  // délai ; à trois, la suite est verte et plus rapide (17 novembre 2026).
   workers: 3,
   // Le premier lancement copie le catalogue dans IndexedDB : environ 11 s avec le
   // WebKit de Playwright sous Windows. `enterApp` (tests/e2e/app.ts) l'attend avec
@@ -29,7 +29,7 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     locale: "fr-FR",
-    // Le fuseau horaire donne la région des saisons au premier lancement (docs/03 D3) :
+    // Le fuseau horaire donne la région des saisons au premier lancement :
     // fixé, pour ne pas dépendre de la machine.
     timezoneId: "Europe/Paris",
     trace: "retain-on-failure",
@@ -38,7 +38,7 @@ export default defineConfig({
     {
       name: "iphone",
       use: { ...devices["iPhone 15"] },
-      // WebKit sous Windows cesse parfois un moment de redessiner la page (docs/08 § 3) :
+      // WebKit sous Windows cesse parfois un moment de redessiner la page :
       // un échec isolé est rejoué une fois et signalé « flaky » ; deux échecs, c'est un
       // vrai problème. Ces pauses (jusqu'à une dizaine de secondes) demandent aussi plus
       // de temps par scénario.

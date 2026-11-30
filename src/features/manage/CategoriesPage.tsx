@@ -21,7 +21,6 @@ import {
   MergeDeleteActions,
 } from "@/ui/form";
 import { CategorySelect } from "@/ui/CategorySelect";
-import { GroupIcon } from "@/ui/GroupIcon";
 import { PageHeader, Section } from "@/ui/Page";
 import { type PaletteColor, paletteColor } from "@/ui/palette";
 import { Sheet } from "@/ui/Sheet";
@@ -33,7 +32,7 @@ import { feedback } from "@/feedback";
 import { byName } from "@/domain/slug";
 import { countBy } from "@/domain/collections";
 const t = texts.manage.categories;
-/** Catégories (docs/03 G2) : la liste, la création, et la fiche de chacune. */
+/** Catégories : la liste, la création, et la fiche de chacune. */
 export function CategoriesPage() {
   const categories = useCategories();
   const articles = useArticles();
@@ -61,13 +60,7 @@ export function CategoriesPage() {
           {sorted.map((category) => (
             <li key={category.id}>
               <RowButton
-                icon={
-                  <GroupIcon
-                    name={category.icon}
-                    palette={category.color}
-                    className="size-6 shrink-0"
-                  />
-                }
+                group={category}
                 title={category.name}
                 detail={t.count(counts.get(category.id) ?? 0)}
                 chevron
@@ -208,13 +201,7 @@ function CategorySheet({
             <li key={target.id}>
               <RowButton
                 inset="sheet"
-                icon={
-                  <GroupIcon
-                    name={target.icon}
-                    palette={target.color}
-                    className="size-5 shrink-0"
-                  />
-                }
+                group={target}
                 title={target.name}
                 onClick={() => {
                   void mergeCategoryInto(db, category.id, target.id).then(

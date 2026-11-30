@@ -10,7 +10,7 @@ import {
 import type { ShoppingDatabase } from "./database";
 
 /**
- * Copies automatiques internes (docs/03 H4) : une par jour, au premier lancement de la
+ * Copies automatiques internes : une par jour, au premier lancement de la
  * journée (ou au retour dans l'app), et une juste avant chaque restauration ou import ;
  * les 7 dernières gardées. Elles vivent dans la même base que les données : elles
  * protègent d'une fausse manipulation, d'un import ou d'une mise à jour, pas de la

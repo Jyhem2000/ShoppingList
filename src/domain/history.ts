@@ -13,9 +13,9 @@ export interface PurchaseHistory {
 export interface PurchaseStats {
   /** Nombre d'achats par article (recherche, habituels). */
   purchaseCounts: Map<ID, number>;
-  /** Unité habituelle (unité selon l'usage, docs/07 § 7.14). */
+  /** Unité habituelle (unité selon l'usage). */
   usual: Map<ID, UsualAmount>;
-  /** Rythme d'achat (anti-oubli, docs/07 § 7.7). */
+  /** Rythme d'achat (anti-oubli). */
   rhythms: Map<ID, Rhythm>;
   /** Fin des dernières courses terminées : « Pas cette fois » dure jusque-là. */
   lastClosedAt: number | undefined;

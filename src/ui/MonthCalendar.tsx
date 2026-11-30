@@ -2,7 +2,7 @@ import { texts } from "@/i18n";
 import { cn } from "@/ui/utils";
 
 /**
- * Calendrier des 12 mois (fiche article, docs/03 D3) : un bouton par mois, en vert
+ * Calendrier des 12 mois (fiche article) : un bouton par mois, en vert
  * quand il est choisi ; le mois en cours est souligné.
  */
 export function MonthCalendar({

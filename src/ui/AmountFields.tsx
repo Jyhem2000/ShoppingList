@@ -12,7 +12,7 @@ const t = texts.list.line;
  * court, au plus juste ; l'unité, au nom parfois long, prend le reste), puis les unités
  * habituelles de l'article en puces (s'il y en a plusieurs). `kitchen` : propose aussi
  * les unités de cuisine (recettes). − / + suivent le pas de l'unité et en changent au
- * besoin (950 g → 1 kg, 1 kg → 950 g, docs/02 § 5). Le pas lui-même se calcule en base
+ * besoin (950 g → 1 kg, 1 kg → 950 g). Le pas lui-même se calcule en base
  * (`onStep` : `stepItem`, `stepIngredient`, pour ne perdre aucun appui) ; `stepping`,
  * les mêmes options de `stepAmount`, sert ici à savoir si − est possible.
  * `onUnit` : une autre unité choisie, avec la quantité convertie (1,2 kg → 1200 g).

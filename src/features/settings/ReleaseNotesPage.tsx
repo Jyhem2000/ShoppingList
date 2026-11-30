@@ -7,8 +7,8 @@ import { buildInfo, compareVersions } from "@/version";
 const t = texts.releaseNotes;
 
 /**
- * Nouveautés de chaque version, écrites pour l'utilisateur (docs/07 § 9).
- * Le même contenu servira à l'écran « Quoi de neuf » après une mise à jour (H5).
+ * Nouveautés de chaque version, écrites pour l'utilisateur.
+ * Le même contenu servira à l'écran « Quoi de neuf » après une mise à jour.
  * Les nouveautés déjà écrites d'une version pas encore publiée restent cachées.
  */
 export function ReleaseNotesPage() {

@@ -103,7 +103,7 @@ async function add(
   });
 }
 
-describe("lien de partage (docs/07 § 7.9)", () => {
+describe("lien de partage", () => {
   it("un article du catalogue ne voyage qu'avec sa clé ; le lien se retrouve dans le message", async () => {
     const sender = await seeded();
     await add(sender, await byKey(sender, "tomates"), 1, {
@@ -122,7 +122,7 @@ describe("lien de partage (docs/07 § 7.9)", () => {
     const sender = await seeded();
     const tomatoes = await byKey(sender, "tomates");
     const butter = await byKey(sender, "beurre");
-    // Le catalogue de l'expéditeur, en anglais (changement de langue, 03 I3).
+    // Le catalogue de l'expéditeur, en anglais (changement de langue).
     await sender.articles.update(tomatoes.id, { name: "Tomatoes" });
     await sender.articles.update(butter.id, { name: "Salted butter" });
     await add(sender, tomatoes, 1);
@@ -305,7 +305,7 @@ describe("lien de partage (docs/07 § 7.9)", () => {
   });
 });
 
-describe("resolveImport (docs/02 § 9)", () => {
+describe("resolveImport", () => {
   it("reconnaît par la clé catalogue, même renommé chez le destinataire", async () => {
     const sender = await seeded();
     await add(sender, await byKey(sender, "coca-cola"), 2);
@@ -536,7 +536,7 @@ describe("import et associations", () => {
   });
 });
 
-describe("coller une liste en texte (docs/03 A8)", () => {
+describe("coller une liste en texte", () => {
   it("lit chaque ligne comme la saisie ; les lignes à puces seules si le texte en a", async () => {
     const recipient = await seeded();
     const lines = textImportLines(
@@ -637,7 +637,7 @@ describe("coller une liste en texte (docs/03 A8)", () => {
   });
 });
 
-describe("partage d'une recette (docs/03 E3)", () => {
+describe("partage d'une recette", () => {
   it("voyage avec son rendement, son icône, ses étapes et ses ingrédients ; le destinataire la crée", async () => {
     const sender = await seeded();
     const tomates = await byKey(sender, "tomates");
@@ -764,5 +764,31 @@ describe("partage d'une recette (docs/03 E3)", () => {
       findShared(link({ ...list, type: "recipe", y: { q: 0, u: "parts" } })),
     ).toBeUndefined();
     expect(findShared(link({ ...list, type: "list" }))?.type).toBe("list");
+  });
+
+  it("une catégorie ou une unité trafiquée est écartée", () => {
+    const link = (value: unknown) =>
+      shareLink("https://exemple.fr/", value as Shared);
+    const unit = { r: "pot", s: "pot", p: "pots", d: "other", st: 1 };
+    const category = { r: "maison", n: "Maison", co: "gris" };
+    const received = (c: unknown[], u: unknown[]) =>
+      findShared(
+        link({ v: 1, type: "list", l: "fr", n: "Courses", i: [], c, u }),
+      );
+    expect(received([category], [unit])).toMatchObject({
+      c: [category],
+      u: [unit],
+    });
+    expect(
+      received(
+        [{ ...category, i: 5 }],
+        [
+          { ...unit, ab: {} },
+          { ...unit, g: "carton" },
+          { ...unit, d: "mass", f: -1000 },
+          { ...unit, d: "mass", f: 0 },
+        ],
+      ),
+    ).toMatchObject({ c: [], u: [] });
   });
 });

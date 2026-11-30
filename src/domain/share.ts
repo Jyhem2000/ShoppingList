@@ -34,7 +34,7 @@ import type {
   Unit,
   UnitGroup,
 } from "./model";
-import { type Amount, PIECE_UNIT } from "./quantity";
+import { type Amount, PIECE_UNIT, UNIT_GROUPS } from "./quantity";
 import {
   capitalize,
   mergeTypes,
@@ -44,8 +44,8 @@ import {
 } from "./slug";
 
 /**
- * Partage d'une liste ou d'une recette (docs/02 § 9, docs/03 E3, F1-F2 et A8, docs/07
- * § 7.9), sans serveur : elle voyage dans un lien, compressée ; le destinataire la
+ * Partage d'une liste ou d'une recette, sans
+ * serveur : elle voyage dans un lien, compressée ; le destinataire la
  * relit et retrouve chaque article chez lui (clé catalogue, libellés et alias,
  * catalogue comme dictionnaire, recherche), sinon on l'aide à choisir ou à créer.
  * Les deux partages ont le même format : des lignes (celles de la liste, ou les
@@ -88,7 +88,7 @@ export interface SharedRecipe extends SharedBase {
   y: { q: number; u: string };
   /** Icône de la recette. */
   ic?: string;
-  /** Étapes (Markdown, docs/03 E1). */
+  /** Étapes (Markdown). */
   s?: string;
 }
 
@@ -150,7 +150,7 @@ export interface SharedUnit {
   st: number;
 }
 
-export const SHARE_VERSION = 1;
+const SHARE_VERSION = 1;
 
 /** Ce qu'on partage d'une liste : les lignes qui restent à acheter. */
 export function sharedItems<I extends Pick<ListItem, "status">>(
@@ -323,6 +323,8 @@ const isLabel = (value: unknown): value is string =>
   isString(value) && /[\p{L}\p{N}]/u.test(value);
 
 const isFlag = (value: unknown) => value === 1;
+const isUnitGroup = (value: unknown) =>
+  UNIT_GROUPS.includes(value as UnitGroup);
 const isObject = (value: unknown): value is object =>
   typeof value === "object" && value !== null;
 
@@ -375,7 +377,11 @@ function validShared(value: unknown): Shared | undefined {
   });
   const categories = (Array.isArray(list.c) ? list.c : []).filter(
     (c: Partial<SharedCategory> | null) =>
-      isObject(c) && isString(c.r) && isLabel(c.n) && isString(c.co),
+      isObject(c) &&
+      isString(c.r) &&
+      isLabel(c.n) &&
+      isString(c.co) &&
+      optional(c.i, isString),
   );
   const units = (Array.isArray(list.u) ? list.u : []).filter(
     (u: Partial<SharedUnit> | null) =>
@@ -383,10 +389,12 @@ function validShared(value: unknown): Shared | undefined {
       isString(u.r) &&
       isLabel(u.s) &&
       isLabel(u.p) &&
+      optional(u.ab, isString) &&
       (u.d === "mass" || u.d === "volume" || u.d === "other") &&
+      optional(u.g, isUnitGroup) &&
       isNumber(u.st) &&
       u.st > 0 &&
-      optional(u.f, isNumber),
+      optional(u.f, (f) => isNumber(f) && f > 0),
   );
   const common = {
     v: SHARE_VERSION,
@@ -464,7 +472,7 @@ export interface ReceivedArticle {
 }
 
 /**
- * Le catalogue de départ embarqué (docs/02 § 10), vu par l'import : chaque article
+ * Le catalogue de départ embarqué, vu par l'import : chaque article
  * décrit dans la langue de l'utilisateur, et le dictionnaire de tous ses libellés et
  * alias, toutes langues confondues.
  */
@@ -608,7 +616,7 @@ export interface ImportLine {
   received: ReceivedArticle;
   /**
    * Lien : quantité et unité reçues. Texte collé : la saisie, lue selon l'article
-   * finalement choisi (« 2 beurres » → 500 g, docs/03 A2).
+   * finalement choisi (« 2 beurres » → 500 g).
    */
   amount: { quantity: number; unit: UnitDesc } | { entry: ParsedEntry };
   acceptedTypes: string[];
@@ -640,7 +648,7 @@ function labelFromKey(key: string): string {
 
 /**
  * Lignes d'une liste reçue, ou ingrédients d'une recette, chacun avec sa
- * correspondance chez le destinataire (docs/02 § 9 : clé catalogue, slug et alias
+ * correspondance chez le destinataire (clé catalogue, slug et alias
  * croisés, dictionnaire du catalogue, recherche floue, sinon candidats).
  */
 export function resolveImport(
@@ -676,7 +684,7 @@ export function resolveImport(
   };
 
   // Types acceptés d'un article du catalogue, écrits dans la langue de l'expéditeur :
-  // traduits dans celle du destinataire (docs/02 § 9).
+  // traduits dans celle du destinataire.
   const from = isLanguage(shared.l) ? shared.l : undefined;
   const receivedTypes = (item: SharedItem): string[] => {
     const sent = item.t ?? [];
@@ -720,8 +728,8 @@ export function resolveImport(
 }
 
 /**
- * Lignes d'un texte collé (docs/03 A8) : chaque ligne est lue comme la saisie
- * naturelle (A2). Si certaines lignes commencent par une puce (« • », « - »), seules
+ * Lignes d'un texte collé : chaque ligne est lue comme la saisie
+ * naturelle. Si certaines lignes commencent par une puce (« • », « - »), seules
  * celles-là comptent : ce sont les articles d'un message, ses autres lignes sont des
  * titres ou des phrases (le message de partage de l'app se relit ainsi).
  */
@@ -915,7 +923,7 @@ function catalogUnit(catalog: ImportCatalog, key: string): UnitDesc {
 }
 
 /**
- * « Peut-être chez toi » (docs/02 § 9) : les articles du destinataire qui ont la même
+ * « Peut-être chez toi » : les articles du destinataire qui ont la même
  * icône et la même catégorie, puis la même icône, puis la même catégorie ; à rang égal,
  * les plus achetés d'abord. Cinq au plus.
  */
@@ -955,7 +963,7 @@ export function suggestCandidates(
 /** Ce que le destinataire décide pour une ligne. */
 export type ImportChoice =
   | { kind: "use"; articleId: ID }
-  /** `oneOff` : « Juste cette fois », rangé dans « Achats ponctuels » (docs/03 A4). */
+  /** `oneOff` : « Juste cette fois », rangé dans « Achats ponctuels ». */
   | { kind: "create"; name: string; oneOff: boolean }
   | { kind: "skip" };
 
@@ -970,7 +978,7 @@ export function defaultChoice(line: ImportLine): ImportChoice {
 }
 
 /**
- * Créé « juste cette fois » par défaut (docs/02 § 9) : un article créé à la main ou
+ * Créé « juste cette fois » par défaut : un article créé à la main ou
  * tapé, pour qu'une longue liste reçue n'encombre pas le catalogue. Un article décrit
  * par le catalogue (supprimé chez le destinataire, ou retrouvé par son dictionnaire)
  * reprend sa vraie catégorie. L'ingrédient d'une recette est gardé dans le catalogue :

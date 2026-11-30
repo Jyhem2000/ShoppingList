@@ -9,7 +9,7 @@ import { ArticleGrid } from "@/common/ArticleGrid";
 import { byName } from "@/domain/slug";
 
 /**
- * Articles d'une catégorie du catalogue (docs/03 A5) : les articles génériques
+ * Articles d'une catégorie du catalogue : les articles génériques
  * (« Fruits au choix ») en tête, à part, puis les autres par ordre alphabétique.
  */
 export function CategoryPage() {

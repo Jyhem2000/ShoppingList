@@ -5,7 +5,7 @@
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 /*
- * Design system — thème sombre (par défaut) et thème clair (docs/05 § 2), choisis dans
+ * Design system — thème sombre (par défaut) et thème clair, choisis dans
  * Réglages → Thème et posés sur <html data-theme="dark|light"> (src/app/theme.ts).
  * Fonds neutres ; deux couleurs, les mêmes rôles dans les deux thèmes :
  * - `--primary`, violet : tout ce qui s'actionne (boutons, interrupteurs, liens), les titres
@@ -174,7 +174,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* Palette des rayons et catégories (docs/05 § 2), selon le thème */
+  /* Palette des rayons et catégories, selon le thème */
   --color-sauge: var(--pal-sauge);
   --color-ble: var(--pal-ble);
   --color-corail: var(--pal-corail);
@@ -191,7 +191,7 @@
   --color-gris: var(--pal-gris);
 }
 
-/* Zone qui défile sans barre de défilement visible (docs/07 § 4). */
+/* Zone qui défile sans barre de défilement visible. */
 @utility scrollbar-none {
   scrollbar-width: none;
 
@@ -263,14 +263,14 @@
 /*
  * App installée sur iPhone : au lancement, iOS coupe les éléments fixes au bas
  * d'une zone d'affichage trop courte. Le cadre est alors posé dans la page, à la
- * hauteur de l'écran (src/platform/viewport.ts, docs/07 § 4). Hors couche, pour
+ * hauteur de l'écran (src/platform/viewport.ts). Hors couche, pour
  * l'emporter sur la classe `fixed` du cadre.
  */
 html[data-frame-mode="page"] [data-app-frame] {
   position: absolute;
 }
 
-/* Animations des panneaux (docs/05 § 6) */
+/* Animations des panneaux */
 @keyframes fade-in {
   from {
     opacity: 0;

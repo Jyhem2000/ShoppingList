@@ -4,17 +4,17 @@ import { groupBy } from "./collections";
 import { byName } from "./slug";
 
 /**
- * Regroupement par catégorie (docs/03 B1) : la liste est indépendante de tout magasin,
+ * Regroupement par catégorie : la liste est indépendante de tout magasin,
  * ses lignes sont rangées par catégorie ; le regroupement par rayon n'apparaît qu'en
  * mode courses, une fois le magasin choisi.
  */
 
 /**
- * Catégorie système des achats ponctuels (docs/03 A4) : un article qu'on n'achète
+ * Catégorie système des achats ponctuels : un article qu'on n'achète
  * qu'une fois (une friteuse) y est rangé sans encombrer le catalogue ; il passe en
  * article normal en recevant une vraie catégorie.
  */
-export const ONE_OFF_CATEGORY = "achats-ponctuels";
+const ONE_OFF_CATEGORY = "achats-ponctuels";
 
 export function isOneOff(
   category: Pick<Category, "catalogKey"> | undefined,
@@ -22,7 +22,7 @@ export function isOneOff(
   return category?.catalogKey === ONE_OFF_CATEGORY;
 }
 
-/** Catégorie système « Autres » : le repli quand rien n'est deviné (docs/06). */
+/** Catégorie système « Autres » : le repli quand rien n'est deviné. */
 export const OTHERS_CATEGORY = "autres";
 
 /** La catégorie « Autres » de l'utilisateur (celle du catalogue, même renommée). */

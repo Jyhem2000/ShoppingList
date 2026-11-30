@@ -5,7 +5,7 @@ import type { ListData } from "@/common/useListData";
 import { QuantitySheet } from "@/common/QuantitySheet";
 
 /**
- * Choisir un article du catalogue (docs/03 A5) : absent de la liste, il est ajouté avec
+ * Choisir un article du catalogue : absent de la liste, il est ajouté avec
  * sa quantité par défaut ; déjà présent, le réglage de toutes ses lignes s'ouvre au
  * lieu d'ajouter.
  * `sheet` : le panneau de réglage, à afficher par l'appelant.
@@ -35,7 +35,7 @@ export function useCatalogPick(data: ListData) {
         setOpen(null);
       }}
       onAddType={(type) => {
-        void adding.addType(openArticle, type);
+        void adding.pick(openArticle, undefined, [type]);
       }}
     />
   );

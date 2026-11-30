@@ -4,7 +4,7 @@ import { texts } from "@/i18n";
 import { cn } from "@/ui/utils";
 
 /**
- * Pastille « de saison » (docs/05 § 5) : une feuille verte, couleur propre à la saison
+ * Pastille « de saison » : une feuille verte, couleur propre à la saison
  * pour ne pas la confondre avec l'or des aplats. Lue « De saison » par le lecteur d'écran,
  * sauf `decorative` : à côté d'un texte qui le dit déjà (filtre « De saison »).
  */

@@ -15,7 +15,7 @@ import { buildInfo, formatVersion } from "@/version";
 const REPOSITORY = "https://github.com/Jyhem2000/ShoppingList";
 const t = texts.about;
 
-/** Écran « À propos » : version, mises à jour, licences (docs/03 H5). */
+/** Écran « À propos » : version, mises à jour, licences. */
 export function AboutPage() {
   const [checked, setUpdate] = useState<UpdateCheckResult | "checking">();
   // Une version prête (bandeau affiché, même trouvée entre-temps) l'emporte sur

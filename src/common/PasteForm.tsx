@@ -4,7 +4,7 @@ import { Button } from "@/ui/button";
 import { TextArea } from "@/ui/form";
 
 /**
- * Coller à la main un message reçu (docs/03 F2, E3), quand le presse-papiers n'a pas
+ * Coller à la main un message reçu, quand le presse-papiers n'a pas
  * pu être lu (toujours sur iPhone) : un champ, puis « Continuer ». Un texte collé dans
  * le champ vide part tout de suite, sans « Continuer ».
  */

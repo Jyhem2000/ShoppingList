@@ -6,7 +6,7 @@ import { findActiveItem } from "./items";
 import { mergeLineInto } from "./lists";
 
 /**
- * Fiche article (docs/02 § 2, docs/03 G1) : modification, suppression, fusion, doublons.
+ * Fiche article : modification, suppression, fusion, doublons.
  * Le libellé n'est jamais recopié ailleurs : lignes et historique pointent vers l'id.
  */
 
@@ -31,7 +31,7 @@ export type ArticleChanges = Partial<
 export type UpdateArticleResult = "saved" | "nameTaken" | "missing";
 
 /**
- * Renommer recalcule le slug, qui reste unique (docs/02 § 1). Article fusionné ou
+ * Renommer recalcule le slug, qui reste unique. Article fusionné ou
  * supprimé entre-temps (saisie enregistrée en quittant la page) : rien ne change.
  */
 export async function updateArticle(
@@ -77,7 +77,7 @@ export async function articleUsage(
 
 /**
  * Supprimer un article et ses lignes dans les listes, ses exceptions de rayon, son
- * ordre appris et les ingrédients qui l'utilisent dans les recettes (docs/02 § 2).
+ * ordre appris et les ingrédients qui l'utilisent dans les recettes.
  * L'historique des achats reste (sans libellé, il ne s'affiche plus).
  */
 export async function deleteArticle(
@@ -120,7 +120,7 @@ export async function deleteArticle(
 }
 
 /**
- * Fusionner `removedId` dans `keepId` (docs/02 § 2) : lignes, historique, exceptions et
+ * Fusionner `removedId` dans `keepId` : lignes, historique, exceptions et
  * ordre appris passent à l'article gardé, comme les ingrédients des recettes ; le nom du
  * second devient un nom alternatif.
  * Deux lignes du même article avec les mêmes types dans une liste n'en font qu'une

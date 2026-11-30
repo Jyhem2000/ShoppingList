@@ -11,7 +11,7 @@ import {
 } from "./app";
 import { aisle as aisleTitle, fr, short } from "./texts";
 
-/** Scénario de bout en bout du mode courses (docs/08 § 3 : 4). */
+/** Scénario de bout en bout du mode courses. */
 
 function aisle(page: Page, name: string) {
   return page.locator(`main section[aria-label^="${name}"]`);
@@ -89,4 +89,34 @@ test("4. mode courses : rayon replié, « À récupérer », clôture, réouvert
   await line(page, "Beurre").click();
   await finishShopping(page);
   await expect(page.getByText(fr.shopping.recap.bought(3))).toBeVisible();
+});
+
+test("4 bis. pas pris : la ligne reste, et on peut repartir la chercher", async ({
+  page,
+}) => {
+  await enterApp(page);
+  await addToList(page, "pommes");
+  await startShopping(page, "Supermarché", { create: true });
+
+  // « Pas pris » depuis la fiche de quantité (le geste, en bouton).
+  await page
+    .getByRole("button", {
+      // Le nom commence par la quantité affichée.
+      name: new RegExp(`${fr.shopping.changeQuantity("Pommes", "")}$`),
+    })
+    .click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: fr.shopping.unavailable })
+    .click();
+  await expect(
+    page.getByText(fr.shopping.unavailableToast("Pommes")),
+  ).toBeVisible();
+  await finishShopping(page);
+  await backToList(page);
+
+  // Plus rien à prendre, mais une ligne pas prise : « C'est parti » est là.
+  await expect(line(page, "Pommes")).toContainText(fr.list.unavailableLastTime);
+  await startShopping(page, "Supermarché");
+  await expect(page.getByTestId("shopping-progress")).toHaveText("0 / 1");
 });

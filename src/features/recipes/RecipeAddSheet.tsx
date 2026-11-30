@@ -8,6 +8,7 @@ import { stepCount } from "@/domain/quantity";
 import { feedback } from "@/feedback";
 import { ingredientDetails, lineDetails, lineQuantity } from "@/common/format";
 import type { ListData } from "@/common/useListData";
+import { warnInCart } from "@/common/inCartToast";
 import { texts } from "@/i18n";
 import { ArticleIcon } from "@/ui/ArticleIcon";
 import { Button } from "@/ui/button";
@@ -24,7 +25,7 @@ const t = texts.recipes;
 const a = t.add;
 
 /**
- * « Ajouter à une liste » (docs/03 E2, docs/04 § 2.6) : la liste (choix seulement s'il
+ * « Ajouter à une liste » : la liste (choix seulement s'il
  * y en a plusieurs), la quantité dans l'unité de rendement (`− 4 personnes +`), puis
  * l'aperçu des ingrédients recalculés, tous cochés sauf les facultatifs : on décoche ce
  * qu'on a déjà. Rien n'est ajouté avant « Ajouter ».
@@ -64,9 +65,11 @@ export function RecipeAddSheet({
 
   const add = () => {
     addRecipeToList(db, recipe.id, listId, requested, lines).then(
-      () => {
-        feedback.add();
-        showToast(a.done(count, list.name), { tone: "success" });
+      ({ inCart }) => {
+        if (!warnInCart(inCart, (id) => data.articleById.get(id)?.name)) {
+          feedback.add();
+          showToast(a.done(count, list.name), { tone: "success" });
+        }
         onClose();
       },
       () => {

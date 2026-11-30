@@ -25,7 +25,7 @@ import { showToast } from "@/ui/toast";
 const t = texts.share;
 
 /** Adresse de l'app, sans `#` : base du lien d'import. */
-export function appAddress(): string {
+function appAddress(): string {
   return new URL(import.meta.env.BASE_URL, window.location.origin).href;
 }
 
@@ -41,9 +41,9 @@ export function canShare(data: ListData): boolean {
 }
 
 /**
- * Message de partage d'une liste (docs/03 F1) : la liste lisible, groupée par
- * catégorie, une puce par article (le message se relit aussi par « Coller une liste »,
- * docs/03 A8), puis le lien d'import qui porte les données complètes.
+ * Message de partage d'une liste : la liste lisible, groupée par
+ * catégorie, une puce par article (le message se relit aussi par « Coller une liste »),
+ * puis le lien d'import qui porte les données complètes.
  */
 export function listMessage(data: ListData): string {
   const items = sharedItems(data.items);
@@ -73,7 +73,7 @@ export function listMessage(data: ListData): string {
 }
 
 /**
- * Message de partage d'une recette (docs/03 E3) : son nom et son rendement, ses
+ * Message de partage d'une recette : son nom et son rendement, ses
  * ingrédients (une puce chacun), ses étapes en texte simple, puis le lien d'import.
  */
 export function recipeMessage(recipe: Recipe, data: ListData): string {
@@ -109,7 +109,7 @@ export function recipeMessage(recipe: Recipe, data: ListData): string {
 }
 
 /**
- * Envoie un message de partage (docs/03 F1, E3) par la feuille de partage du
+ * Envoie un message de partage par la feuille de partage du
  * téléphone ; sans feuille de partage, il est copié, à coller dans une messagerie.
  */
 export async function sendMessage(

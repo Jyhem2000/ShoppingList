@@ -11,7 +11,7 @@ import type { ShoppingDatabase } from "./database";
 import { buildInitialData } from "./seed";
 
 /**
- * Mise à jour du catalogue sans réinstaller (docs/06 § 7) : à chaque nouvelle version du
+ * Mise à jour du catalogue sans réinstaller : à chaque nouvelle version du
  * catalogue embarqué, les unités, catégories et articles apparus depuis (`since`) sont
  * ajoutés à la base, s'ils n'y sont pas déjà (même clé, ou même nom pour une ligne créée
  * à la main). Rien de ce que l'utilisateur a créé, modifié ou supprimé avant n'est touché.
@@ -31,7 +31,7 @@ export async function updateCatalog(
       const row = await database.meta.get("settings");
       if (!row || row.value.catalogVersion >= CATALOG_VERSION) return 0;
       const from = row.value.catalogVersion;
-      // Mois de saison de la région de l'utilisateur (docs/03 D4).
+      // Mois de saison de la région de l'utilisateur.
       const fresh = buildInitialData(now, { region: regionOf(row.value) });
       const isNew = (since: number | undefined) => (since ?? 1) > from;
       let added = 0;

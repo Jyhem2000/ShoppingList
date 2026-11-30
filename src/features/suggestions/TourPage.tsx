@@ -24,7 +24,7 @@ const SWIPE_DISTANCE = 80;
 const SWIPE_SPEED = 500;
 
 /**
- * Faire le tour (docs/03 D1, D2) : d'abord « À racheter », ce qu'il est temps de
+ * Faire le tour : d'abord « À racheter », ce qu'il est temps de
  * reprendre d'après le rythme des achats, puis un écran par catégorie avec ses articles
  * habituels. Un toucher ajoute ; on passe d'un écran à l'autre par les boutons du bas ou
  * en glissant. L'étape est dans l'adresse (`?etape=`) : retrouvée au retour d'une
@@ -119,7 +119,7 @@ export function TourPage() {
       />
       {/* Le nouvel écran arrive du côté où l'on va. Pas d'animation de sortie : l'écran
           suivant l'attendrait, et elle ne se termine pas toujours sous le WebKit des
-          tests (docs/08 § 3). */}
+          tests. */}
       <motion.div
         key={step.key}
         initial={{ x: direction * 48, opacity: 0 }}

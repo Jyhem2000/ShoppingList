@@ -1,8 +1,8 @@
 import type { Texts } from "./index";
 
 /**
- * Tous les textes de l'interface en anglais (britannique : colour, catalogue, trolley ;
- * docs/03 I3). Même forme que `fr.ts`, vérifiée par le type `Texts` : aucun texte
+ * Tous les textes de l'interface en anglais (britannique : colour, catalogue, trolley).
+ * Même forme que `fr.ts`, vérifiée par le type `Texts` : aucun texte
  * ne peut manquer. Guillemets “ ”.
  */
 
@@ -154,6 +154,8 @@ export const en: Texts = {
     undo: "Undo",
     saveError: "Couldn't save. Try again in a moment.",
     converted: (quantity: string) => `Converted to ${quantity}`,
+    inCart: (names: readonly string[]) =>
+      `Already in the trolley: ${names.join(", ")}. Quantity increased, remember to take more.`,
     swipeHint: "Swipe left to remove",
     exists: {
       text: (quantity: string) => `Already in the list: ${quantity}.`,
@@ -393,7 +395,8 @@ export const en: Texts = {
     swipeHint: "Swipe left: not taken · long press: change aisle",
     unavailable: "Not taken",
     moveAisle: "Change aisle",
-    changeQuantity: (name: string) => `Change the quantity of ${name}`,
+    changeQuantity: (name: string, quantity: string) =>
+      `${quantity}, change the quantity of ${name}`,
     unavailableToast: (name: string) => `${name}: not taken`,
     screenOnFailed: "The screen may go to sleep: this phone can't keep it on.",
     allDone: "Everything's in the trolley!",
@@ -510,7 +513,6 @@ export const en: Texts = {
       invalid: "This file isn't a ShoppingList backup.",
       newer:
         "This backup comes from a newer version of the app: update the app first.",
-      imported: "Data imported",
       replaceFailed: "Replacing failed: your data hasn't changed.",
       copies: {
         section: "Automatic copies",
@@ -790,9 +792,7 @@ export const en: Texts = {
     name: "Name",
     namePlaceholder: "Olive loaf",
     yield: "Serves",
-    yieldQuantity: "Number",
     yieldUnit: "Unit",
-    yieldHint: "People, servings, loaf…: what the recipe makes.",
     yieldUnits: ["people", "servings", "loaf", "tart", "cake", "pieces"],
     createSubmit: "Create the recipe",
     missing: "This recipe no longer exists.",
@@ -1116,72 +1116,61 @@ export const en: Texts = {
     version: (version: string) => `Version ${version}`,
     versions: [
       {
+        version: "1.5.1",
+        date: "2026-11-30",
+        items: [
+          "Faster start-up, bug fixes, accessibility and user experience improvements.",
+        ],
+      },
+      {
         version: "1.5.0",
         date: "2026-11-29",
         items: [
-          "The app now speaks Spanish: the interface and the starter catalogue, in the Spanish of Spain (Latin American words work too: papas, jugo, durazno). It starts in your phone's language; Settings → Preferences → Language switches it.",
-          "The add bar understands Spanish: “2 latas de tomate y media docena de huevos”.",
+          "The app now speaks Spanish.",
           "New regions for seasons: Spain, Portugal and Italy.",
         ],
       },
       {
         version: "1.4.0",
         date: "2026-11-28",
-        items: [
-          "Months in season follow the region where you shop: mainland France, south-east France (earlier), Belgium, Luxembourg, Switzerland, the United Kingdom, Ireland or the southern hemisphere. The app guesses it on first launch; Settings → Preferences → Region for seasons changes it.",
-          "Switching to a region with a different climate gives the catalogue's fruit, vegetables and herbs that region's months; items you created keep theirs.",
-        ],
+        items: ["Months in season follow the region where you shop."],
       },
       {
         version: "1.3.0",
         date: "2026-11-27",
-        items: [
-          "The app now speaks English: the interface and the starter catalogue, in British English (American words work too: eggplant, zucchini). It starts in your phone's language; Settings → Preferences → Language switches it.",
-          "Switching language renames the catalogue's items, categories and units you haven't renamed; anything you created or renamed keeps its name.",
-          "The add bar understands English: “2 tins of tomatoes and half a dozen eggs”, “2 tbsp sugar”.",
-        ],
+        items: ["The app now speaks English."],
       },
       {
         version: "1.2.2",
         date: "2026-11-24",
-        items: [
-          "Bug fixes and user experience improvements.",
-          "Visual improvements to the light and dark themes.",
-        ],
+        items: ["Bug fixes and visual improvements."],
       },
       {
         version: "1.2.1",
         date: "2026-11-23",
-        items: [
-          "Swiping to delete a line no longer scrolls the page once the line has gone left, and a long swipe deletes even if your finger drifts a little.",
-        ],
+        items: ["More reliable swipe to delete a line."],
       },
       {
         version: "1.2.0",
         date: "2026-11-23",
         items: [
-          "“Forgotten anything? Run through”, above the list: first what's due to be bought again based on how often you buy it (“Not this time” sets it aside until your next shop), then your usual items, category by category.",
-          "Seasons: a green leaf marks the fruit, vegetables and herbs in season this month, and the Catalogue's “In season” chip shows them all. The months can be changed on the item's page.",
-          "An item added without a unit takes the one you buy most for it, after 3 purchases (“1 kg of apples” if that's your habit). A unit or quantity chosen on its page takes priority.",
-          "No more scrolling: “Let's go” is at the top of the list, and the end-of-shopping summary starts with “Back to the list”. Swiping to delete a line needs a firmer gesture, so you no longer delete while scrolling.",
+          "“Forgotten anything? Run through”: what's due to be bought again, then your usual items.",
+          "Fruit, vegetables and herbs in season are marked.",
+          "An added item takes the unit you buy most for it.",
         ],
       },
       {
         version: "1.1.1",
         date: "2026-11-19",
         items: [
-          "Recipes: new units “glass” and “decilitre”. A spoonful, a pinch or a glass isn't something you buy: when added to a list, the item comes in its usual unit (1 bottle of white wine) and the recipe's quantity goes in the note. Typed in the list, “1 glass of wine” also adds the wine in its usual unit.",
-          "A bulleted list copied from Notes or another app can be pasted in one go into the add bar: one item per bullet.",
-          "Recipes: “New recipe” and “Paste a recipe” move to the ⋯ menu, to leave room for the recipes.",
+          "Recipes: new units and smarter adding to the list.",
+          "A bulleted list can be pasted in one go into the add bar.",
         ],
       },
       {
         version: "1.1.0",
         date: "2026-11-19",
-        items: [
-          "Sharing a list or a recipe: send it by message, and the other person pastes it into their app (⋯ → “Paste a list”, or Recipes → “Paste a recipe”).",
-          "Code optimisation.",
-        ],
+        items: ["Share a list or a recipe by message."],
       },
       {
         version: "1.0.1",
@@ -1192,12 +1181,10 @@ export const en: Texts = {
         version: "1.0.0",
         date: "2026-11-16",
         items: [
-          "Your shopping list, sorted by category at home and by aisle in the shop, in the order of your route.",
-          "Lightning-fast adding: “3 tomatoes, butter and 6 eggs”, by keyboard or dictation.",
-          "483 items, each with its own icon drawn for the app. Everything can be changed: items, categories, aisles, shops, units.",
-          "Each shop builds itself while you shop: tick in order, and “Next aisle” when you change aisle. Next time, the list follows that route.",
-          "Recipes: write a recipe down once, then add its ingredients to your list for the number of people you want. Quantities are recalculated and added to those already in the list.",
-          "Several lists, backup and automatic copies on the phone, dark or light theme, and the app works offline.",
+          "Your shopping list, sorted by aisle in the order of your route through the shop.",
+          "Quick adding by keyboard or dictation.",
+          "Recipes: their ingredients are added to your list.",
+          "Several lists, dark or light theme, and the app works offline.",
         ],
       },
     ],

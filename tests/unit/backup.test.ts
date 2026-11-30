@@ -26,7 +26,7 @@ afterEach(async () => {
   await Promise.all(databases.splice(0).map((d) => d.delete()));
 });
 
-describe("sauvegarde (docs/03 H4)", () => {
+describe("sauvegarde", () => {
   it("export puis import : aller-retour sans perte, dans une base vierge", async () => {
     const source = open();
     await seedDatabase(source, 0);
@@ -63,7 +63,7 @@ describe("sauvegarde (docs/03 H4)", () => {
     expect(readBackup(JSON.stringify({ app: "Autre" }), 1).kind).toBe(
       "invalid",
     );
-    const tables = Object.fromEntries(
+    const tables: Record<string, unknown[]> = Object.fromEntries(
       [
         "units",
         "categories",
@@ -76,9 +76,14 @@ describe("sauvegarde (docs/03 H4)", () => {
         "recipes",
         "sessions",
         "purchases",
-        "meta",
       ].map((name) => [name, []]),
     );
+    tables.meta = [
+      {
+        key: "settings",
+        value: { catalogVersion: 1, dismissedSuggestions: [] },
+      },
+    ];
     const future = {
       app: "ShoppingList",
       format: 1,
@@ -94,10 +99,16 @@ describe("sauvegarde (docs/03 H4)", () => {
       tables: { ...tables, items: [{ id: "x", listId: "l" }] },
     };
     expect(readBackup(JSON.stringify(broken), 1).kind).toBe("invalid");
+    // Sans réglages : l'app se croirait au premier lancement.
+    const bare = { ...future, schema: 1, tables: { ...tables, meta: [] } };
+    expect(readBackup(JSON.stringify(bare), 1).kind).toBe("invalid");
+    expect(readBackup(JSON.stringify({ ...future, schema: 1 }), 1).kind).toBe(
+      "ok",
+    );
   });
 });
 
-describe("mise à jour du catalogue sans réinstaller (docs/06 § 7)", () => {
+describe("mise à jour du catalogue sans réinstaller", () => {
   it("ajoute les nouveautés du catalogue, sans toucher à ce que l'utilisateur a supprimé avant", async () => {
     const database = open();
     await seedDatabase(database, 0);
@@ -219,7 +230,7 @@ describe("mise à jour du catalogue sans réinstaller (docs/06 § 7)", () => {
   });
 });
 
-describe("copies automatiques internes (docs/03 H4)", () => {
+describe("copies automatiques internes", () => {
   const DAY = 24 * 60 * 60 * 1000;
   // Midi, pour rester dans le même jour local quel que soit le fuseau des tests.
   const noon = (day: number) => new Date(2026, 10, 1 + day, 12).getTime();

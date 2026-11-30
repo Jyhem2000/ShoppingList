@@ -2,14 +2,14 @@ import type { ID, Settings } from "@/domain/model";
 import { dismissSuggestion } from "@/domain/suggestions";
 import type { ShoppingDatabase } from "./database";
 
-/** Réglages de l'utilisateur (table `meta`, docs/07 § 5). */
+/** Réglages de l'utilisateur (table `meta`). */
 export async function getSettings(
   database: ShoppingDatabase,
 ): Promise<Settings | undefined> {
   return (await database.meta.get("settings"))?.value;
 }
 
-/** « Pas cette fois » sur une suggestion anti-oubli (docs/03 D1). */
+/** « Pas cette fois » sur une suggestion anti-oubli. */
 export async function dismissRestock(
   database: ShoppingDatabase,
   articleId: ID,

@@ -22,7 +22,7 @@ import { useUsualUnits } from "./useUsualUnits";
 const t = texts.list.line;
 
 /**
- * Fiche d'une ligne (docs/03 B3) : quantité (− / + selon le pas de l'unité, ou
+ * Fiche d'une ligne : quantité (− / + selon le pas de l'unité, ou
  * saisie), unité (avec conversion), types acceptés, note, et la recette d'où elle
  * vient (« via Raclette »). Chaque changement est enregistré tout de suite.
  */
@@ -48,7 +48,7 @@ export function LineSheet({
   if (!article || !unit) return null;
 
   // Types changés : la ligne rejoint l'autre ligne du même article aux mêmes types
-  // (docs/02 § 6), à la fermeture seulement, pour ne pas fusionner en cours de choix.
+  //, à la fermeture seulement, pour ne pas fusionner en cours de choix.
   const close = async () => {
     await saveNote();
     if (await mergeIntoTwin(db, item.id))

@@ -54,10 +54,10 @@ type Panel =
   | { kind: "ingredient"; index: number };
 
 /**
- * Fiche recette (docs/04 § 2.6) : en lecture, le rendement fixe, les ingrédients, les
+ * Fiche recette : en lecture, le rendement fixe, les ingrédients, les
  * étapes, puis « Ajouter à une liste » en bas ; « Modifier » ouvre l'édition sur la même fiche
  * (nom, rendement, icône, ingrédients par la barre d'ajout, étapes). Dupliquer (sous un
- * nom demandé tout de suite), partager (docs/03 E3) et supprimer en bas.
+ * nom demandé tout de suite), partager et supprimer en bas.
  */
 export function RecipePage() {
   const { recipeId } = useParams();
@@ -382,7 +382,7 @@ function StepsEditor({
 }
 
 /**
- * Barre d'ajout des ingrédients (docs/03 E1) : saisie naturelle (« 200 g de farine,
+ * Barre d'ajout des ingrédients : saisie naturelle (« 200 g de farine,
  * 3 œufs »), suggestions, création d'un article inconnu. La quantité est gardée telle
  * qu'écrite (pas de simplification : c'est celle de la recette).
  */

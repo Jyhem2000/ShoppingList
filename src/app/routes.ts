@@ -1,7 +1,7 @@
 /** Chemins de l'app (routage par hash : `#/reglages`…). */
 export const routes = {
   list: "/",
-  /** Faire le tour : à racheter, puis les habituels de chaque catégorie (docs/03 D1, D2). */
+  /** Faire le tour : à racheter, puis les habituels de chaque catégorie. */
   tour: "/faire-le-tour",
   catalog: "/catalogue",
   catalogCategory: "/catalogue/:categoryId",
@@ -23,7 +23,7 @@ export const routes = {
   manageUnits: "/reglages/unites",
   manageStores: "/reglages/magasins",
   manageStore: "/reglages/magasins/:storeId",
-  /** Aperçu d'une liste reçue (lien `#/import?d=…`) ou collée (docs/03 F2). */
+  /** Aperçu d'une liste reçue (lien `#/import?d=…`) ou collée. */
   import: "/import",
   devUi: "/dev/ui",
 } as const;

@@ -21,7 +21,7 @@ import {
 import { countBy } from "./collections";
 
 /**
- * Changer de langue (docs/03 I3) : ce qui vient du catalogue et n'a jamais été
+ * Changer de langue : ce qui vient du catalogue et n'a jamais été
  * renommé (même nom que le catalogue dans l'ancienne langue) prend le nom de la
  * nouvelle ; ce que l'utilisateur a créé ou renommé garde le sien. Les noms donnés
  * par l'app (première liste, rayon « À placer », rendement d'une recette) suivent
@@ -195,7 +195,7 @@ export type TypeTranslation = ReadonlyMap<string, string>;
 /**
  * Traduction des types d'un article du catalogue d'une langue à l'autre : le même mot
  * s'il existe dans les deux (« Gala »), sinon celui à la même place (les listes ont la
- * même longueur dans chaque langue, docs/06 § 4). `undefined` sans types.
+ * même longueur dans chaque langue). `undefined` sans types.
  */
 export function typeTranslation(
   from: readonly string[],

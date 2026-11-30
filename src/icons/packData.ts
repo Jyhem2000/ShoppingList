@@ -5,7 +5,7 @@ import { appLanguage } from "@/domain/language";
 import { compareText, searchKey } from "@/domain/slug";
 
 /**
- * Pack d'icônes d'articles (docs/05 § 4), assemblé par Vite au build à partir des
+ * Pack d'icônes d'articles, assemblé par Vite au build à partir des
  * dessins `src/icons/drawn/<clé d'article>.svg` : aucun fichier généré à versionner.
  * Les dessins arrivent prêts à afficher (`?icon`, `scripts/iconSvg.ts`) ; libellé et
  * mots-clés, dans la langue de l'app, viennent de l'article de même clé (nom, alias,

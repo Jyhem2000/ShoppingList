@@ -1,7 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 
 /**
- * Ligne qui « pulse » (docs/05 § 6) : quand on ajoute un article déjà dans la liste,
+ * Ligne qui « pulse » : quand on ajoute un article déjà dans la liste,
  * sa ligne se montre et grossit un instant (PulseLine.tsx). Un signal à la fois, comme
  * les messages (toast.ts). Si la ligne est dans un groupe replié, l'écran le déplie
  * (`useOnPulse`) : la ligne apparaît alors et prend le signal à ce moment-là.
