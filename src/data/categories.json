@@ -105,13 +105,13 @@
     "key": "charcuterie",
     "name": {
       "fr": "Charcuterie",
-      "en": "Cooked meats & Charcuterie",
+      "en": "Charcuterie",
       "es": "Charcutería y embutidos"
     },
     "short": {
       "fr": "Charcuterie",
       "en": "Cooked meats",
-      "es": "Charcutería"
+      "es": "Embutidos"
     },
     "family": "frais",
     "unit": "paquet",
@@ -162,7 +162,7 @@
     "short": {
       "fr": "Crèmerie & Œufs",
       "en": "Dairy & eggs",
-      "es": "Lácteos y huevos"
+      "es": "Lácteos"
     },
     "family": "frais",
     "unit": "piece",
@@ -173,7 +173,7 @@
     "key": "yaourts-desserts",
     "name": {
       "fr": "Yaourts & Desserts frais",
-      "en": "Yoghurts & Chilled desserts",
+      "en": "Yoghurts & Desserts",
       "es": "Yogures y postres"
     },
     "short": {
@@ -394,9 +394,9 @@
   {
     "key": "confitures-tartiner",
     "name": {
-      "fr": "Confitures & Pâtes à tartiner",
+      "fr": "Confiture & Pâte à tartiner",
       "en": "Jams & Spreads",
-      "es": "Mermeladas y cremas de untar"
+      "es": "Mermeladas y cremas"
     },
     "short": {
       "fr": "Confitures",
@@ -532,7 +532,7 @@
     "name": {
       "fr": "Papier toilette & Mouchoirs",
       "en": "Toilet roll & Tissues",
-      "es": "Papel higiénico y pañuelos"
+      "es": "Papel y pañuelos"
     },
     "short": {
       "fr": "Papier",

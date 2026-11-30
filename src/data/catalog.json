@@ -2926,12 +2926,12 @@
     "name": {
       "fr": "Purée en flocons",
       "en": "Instant mash",
-      "es": "Puré de patatas en copos"
+      "es": "Puré en copos"
     },
     "aliases": {
       "fr": ["purée"],
       "en": ["instant mashed potato", "potato flakes"],
-      "es": ["puré instantáneo", "copos de patata"]
+      "es": ["puré de patatas en copos", "puré instantáneo", "copos de patata"]
     },
     "category": "pates-riz-feculents",
     "unit": "paquet",
@@ -4765,12 +4765,12 @@
   {
     "key": "champignons-en-boite",
     "name": {
-      "fr": "Champignons de Paris en boîte",
+      "fr": "Champignons en boîte",
       "en": "Tinned mushrooms",
       "es": "Champiñones en lata"
     },
     "aliases": {
-      "fr": ["champignons en boîte"],
+      "fr": ["champignons de paris en boîte"],
       "en": ["canned mushrooms"],
       "es": ["champiñón laminado"]
     },
@@ -6307,12 +6307,12 @@
     "name": {
       "fr": "Galettes bretonnes",
       "en": "Breton butter biscuits",
-      "es": "Galletas de mantequilla bretonas"
+      "es": "Galletas bretonas"
     },
     "aliases": {
       "fr": [],
       "en": ["galettes"],
-      "es": ["galettes bretonas"]
+      "es": ["galletas de mantequilla bretonas", "galettes bretonas"]
     },
     "category": "biscuits-gateaux",
     "unit": "paquet",
@@ -7885,7 +7885,12 @@
     "name": {
       "fr": "Plats cuisinés surgelés",
       "en": "Frozen ready meals",
-      "es": "Platos preparados congelados"
+      "es": "Platos congelados"
+    },
+    "aliases": {
+      "fr": [],
+      "en": [],
+      "es": ["platos preparados congelados"]
     },
     "category": "surgeles",
     "unit": "piece",

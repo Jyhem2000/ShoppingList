@@ -129,7 +129,7 @@ Chaque catégorie (sauf les catégories système) a aussi un **nom court** et un
 | `petit-dejeuner`          | Céréales & Petit-déjeuner           | paquet                    | Petit-déj       | Épicerie sucrée    |
 | `biscuits-gateaux`        | Biscuits & Gâteaux                  | paquet                    | Biscuits        | Épicerie sucrée    |
 | `chocolat-confiserie`     | Chocolat & Confiserie               | pièce                     | Chocolat        | Épicerie sucrée    |
-| `confitures-tartiner`     | Confitures & Pâtes à tartiner       | pot                       | Confitures      | Épicerie sucrée    |
+| `confitures-tartiner`     | Confiture & Pâte à tartiner         | pot                       | Confitures      | Épicerie sucrée    |
 | `cafe-the`                | Café & Thé                          | paquet                    | Café & thé      | Épicerie sucrée    |
 | `eaux`                    | Eaux                                | pack                      | Eaux            | Boissons           |
 | `jus-sodas`               | Jus & Sodas                         | bouteille                 | Jus & sodas     | Boissons           |
