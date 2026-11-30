@@ -1,17 +1,25 @@
 import { updatePreferences } from "@/app/preferences";
 
-/** Les bulles d'aide. */
-export type TipId = "shopping-place" | "shopping-next" | "shopping-stored";
+/**
+ * L'aide du premier usage, montrée une fois chacune : l'accueil en cartes, la visite
+ * de la liste, puis les bulles du mode courses, chacune au moment où elle sert.
+ */
+export type TipId =
+  | "welcome"
+  | "tour-list"
+  | "shopping-place"
+  | "shopping-next"
+  | "shopping-stored";
 
-/** Marquer une bulle comme vue : elle ne revient plus. */
-export function dismissTip(id: TipId) {
+/** Marquer une aide comme vue : elle ne revient plus. */
+export function dismissTip(...ids: TipId[]) {
   updatePreferences((p) => ({
     ...p,
-    seenTips: p.seenTips.includes(id) ? p.seenTips : [...p.seenTips, id],
+    seenTips: [...new Set([...p.seenTips, ...ids])],
   }));
 }
 
-/** Réglages → « Revoir les conseils » : toutes les bulles reviendront. */
+/** Aide → « Revoir le tutoriel » : l'accueil, la visite et les bulles reviendront. */
 export function resetTips() {
   updatePreferences((p) => ({ ...p, seenTips: [] }));
 }

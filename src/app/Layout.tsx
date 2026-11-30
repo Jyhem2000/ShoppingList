@@ -7,6 +7,7 @@ import {
   useNavigationType,
 } from "react-router";
 import { Toaster } from "@/ui/Toaster";
+import { ListTour } from "./ListTour";
 import { UpdateBanner } from "./pwa/UpdateBanner";
 import { routes } from "./routes";
 import { TabBar } from "./TabBar";
@@ -18,7 +19,8 @@ import { TabBar } from "./TabBar";
  * de la page déplace la zone visible au lancement et laissait une bande sous les onglets.
  * La barre de défilement du contenu est masquée : iOS la dessinait au-dessus du
  * titre, sous la barre d'état.
- * En mode courses, la barre d'onglets est masquée.
+ * En mode courses, la barre d'onglets est masquée. La visite de la liste
+ * (premier usage) se pose par-dessus l'écran Liste.
  *
  * Défilement : chaque écran s'ouvre en haut, sauf au retour (bouton « Retour » de
  * l'en-tête, retour d'Android) où il retrouve la position qu'il avait. Le contenu se
@@ -110,6 +112,7 @@ export function Layout() {
           </main>
           <Toaster />
           <UpdateBanner />
+          {pathname === routes.list && <ListTour />}
         </div>
         {!shopping && <TabBar />}
       </div>

@@ -159,14 +159,14 @@ test("3. liste par catégorie ; la première course construit le magasin, la sui
   const place = page.getByRole("dialog", {
     name: fr.tips.place,
   });
-  await expect(place).toBeVisible();
-  await place.click();
+  await place.getByRole("button", { name: fr.guide.ok }).click();
+  await expect(place).toBeHidden();
 
   // On coche dans l'ordre du parcours, « Rayon suivant » à chaque changement de rayon.
   await line(page, "Pommes").click();
   const next = page.getByRole("dialog", { name: fr.tips.next });
-  await expect(next).toBeVisible();
-  await next.click();
+  await next.getByRole("button", { name: fr.guide.ok }).click();
+  await expect(next).toBeHidden();
   await nextAisle(page);
   await check(page, "Pain");
   await nextAisle(page);
@@ -182,8 +182,8 @@ test("3. liste par catégorie ; la première course construit le magasin, la sui
   const stored = page.getByRole("dialog", {
     name: fr.tips.stored,
   });
-  await expect(stored).toBeVisible();
-  await stored.click();
+  await stored.getByRole("button", { name: fr.guide.ok }).click();
+  await expect(stored).toBeHidden();
   await backToList(page);
 
   // La course suivante : rangée par rayon, dans l'ordre du parcours, rien à placer.

@@ -1,18 +1,20 @@
 import { Lightbulb } from "lucide-react";
+import { useNavigate } from "react-router";
 import { routes } from "@/app/routes";
 import { texts } from "@/i18n";
 import { Button } from "@/ui/button";
 import { PageHeader, Row, Section } from "@/ui/Page";
 import { resetTips } from "@/app/tips";
-import { showToast } from "@/ui/toast";
 
 const t = texts.help;
 
 /**
  * Aide : un mode d'emploi court, ce que l'app règle toute seule, le
- * conseil de suivre le même parcours au début, et « Revoir les conseils ».
+ * conseil de suivre le même parcours au début, et « Revoir le tutoriel » : l'accueil
+ * revient tout de suite, puis la visite de la liste et les bulles du mode courses.
  */
 export function HelpPage() {
+  const navigate = useNavigate();
   return (
     <>
       <PageHeader title={t.title} backTo={routes.settings} />
@@ -48,8 +50,8 @@ export function HelpPage() {
           <Button
             variant="outline"
             onClick={() => {
+              void navigate(routes.list);
               resetTips();
-              showToast(texts.tips.resetDone, { tone: "success" });
             }}
           >
             {texts.tips.resetAction}

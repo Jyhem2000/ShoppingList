@@ -46,11 +46,12 @@ export const es: Texts = {
       {
         title: "Llenar la lista",
         points: [
-          "Escribe «2 barras de pan, mantequilla» en la barra de abajo: los artículos se añaden, ordenados por categoría. También puedes recorrer el Catálogo.",
+          "Escribe «2 barras de pan, mantequilla» en la barra de abajo: los artículos se añaden con su cantidad, ordenados por categoría.",
           "Varios artículos a la vez: sepáralos con una coma o con «y». Con el dictado (el micrófono del teclado), di «y» (o «luego», «coma») entre dos artículos: si no, todo se convierte en un solo artículo.",
-          "¿Un tipo concreto? Elígelo en las sugerencias. Para otro tipo del mismo artículo, edítalo: «Otro tipo» añade una línea aparte, con su propia cantidad.",
+          "¿Un tipo concreto? Escríbelo después del nombre («manzanas gala») o elígelo en las sugerencias. Para otro tipo de un artículo que ya está en la lista, añádelo otra vez y elige «de otro tipo»: tendrá su propia línea y su propia cantidad.",
+          "En el Catálogo, un toque añade un artículo y una pulsación larga abre su ficha. Tus favoritos y tus habituales salen primero.",
           "Toca una línea para cambiar su cantidad, su nota o los tipos que te valen; deslízala a la izquierda para quitarla.",
-          "Varias listas: toca el nombre de la lista arriba. El menú ⋯ actúa sobre la lista mostrada.",
+          "Varias listas: toca el nombre de la lista arriba. El menú ⋯ actúa sobre la lista mostrada: completarla con otra lista, compartirla, pegar una lista recibida, vaciarla.",
           "«¿Se te olvida algo? Repasa», encima de la lista: primero lo que toca volver a comprar («Esta vez no» lo aparta hasta tu próxima compra), luego tus artículos habituales, categoría por categoría.",
           "La hoja verde señala una fruta, una verdura o una hierba de temporada este mes; el filtro «De temporada» del Catálogo las muestra todas. Sus meses se cambian en la ficha del artículo.",
         ],
@@ -61,6 +62,7 @@ export const es: Texts = {
           "«Vamos», luego elige la tienda, o escribe su nombre la primera vez.",
           "Toca un artículo en cuanto esté en el carro. Deslízalo si no había; mantén pulsado para pasarlo a otro pasillo; toca la cantidad para corregirla.",
           "Primera compra en una tienda: todo está «Por colocar». Marca los artículos en el orden en que los coges y toca «Pasillo siguiente» al cambiar de pasillo: la app construye tu tienda.",
+          "Un artículo añadido en la tienda cuyo pasillo ya has pasado te espera arriba, en «Por coger».",
           "✕ arriba: sales del modo compra sin terminar, y puedes retomarla donde la dejaste.",
         ],
       },
@@ -69,6 +71,20 @@ export const es: Texts = {
         points: [
           "«Terminar»: los artículos comprados salen de la lista, los que faltaban se quedan para la próxima vez.",
           "¿Se te olvidó algo en la caja? «Reabrir la compra», el mismo día, desde la lista.",
+        ],
+      },
+      {
+        title: "Recetas",
+        points: [
+          "Pestaña Recetas: una receta tiene sus ingredientes, para un número de personas, y sus pasos. Las cucharadas y las pizcas se entienden.",
+          "«Añadir a una lista»: di para cuántas personas y las cantidades se ajustan. Marca lo que necesitas; los ingredientes opcionales llegan sin marcar.",
+        ],
+      },
+      {
+        title: "Compartir",
+        points: [
+          "Menú ⋯ → «Compartir la lista»: un mensaje legible, con un enlace, entre iPhone y Android. Una receta se comparte desde su ficha.",
+          "¿Te han enviado una lista? Copia el mensaje y luego ⋯ → «Pegar una lista» (o Recetas → «Pegar una receta»). En Android, tocar el enlace suele bastar.",
         ],
       },
       {
@@ -81,19 +97,74 @@ export const es: Texts = {
           "Si el orden de una tienda te conviene, fíjalo: Ajustes → Tiendas y pasillos → tu tienda → desactiva «Aprender el orden de mis compras».",
         ],
       },
+      {
+        title: "Tus datos",
+        points: [
+          "Todo se queda en tu móvil: sin cuenta, sin servidor, y la app funciona sin conexión.",
+          "Antes de cambiar de móvil, exporta tus datos: Ajustes → Copia de seguridad. La app también guarda una copia al día, para recuperarla tras un error.",
+        ],
+      },
     ],
   },
   tips: {
-    dismiss: "Toca la pantalla para continuar",
     place:
       "Toca un artículo en cuanto esté en el carro: la app recuerda en qué pasillo está.",
     next: "¿Cambias de pasillo? Toca aquí: los siguientes artículos irán al pasillo nuevo.",
     stored:
       "Tu tienda está guardada: la próxima vez, tu lista seguirá tu recorrido.",
-    reset: "Volver a mostrar los consejos",
-    resetAction: "Mostrar",
-    resetHint: "Las burbujas de ayuda del principio volverán a aparecer.",
-    resetDone: "Los consejos volverán a aparecer.",
+    reset: "Volver a ver el tutorial",
+    resetAction: "Ver",
+    resetHint:
+      "La bienvenida, la visita de la lista y las burbujas del modo compra volverán a aparecer.",
+  },
+  guide: {
+    next: "Siguiente",
+    skip: "Saltar",
+    finish: "Entendido",
+    ok: "OK",
+    progress: (step: number, total: number) => `${step}/${total}`,
+    list: [
+      {
+        title: "Añade tus artículos",
+        text: "Escribe «2 barras de pan y mantequilla»: varios artículos a la vez, con su cantidad. El micrófono del teclado también funciona.",
+      },
+      {
+        title: "El Catálogo",
+        text: "Todos los artículos por categoría, con tus favoritos y tus habituales: un toque añade uno a la lista.",
+      },
+      {
+        title: "Tus listas",
+        text: "Toca el nombre de la lista para cambiar de lista o crear otra. El menú ⋯ sirve para compartirla o pegar una lista recibida.",
+      },
+      {
+        title: "Tus recetas",
+        text: "Añade sus ingredientes a la lista, para las personas que quieras.",
+      },
+      {
+        title: "En la tienda",
+        text: "«Vamos», encima de la lista, ordena tus artículos por pasillo. Marca cada uno al cogerlo. Lo demás está en Ajustes → Ayuda.",
+      },
+    ],
+  },
+  welcome: {
+    label: "Bienvenida",
+    skip: "Saltar",
+    next: "Siguiente",
+    start: "Empezar",
+    cards: [
+      {
+        title: "Escribe como hablas",
+        text: "«2 barras de pan, mantequilla y 6 huevos»: escribe o dicta tu lista, y los artículos se ordenan solos.",
+      },
+      {
+        title: "La app aprende tu tienda",
+        text: "En la tienda, marca cada artículo al cogerlo. La próxima vez, tu lista sigue tu recorrido, pasillo a pasillo.",
+      },
+      {
+        title: "Todo se queda en tu móvil",
+        text: "Sin cuenta, sin servidor, y funciona sin conexión. Antes de cambiar de móvil, exporta tus datos desde Ajustes.",
+      },
+    ],
   },
   sheet: { close: "Cerrar", back: "Atrás" },
   sortable: {

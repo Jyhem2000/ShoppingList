@@ -45,11 +45,12 @@ export const en: Texts = {
       {
         title: "Filling the list",
         points: [
-          "Type “2 baguettes, butter” in the bar at the bottom: the items are added, sorted by category. You can also browse the Catalogue.",
+          "Type “2 baguettes, butter” in the bar at the bottom: the items are added with their quantity, sorted by category.",
           "Several items at once: separate them with a comma or “and”. With dictation (the keyboard's microphone), say “and” (or “then”, “comma”) between two items: otherwise, everything becomes a single item.",
-          "A particular kind? Pick it from the suggestions. For another kind of the same item, edit it: “Another kind” adds a separate line, with its own quantity.",
+          "A particular kind? Type it after the name (“gala apples”) or pick it from the suggestions. For another kind of an item already on the list, add it again and choose “of another kind”: it gets its own line and its own quantity.",
+          "In the Catalogue, a tap adds an item and a long press opens its page. Your favourites and regulars come first.",
           "Tap a line to change its quantity, its note or the kinds that suit you; swipe it left to remove it.",
-          "Several lists: tap the list's name at the top. The ⋯ menu acts on the list shown.",
+          "Several lists: tap the list's name at the top. The ⋯ menu acts on the list shown: top it up with another list, share it, paste a list you received, empty it.",
           "“Forgotten anything? Run through”, above the list: first what's due to be bought again (“Not this time” sets it aside until your next shop), then your usual items, category by category.",
           "The green leaf marks a fruit, vegetable or herb in season this month; the Catalogue's “In season” chip shows them all. Its months can be changed on the item's page.",
         ],
@@ -60,6 +61,7 @@ export const en: Texts = {
           "“Let's go”, then choose the shop, or give its name the first time.",
           "Tap an item once it's in the trolley. Swipe it if there wasn't any; long press to move it to another aisle; tap the quantity to correct it.",
           "First trip to a shop: everything is “Unsorted”. Tick items in the order you pick them up, and tap “Next aisle” when you change aisle: the app builds your shop.",
+          "An item added in the shop whose aisle you've already passed waits for you at the top, in “To pick up”.",
           "✕ at the top: you leave shopping mode without finishing, and can pick up where you left off.",
         ],
       },
@@ -68,6 +70,20 @@ export const en: Texts = {
         points: [
           "“Finish”: the items you got leave the list, those that were missing stay for next time.",
           "Forgot something at the checkout? “Reopen shopping”, the same day, from the list.",
+        ],
+      },
+      {
+        title: "Recipes",
+        points: [
+          "Recipes tab: a recipe has its ingredients, for a number of people, and its steps. Spoons and pinches are understood.",
+          "“Add to a list”: say for how many people, and the quantities follow. Tick what you need; optional ingredients arrive unticked.",
+        ],
+      },
+      {
+        title: "Sharing",
+        points: [
+          "⋯ menu → “Share the list”: a readable message with a link, between iPhone and Android. A recipe is shared from its page.",
+          "Received a list? Copy the message, then ⋯ → “Paste a list” (or Recipes → “Paste a recipe”). On Android, tapping the link is often enough.",
         ],
       },
       {
@@ -80,18 +96,73 @@ export const en: Texts = {
           "If a shop's order suits you, freeze it: Settings → Shops & aisles → your shop → turn off “Learn the order of my shopping”.",
         ],
       },
+      {
+        title: "Your data",
+        points: [
+          "Everything stays on your phone: no account, no server, and the app works offline.",
+          "Before changing phones, export your data: Settings → Backup. The app also keeps a copy each day, to get back after a mistake.",
+        ],
+      },
     ],
   },
   tips: {
-    dismiss: "Tap the screen to continue",
     place:
       "Tap an item once it's in the trolley: the app remembers which aisle it's in.",
     next: "Changing aisle? Tap here: the next items will go in the new aisle.",
     stored: "Your shop is saved: next time, your list will follow your route.",
-    reset: "Show the tips again",
-    resetAction: "Show again",
-    resetHint: "The first-use help bubbles will come back.",
-    resetDone: "The tips will come back.",
+    reset: "Replay the tutorial",
+    resetAction: "Replay",
+    resetHint:
+      "The welcome screens, the tour of the list and the shopping mode bubbles will come back.",
+  },
+  guide: {
+    next: "Next",
+    skip: "Skip",
+    finish: "Got it",
+    ok: "OK",
+    progress: (step: number, total: number) => `${step}/${total}`,
+    list: [
+      {
+        title: "Add your items",
+        text: "Type “2 baguettes and butter”: several items at once, with their quantity. The keyboard's microphone works too.",
+      },
+      {
+        title: "The Catalogue",
+        text: "Every item by category, with your favourites and regulars: a tap adds one to the list.",
+      },
+      {
+        title: "Your lists",
+        text: "Tap the list's name to switch lists or create another one. The ⋯ menu shares it or pastes a list you received.",
+      },
+      {
+        title: "Your recipes",
+        text: "Add their ingredients to the list, for as many people as you like.",
+      },
+      {
+        title: "In the shop",
+        text: "“Let's go”, above the list, sorts your items by aisle. Tick each one as you pick it up. Everything else is in Settings → Help.",
+      },
+    ],
+  },
+  welcome: {
+    label: "Welcome",
+    skip: "Skip",
+    next: "Next",
+    start: "Get started",
+    cards: [
+      {
+        title: "Write as you speak",
+        text: "“2 baguettes, butter and 6 eggs”: type or dictate your list, and the items sort themselves.",
+      },
+      {
+        title: "The app learns your shop",
+        text: "In the shop, tick each item as you pick it up. Next time, your list follows your route, aisle by aisle.",
+      },
+      {
+        title: "Everything stays on your phone",
+        text: "No account, no server, and it works offline. Before changing phones, export your data from Settings.",
+      },
+    ],
   },
   sheet: { close: "Close", back: "Back" },
   sortable: {

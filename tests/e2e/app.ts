@@ -3,32 +3,37 @@ import { fr, type Texts } from "./texts";
 
 /**
  * Passe l'écran d'installation, comme le ferait « Continuer dans le navigateur ».
- * Les bulles d'aide sont marquées vues, sauf `tips: true` : le scénario
- * qui les vérifie. `t` : les textes de la langue attendue (celle du téléphone émulé).
+ * L'accueil, la visite de la liste et les bulles d'aide sont marqués vus ; avec
+ * `tips: true`, les bulles du mode courses restent à voir : le scénario qui les vérifie.
+ * `t` : les textes de la langue attendue (celle du téléphone émulé).
  */
 export async function enterApp(
   page: Page,
   { tips = false, t = fr }: { tips?: boolean; t?: Texts } = {},
 ) {
-  if (!tips)
-    await page.addInitScript(() => {
-      const key = "shoppinglist.preferences";
-      let preferences: Record<string, unknown> = {};
-      try {
-        preferences = JSON.parse(localStorage.getItem(key) ?? "{}") as Record<
-          string,
-          unknown
-        >;
-      } catch {
-        // Préférences illisibles : on repart de zéro.
-      }
-      preferences.seenTips = [
+  const seen = tips
+    ? ["welcome", "tour-list"]
+    : [
+        "welcome",
+        "tour-list",
         "shopping-place",
         "shopping-next",
         "shopping-stored",
       ];
-      localStorage.setItem(key, JSON.stringify(preferences));
-    });
+  await page.addInitScript((seen) => {
+    const key = "shoppinglist.preferences";
+    let preferences: Record<string, unknown> = {};
+    try {
+      preferences = JSON.parse(localStorage.getItem(key) ?? "{}") as Record<
+        string,
+        unknown
+      >;
+    } catch {
+      // Préférences illisibles : on repart de zéro.
+    }
+    preferences.seenTips = seen;
+    localStorage.setItem(key, JSON.stringify(preferences));
+  }, seen);
   await page.goto("/");
   await page.getByRole("button", { name: t.install.continue }).click();
   await expect(
@@ -47,7 +52,7 @@ export async function enterApp(
  * d'écritures, 11 s en tout, au-delà des 10 s d'une attente ordinaire.
  * Quelques millisecondes sous Chromium. 30 s laissent de la marge au catalogue.
  */
-const FIRST_LAUNCH_TIMEOUT = 30_000;
+export const FIRST_LAUNCH_TIMEOUT = 30_000;
 
 /**
  * Saisie dans la barre d'ajout de la liste, validée par Entrée. En mode courses, le

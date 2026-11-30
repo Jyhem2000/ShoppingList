@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { RouterProvider } from "react-router";
 import { InstallScreen } from "@/features/settings/InstallScreen";
+import { WelcomeScreen } from "@/features/settings/WelcomeScreen";
 import {
   currentInstallEnvironment,
   detectInstallContext,
 } from "@/platform/install";
+import { usePreferences } from "./preferences";
 import { UpdateWatcher } from "./pwa/UpdateBanner";
 import { router } from "./router";
 import { routes } from "./routes";
+import { dismissTip } from "./tips";
 
 const SKIP_INSTALL_KEY = "shoppinglist.skipInstall";
 
@@ -21,7 +24,7 @@ function readSkip(): boolean {
 
 /**
  * Racine : propose d'abord d'installer l'app quand elle est ouverte dans le
- * navigateur, puis affiche l'app.
+ * navigateur, puis l'accueil du premier lancement, puis affiche l'app.
  */
 export function App() {
   const [context] = useState(() =>
@@ -34,7 +37,10 @@ export function App() {
     window.location.hash.startsWith("#" + routes.import),
   );
 
+  const { seenTips } = usePreferences();
+
   const showInstall = context.kind !== "installed" && !skipped && !importing;
+  const showWelcome = !seenTips.includes("welcome") && !importing;
 
   return (
     // Cadre plein écran fixe (dans la page au lancement sur iPhone, voir platform/viewport) :
@@ -61,6 +67,18 @@ export function App() {
                 // Navigation privée : on continue sans mémoriser.
               }
               setSkipped(true);
+            }}
+          />
+        ) : showWelcome ? (
+          <WelcomeScreen
+            onStart={() => {
+              // La visite commence sur la liste, même après « Revoir le tutoriel ».
+              void router.navigate(routes.list);
+              dismissTip("welcome");
+            }}
+            onSkip={() => {
+              void router.navigate(routes.list);
+              dismissTip("welcome", "tour-list");
             }}
           />
         ) : (
