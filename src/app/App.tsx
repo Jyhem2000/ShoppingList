@@ -21,14 +21,14 @@ function readSkip(): boolean {
 
 /**
  * Racine : propose d'abord d'installer l'app quand elle est ouverte dans le
- * navigateur (docs/04 § 2.11), puis affiche l'app.
+ * navigateur, puis affiche l'app.
  */
 export function App() {
   const [context] = useState(() =>
     detectInstallContext(currentInstallEnvironment()),
   );
   const [skipped, setSkipped] = useState(readSkip);
-  // Lien d'une liste partagée (docs/03 F2) : son aperçu d'abord, jamais l'écran
+  // Lien d'une liste partagée : son aperçu d'abord, jamais l'écran
   // d'installation (sur iPhone, il explique comment l'ouvrir dans l'app).
   const [importing] = useState(() =>
     window.location.hash.startsWith("#" + routes.import),

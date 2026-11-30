@@ -44,7 +44,7 @@ function item(
 
 const articleMap = new Map(articles.map((a) => [a.id, a]));
 
-describe("effectiveAisle (docs/02 § 4)", () => {
+describe("effectiveAisle", () => {
   it("va dans le rayon principal de la catégorie", () => {
     expect(effectiveAisle(article("Bœuf"), store.id, aisles, [])?.name).toBe(
       "Boucherie",
@@ -105,7 +105,7 @@ describe("effectiveAisle (docs/02 § 4)", () => {
   });
 });
 
-describe("groupListForStore (docs/07 § 7.5)", () => {
+describe("groupListForStore", () => {
   const items = [
     item("Lessive"),
     item("Pommes"),
@@ -193,7 +193,7 @@ describe("groupListForStore (docs/07 § 7.5)", () => {
   });
 });
 
-describe("titre d'un rayon sans nom (docs/02 § 4)", () => {
+describe("titre d'un rayon sans nom", () => {
   const labels: Record<string, CategoryLabel> = {
     pain: { short: "Pain", family: "Boulangerie" },
     cafe: { short: "Café & thé", family: "Épicerie sucrée" },
@@ -249,7 +249,7 @@ describe("titre d'un rayon sans nom (docs/02 § 4)", () => {
   });
 });
 
-describe("ranger en cochant (docs/03 C4)", () => {
+describe("ranger en cochant", () => {
   const fruits = categories.find((c) => c.catalogKey === "fruits");
   const autres = categories.find((c) => c.catalogKey === "autres");
   const bio = { id: "bio", isSystem: false };

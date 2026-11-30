@@ -5,7 +5,7 @@ import type { ShoppingDatabase } from "./database";
 import { storeAisles } from "./stores";
 
 /**
- * Catégories (docs/02 § 3, docs/03 G2) : créer, renommer, icône et couleur, fusionner,
+ * Catégories : créer, renommer, icône et couleur, fusionner,
  * supprimer. « Autres » et « Achats ponctuels » (système) ne se suppriment pas.
  */
 

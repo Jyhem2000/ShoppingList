@@ -30,7 +30,7 @@ function article(
   };
 }
 
-describe("doublons probables (docs/07 § 7.12)", () => {
+describe("doublons probables", () => {
   it("compte les lettres d'écart", () => {
     expect(editDistance("pomme", "pomm")).toBe(1);
     expect(editDistance("pomme", "pome")).toBe(1);
@@ -80,7 +80,7 @@ async function setup() {
   return { db, list, pommes, kg, g };
 }
 
-describe("fiche article (docs/03 G1)", () => {
+describe("fiche article", () => {
   it("fusionner : les lignes s'additionnent, le nom fusionné devient un autre nom", async () => {
     const { db, list, pommes, kg, g } = await setup();
     const created = await createArticle(db, {

@@ -2,7 +2,7 @@ import { GroupIcon } from "@/ui/GroupIcon";
 import { palette, paletteColor } from "@/ui/palette";
 
 /**
- * Carte d'une catégorie dans le catalogue (docs/05 § 5.4) : icône Lucide dans la
+ * Carte d'une catégorie dans le catalogue : icône Lucide dans la
  * couleur de la catégorie, sur un fond atténué de la même couleur. Sans bordure ni
  * fond, dans les deux thèmes.
  */

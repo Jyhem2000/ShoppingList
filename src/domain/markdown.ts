@@ -1,5 +1,5 @@
 /**
- * Étapes d'une recette mises en forme (docs/03 E1) : un petit sous-ensemble de Markdown,
+ * Étapes d'une recette mises en forme : un petit sous-ensemble de Markdown,
  * gardé tel quel dans `Recipe.steps`. Titres (`## `), listes à puces (`- `), listes
  * numérotées (`1. `), gras (`**…**`) ; tout le reste est du texte simple, si bien que les
  * étapes écrites avant restent lisibles telles quelles.
@@ -96,7 +96,7 @@ export function parseMarkdown(text: string): MarkdownBlock[] {
 }
 
 /**
- * Les étapes en texte simple, pour un message (docs/03 E3) : sans `**` ni `#`, les
+ * Les étapes en texte simple, pour un message : sans `**` ni `#`, les
  * listes gardent leurs tirets et leurs numéros.
  */
 export function markdownToText(text: string): string {

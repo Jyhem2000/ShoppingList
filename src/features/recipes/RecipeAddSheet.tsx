@@ -24,7 +24,7 @@ const t = texts.recipes;
 const a = t.add;
 
 /**
- * « Ajouter à une liste » (docs/03 E2, docs/04 § 2.6) : la liste (choix seulement s'il
+ * « Ajouter à une liste » : la liste (choix seulement s'il
  * y en a plusieurs), la quantité dans l'unité de rendement (`− 4 personnes +`), puis
  * l'aperçu des ingrédients recalculés, tous cochés sauf les facultatifs : on décoche ce
  * qu'on a déjà. Rien n'est ajouté avant « Ajouter ».

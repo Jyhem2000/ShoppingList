@@ -5,7 +5,7 @@ import { texts } from "@/i18n";
 import { cn } from "@/ui/utils";
 
 /**
- * Bulle d'aide (docs/03 H12) : l'écran s'assombrit sauf
+ * Bulle d'aide : l'écran s'assombrit sauf
  * l'élément visé (`target`, sélecteur CSS), une bulle avec une flèche l'explique ; un
  * toucher n'importe où la ferme (`onDismiss`). Sans élément visé, la bulle est au
  * centre. Ce qui a déjà été vu est géré par l'appelant (`show`). `pad` : écart entre

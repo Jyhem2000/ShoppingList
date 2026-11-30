@@ -32,10 +32,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 /**
- * Catalogue (docs/03 A5, A6) : recherche avec suggestions, favoris et habituels en
+ * Catalogue : recherche avec suggestions, favoris et habituels en
  * tête, puis la grille des catégories. Les habituels viennent de l'historique des courses :
- * ce qu'il est temps de racheter d'abord (docs/03 D1), puis les plus achetés.
- * Filtre « De saison » (docs/03 D3) : les articles de saison ce mois-ci, par catégorie.
+ * ce qu'il est temps de racheter d'abord, puis les plus achetés.
+ * Filtre « De saison » : les articles de saison ce mois-ci, par catégorie.
  */
 export function CatalogPage() {
   const data = useListData();
@@ -55,7 +55,7 @@ export function CatalogPage() {
     if (!articles || !articleById || !purchaseCounts || !categories)
       return undefined;
     const favorites = articles.filter((a) => a.favorite).sort(byName);
-    // Ce qu'il est temps de racheter d'abord (anti-oubli, docs/03 D1), puis les plus achetés.
+    // Ce qu'il est temps de racheter d'abord (anti-oubli), puis les plus achetés.
     const mostBought = [...purchaseCounts.entries()]
       .sort((a, b) => b[1] - a[1])
       .map(([id]) => id);
@@ -65,7 +65,7 @@ export function CatalogPage() {
       .filter((a) => a !== undefined)
       .slice(0, MAX_USUAL);
     const counts = countBy(articles, (article) => article.categoryId);
-    // Même ordre que la liste (docs/06 § 2) : catalogue de départ, puis les catégories
+    // Même ordre que la liste : catalogue de départ, puis les catégories
     // créées par l'utilisateur, les catégories système en dernier.
     const shown = sortCategories(
       categories.filter((c) => counts.has(c.id)),

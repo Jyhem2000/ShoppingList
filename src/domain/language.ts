@@ -1,5 +1,5 @@
 /**
- * Langue de l'app (docs/03 I3) : celle de l'interface, des dates, des nombres et du
+ * Langue de l'app : celle de l'interface, des dates, des nombres et du
  * tri alphabétique. Enregistrée dans les réglages (`Settings.language`).
  */
 export const languages = ["fr", "en", "es"] as const;

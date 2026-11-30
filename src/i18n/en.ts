@@ -1,8 +1,8 @@
 import type { Texts } from "./index";
 
 /**
- * Tous les textes de l'interface en anglais (britannique : colour, catalogue, trolley ;
- * docs/03 I3). Même forme que `fr.ts`, vérifiée par le type `Texts` : aucun texte
+ * Tous les textes de l'interface en anglais (britannique : colour, catalogue, trolley).
+ * Même forme que `fr.ts`, vérifiée par le type `Texts` : aucun texte
  * ne peut manquer. Guillemets “ ”.
  */
 

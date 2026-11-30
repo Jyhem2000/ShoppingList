@@ -32,7 +32,7 @@ function item(id: string, articleId: string): ListItem {
   };
 }
 
-describe("liste par catégorie (docs/03 B1)", () => {
+describe("liste par catégorie", () => {
   const order = ["fruits", "legumes", "lait"];
   const categories = [
     category("autres", { isSystem: true }),

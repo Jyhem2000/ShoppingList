@@ -1,5 +1,5 @@
 /**
- * Contexte d'installation de la PWA (docs/04 § 2.11).
+ * Contexte d'installation de la PWA.
  * Sur iPhone, tous les navigateurs utilisent WebKit et l'installation est manuelle ;
  * sur Android, Chrome propose une invite native (`beforeinstallprompt`).
  */

@@ -2,7 +2,7 @@ import { appLanguage, type ByLanguage } from "./language";
 import { SPANISH_LINK_WORDS } from "./slug";
 
 /**
- * Monogramme d'un article sans icône (docs/05 § 4) : initiales des deux premiers
+ * Monogramme d'un article sans icône : initiales des deux premiers
  * mots significatifs. « Sauce nuoc-mâm » → « SN », « Lessive » → « L »,
  * « Pain de mie » → « PM », « L'huile d'olive » → « HO » ; en anglais,
  * « Tuna in brine » → « TB », « Salt and vinegar crisps » → « SV » ; en espagnol,

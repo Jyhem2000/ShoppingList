@@ -27,7 +27,7 @@ async function byKey(db: ShoppingDatabase, key: string) {
   return article;
 }
 
-describe("changer de langue (docs/03 I3)", () => {
+describe("changer de langue", () => {
   it("renomme ce qui vient du catalogue et n'a pas été renommé, puis revient", async () => {
     const db = await seeded();
     const butter = await byKey(db, "beurre");
@@ -156,7 +156,7 @@ describe("changer de langue (docs/03 I3)", () => {
   });
 });
 
-describe("langue du téléphone et pluriel (docs/03 I3, I4)", () => {
+describe("langue du téléphone et pluriel", () => {
   it("la première langue du téléphone, si l'app la parle ; sinon le français", () => {
     expect(languageOfPhone(["es-ES", "fr-FR"])).toBe("es");
     expect(languageOfPhone(["es-MX"])).toBe("es");

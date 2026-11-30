@@ -322,7 +322,7 @@ export function ChipRadios<T extends string>({
 }
 
 /**
- * « Juste cette fois » (docs/03 A4) : une puce à cocher et l'explication de ce qu'elle
+ * « Juste cette fois » : une puce à cocher et l'explication de ce qu'elle
  * change dessous (création d'un article, import d'une liste).
  */
 export function ChipChoice({

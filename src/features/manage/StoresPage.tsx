@@ -18,7 +18,7 @@ const t = texts.manage.stores;
 type Source = "copy" | "empty";
 
 /**
- * Magasins (docs/03 G3) : la liste, et la création d'un magasin vide (ses rayons se
+ * Magasins : la liste, et la création d'un magasin vide (ses rayons se
  * rangent pendant les courses) ou copié d'un autre. Plus de modèle de magasin.
  */
 export function StoresPage() {

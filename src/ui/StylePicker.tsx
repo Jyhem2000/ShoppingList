@@ -8,7 +8,7 @@ import { FieldLabel } from "@/ui/form";
 const t = texts.manage.style;
 
 /**
- * Icône Lucide et couleur d'un rayon ou d'une catégorie (docs/03 G5, docs/05 § 4) :
+ * Icône Lucide et couleur d'un rayon ou d'une catégorie :
  * une grille d'icônes dans la couleur choisie, puis les couleurs de la palette.
  */
 export function StylePicker({

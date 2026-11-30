@@ -17,7 +17,7 @@ import { TypesPicker } from "@/ui/TypesPicker";
 const t = texts.recipes.ingredient;
 
 /**
- * Fiche d'un ingrédient (docs/03 E1) : quantité et unité (unités de cuisine comprises),
+ * Fiche d'un ingrédient : quantité et unité (unités de cuisine comprises),
  * sortes acceptées, « facultatif » et « quantité fixe ». Chaque changement est
  * enregistré tout de suite.
  */

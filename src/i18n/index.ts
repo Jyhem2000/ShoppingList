@@ -3,7 +3,7 @@ import { en } from "./en";
 import { es } from "./es";
 import { fr } from "./fr";
 
-/** Les textes d'une langue : la forme de `fr`, chaque texte libre (docs/03 I3). */
+/** Les textes d'une langue : la forme de `fr`, chaque texte libre. */
 type Widen<T> = T extends string
   ? string
   : T extends (...args: infer A) => infer R
@@ -15,7 +15,7 @@ export type Texts = Widen<typeof fr>;
 
 /**
  * Textes par langue. Seuls ceux de la langue de l'app s'affichent (`texts`) ; les
- * autres servent au changement de langue (noms donnés par l'app, docs/03 I3).
+ * autres servent au changement de langue (noms donnés par l'app).
  */
 export const textsByLanguage: Record<Language, Texts> = { fr, en, es };
 

@@ -19,9 +19,9 @@ import type { ListData } from "./useListData";
 const t = texts.catalog;
 
 /**
- * Réglage rapide d'un article déjà dans la liste (docs/03 A5) : **toutes ses lignes**,
+ * Réglage rapide d'un article déjà dans la liste : **toutes ses lignes**,
  * chacune avec sa sorte (« Peu importe », « Entier »), ses − / + et sa corbeille, puis
- * « Une autre sorte » (docs/02 § 6). Une sorte touchée ajoute sa ligne ici même, avec
+ * « Une autre sorte ». Une sorte touchée ajoute sa ligne ici même, avec
  * la quantité par défaut de l'article, à régler sur place ; le panneau reste ouvert.
  * Il se ferme quand l'article n'a plus de ligne. `actions` : boutons propres à l'écran
  * appelant (en courses : « Pas pris », « Changer de rayon », équivalents des gestes).
@@ -122,7 +122,7 @@ function QuantityRow({
 }) {
   const unit = data.unitById.get(line.unitId);
   if (!unit) return null;
-  // Le pas suit l'unité, qui change au besoin : 950 g → 1 kg → 1,5 kg (docs/02 § 5).
+  // Le pas suit l'unité, qui change au besoin : 950 g → 1 kg → 1,5 kg.
   const amount = { quantity: line.quantity, unit };
   const less = stepAmount(amount, -1, data.units, { home });
   const set = (direction: 1 | -1) => {

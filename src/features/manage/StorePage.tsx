@@ -51,7 +51,7 @@ type Panel =
   | null;
 
 /**
- * Un magasin (docs/03 G3, docs/04 § 2.8) : nom, apprentissage de l'ordre, rayons
+ * Un magasin : nom, apprentissage de l'ordre, rayons
  * (glisser la poignée pour l'ordre, toucher pour les catégories), catégories non
  * rattachées, exceptions par article, suppression.
  */

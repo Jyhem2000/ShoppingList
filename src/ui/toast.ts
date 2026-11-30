@@ -5,7 +5,7 @@ import { texts } from "@/i18n";
 /**
  * Message bref en haut de l'écran, avec une action facultative (« Annuler »).
  * Un seul à la fois : un nouveau message remplace le précédent.
- * Ton (docs/05 § 5.8) : neutre (retrait annulable), réussite, information,
+ * Ton : neutre (retrait annulable), réussite, information,
  * attention, erreur.
  */
 export type ToastTone = "neutral" | "success" | "info" | "warning" | "error";
@@ -50,7 +50,7 @@ export function showToast(message: string, options: ToastOptions = {}): void {
   } = options;
   clearTimeout(timer);
   current = { id: nextId++, message, tone, action };
-  // Un refus ou un échec s'entend : son « Action impossible » (docs/05 § 7).
+  // Un refus ou un échec s'entend : son « Action impossible ».
   if (tone === "warning" || tone === "error") feedback.error();
   emit();
   timer = setTimeout(dismissToast, duration);

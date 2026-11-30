@@ -32,8 +32,8 @@ import {
 } from "./stores";
 
 /**
- * Courses : session, coches, clôture, apprentissage et réouverture (docs/02 § 8,
- * docs/07 § 7.6). Les calculs sont dans `src/domain/shopping.ts`.
+ * Courses : session, coches, clôture, apprentissage et réouverture. Les
+ * calculs sont dans `src/domain/shopping.ts`.
  */
 
 /** Session ouverte de la liste, s'il y en a une. */
@@ -81,7 +81,7 @@ export async function latestSession(
 }
 
 /**
- * Démarre les courses (C1), ou reprend la session déjà ouverte. Une nouvelle session
+ * Démarre les courses, ou reprend la session déjà ouverte. Une nouvelle session
  * supprime les lignes archivées des courses précédentes (les achats restent dans
  * l'historique), remet les introuvables à prendre et vide l'état gardé pour rouvrir les
  * courses précédentes (`learningSnapshot`).
@@ -148,7 +148,7 @@ export async function startSession(
   );
 }
 
-/** Cocher (C2) : la ligne est dans le caddie, l'achat est noté avec son rayon. */
+/** Cocher : la ligne est dans le caddie, l'achat est noté avec son rayon. */
 export async function checkItem(
   database: ShoppingDatabase,
   session: Pick<ShoppingSession, "id" | "storeId">,
@@ -219,7 +219,7 @@ async function openAisleAfter(
 }
 
 /**
- * « Rayon suivant » (docs/03 C4) : ouvre un rayon juste après le rayon en cours, qui
+ * « Rayon suivant » : ouvre un rayon juste après le rayon en cours, qui
  * devient le rayon en cours. Si le rayon en cours vient d'être ouvert et est encore
  * vide, il sert tel quel : jamais deux rayons vides à la suite.
  */
@@ -254,7 +254,7 @@ export async function openNextAisle(
 }
 
 /**
- * Cocher un article de « À placer » (docs/03 C4) : il est rangé dans le rayon en cours
+ * Cocher un article de « À placer » : il est rangé dans le rayon en cours
  * (ouvert en tête du magasin s'il n'y en a pas encore) — toute sa catégorie, ou lui
  * seul (`placementScope`) —, puis coché. Un rayon qui reçoit sa première catégorie
  * prend son icône et sa couleur. Renvoie le rayon choisi.
@@ -338,7 +338,7 @@ export const uncheckItem = (
   now = Date.now(),
 ) => setUnbought(database, sessionId, item, "todo", now);
 
-/** Introuvable (C3) : la ligne reste dans la liste après les courses. */
+/** Introuvable : la ligne reste dans la liste après les courses. */
 export const markUnavailable = (
   database: ShoppingDatabase,
   sessionId: ID,
@@ -360,7 +360,7 @@ export async function removePurchases(
 }
 
 /**
- * Terminer les courses (C6), en une seule transaction : les rayons ouverts pendant les
+ * Terminer les courses, en une seule transaction : les rayons ouverts pendant les
  * courses et restés vides disparaissent, photo de l'ordre actuel, apprentissage à
  * partir de tous les achats de la session (sauf ordre verrouillé), puis les lignes
  * cochées quittent la liste.
@@ -443,7 +443,7 @@ export async function closeSession(
 }
 
 /**
- * Rouvrir les courses (C8), si `canReopen` le permet : l'ordre
+ * Rouvrir les courses, si `canReopen` le permet : l'ordre
  * d'avant la clôture est rétabli et les articles achetés réapparaissent cochés. La
  * clôture suivante recalcule tout : rien n'est jamais compté deux fois. Sa liste
  * devient la liste courante : le mode courses l'affiche, pas une autre.
@@ -509,11 +509,11 @@ export async function reopenSession(
   );
 }
 
-/** Ce qu'un déplacement d'article change (docs/02 § 4 « Déplacer un article »). */
+/** Ce qu'un déplacement d'article change . */
 export type MoveScope = "article" | "category";
 
 /**
- * Déplacer un article vers un autre rayon de ce magasin (C5) : exception pour cet
+ * Déplacer un article vers un autre rayon de ce magasin : exception pour cet
  * article seul, ou ce rayon devient le rayon principal de toute sa catégorie
  * (l'ancien devient secondaire). Les achats de la session en cours suivent.
  */

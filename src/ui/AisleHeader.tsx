@@ -11,7 +11,7 @@ import { palette, paletteColor, type PaletteColor } from "@/ui/palette";
 import { cn } from "@/ui/utils";
 
 /**
- * Bloc d'un rayon (docs/05 § 5.2) : la couleur du rayon forme la bordure gauche de
+ * Bloc d'un rayon : la couleur du rayon forme la bordure gauche de
  * tout le bloc et colore son icône. L'en-tête (icône · libellé · compteur, repliable) est
  * plus grand que les articles, indentés en dessous. Sobre en sombre (l'écran a déjà les
  * couleurs des icônes d'articles) : en-tête sur le fond 2, nom dans la couleur du rayon ;
@@ -161,7 +161,7 @@ export function AisleSection({
 }
 
 /**
- * Sous-groupe repliable d'un bloc (une catégorie dans « À placer », docs/03 C4) :
+ * Sous-groupe repliable d'un bloc (une catégorie dans « À placer ») :
  * intertitre (icône · nom · compteur · chevron) de la taille des articles, moins appuyé
  * que l'en-tête du rayon ; nom sur une ligne, dans la couleur de la catégorie en sombre ;
  * toucher l'intertitre replie ou déplie ses articles.
@@ -247,7 +247,7 @@ function FoldChevron({
   );
 }
 
-/** Contenu d'un groupe repliable : dépliage animé (docs/05 § 6), sauf si le téléphone demande de réduire les animations. */
+/** Contenu d'un groupe repliable : dépliage animé, sauf si le téléphone demande de réduire les animations. */
 function Fold({
   expanded,
   children,

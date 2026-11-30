@@ -103,7 +103,7 @@ async function add(
   });
 }
 
-describe("lien de partage (docs/07 § 7.9)", () => {
+describe("lien de partage", () => {
   it("un article du catalogue ne voyage qu'avec sa clé ; le lien se retrouve dans le message", async () => {
     const sender = await seeded();
     await add(sender, await byKey(sender, "tomates"), 1, {
@@ -122,7 +122,7 @@ describe("lien de partage (docs/07 § 7.9)", () => {
     const sender = await seeded();
     const tomatoes = await byKey(sender, "tomates");
     const butter = await byKey(sender, "beurre");
-    // Le catalogue de l'expéditeur, en anglais (changement de langue, 03 I3).
+    // Le catalogue de l'expéditeur, en anglais (changement de langue).
     await sender.articles.update(tomatoes.id, { name: "Tomatoes" });
     await sender.articles.update(butter.id, { name: "Salted butter" });
     await add(sender, tomatoes, 1);
@@ -305,7 +305,7 @@ describe("lien de partage (docs/07 § 7.9)", () => {
   });
 });
 
-describe("resolveImport (docs/02 § 9)", () => {
+describe("resolveImport", () => {
   it("reconnaît par la clé catalogue, même renommé chez le destinataire", async () => {
     const sender = await seeded();
     await add(sender, await byKey(sender, "coca-cola"), 2);
@@ -536,7 +536,7 @@ describe("import et associations", () => {
   });
 });
 
-describe("coller une liste en texte (docs/03 A8)", () => {
+describe("coller une liste en texte", () => {
   it("lit chaque ligne comme la saisie ; les lignes à puces seules si le texte en a", async () => {
     const recipient = await seeded();
     const lines = textImportLines(
@@ -637,7 +637,7 @@ describe("coller une liste en texte (docs/03 A8)", () => {
   });
 });
 
-describe("partage d'une recette (docs/03 E3)", () => {
+describe("partage d'une recette", () => {
   it("voyage avec son rendement, son icône, ses étapes et ses ingrédients ; le destinataire la crée", async () => {
     const sender = await seeded();
     const tomates = await byKey(sender, "tomates");

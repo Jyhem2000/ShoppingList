@@ -2,7 +2,7 @@ import { texts } from "@/i18n";
 
 /**
  * Version de l'app. Source unique : `version` de package.json, injectée au build
- * avec l'empreinte du commit, la date et le canal de déploiement (docs/07 § 9).
+ * avec l'empreinte du commit, la date et le canal de déploiement.
  */
 export type Channel = "production" | "preprod" | "preview" | "dev";
 

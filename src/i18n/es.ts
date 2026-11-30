@@ -2,7 +2,7 @@ import type { Texts } from "./index";
 
 /**
  * Tous les textes de l'interface en espagnol (d'Espagne, tutoiement, jamais
- * « vosotros » ; docs/03 I4). Même forme que `fr.ts`, vérifiée par le type `Texts` :
+ * « vosotros »). Même forme que `fr.ts`, vérifiée par le type `Texts` :
  * aucun texte ne peut manquer. Guillemets « » sans espace, points ¿ ? et ¡ !.
  */
 

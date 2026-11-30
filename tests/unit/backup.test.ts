@@ -26,7 +26,7 @@ afterEach(async () => {
   await Promise.all(databases.splice(0).map((d) => d.delete()));
 });
 
-describe("sauvegarde (docs/03 H4)", () => {
+describe("sauvegarde", () => {
   it("export puis import : aller-retour sans perte, dans une base vierge", async () => {
     const source = open();
     await seedDatabase(source, 0);
@@ -97,7 +97,7 @@ describe("sauvegarde (docs/03 H4)", () => {
   });
 });
 
-describe("mise à jour du catalogue sans réinstaller (docs/06 § 7)", () => {
+describe("mise à jour du catalogue sans réinstaller", () => {
   it("ajoute les nouveautés du catalogue, sans toucher à ce que l'utilisateur a supprimé avant", async () => {
     const database = open();
     await seedDatabase(database, 0);
@@ -219,7 +219,7 @@ describe("mise à jour du catalogue sans réinstaller (docs/06 § 7)", () => {
   });
 });
 
-describe("copies automatiques internes (docs/03 H4)", () => {
+describe("copies automatiques internes", () => {
   const DAY = 24 * 60 * 60 * 1000;
   // Midi, pour rester dans le même jour local quel que soit le fuseau des tests.
   const noon = (day: number) => new Date(2026, 10, 1 + day, 12).getTime();

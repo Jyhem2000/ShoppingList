@@ -46,12 +46,12 @@ import { usePendingSave } from "@/ui/usePendingSave";
 import { feedback } from "@/feedback";
 const t = texts.manage.article;
 
-/** Un alias est stocké en slug (docs/07 § 5) : on l'affiche avec des espaces. */
+/** Un alias est stocké en slug : on l'affiche avec des espaces. */
 const aliasLabel = (alias: string) => alias.replaceAll("-", " ");
 
 /**
- * Fiche article (docs/03 G1, docs/04 § 2.9) : nom, catégorie, unité et quantité par
- * défaut, types, autres noms, icône, favori, mois de saison (D3) ; fusion et suppression en bas, en rouge,
+ * Fiche article : nom, catégorie, unité et quantité par
+ * défaut, types, autres noms, icône, favori, mois de saison ; fusion et suppression en bas, en rouge,
  * avec leurs conséquences. Tout est enregistré au fil de l'eau.
  */
 export function ArticlePage() {
@@ -324,7 +324,7 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
  * Sous l'unité par défaut (unité selon l'usage) : ce qui l'emporte, l'unité de ses
  * achats ou celle choisie ici, et de quoi revenir à ses achats.
  */
-/** Aide du calendrier, avec la région des saisons (docs/03 D4). */
+/** Aide du calendrier, avec la région des saisons. */
 function SeasonHint() {
   const settings = useSettings();
   return (

@@ -3,7 +3,7 @@ import type { Unit, UnitGroup } from "./model";
 import { appLocale, isPlural } from "./language";
 
 /**
- * Quantités et unités (docs/02 § 5, docs/07 § 7.8). Deux unités sont convertibles
+ * Quantités et unités. Deux unités sont convertibles
  * si elles ont la même dimension et que ce n'est pas « autre » (g ↔ kg, cl ↔ L).
  */
 export type QuantityUnit = Pick<
@@ -73,7 +73,7 @@ export function simplify<U extends QuantityUnit>(
   return amount;
 }
 
-/** Unité réglable par − / + : elle a un pas (docs/06 § 1). */
+/** Unité réglable par − / + : elle a un pas. */
 export type SteppedUnit = QuantityUnit & Pick<Unit, "step">;
 
 export interface StepOptions<U> {
@@ -82,7 +82,7 @@ export interface StepOptions<U> {
 }
 
 /**
- * − / + d'une quantité (docs/02 § 5) : avance d'un pas de l'unité, en se calant sur
+ * − / + d'une quantité : avance d'un pas de l'unité, en se calant sur
  * ses multiples (1,25 kg → 1,5 kg ou 1 kg). En montant, passe à la plus grande unité
  * quand la valeur s'y simplifie (950 g → 1 kg, puis 1,5 kg) ; une quantité gardée
  * exprès dans la petite unité (1200 g, « Annuler ») y reste. En descendant sous 1,
@@ -154,7 +154,7 @@ export type MergeResult<U extends QuantityUnit> =
   ({ kind: "merged" } & Amount<U>) | { kind: "incompatible" };
 
 /**
- * Ajout d'une quantité à une ligne existante (docs/02 § 6) : même unité → somme ;
+ * Ajout d'une quantité à une ligne existante : même unité → somme ;
  * convertible → somme dans l'unité existante puis simplification ; sinon l'interface
  * demande quoi faire.
  */
@@ -216,7 +216,7 @@ export function formatQuantity(
   return `${value} ${label}`;
 }
 
-/** Groupes du sélecteur d'unité, dans l'ordre d'affichage (docs/06 § 1). */
+/** Groupes du sélecteur d'unité, dans l'ordre d'affichage. */
 /** Nombre saisi au clavier, virgule ou point (« 1,5 ») ; `NaN` s'il n'en est pas un. */
 export function parseNumber(text: string): number {
   return Number(text.trim().replace(",", "."));

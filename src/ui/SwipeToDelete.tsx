@@ -116,7 +116,7 @@ export function SwipeAction({
   );
 }
 
-/** Glisser vers la gauche pour supprimer (docs/03 B4). */
+/** Glisser vers la gauche pour supprimer. */
 export function SwipeToDelete({
   label,
   onDelete,

@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority";
 
 /**
- * Bouton shadcn/ui adapté au mobile (cibles ≥ 44 px), docs/05 § 5.5. Deux styles :
+ * Bouton shadcn/ui adapté au mobile (cibles ≥ 44 px). Deux styles :
  * principal (violet plein) et secondaire (`outline`, contour violet, aussi pour une
  * icône seule dans un formulaire : + et −). `gold` : « Terminer les courses ».
  * `destructive` est le style principal en rouge ; `icon` un bouton fait d'une icône
@@ -25,7 +25,7 @@ export const buttonVariants = cva(
         // Action destructrice qui ouvre sa confirmation (Supprimer, Retirer) : rouge en contour.
         dangerOutline:
           "border border-danger/50 bg-transparent text-danger hover:bg-danger/10 active:bg-danger/20 disabled:border-border disabled:text-muted-foreground",
-        // « Terminer les courses » (docs/04 § 2.3) : le seul bouton plein en or.
+        // « Terminer les courses » : le seul bouton plein en or.
         gold: "bg-gold text-on-gold hover:bg-gold-strong active:bg-gold-strong disabled:bg-disabled disabled:text-muted-foreground",
         link: "text-primary underline-offset-4 hover:underline disabled:text-muted-foreground",
         icon: "text-primary hover:bg-primary/10 active:bg-primary/20 disabled:text-muted-foreground",

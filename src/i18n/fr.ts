@@ -10,12 +10,12 @@ const days = (count: number) =>
 
 export const fr = {
   appName: "ShoppingList",
-  /** Noms donnés aux données créées au premier lancement (docs/04 § 2.11). */
+  /** Noms donnés aux données créées au premier lancement. */
   defaults: {
     listName: "Liste 1",
     unsortedAisle: "À placer",
   },
-  /** Désigner un rayon : son nom, ou un titre tiré de ses catégories (docs/02 § 4). */
+  /** Désigner un rayon : son nom, ou un titre tiré de ses catégories. */
   aisles: {
     kicker: "Rayon",
     label: (title: string) => `Rayon ${title}`,
@@ -24,7 +24,7 @@ export const fr = {
     unplaced: "À placer",
     intoUnplaced: "dans «\u00a0À placer\u00a0»",
   },
-  /** Bulles d'aide montrées une seule fois (docs/03 H12). */
+  /** Bulles d'aide montrées une seule fois. */
   help: {
     title: "Aide",
     hint: "Mode d'emploi, ce que l'app règle toute seule",

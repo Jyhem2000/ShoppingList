@@ -3,7 +3,7 @@ import type { ID, ListItem } from "@/domain/model";
 import type { ShoppingDatabase } from "./database";
 
 /**
- * Lignes d'une liste (docs/02 § 6). Une seule ligne par article et par choix de types
+ * Lignes d'une liste. Une seule ligne par article et par choix de types
  * dans une liste, hors lignes archivées (clôturées) : cette règle est garantie ici.
  */
 /** Lignes actives (non archivées) d'une liste. */

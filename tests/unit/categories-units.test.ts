@@ -31,7 +31,7 @@ async function setup() {
   return { db, category };
 }
 
-describe("catégories (docs/03 G2)", () => {
+describe("catégories", () => {
   it("fusionner : la catégorie gardée reprend les articles et le rayon principal qui lui manquait", async () => {
     const { db, category } = await setup();
     const created = await createCategory(db, {
@@ -96,7 +96,7 @@ describe("catégories (docs/03 G2)", () => {
   });
 });
 
-describe("unités (docs/03 G4)", () => {
+describe("unités", () => {
   it("supprimer une unité convertit les lignes et les articles vers l'unité de remplacement", async () => {
     const { db } = await setup();
     const g = await db.units.where("slug").equals("g").first();

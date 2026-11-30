@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 import { addToList, aisleNames, enterApp, line } from "./app";
 import { category, en, es, fr } from "./texts";
 
-/** Scénarios de bout en bout de l'anglais et de l'espagnol (docs/08 § 3 : 12, 14). */
+/** Scénarios de bout en bout de l'anglais et de l'espagnol. */
 
-// Un téléphone en anglais : l'app démarre en anglais (docs/03 I3).
+// Un téléphone en anglais : l'app démarre en anglais.
 test.use({ locale: "en-GB" });
 
 test("12. téléphone en anglais : interface, catalogue et saisie en anglais, puis passage en français", async ({
@@ -15,7 +15,7 @@ test("12. téléphone en anglais : interface, catalogue et saisie en anglais, pu
     page.getByRole("heading", { name: en.defaults.listName, exact: true }),
   ).toBeVisible();
 
-  // Saisie naturelle en anglais (docs/03 A2) : « and », « then », « of », « half a dozen ».
+  // Saisie naturelle en anglais : « and », « then », « of », « half a dozen ».
   await addToList(
     page,
     "2 tins of chopped tomatoes and half a dozen eggs then some milk",
@@ -52,7 +52,7 @@ test("12. téléphone en anglais : interface, catalogue et saisie en anglais, pu
   // L'app redémarre en français ; les lignes de la liste suivent leur article. Le
   // renommage réécrit tout le catalogue (deux passes, environ 1 000 écritures) : comme
   // au premier lancement, une dizaine de secondes sous le WebKit de Playwright sous
-  // Windows (docs/08 § 3).
+  // Windows.
   await expect(
     page.getByRole("heading", { name: fr.settings.sectionFeatures }),
   ).toBeVisible({ timeout: 30_000 });

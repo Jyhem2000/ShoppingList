@@ -6,7 +6,7 @@ import keywordsJson from "./keywords.json";
 import unitsJson from "./units.json";
 
 /**
- * Données initiales (docs/06), copiées dans la base au premier lancement. Les textes
+ * Données initiales, copiées dans la base au premier lancement. Les textes
  * sont rangés par langue (français, anglais). Les `key` sont les clés catalogue :
  * identifiants techniques figés pour toujours, jamais affichés.
  */
@@ -19,14 +19,14 @@ export interface UnitData {
   factor?: number;
   step: number;
   aliases?: ByLanguage<string[]>;
-  /** Version du catalogue qui l'a introduite (docs/06 § 7) ; absente : 1. */
+  /** Version du catalogue qui l'a introduite ; absente : 1. */
   since?: number;
 }
 
 export interface CategoryData {
   key: string;
   name: ByLanguage<string>;
-  /** Nom court, pour le titre d'un rayon (docs/02 § 4) : « Pain », « Café & thé ». */
+  /** Nom court, pour le titre d'un rayon : « Pain », « Café & thé ». */
   short?: ByLanguage<string>;
   /** Famille (clé de `families.json`) : titre d'un rayon fait d'une seule famille. */
   family?: string;
@@ -40,13 +40,13 @@ export interface CategoryData {
   since?: number;
 }
 
-/** Famille de catégories (docs/06 § 2) : « Épicerie sucrée », « Frais »… */
+/** Famille de catégories : « Épicerie sucrée », « Frais »… */
 export interface FamilyData {
   key: string;
   name: ByLanguage<string>;
 }
 
-/** Règle du dictionnaire de mots-clés (docs/06 § 5), mots par langue. */
+/** Règle du dictionnaire de mots-clés, mots par langue. */
 export interface KeywordRuleData {
   match: ByLanguage<string[]>;
   category: string;

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Préférences propres à l'appareil (docs/07 § 5) : sons, écran allumé, thème, bulles
+ * Préférences propres à l'appareil : sons, écran allumé, thème, bulles
  * d'aide déjà vues.
  * Stockées dans `localStorage`, hors de la base et des sauvegardes : chaque téléphone
  * garde les siennes, même après l'import des données d'un autre.
@@ -16,7 +16,7 @@ export const soundEvents = [
 ] as const;
 export type SoundEvent = (typeof soundEvents)[number];
 
-/** Thème (docs/03 H11) : celui du téléphone, ou imposé. */
+/** Thème : celui du téléphone, ou imposé. */
 export type ThemePreference = "auto" | "dark" | "light";
 export const themePreferences: readonly ThemePreference[] = [
   "auto",
@@ -32,7 +32,7 @@ export interface DevicePreferences {
   /** Garder l'écran allumé pendant les courses et sur une recette. */
   keepScreenOn: boolean;
   theme: ThemePreference;
-  /** Bulles d'aide déjà montrées (docs/03 H12), une seule fois chacune. */
+  /** Bulles d'aide déjà montrées, une seule fois chacune. */
   seenTips: string[];
 }
 

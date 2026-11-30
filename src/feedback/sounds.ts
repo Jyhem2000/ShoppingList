@@ -1,7 +1,7 @@
 import type { SoundEvent } from "@/app/preferences";
 
 /**
- * Sons d'interface (docs/05 § 7), joués avec la Web Audio API : fichiers de Kenney
+ * Sons d'interface, joués avec la Web Audio API : fichiers de Kenney
  * Interface Sounds (CC0) dans public/sounds/.
  * Volume volontairement bas : un son léger, jamais plus fort que le reste du téléphone.
  * Sur iPhone, l'audio ne démarre qu'après un geste de l'utilisateur.

@@ -18,7 +18,7 @@ const t = texts.shopping.stale;
 const answered = new Set<ID>();
 
 /**
- * Session oubliée (docs/03 C8) : courses restées ouvertes plus de 3 heures après la
+ * Session oubliée : courses restées ouvertes plus de 3 heures après la
  * dernière coche → « Tu as terminé tes courses de hier 18 h ? ».
  */
 export function StaleSessionPrompt({ session }: { session: ShoppingSession }) {

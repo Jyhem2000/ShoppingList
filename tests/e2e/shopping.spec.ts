@@ -11,7 +11,7 @@ import {
 } from "./app";
 import { aisle as aisleTitle, fr, short } from "./texts";
 
-/** Scénario de bout en bout du mode courses (docs/08 § 3 : 4). */
+/** Scénario de bout en bout du mode courses. */
 
 function aisle(page: Page, name: string) {
   return page.locator(`main section[aria-label^="${name}"]`);

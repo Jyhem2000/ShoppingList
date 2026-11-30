@@ -3,7 +3,7 @@ import { mergeTypes, slugify } from "@/domain/slug";
 import type { ShoppingDatabase } from "./database";
 
 /**
- * Articles créés par l'utilisateur (docs/03 A4). L'édition complète
+ * Articles créés par l'utilisateur. L'édition complète
  * (fiches article, catégories, rayons) arrive en phase 6.
  */
 export interface NewArticle {
@@ -46,7 +46,7 @@ export async function createArticle(
   });
 }
 
-/** Nouveau type ajouté à la volée depuis une ligne (docs/02 § 6). */
+/** Nouveau type ajouté à la volée depuis une ligne. */
 export async function addArticleType(
   database: ShoppingDatabase,
   articleId: ID,

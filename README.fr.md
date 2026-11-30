@@ -15,7 +15,7 @@ Fini les allers-retours au rayon frais parce que tu avais oublié le beurre : l'
 - ✏️ **Tout est modifiable** : articles, catégories, rayons, magasins, unités.
 - 🍲 **Recettes** : ajoute une recette pour 6 personnes ou 2 cakes, les ingrédients sont recalculés et ajoutés à ta liste.
 - 📤 **Partage** : envoie une liste ou une recette à quelqu'un qui l'importe dans son app (iPhone ↔ Android). Tu peux aussi coller une liste écrite à la main.
-- 💡 **Anti-oubli** _(v1.2)_ : l'app te rappelle ce que tu achètes d'habitude, et montre les fruits et légumes de saison.
+- 💡 **Anti-oubli** : l'app te rappelle ce que tu achètes d'habitude, et montre les fruits et légumes de saison.
 - 🌍 **En français, en anglais ou en espagnol** : l'interface et le catalogue de départ. L'app démarre dans la langue du téléphone ; Réglages → Préférences → Langue la change.
 - 🔒 **Sans compte, sans serveur, sans pub, gratuit.** Tes données restent sur ton téléphone et l'app marche hors ligne.
 
@@ -63,8 +63,10 @@ Optimisée pour **Chrome** sur iPhone et Android. Adresse : **https://shoppingli
 
 ## État du projet
 
-Disponible aujourd'hui : liste, catalogue, mode courses, magasins construits pendant les courses, recettes, partage, anti-oubli, fruits et légumes de saison selon la région, français, anglais et espagnol. À venir : voir la [feuille de route](docs/09-feuille-de-route.md). Spécification dans [`docs/`](docs/README.md).
+L'app est complète : liste, catalogue, mode courses, magasins construits pendant les courses, recettes, partage, anti-oubli, fruits et légumes de saison selon la région, en français, en anglais et en espagnol.
 
 ## Pour les développeurs
 
-Toute la documentation technique (fonctionnalités, architecture, tests, feuille de route) est dans [`docs/`](docs/README.md).
+- [Fonctionnalités](docs/fonctionnalites.md) : ce que fait l'app et ses règles.
+- [Architecture](docs/architecture.md) : stack, organisation du code, données, choix techniques.
+- [Qualité et publication](docs/qualite-et-publication.md) : tests, versions, mise en ligne.

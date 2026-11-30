@@ -28,7 +28,7 @@ const defaultNames = Object.fromEntries(
 ) as ByLanguage<DefaultNames>;
 
 /**
- * Change la langue de l'app (docs/03 I3), en une seule transaction : renomme ce qui
+ * Change la langue de l'app, en une seule transaction : renomme ce qui
  * vient du catalogue et n'a jamais été renommé, et les noms donnés par l'app, puis
  * enregistre la langue. L'app doit ensuite être rechargée.
  * Importé à la demande : le catalogue est un fichier à part.

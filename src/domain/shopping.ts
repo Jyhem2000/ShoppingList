@@ -12,7 +12,7 @@ import type {
 import { sortAisles } from "./stores";
 
 /**
- * Mode courses, clôture et apprentissage (docs/03 C1 à C8, docs/07 § 7.6).
+ * Mode courses, clôture et apprentissage.
  * Fonctions pures : aucune dépendance à React ni à Dexie.
  */
 
@@ -59,7 +59,7 @@ function reorderVisited(
 }
 
 /**
- * Apprentissage de l'ordre des rayons (C7) : les rayons où l'on a coché prennent,
+ * Apprentissage de l'ordre des rayons : les rayons où l'on a coché prennent,
  * entre eux, l'ordre du parcours ; les rayons non visités et « À placer » gardent
  * leur position. Renvoie les nouvelles positions des rayons qui changent.
  */
@@ -87,7 +87,7 @@ export function learnAislePositions(
 }
 
 /**
- * Apprentissage de l'ordre des articles dans chaque rayon (C7) : même principe, rayon
+ * Apprentissage de l'ordre des articles dans chaque rayon : même principe, rayon
  * par rayon. Un article sans ordre appris prend une place après les articles connus.
  * `order` : score de chaque article dans ce magasin (plus petit d'abord).
  */
@@ -139,7 +139,7 @@ export function countTodo(items: readonly Pick<ListItem, "status">[]): number {
   return items.filter((item) => item.status === "todo").length;
 }
 
-/** Compteur « 12 / 18 » (C1) : lignes dans le caddie sur l'ensemble des lignes. */
+/** Compteur « 12 / 18 » : lignes dans le caddie sur l'ensemble des lignes. */
 export function shoppingProgress(items: readonly Pick<ListItem, "status">[]): {
   checked: number;
   total: number;
@@ -151,7 +151,7 @@ export function shoppingProgress(items: readonly Pick<ListItem, "status">[]): {
 }
 
 /**
- * Rayons déjà passés (C4) : ceux où l'on a coché quelque chose, sauf le rayon de la
+ * Rayons déjà passés : ceux où l'on a coché quelque chose, sauf le rayon de la
  * dernière coche (on y est encore). Revenir cocher dans un rayon le rouvre.
  */
 export function passedAisles(
@@ -163,7 +163,7 @@ export function passedAisles(
 }
 
 /**
- * Lignes « À récupérer » (C4) : ajoutées pendant les courses, encore à prendre, et
+ * Lignes « À récupérer » : ajoutées pendant les courses, encore à prendre, et
  * dont le rayon est déjà passé.
  */
 export function pickUpItems<
@@ -190,7 +190,7 @@ export function pickUpItems<
 }
 
 /**
- * Rayon courant (C2) : le premier rayon qui a encore des articles à prendre, à partir
+ * Rayon courant : le premier rayon qui a encore des articles à prendre, à partir
  * du rayon de la dernière coche ; sinon le premier de la liste qui en a.
  * `aisles` : dans l'ordre d'affichage.
  */
@@ -209,7 +209,7 @@ export function currentAisle(
 }
 
 /**
- * Rayon en cours pour ranger ce qu'on coche dans « À placer » (C4) : celui ouvert par
+ * Rayon en cours pour ranger ce qu'on coche dans « À placer » : celui ouvert par
  * « Rayon suivant » s'il est plus récent que la dernière coche, sinon celui de la
  * dernière coche.
  */
@@ -223,7 +223,7 @@ export function placingAisle(
 }
 
 /**
- * « Rouvrir les courses » (C8) : seulement la dernière course de la liste, terminée le
+ * « Rouvrir les courses » : seulement la dernière course de la liste, terminée le
  * jour même, dans un magasin qui existe encore. Au-delà, rouvrir n'a plus de sens.
  */
 export function canReopen(
@@ -240,7 +240,7 @@ export function canReopen(
   );
 }
 
-/** Session oubliée (C8) : plus de 3 heures sans rien cocher. */
+/** Session oubliée : plus de 3 heures sans rien cocher. */
 export const STALE_AFTER_MS = 3 * 60 * 60 * 1000;
 
 export function isStale(lastActivity: number, now: number): boolean {
@@ -248,17 +248,17 @@ export function isStale(lastActivity: number, now: number): boolean {
 }
 
 export interface ShoppingGroup extends AisleGroup<Aisle, ListItem> {
-  /** Plus rien à prendre dans ce rayon (C2) : replié, avec une coche. */
+  /** Plus rien à prendre dans ce rayon : replié, avec une coche. */
   done: boolean;
 }
 
 export interface ShoppingView {
   /** Rayons qui ont des lignes, dans l'ordre du parcours, plus le rayon en cours (même vide). */
   groups: ShoppingGroup[];
-  /** « À récupérer » (C4), en haut. */
+  /** « À récupérer », en haut. */
   pickUp: ListItem[];
   /**
-   * « À placer » (C4) : lignes dont la catégorie n'a pas encore de rayon dans ce
+   * « À placer » : lignes dont la catégorie n'a pas encore de rayon dans ce
    * magasin, ou vient d'en recevoir un pendant ces courses, rangées dans le rayon en
    * cours quand on les coche.
    */
@@ -399,7 +399,7 @@ export function buildShoppingView(
 }
 
 /**
- * Ce que fait la coche d'une ligne à prendre (C4) : sans rayon (ou dans « À placer »),
+ * Ce que fait la coche d'une ligne à prendre : sans rayon (ou dans « À placer »),
  * elle est rangée dans le rayon en cours ; sinon cochée dans son rayon, ou dans celui
  * où l'article a été pris (`aisleId`). `lastOfAisle` : plus rien à prendre dans ce
  * rayon, ni dans le rayon affiché ni dans « À récupérer » (une ligne restée dans

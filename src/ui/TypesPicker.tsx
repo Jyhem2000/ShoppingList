@@ -7,7 +7,7 @@ import { Chip, FieldLabel, TextInput } from "@/ui/form";
 const t = texts.list.line;
 
 /**
- * Sortes acceptées (docs/02 § 6) d'une ligne ou d'un ingrédient : « Peu importe » ou
+ * Sortes acceptées d'une ligne ou d'un ingrédient : « Peu importe » ou
  * une ou plusieurs sortes de l'article, et l'ajout d'une nouvelle sorte (`onAddType` :
  * l'enregistre dans l'article et l'accepte).
  */

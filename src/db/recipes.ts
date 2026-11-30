@@ -7,7 +7,7 @@ import { activeItems } from "./items";
 import { applyListMerge } from "./lists";
 
 /**
- * Recettes (docs/02 § 7, docs/03 E1 et E2). Une recette ne garde que des identifiants
+ * Recettes. Une recette ne garde que des identifiants
  * d'articles et d'unités, jamais de libellé. L'ajouter à une liste crée ou complète des
  * lignes ; ce qui arrive ensuite à ces lignes ne touche jamais la recette.
  */
@@ -72,7 +72,7 @@ async function editIngredients(
   });
 }
 
-/** Ajoute un ingrédient en fin de recette (barre d'ajout, docs/03 E1). */
+/** Ajoute un ingrédient en fin de recette (barre d'ajout). */
 export async function addIngredient(
   database: ShoppingDatabase,
   recipeId: ID,
@@ -107,7 +107,7 @@ export async function updateIngredient(
 }
 
 /**
- * − / + d'un ingrédient, comme une ligne (docs/02 § 5) : un pas de son unité, qui
+ * − / + d'un ingrédient, comme une ligne : un pas de son unité, qui
  * change au besoin (950 g → 1 kg). Calculé depuis la recette enregistrée : des appuis
  * rapprochés s'enchaînent sans se perdre.
  */
@@ -200,7 +200,7 @@ export async function deleteRecipe(
 
 /**
  * Ajoute les ingrédients cochés de l'aperçu à la liste : nouvelles lignes, ou quantités
- * fusionnées avec les lignes aux mêmes types (docs/02 § 6). Chaque ligne touchée garde
+ * fusionnées avec les lignes aux mêmes types. Chaque ligne touchée garde
  * l'origine « via <recette> ». Renvoie le nombre de lignes ajoutées ou complétées.
  */
 export async function addRecipeToList(

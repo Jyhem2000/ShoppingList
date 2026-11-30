@@ -6,7 +6,7 @@ import { PageHeader, PageTitle } from "@/ui/Page";
 const t = texts.list;
 
 /**
- * En-tête de la liste (docs/04 § 2.1) : nom de la liste courante (changer de liste)
+ * En-tête de la liste : nom de la liste courante (changer de liste)
  * et menu. Pas de magasin : il se choisit au départ des courses. Reste visible en haut, comme les autres en-têtes.
  */
 export function ListHeader({

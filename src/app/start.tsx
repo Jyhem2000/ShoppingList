@@ -38,7 +38,7 @@ document.addEventListener("visibilitychange", () => {
 captureInstallPrompt();
 trackAppHeight();
 
-// Demande au navigateur de ne pas effacer les données de l'app (docs/03 H5).
+// Demande au navigateur de ne pas effacer les données de l'app.
 // Silencieux : accordé d'office aux apps installées sur Android ; demandé une fois installée.
 if (currentInstallEnvironment().standalone && "storage" in navigator) {
   navigator.storage.persist().catch(() => {
@@ -46,9 +46,9 @@ if (currentInstallEnvironment().standalone && "storage" in navigator) {
   });
 }
 
-// Premier lancement : données initiales copiées dans la base (docs/02 § 10).
-// Puis la copie automatique du jour (docs/03 H4), avant toute modification, et les
-// nouveautés du catalogue, sans réinstaller (docs/06 § 7). Données initiales et
+// Premier lancement : données initiales copiées dans la base.
+// Puis la copie automatique du jour, avant toute modification, et les
+// nouveautés du catalogue, sans réinstaller. Données initiales et
 // catalogue ne sont chargés (fichiers à part) que s'il y a quelque chose à faire.
 const dailyCopy = () =>
   import("@/db/copies").then(({ takeDailyCopy }) => takeDailyCopy(db));

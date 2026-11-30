@@ -9,7 +9,7 @@ import { phoneLanguages } from "@/platform/phone";
 import "@/styles/index.css";
 
 /**
- * La langue d'abord (docs/03 I3) : les textes de l'interface se lisent au chargement
+ * La langue d'abord : les textes de l'interface se lisent au chargement
  * des modules, donc rien ici n'importe de texte, et le reste de l'app n'est chargé
  * qu'une fois la langue posée. Celle des réglages ; au premier lancement (pas encore
  * de réglages), celle du téléphone ; une installation d'avant le choix de la langue

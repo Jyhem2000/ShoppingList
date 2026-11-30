@@ -5,7 +5,7 @@ import { texts } from "@/i18n";
 import { Select } from "@/ui/form";
 
 /**
- * Sélecteur d'unité (docs/06 § 1) : unités rangées par groupe (poids, volume,
+ * Sélecteur d'unité : unités rangées par groupe (poids, volume,
  * contenants, à l'unité), nommées en clair (« gramme (g) », « barquette »). Les
  * unités de cuisine (cuillère, pincée) servent aux recettes (`kitchen`) : ailleurs,
  * elles n'y figurent que si la ligne en utilise déjà une.

@@ -1,5 +1,5 @@
 /**
- * Écran allumé (Screen Wake Lock, docs/07 § 3). Le verrou est relâché par le
+ * Écran allumé (Screen Wake Lock). Le verrou est relâché par le
  * navigateur quand l'app passe en arrière-plan : on le redemande au retour.
  */
 export type WakeLockState = "unsupported" | "released" | "active" | "error";

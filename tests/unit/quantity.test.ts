@@ -16,7 +16,7 @@ function show(amount: { quantity: number; unit: { slug: string } }): string {
   return `${amount.quantity} ${amount.unit.slug}`;
 }
 
-describe("convert et changeUnit (docs/02 § 5)", () => {
+describe("convert et changeUnit", () => {
   it("convertit entre unités de même dimension", () => {
     expect(convert(1200, unit("g"), unit("kg"))).toBe(1.2);
     expect(convert(1.5, unit("l"), unit("cl"))).toBe(150);
@@ -52,7 +52,7 @@ describe("simplify", () => {
   });
 });
 
-describe("stepAmount : − / + (docs/02 § 5)", () => {
+describe("stepAmount : − / +", () => {
   const step = (
     quantity: number,
     slug: string,
@@ -122,7 +122,7 @@ describe("stepCount : personnes ou parts", () => {
   });
 });
 
-describe("mergeQuantity (docs/02 § 6)", () => {
+describe("mergeQuantity", () => {
   it("même unité : additionne", () => {
     const result = mergeQuantity(
       { quantity: 2, unit: unit("kg") },
@@ -178,7 +178,7 @@ describe("formatQuantity", () => {
   });
 });
 
-describe("sélecteur d'unité (docs/06 § 1)", () => {
+describe("sélecteur d'unité", () => {
   it("nomme les poids et volumes avec leur symbole, les autres unités en clair", () => {
     expect(unitOptionLabel(unit("g"))).toBe("gramme (g)");
     expect(unitOptionLabel(unit("l"))).toBe("litre (L)");

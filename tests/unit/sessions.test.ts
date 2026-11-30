@@ -107,7 +107,7 @@ async function displayedAisles(db: ShoppingDatabase, storeId: ID) {
     .map((a) => a.name);
 }
 
-describe("clôture et apprentissage (docs/03 C6, C7)", () => {
+describe("clôture et apprentissage", () => {
   it("après 3 courses Crèmerie → Fruits & Légumes → Épicerie, la liste suit cet ordre dans ce magasin seulement", async () => {
     const { db, list, store, article, shop } = await setup();
     const other = await addTestStore(db, "Autre");
@@ -188,7 +188,7 @@ describe("clôture et apprentissage (docs/03 C6, C7)", () => {
   });
 });
 
-describe("réouverture (docs/03 C8)", () => {
+describe("réouverture", () => {
   it("clôturer, rouvrir, cocher un article de plus, clôturer : chaque article une fois, apprentissage appliqué une fois", async () => {
     const { db, list, article, aisleOf, shop } = await setup();
     const session = await shop(
@@ -298,7 +298,7 @@ describe("réouverture (docs/03 C8)", () => {
   });
 });
 
-describe("changer un article de rayon (docs/03 C5)", () => {
+describe("changer un article de rayon", () => {
   it("seulement cet article : une exception pour ce magasin ; toute la catégorie : nouveau rayon principal", async () => {
     const { db, store, article, aisleOf } = await setup();
     const lait = await article("lait");
@@ -334,7 +334,7 @@ describe("changer un article de rayon (docs/03 C5)", () => {
   });
 });
 
-describe("magasin construit pendant les courses (docs/03 C4)", () => {
+describe("magasin construit pendant les courses", () => {
   it("ranger en cochant, « Rayon suivant », rayons vides retirés à la clôture", async () => {
     database = new ShoppingDatabase(`test-${crypto.randomUUID()}`);
     const db = database;
@@ -650,7 +650,7 @@ describe("rouvrir depuis le bilan", () => {
   });
 });
 
-describe("unité selon l'usage (docs/03 A2)", () => {
+describe("unité selon l'usage", () => {
   const statsOf = async (db: ShoppingDatabase) =>
     purchaseStats(await closedPurchases(db), await db.units.toArray());
   it("apprise des courses terminées seulement, à partir de 3 achats", async () => {

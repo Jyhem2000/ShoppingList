@@ -4,7 +4,7 @@ import { slugify } from "./slug";
 /**
  * Textes du catalogue de départ (`src/data`), rangés par langue, et leur lecture dans
  * une langue : la même pour la première installation, l'import d'un partage et le
- * changement de langue (docs/06 § 4).
+ * changement de langue.
  */
 export interface CatalogArticleTexts {
   key: string;

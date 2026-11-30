@@ -8,7 +8,7 @@ import type {
 import { compareLines } from "./lines";
 
 /**
- * Tri de la liste par rayon (docs/02 § 4, docs/07 § 7.4 et 7.5).
+ * Tri de la liste par rayon.
  */
 type AisleArticle = Pick<Article, "id" | "categoryId">;
 

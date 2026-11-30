@@ -33,7 +33,7 @@ const regionOptions = regions.map((value) => ({
 }));
 
 /**
- * Préférences de l'app (docs/04 § 2.7), réglées une fois pour toutes : section
+ * Préférences de l'app, réglées une fois pour toutes : section
  * « Fonctionnalités » (grisées si le téléphone ne les permet pas) et « Affichage »,
  * avec la langue et la région des saisons.
  */
@@ -41,7 +41,7 @@ export function PreferencesPage() {
   const preferences = usePreferences();
   const wakeLock = isWakeLockSupported();
   const audio = isAudioSupported();
-  /** Langue choisie, à confirmer : en changer renomme le catalogue (docs/03 I3). */
+  /** Langue choisie, à confirmer : en changer renomme le catalogue. */
   const [language, setLanguage] = useState<Language | null>(null);
   /** Changement en cours : la feuille reste ouverte jusqu'au rechargement. */
   const [changing, setChanging] = useState(false);
@@ -52,7 +52,7 @@ export function PreferencesPage() {
   const currentRegion = regionOf(settings ?? {});
   /**
    * Région choisie dans une autre zone, à confirmer : ses mois remplacent ceux du
-   * catalogue (docs/03 D4). Dans la même zone, rien n'est demandé.
+   * catalogue. Dans la même zone, rien n'est demandé.
    */
   const [region, setRegion] = useState<Region | null>(null);
   const applyRegion = (chosen: Region) => {

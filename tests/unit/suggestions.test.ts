@@ -27,7 +27,7 @@ const options = (now: number, extra = {}) => ({
   ...extra,
 });
 
-describe("rythme d'achat (docs/07 § 7.7)", () => {
+describe("rythme d'achat", () => {
   it("intervalle médian et dernier achat, à partir de 3 achats", () => {
     const rhythms = purchaseRhythms([
       bought("lait", 0),
@@ -69,7 +69,7 @@ describe("rythme d'achat (docs/07 § 7.7)", () => {
   });
 });
 
-describe("suggestions anti-oubli (docs/03 D1)", () => {
+describe("suggestions anti-oubli", () => {
   const rhythms = purchaseRhythms([
     ...every("lait", 7, 20), // 90 % de 7 j = 6,3 j
     ...every("beurre", 14, 10),
@@ -120,7 +120,7 @@ describe("suggestions anti-oubli (docs/03 D1)", () => {
   });
 });
 
-describe("tour de la cuisine (docs/03 D2)", () => {
+describe("tour de la cuisine", () => {
   it("par catégorie : favoris et articles achetés au moins 2 fois", () => {
     const lait = article("Lait");
     const beurre = { ...article("Beurre"), favorite: true };

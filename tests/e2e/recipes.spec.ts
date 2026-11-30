@@ -9,7 +9,7 @@ import {
 } from "./app";
 import { fr } from "./texts";
 
-/** Scénario de bout en bout des recettes (docs/08 § 3 : 7). */
+/** Scénario de bout en bout des recettes. */
 
 const t = fr.recipes;
 
@@ -39,7 +39,7 @@ test("7. recette ajoutée pour un autre rendement (personnes et cakes)", async (
     quantity: 4,
     unit: "personnes",
   });
-  // Un nombre seul compte des objets : 2 oignons, pas 2 kg (docs/03 A2).
+  // Un nombre seul compte des objets : 2 oignons, pas 2 kg.
   await addIngredients(page, "2 oignons, 500 g de farine, 1 crème fraîche");
   await expect(ingredient(page, "Oignons")).toContainText("× 2");
   await expect(page.locator("main li")).toHaveCount(3);

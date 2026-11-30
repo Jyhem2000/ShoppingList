@@ -1,7 +1,7 @@
 import { currentInstallEnvironment, isAppleMobile } from "./install";
 
 /**
- * Hauteur du cadre de l'app (docs/07 § 4).
+ * Hauteur du cadre de l'app.
  *
  * Bug connu d'iOS : au lancement d'une app installée, la zone d'affichage mesure la
  * hauteur de l'écran moins celle de la barre d'état (797 au lieu de 844 sur un

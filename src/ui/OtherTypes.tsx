@@ -2,7 +2,7 @@ import { texts } from "@/i18n";
 import { Chip, FieldLabel } from "@/ui/form";
 
 /**
- * Rangée « Une autre sorte » d'un article déjà dans la liste (docs/02 § 6) : toucher
+ * Rangée « Une autre sorte » d'un article déjà dans la liste : toucher
  * une sorte ajoute une ligne à part pour elle. Rien quand l'article n'a pas de types.
  */
 export function OtherTypes({

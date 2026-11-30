@@ -19,7 +19,7 @@ import { withMember } from "@/domain/collections";
 const t = texts.list.merge;
 
 /**
- * Compléter la liste courante avec le contenu d'autres listes (docs/02 § 6) :
+ * Compléter la liste courante avec le contenu d'autres listes :
  * choix des listes, aperçu des lignes (cases à cocher), puis fusion.
  */
 export function MergeListsSheet({

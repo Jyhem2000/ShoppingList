@@ -20,9 +20,9 @@ const t = texts.shopping;
 const NEW = "new";
 
 /**
- * « C'est parti » (docs/03 B5, C1) : le magasin, puis le mode courses. Sans magasin
+ * « C'est parti » : le magasin, puis le mode courses. Sans magasin
  * (premier lancement), ou en choisissant « Un autre magasin », on en crée un vide : ses
- * rayons se rangent pendant les courses (C4).
+ * rayons se rangent pendant les courses.
  */
 export function StartShoppingSheet({
   data,

@@ -116,7 +116,7 @@ export const router = createHashRouter([
             async () =>
               (await import("@/features/share/ImportPage")).ImportPage,
           ),
-          // Maquette des composants, hors production (docs/05 § 4) : absente de l'app publiée.
+          // Maquette des composants, hors production : absente de l'app publiée.
           ...(__APP_CHANNEL__ === "production"
             ? []
             : [

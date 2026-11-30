@@ -12,7 +12,7 @@ import type { ListData } from "./useListData";
 
 const t = texts.list.keepOneOff;
 /**
- * Achat ponctuel gardé dans le catalogue (docs/03 A4) : il faut lui choisir une
+ * Achat ponctuel gardé dans le catalogue : il faut lui choisir une
  * vraie catégorie, qui décide aussi de son rayon. Rien n'apparaît pour un article normal.
  */
 export function KeepOneOff({

@@ -21,7 +21,7 @@ import { ArticleIcon } from "@/ui/ArticleIcon";
 import { byName } from "@/domain/slug";
 const t = texts.manage.articles;
 /**
- * Articles (docs/03 G1) : recherche, filtre par catégorie, doublons probables en tête
+ * Articles : recherche, filtre par catégorie, doublons probables en tête
  * (« Fusionner » ou « Ce ne sont pas des doublons »), création d'un article.
  */
 export function ArticlesPage() {

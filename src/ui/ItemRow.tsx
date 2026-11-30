@@ -5,13 +5,13 @@ import { useLongPress } from "@/ui/useLongPress";
 import { cn } from "@/ui/utils";
 
 /**
- * Ligne d'article (docs/05 § 5.1), indentée sous l'en-tête de son rayon : icône ·
+ * Ligne d'article, indentée sous l'en-tête de son rayon : icône ·
  * libellé · détails (types acceptés, note) · quantité en violet à droite. Toute la ligne
  * est cliquable. Texte en 16 px, plus petit que l'en-tête du rayon (18 px).
  * `shopping` : mode courses (cible de 48 px, texte de 18 px, coche).
  * `unavailable` : pas pris (grisée). `onLongPress` : appui long (changer de rayon).
  * `onQuantityClick` : la quantité devient un bouton à part (la changer en magasin).
- * `inSeason` : pastille « de saison » après le libellé (docs/03 D3).
+ * `inSeason` : pastille « de saison » après le libellé.
  */
 export function ItemRow({
   label,
@@ -89,7 +89,7 @@ export function ItemRow({
             muted && "text-muted-foreground",
           )}
         >
-          {/* Trait barré qui se trace de gauche à droite en cochant (docs/05 § 6). */}
+          {/* Trait barré qui se trace de gauche à droite en cochant. */}
           <span
             className={cn(
               "truncate bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_55%] bg-no-repeat transition-[background-size] duration-300 ease-out motion-reduce:transition-none",

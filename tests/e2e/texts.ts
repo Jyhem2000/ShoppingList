@@ -4,7 +4,7 @@ import { es } from "../../src/i18n/es";
 import { fr } from "../../src/i18n/fr";
 
 /**
- * Textes attendus à l'écran, lus là où l'app les prend (docs/08 § 3) : un texte retouché
+ * Textes attendus à l'écran, lus là où l'app les prend : un texte retouché
  * dans `src/i18n/fr.ts`, `en.ts`, `es.ts` ou `src/data/categories.json` ne casse pas les scénarios.
  * Les noms d'articles restent écrits dans les scénarios : c'est ce que l'on tape.
  */
@@ -27,7 +27,7 @@ export function category(
   return find(key).name[language];
 }
 
-/** Nom court d'une catégorie : titre d'un rayon sans nom (docs/02 § 4). */
+/** Nom court d'une catégorie : titre d'un rayon sans nom. */
 export function short(key: string): string {
   const category = find(key);
   return category.short?.fr ?? category.name.fr;

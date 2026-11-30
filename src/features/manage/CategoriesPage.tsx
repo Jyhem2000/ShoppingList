@@ -33,7 +33,7 @@ import { feedback } from "@/feedback";
 import { byName } from "@/domain/slug";
 import { countBy } from "@/domain/collections";
 const t = texts.manage.categories;
-/** Catégories (docs/03 G2) : la liste, la création, et la fiche de chacune. */
+/** Catégories : la liste, la création, et la fiche de chacune. */
 export function CategoriesPage() {
   const categories = useCategories();
   const articles = useArticles();

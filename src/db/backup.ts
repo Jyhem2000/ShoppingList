@@ -2,7 +2,7 @@ import type { ShoppingDatabase } from "./database";
 import { ensureUnsortedAisle } from "./stores";
 
 /**
- * Sauvegarde (docs/03 H4, docs/07 § 5) : toutes les données de l'app dans un fichier
+ * Sauvegarde : toutes les données de l'app dans un fichier
  * JSON — listes, magasins et rayons, articles, catégories, unités, historique, réglages
  * de l'app. Les préférences de l'appareil (sons, thème…) n'en font pas partie.
  * Import en **remplacement** : la base est vidée puis remplie, en une seule transaction.

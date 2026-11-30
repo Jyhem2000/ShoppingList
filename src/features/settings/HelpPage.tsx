@@ -9,8 +9,8 @@ import { showToast } from "@/ui/toast";
 const t = texts.help;
 
 /**
- * Aide (docs/03 H10) : un mode d'emploi court, ce que l'app règle toute seule, le
- * conseil de suivre le même parcours au début, et « Revoir les conseils » (H12).
+ * Aide : un mode d'emploi court, ce que l'app règle toute seule, le
+ * conseil de suivre le même parcours au début, et « Revoir les conseils ».
  */
 export function HelpPage() {
   return (

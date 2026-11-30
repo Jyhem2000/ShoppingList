@@ -48,8 +48,8 @@ export interface ListData {
   /** Unité habituelle des articles achetés assez souvent (unité selon l'usage). */
   usual: ReadonlyMap<ID, UsualAmount>;
   /**
-   * Les articles tels qu'un ajout sans unité les lit (unité selon l'usage, docs/07
-   * § 7.14) : à lire pour tout ajout à une liste, jamais pour afficher ou modifier un
+   * Les articles tels qu'un ajout sans unité les lit (unité selon
+   * l'usage) : à lire pour tout ajout à une liste, jamais pour afficher ou modifier un
    * article (fiche, catalogue, recherche : `articles`).
    */
   addableArticles: Article[];
@@ -59,9 +59,9 @@ export interface ListData {
   /** Fin des dernières courses terminées : « Pas cette fois » dure jusque-là. */
   lastClosedAt: number | undefined;
   recipes: Recipe[];
-  /** Origine « via Raclette » des lignes (docs/03 E2). */
+  /** Origine « via Raclette » des lignes. */
   recipeById: Map<ID, Recipe>;
-  /** Achats par catégorie : titre des rayons sans nom (docs/02 § 4). */
+  /** Achats par catégorie : titre des rayons sans nom. */
   categoryWeights: Map<ID, number>;
 }
 

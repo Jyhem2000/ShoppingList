@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/ui/utils";
 
 /**
- * Barre d'ajout (docs/05 § 5.3) : fond de l'app, bordure, coins très arrondis, flottante
+ * Barre d'ajout : fond de l'app, bordure, coins très arrondis, flottante
  * au-dessus de la barre d'onglets. Texte en 16 px pour éviter le zoom de l'iPhone.
  * Contrôlée (`value`, `onValueChange`) ou autonome.
  *

@@ -15,7 +15,7 @@ No more walking back to the dairy aisle because you forgot the butter: the app s
 - ✏️ **Everything can be edited**: items, categories, aisles, stores, units.
 - 🍲 **Recipes**: add a recipe for 6 people or 2 cakes, the ingredients are scaled and added to your list.
 - 📤 **Sharing**: send a list or a recipe to someone who imports it into their app (iPhone ↔ Android). You can also paste a list written by hand.
-- 💡 **Don't forget** _(v1.2)_: the app reminds you of what you usually buy, and shows which fruit and vegetables are in season.
+- 💡 **Don't forget**: the app reminds you of what you usually buy, and shows which fruit and vegetables are in season.
 - 🌍 **English, French or Spanish**: the interface and the starter catalogue, in British English (American words such as eggplant or zucchini work too) and the Spanish of Spain (Latin American words work too). The app starts in your phone's language; Settings → Preferences → Language switches it.
 - 🔒 **No account, no server, no ads, free.** Your data stays on your phone and the app works offline.
 
@@ -63,8 +63,12 @@ Optimised for **Chrome** on iPhone and Android. Address: **https://shoppinglist.
 
 ## Project status
 
-Available today: list, catalogue, shopping mode, stores built while shopping, recipes, sharing, don't forget, seasonal produce by region, English, French and Spanish. Coming next: see the [roadmap](docs/09-feuille-de-route.md). Specification in [`docs/`](docs/README.md) (in French).
+The app is complete: list, catalogue, shopping mode, stores built while shopping, recipes, sharing, don't forget, seasonal produce by region, in English, French and Spanish.
 
 ## For developers
 
-All the technical documentation (features, architecture, tests, roadmap) is in [`docs/`](docs/README.md), in French.
+The technical documentation is in French:
+
+- [Features](docs/fonctionnalites.md): what the app does and its rules.
+- [Architecture](docs/architecture.md): stack, code layout, data, technical choices.
+- [Quality and release](docs/qualite-et-publication.md): tests, versions, deployment.

@@ -4,7 +4,7 @@ let names: ReadonlyMap<string, string> | undefined;
 
 /**
  * Noms des articles du catalogue de départ dans la langue de l'app, par clé : un
- * partage n'envoie pas le nom d'un article qui l'a gardé (docs/02 § 9). Chargés à
+ * partage n'envoie pas le nom d'un article qui l'a gardé. Chargés à
  * part, peu après le démarrage (le catalogue est un fichier à part).
  */
 export async function loadCatalogNames(): Promise<void> {

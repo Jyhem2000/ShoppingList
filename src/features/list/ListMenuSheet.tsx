@@ -25,7 +25,7 @@ const t = texts.list.menuSheet;
 type View = "menu" | "rename" | "paste" | "clear" | "delete";
 
 /**
- * Menu `⋯` de la liste (docs/04 § 2.1, docs/03 B2, B6, F1, F2) : seulement des actions sur
+ * Menu `⋯` de la liste : seulement des actions sur
  * la liste courante — renommer, dupliquer, y ajouter le contenu d'une autre liste, la
  * partager, y coller une liste, vider, supprimer. Les autres listes :
  * toucher le nom de la liste. « Coller une liste » lit le presse-papiers ; s'il est

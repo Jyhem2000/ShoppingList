@@ -29,10 +29,10 @@ const toCreate = (entry: ParsedEntry): PendingAdd => ({
 });
 
 /**
- * Ajout à la liste courante (docs/03 A1 à A4, H8) : la saisie est découpée en
+ * Ajout à la liste courante : la saisie est découpée en
  * lignes ; les articles connus sont ajoutés tout de suite, les autres attendent une
  * réponse (« Déjà dans la liste », « Créer… »), un panneau à la fois.
- * `onAdded` : appelé pour chaque nouvelle ligne (mode courses, docs/03 C4).
+ * `onAdded` : appelé pour chaque nouvelle ligne (mode courses).
  */
 export function useAddToList(
   data: ListData | undefined,
@@ -53,7 +53,7 @@ export function useAddToList(
       // Sans unité précisée : celle qu'on achète le plus (unité selon l'usage). Un
       // article tout juste créé n'a pas encore d'achats : tel quel.
       const usual = data.addableById.get(article.id) ?? article;
-      // Toujours simplifiée (docs/03 H8).
+      // Toujours simplifiée.
       const amount = entryAmount(entry, usual, data.units, true);
       if (!amount) return undefined;
       const result = await addListItem(db, {
@@ -74,7 +74,7 @@ export function useAddToList(
         };
       feedback.add();
       added.current?.(result.item, article);
-      // Simplifiée (1200 g → 1,2 kg) : on le dit, avec « Annuler » (docs/03 H8).
+      // Simplifiée (1200 g → 1,2 kg) : on le dit, avec « Annuler ».
       const raw = entryAmount(entry, usual, data.units, false);
       if (raw && raw.unit.id !== amount.unit.id) {
         const item = result.item;
@@ -124,7 +124,7 @@ export function useAddToList(
   );
 
   /**
-   * « Une autre sorte » (docs/02 § 6) : ligne à part pour ce type, avec la quantité
+   * « Une autre sorte » : ligne à part pour ce type, avec la quantité
    * demandée (ou celle de l'article).
    */
   const addType = useCallback(

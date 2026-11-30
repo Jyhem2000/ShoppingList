@@ -20,7 +20,7 @@ import { daysSince } from "./backupAge";
 const t = texts.settings;
 
 /**
- * Écran Réglages (docs/04 § 2.7), organisé en accueil : « Mes données » en tête (le
+ * Écran Réglages, organisé en accueil : « Mes données » en tête (le
  * cœur du paramétrage, en grandes tuiles, avec la sauvegarde), puis l'application —
  * les préférences, réglées une fois pour toutes, derrière une seule ligne, l'aide et « À propos ».
  */

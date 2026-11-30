@@ -18,7 +18,7 @@ import { openSession } from "./sessions";
 import { getSettings, updateSettings } from "./settings";
 
 /**
- * Listes et lignes (docs/02 § 6, docs/03 B2 à B6). Une seule ligne par article et
+ * Listes et lignes. Une seule ligne par article et
  * par choix de types dans une liste : voir `addListItem` (items.ts).
  */
 const newId = () => crypto.randomUUID();
@@ -146,7 +146,7 @@ export async function updateItem(
 }
 
 /**
- * − / + d'une ligne (docs/02 § 5) : un pas de son unité, qui change au besoin
+ * − / + d'une ligne : un pas de son unité, qui change au besoin
  * (950 g → 1 kg → 1,5 kg ; 1 kg → 950 g, vers l'unité de l'article). Calculé depuis
  * la ligne enregistrée : des appuis rapprochés s'enchaînent sans se perdre.
  */
@@ -204,7 +204,7 @@ async function applyItemChanges(
 
 /**
  * Fusionne `line` dans `twin`, l'autre ligne active du même article avec les mêmes
- * types (docs/02 § 6), comme l'ajout d'une liste dans une autre (`planListMerge`) :
+ * types, comme l'ajout d'une liste dans une autre (`planListMerge`) :
  * quantités additionnées, ou ajoutées en note si les unités ne se convertissent pas ;
  * notes et recettes d'origine réunies. `line` disparaît ; la ligne réunie garde l'état
  * de `twin` et, cochée, un seul achat avec la quantité réunie.

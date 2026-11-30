@@ -1,5 +1,5 @@
 /**
- * Partager un fichier (docs/07 § 3, Web Share) : la feuille de partage du téléphone
+ * Partager un fichier (Web Share) : la feuille de partage du téléphone
  * (Fichiers, Drive, mail…) quand elle accepte les fichiers, sinon un téléchargement.
  * Renvoie `false` si l'utilisateur a fermé la feuille sans rien choisir.
  */
@@ -29,7 +29,7 @@ export async function shareOrDownload(file: File): Promise<boolean> {
 }
 
 /**
- * Partager un texte (docs/03 F1) : la feuille de partage du téléphone (Messages,
+ * Partager un texte : la feuille de partage du téléphone (Messages,
  * WhatsApp, Mail…). `unsupported` : pas de feuille de partage, on copiera le texte.
  */
 export async function shareText(

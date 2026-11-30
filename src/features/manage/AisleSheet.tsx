@@ -30,7 +30,7 @@ const t = texts.manage.aisle;
 type Step = "edit" | "merge" | "delete";
 
 /**
- * Un rayon (docs/03 G3) : nom et repère facultatifs (sans nom, son titre vient de ses
+ * Un rayon : nom et repère facultatifs (sans nom, son titre vient de ses
  * catégories), icône et couleur, catégories (pleine = principale,
  * contour = aussi ici ; toucher pour changer, ✕ pour retirer), fusion, suppression.
  * Tout est enregistré au fil de l'eau.
@@ -61,7 +61,7 @@ export function AisleSheet({
   const addable = categories
     .filter((c) => !c.isSystem && categoryRole(aisle, c.id) === "none")
     .sort(byName);
-  // Jamais « À placer » : ses catégories n'en sortiraient plus (docs/02 § 4).
+  // Jamais « À placer » : ses catégories n'en sortiraient plus.
   const others = aisles.filter((a) => a.id !== aisle.id && !a.isUnsorted);
   const textOf = (a: Aisle) => aisleText(a, categoryById, weights);
   const text = textOf(aisle);

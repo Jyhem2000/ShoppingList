@@ -10,7 +10,7 @@ function idOf(name: string): string {
   return article(name).id;
 }
 
-describe("searchArticles (docs/03 § A1, docs/07 § 7.2)", () => {
+describe("searchArticles", () => {
   it("trouve dès les premières lettres, le libellé exact en tête", () => {
     expect(names("tom")[0]).toBe("Tomates");
     expect(names("tom")).toContain("Tomates concassées");

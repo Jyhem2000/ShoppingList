@@ -13,7 +13,7 @@ import { RowButton } from "@/ui/RowButton";
 const t = texts.shopping.move;
 
 /**
- * Changer un article de rayon dans ce magasin (docs/03 C5, docs/02 § 4), en deux étapes :
+ * Changer un article de rayon dans ce magasin, en deux étapes :
  * le rayon (d'abord celui où l'on est, puis ceux où l'on trouve sa catégorie, puis les
  * autres), puis « seulement cet article » ou « toute la catégorie », avec retour possible.
  * `currentAisleId` : rayon actuel de l'article ; `hereAisleId` : rayon de la dernière coche.

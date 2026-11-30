@@ -37,7 +37,7 @@ const groupLabel = texts.list.unitGroups;
 const dimensionOf = (group: UnitGroup): Unit["dimension"] =>
   group === "mass" ? "mass" : group === "volume" ? "volume" : "other";
 
-/** Unités (docs/03 G4) : rangées par type, création, modification, suppression. */
+/** Unités : rangées par type, création, modification, suppression. */
 export function UnitsPage() {
   const units = useUnits();
   // `null` : aucune fiche ; `""` : nouvelle unité ; sinon l'id de l'unité ouverte.

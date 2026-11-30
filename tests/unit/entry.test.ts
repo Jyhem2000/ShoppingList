@@ -28,7 +28,7 @@ function enter(text: string, simplify = true): string[] {
   });
 }
 
-describe("un nombre seul compte des objets (docs/03 A2)", () => {
+describe("un nombre seul compte des objets", () => {
   it("pièce, contenant ou volume : N de l'unité par défaut", () => {
     expect(enter("2 oignons")).toEqual(["Oignons : × 2"]);
     expect(enter("6 œufs")).toEqual(["Œufs : × 6"]);
@@ -56,7 +56,7 @@ describe("un nombre seul compte des objets (docs/03 A2)", () => {
   });
 });
 
-describe("saisie naturelle : tableau de docs/03 § A2", () => {
+describe("saisie naturelle : tableau des fonctionnalités", () => {
   it("3 tomates → Tomates × 3 (un nombre seul compte des objets)", () => {
     expect(enter("3 tomates")).toEqual(["Tomates : × 3"]);
   });
@@ -220,7 +220,7 @@ describe("saisie naturelle : tableau de docs/03 § A2", () => {
   });
 });
 
-describe("listes à puces (docs/03 A2)", () => {
+describe("listes à puces", () => {
   it("une puce en tête ou entre deux articles sépare, pas le trait d'union", () => {
     expect(enter("- 200g de beurre - 3cl de lait • 2 pommes")).toEqual([
       "Beurre : 200 g",
@@ -255,7 +255,7 @@ describe("listes à puces (docs/03 A2)", () => {
   });
 });
 
-describe("unités de cuisine dans la barre d'ajout (docs/03 A2)", () => {
+describe("unités de cuisine dans la barre d'ajout", () => {
   it("ne s'achètent pas : l'article prend sa quantité habituelle", () => {
     expect(enter("1 verre de lait")).toEqual(["Lait : 6 L"]);
     expect(enter("2 cas de beurre")).toEqual(["Beurre : 250 g"]);
@@ -282,7 +282,7 @@ describe("unités de cuisine dans la barre d'ajout (docs/03 A2)", () => {
   });
 });
 
-describe("saisie en anglais (docs/03 A2, I3)", () => {
+describe("saisie en anglais", () => {
   const en = buildInitialData(0, { language: "en" });
   const unitId = (slug: string) =>
     en.units.find((u) => u.slug === slug)?.id ?? slug;
@@ -397,7 +397,7 @@ describe("saisie en anglais (docs/03 A2, I3)", () => {
   });
 });
 
-describe("saisie en espagnol (docs/03 A2, I4)", () => {
+describe("saisie en espagnol", () => {
   const es = buildInitialData(0, { language: "es" });
   const unitId = (slug: string) =>
     es.units.find((u) => u.slug === slug)?.id ?? slug;

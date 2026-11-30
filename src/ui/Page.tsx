@@ -15,7 +15,7 @@ import { cn } from "@/ui/utils";
  * toucher). `leading` : un bouton à gauche du titre (quitter les courses), `action`
  * un bouton à droite, `below` une ligne en dessous (barre de progression).
  * `backTo` : la flèche revient à l'écran précédent ; cet écran-ci seulement si
- * l'on n'en a pas (docs/04 § 1).
+ * l'on n'en a pas.
  */
 export function PageHeader({
   title,
@@ -177,7 +177,7 @@ export function Section({
 
 /**
  * Titre d'écran (Liste, Catalogue, Réglages, magasin en mode courses…) : le même partout,
- * en violet (docs/05 § 2).
+ * en violet.
  */
 export function PageTitle({
   children,
@@ -200,7 +200,7 @@ export function PageTitle({
 
 /**
  * Sous-titre d'une partie d'écran (Mes données, Application, Favoris…) : le même partout.
- * Un trait or le signale, dans les deux thèmes (aplat `--gold`, docs/05 § 2) ; le texte reste sobre.
+ * Un trait or le signale, dans les deux thèmes (aplat `--gold`) ; le texte reste sobre.
  */
 export function SectionTitle({
   children,

@@ -53,7 +53,7 @@ const replaceFailed = (error: unknown) => {
 };
 
 /**
- * Sauvegarde (docs/03 H4, docs/04 § 2.7), dans « Mes données » : garder une copie (fichier
+ * Sauvegarde, dans « Mes données » : garder une copie (fichier
  * par la feuille de partage du téléphone, ou texte dans le presse-papiers) et récupérer
  * une copie (fichier ou texte collé), en remplacement, après confirmation. Les quatre
  * actions ont le même poids : aucune n'est l'action principale de l'écran. En dessous,

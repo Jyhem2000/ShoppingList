@@ -22,7 +22,7 @@ import {
 
 const season = (key: string) => catalogData.find((a) => a.key === key)?.season;
 
-describe("saisonnalité (docs/03 D3)", () => {
+describe("saisonnalité", () => {
   it("de saison seulement pendant ses mois, y compris à cheval sur l'année", () => {
     const poireaux = { seasonMonths: [9, 10, 11, 12, 1, 2, 3, 4] };
     expect(inSeason(poireaux, 11)).toBe(true);
@@ -55,7 +55,7 @@ describe("saisonnalité (docs/03 D3)", () => {
   });
 });
 
-describe("mois de saison du catalogue (docs/06 § 4)", () => {
+describe("mois de saison du catalogue", () => {
   it("des mois valides, sans doublon, seulement pour les fruits, légumes et herbes", () => {
     for (const article of catalogData) {
       if (!article.season) continue;
@@ -103,7 +103,7 @@ describe("mois de saison du catalogue (docs/06 § 4)", () => {
   });
 });
 
-describe("région des saisons (docs/03 D3)", () => {
+describe("région des saisons", () => {
   it("chaque région a sa zone climatique", () => {
     expect(zoneOf("fr")).toBe("temperate");
     expect(zoneOf("gb")).toBe("temperate");
@@ -178,7 +178,7 @@ describe("région des saisons (docs/03 D3)", () => {
   });
 });
 
-describe("changer de région (docs/03 D3)", () => {
+describe("changer de région", () => {
   let database: ShoppingDatabase | undefined;
   afterEach(async () => {
     await database?.delete();

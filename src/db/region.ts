@@ -8,7 +8,7 @@ import type { ShoppingDatabase } from "./database";
 import { getSettings, updateSettings } from "./settings";
 
 /**
- * Change la région des saisons (docs/03 D4). Dans la même zone, enregistre seulement la
+ * Change la région des saisons. Dans la même zone, enregistre seulement la
  * région. Dans une autre zone, en une seule transaction, recopie les mois de la
  * nouvelle zone dans les articles du catalogue, puis enregistre la région ; comme le
  * changement de langue, cela ne compte pas comme une modification de l'article (date de

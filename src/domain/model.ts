@@ -1,5 +1,5 @@
 /**
- * Types des données (docs/07 § 5). Partagés par la logique métier (`src/domain/`)
+ * Types des données. Partagés par la logique métier (`src/domain/`)
  * et la base de données (`src/db/`) ; aucune dépendance à React ni à Dexie.
  */
 import type { Language } from "./language";
@@ -42,13 +42,13 @@ export interface Category extends Base {
   slug: string;
   name: string;
   /**
-   * Nom court choisi par l'utilisateur, pour le titre d'un rayon (docs/02 § 4) ; absent :
+   * Nom court choisi par l'utilisateur, pour le titre d'un rayon ; absent :
    * celui du catalogue (`catalogKey`) si la catégorie a gardé son nom, sinon le nom.
    */
   shortName?: string;
-  /** Nom d'icône Lucide (docs/05 § 4). */
+  /** Nom d'icône Lucide. */
   icon?: string;
-  /** Nom de la palette (docs/05 § 2). */
+  /** Nom de la palette. */
   color: string;
   useIconAsFallback: boolean;
   /** « Autres » : ne peut pas être supprimée. */
@@ -64,14 +64,14 @@ export interface Article extends Base {
   defaultUnitId: ID;
   /**
    * Unité par défaut choisie à la main dans la fiche article : elle l'emporte sur
-   * l'unité la plus achetée (docs/03 A2, unité selon l'usage).
+   * l'unité la plus achetée (unité selon l'usage).
    */
   defaultUnitChosen?: boolean;
   /** Ex. 6 pour les œufs ; sinon 1 (ou le pas de l'unité). */
   defaultQuantity?: number;
   /**
    * Article vendu au poids qui se compte (pommes, blancs de poulet) : un nombre tapé
-   * seul compte des pièces (« 3 pommes » → × 3, docs/03 A2).
+   * seul compte des pièces (« 3 pommes » → × 3).
    */
   countable?: boolean;
   /** Article générique (« Fruits au choix ») : en tête de sa catégorie et de son rayon. */
@@ -82,7 +82,7 @@ export interface Article extends Base {
   icon?: string;
   favorite: boolean;
   /**
-   * Mois de saison (1 à 12) là où l'on fait ses courses (docs/03 D3) : copiés du
+   * Mois de saison (1 à 12) là où l'on fait ses courses : copiés du
    * catalogue, modifiables dans la fiche article ; absents ou vides : pas de saison.
    */
   seasonMonths?: number[];
@@ -96,7 +96,7 @@ export interface Store extends Base {
   orderLocked: boolean;
   lastUsedAt?: number;
   /**
-   * Ordre appris des articles dans ce magasin (docs/07 § 7.6) : score par article,
+   * Ordre appris des articles dans ce magasin : score par article,
    * plus petit d'abord, comparé seulement entre articles d'un même rayon.
    */
   articleOrder?: Record<ID, number>;
@@ -112,7 +112,7 @@ export interface Aisle extends Base {
   storeId: ID;
   /**
    * Nom choisi par l'utilisateur ; vide = sans nom : le titre du rayon vient de ses
-   * catégories (docs/02 § 4).
+   * catégories.
    */
   name: string;
   /** Repère libre : « au fond du magasin ». */
@@ -124,7 +124,7 @@ export interface Aisle extends Base {
   categories: AisleCategory[];
   /**
    * Rayon « À placer » d'un magasin : les articles
-   * dont la catégorie n'a pas encore de rayon dans ce magasin (docs/03 C4).
+   * dont la catégorie n'a pas encore de rayon dans ce magasin.
    */
   isUnsorted: boolean;
 }
@@ -171,7 +171,7 @@ export interface Recipe extends Base {
     unitId: ID;
     acceptedTypes: string[];
     optional: boolean;
-    /** Quantité fixe : non recalculée selon le rendement (docs/02 § 7). */
+    /** Quantité fixe : non recalculée selon le rendement. */
     fixed: boolean;
   }[];
   steps?: string;
@@ -185,12 +185,12 @@ export interface ShoppingSession {
   status: "open" | "closed";
   closedAt?: number;
   /**
-   * Rayon ouvert par « Rayon suivant » (docs/03 C4) et quand : il devient le rayon en
+   * Rayon ouvert par « Rayon suivant » et quand : il devient le rayon en
    * cours tant qu'aucune coche plus récente n'en désigne un autre.
    */
   openedAisle?: { aisleId: ID; at: number };
   /**
-   * Catégories rangées dans un rayon pendant ces courses, et quand (docs/03 C4) : leurs
+   * Catégories rangées dans un rayon pendant ces courses, et quand : leurs
    * articles déjà dans la liste à ce moment, encore à prendre, restent affichés dans
    * « À placer » jusqu'à ce qu'on les coche.
    */
@@ -221,12 +221,12 @@ export interface Purchase {
 
 export interface Settings {
   /**
-   * Langue de l'app (docs/03 I3), choisie au premier lancement d'après le téléphone.
+   * Langue de l'app, choisie au premier lancement d'après le téléphone.
    * Absente des réglages d'avant la 1.3.0 : le français.
    */
   language?: Language;
   /**
-   * Région des saisons (docs/03 D4) : l'endroit où l'on fait ses courses, choisie au
+   * Région des saisons : l'endroit où l'on fait ses courses, choisie au
    * premier lancement d'après le fuseau horaire du téléphone. Absente des réglages
    * d'avant la 1.4.0 : la France métropolitaine.
    */
@@ -237,7 +237,7 @@ export interface Settings {
   catalogVersion: number;
   currentListId?: ID;
   /**
-   * « Pas cette fois » (anti-oubli, docs/03 D1) : article écarté à `at`, masqué tant
+   * « Pas cette fois » (anti-oubli) : article écarté à `at`, masqué tant
    * qu'aucunes courses n'ont été terminées depuis.
    */
   dismissedSuggestions: { articleId: ID; at: number }[];

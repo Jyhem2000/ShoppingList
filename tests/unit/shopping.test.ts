@@ -38,7 +38,7 @@ function order(positions: Record<string, number>) {
     .map((a) => a.id);
 }
 
-describe("apprentissage de l'ordre des rayons (docs/03 C7)", () => {
+describe("apprentissage de l'ordre des rayons", () => {
   it("range les rayons visités dans l'ordre du parcours", () => {
     const changes = learnAislePositions(
       aisles,
@@ -87,7 +87,7 @@ describe("apprentissage de l'ordre des rayons (docs/03 C7)", () => {
   });
 });
 
-describe("apprentissage de l'ordre des articles dans un rayon (docs/03 C7)", () => {
+describe("apprentissage de l'ordre des articles dans un rayon", () => {
   it("suit l'ordre des coches, rayon par rayon", () => {
     const purchases = [
       { aisleId: "fruits", articleId: "pommes", at: 1 },
@@ -108,7 +108,7 @@ describe("apprentissage de l'ordre des articles dans un rayon (docs/03 C7)", () 
   });
 });
 
-describe("pendant les courses (docs/03 C2, C4, C8)", () => {
+describe("pendant les courses", () => {
   it("un rayon est passé quand on a coché ailleurs depuis", () => {
     expect([...passedAisles(trip(["fruits", "pain"]))]).toEqual(["fruits"]);
     expect([...passedAisles(trip(["fruits", "pain", "fruits"]))]).toEqual([
@@ -156,7 +156,7 @@ describe("pendant les courses (docs/03 C2, C4, C8)", () => {
   });
 });
 
-describe("vue des courses : rangement en cochant (docs/03 C4)", () => {
+describe("vue des courses : rangement en cochant", () => {
   const base = { createdAt: 0, updatedAt: 0 };
   const aisle = (id: string, position: number, categoryId?: string): Aisle => ({
     ...base,
@@ -252,7 +252,7 @@ describe("vue des courses : rangement en cochant (docs/03 C4)", () => {
   });
 });
 
-describe("rouvrir les courses (docs/03 C8)", () => {
+describe("rouvrir les courses", () => {
   const closedAt = new Date(2026, 10, 13, 18, 30).getTime();
   const session = { id: "s", status: "closed" as const, closedAt };
 

@@ -11,7 +11,7 @@ import { quantitiesInList } from "@/common/format";
 import type { ListData } from "@/common/useListData";
 import { useCatalogPick } from "./useCatalogPick";
 /**
- * Grille d'articles du catalogue (docs/03 A5) : un tap ajoute l'article absent
+ * Grille d'articles du catalogue : un tap ajoute l'article absent
  * avec sa quantité par défaut ; s'il est déjà dans la liste, sa pastille de
  * quantité s'affiche et un tap ouvre le réglage − / + / ✕ au lieu d'ajouter.
  */

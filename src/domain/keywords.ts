@@ -1,7 +1,7 @@
 import { searchKey } from "./slug";
 
 /**
- * Dictionnaire de mots-clés (docs/06 § 5) : devine la catégorie, l'unité et l'icône
+ * Dictionnaire de mots-clés : devine la catégorie, l'unité et l'icône
  * d'un article créé par l'utilisateur. Comparaison sur les mots du libellé ;
  * la première règle trouvée gagne (les mots spécifiques sont rangés avant les génériques).
  */

@@ -1,7 +1,7 @@
 import type { Article } from "./model";
 
 /**
- * Saisonnalité (docs/03 D3). Un article est « de saison » un mois donné s'il a des mois
+ * Saisonnalité. Un article est « de saison » un mois donné s'il a des mois
  * de saison, pas tous les douze, et que ce mois en fait partie : un article de saison
  * toute l'année (carottes, thym) n'a pas de pastille, elle ne lui apprendrait rien.
  */
@@ -59,7 +59,7 @@ export function toggleMonth(
 }
 
 /**
- * Région des saisons (docs/03 D4) : l'endroit où l'on fait ses courses, indépendant de
+ * Région des saisons : l'endroit où l'on fait ses courses, indépendant de
  * la langue. Enregistrée dans les réglages (`Settings.region`).
  */
 export const regions = [
@@ -80,7 +80,7 @@ export type Region = (typeof regions)[number];
 /** Région des installations d'avant le choix de la région : la France métropolitaine. */
 export const DEFAULT_REGION: Region = "fr";
 
-/** Zones dont les mois sont écrits dans le catalogue (`season`, 06 § 4). */
+/** Zones dont les mois sont écrits dans le catalogue (`season`). */
 export type WrittenZone = "temperate" | "mediterranean";
 /** Mois de saison d'un article du catalogue, par zone écrite. */
 export type CatalogSeason = Partial<Record<WrittenZone, number[]>>;
@@ -272,7 +272,7 @@ export interface SeasonChange {
 }
 
 /**
- * Changer de région (docs/03 D4) : dans une autre zone, les mois de la nouvelle zone
+ * Changer de région : dans une autre zone, les mois de la nouvelle zone
  * remplacent ceux des articles du catalogue qui ont une saison connue, même changés à
  * la main dans la fiche ; un article sans mois dans la nouvelle zone n'en a plus. Les
  * articles créés à la main et ceux du catalogue sans saison (bananes) gardent les leurs.

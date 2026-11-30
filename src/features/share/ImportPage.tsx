@@ -94,12 +94,12 @@ const errors = {
 } as const;
 
 /**
- * Aperçu d'une liste ou d'une recette reçue, ou d'une liste collée (docs/02 § 9,
- * docs/03 E3, F2 et A8) : pour une liste, la liste cible (nouvelle liste ou une liste
+ * Aperçu d'une liste ou d'une recette reçue, ou d'une liste collée : pour
+ * une liste, la liste cible (nouvelle liste ou une liste
  * existante) ; pour une recette, son nom et son rendement. Puis le décompte, les lignes
  * à vérifier puis les lignes reconnues, chacune à cocher ; toucher une ligne choisit son
  * article. Le lien décide de ce qu'on importe ; un texte collé doit contenir un lien du
- * type attendu (sauf une liste en texte, docs/03 A8).
+ * type attendu (sauf une liste en texte).
  * Ouvert depuis un lien dans le navigateur de l'iPhone, il explique d'abord comment
  * l'ouvrir dans l'app installée (elle n'a pas les mêmes données).
  */

@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Accès partagé à l'enregistrement du service worker (docs/07 § 6), utilisé par
+ * Accès partagé à l'enregistrement du service worker, utilisé par
  * le bandeau de mise à jour et l'écran « À propos ».
  * Toutes les vérifications ont un délai maximal : un réseau de magasin très lent
  * ne doit jamais laisser une vérification en suspens.

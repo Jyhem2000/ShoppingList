@@ -2,7 +2,7 @@ import type { Article, ID, ItemStatus, ListItem, Purchase } from "./model";
 import { compareText } from "./slug";
 
 /**
- * Une ligne par article **et par choix de types** dans une liste (docs/02 § 6) :
+ * Une ligne par article **et par choix de types** dans une liste :
  * « Pommes · Golden » et « Pommes · Granny Smith » sont deux lignes, les mêmes types
  * (dans n'importe quel ordre, majuscules comprises) font la même ligne, et « peu
  * importe » (aucun type) est un choix comme un autre.
@@ -40,7 +40,7 @@ export const isPurchaseOf =
       : purchase.itemId === item.id;
 
 /**
- * « Une autre sorte » (docs/02 § 6) : les types de l'article qui n'ont pas encore leur
+ * « Une autre sorte » : les types de l'article qui n'ont pas encore leur
  * propre ligne (ce type seul) parmi les lignes actives de la liste.
  */
 export function otherTypes(

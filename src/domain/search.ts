@@ -8,7 +8,7 @@ import {
 } from "./slug";
 
 /**
- * Recherche d'articles pour la barre d'ajout (docs/07 § 7.2) : libellés et alias,
+ * Recherche d'articles pour la barre d'ajout : libellés et alias,
  * insensible aux accents, à la casse et au pluriel, avec une faute de frappe tolérée.
  */
 export interface SearchableArticle {

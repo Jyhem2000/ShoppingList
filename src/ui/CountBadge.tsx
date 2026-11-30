@@ -3,7 +3,7 @@ import { cn } from "@/ui/utils";
 
 /**
  * Pastille or d'un nombre ou d'une quantité (carte du catalogue, bouton « Faire le
- * tour ») : aplat or, texte gras (docs/05 § 2).
+ * tour ») : aplat or, texte gras.
  */
 export function CountBadge({
   children,

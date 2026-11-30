@@ -8,7 +8,7 @@ import { defineConfig, type Plugin } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { iconSvg } from "./scripts/iconSvg.ts";
 
-/** Informations de version injectées dans l'app (docs/07 § 9). */
+/** Informations de version injectées dans l'app. */
 const pkg = JSON.parse(
   readFileSync(new URL("./package.json", import.meta.url), "utf8"),
 ) as {
@@ -31,7 +31,7 @@ function gitCommit(): string {
 }
 
 /**
- * Canal de déploiement (docs/07 § 9), déduit de la branche construite par Cloudflare :
+ * Canal de déploiement, déduit de la branche construite par Cloudflare :
  * `main` → production, `dev` → préproduction, autre branche → aperçu ; en local → dev.
  */
 function channel(): string {
@@ -52,7 +52,7 @@ const buildInfo = {
 
 /**
  * Nom de l'app installée : « ShoppingList DEV » hors production, pour distinguer
- * les deux apps installées côte à côte sur le téléphone (docs/07 § 9).
+ * les deux apps installées côte à côte sur le téléphone.
  */
 const appName =
   buildInfo.channel === "production" ? "ShoppingList" : "ShoppingList DEV";

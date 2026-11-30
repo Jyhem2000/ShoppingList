@@ -21,11 +21,11 @@ const t = texts.list;
 const MAX_SUGGESTIONS = 5;
 
 /**
- * Barre d'ajout éclair (docs/03 A1, A2) et ses suggestions, affichées au-dessus
+ * Barre d'ajout éclair et ses suggestions, affichées au-dessus
  * (donc au-dessus du clavier). Entrée : la saisie entière est analysée ; tap sur
  * une suggestion : cet article, avec son type pour une suggestion par type
  * (« Pommes · Golden », quand on tape `pommes g`). La barre se vide et garde le clavier ouvert.
- * Sert aussi aux ingrédients d'une recette (docs/03 E1).
+ * Sert aussi aux ingrédients d'une recette.
  */
 export function AddArticleBar({
   data,
@@ -44,7 +44,7 @@ export function AddArticleBar({
   addLabel?: string;
   /** Indique ce que la liste courante contient déjà (pas dans une recette). */
   showInList?: boolean;
-  /** Ingrédients d'une recette : les unités de cuisine se lisent (docs/03 A2). */
+  /** Ingrédients d'une recette : les unités de cuisine se lisent. */
   recipe?: boolean;
   /** À droite de la barre (« Terminer » en mode courses). */
   trailing?: ReactNode;

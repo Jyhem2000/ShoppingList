@@ -50,7 +50,7 @@ function ListRow({
 }
 
 /**
- * Toutes les listes (docs/03 B2) : changer de liste, réordonner (glisser la
+ * Toutes les listes : changer de liste, réordonner (glisser la
  * poignée), créer une liste en y ajoutant le contenu d'autres listes.
  */
 export function ListsSheet({

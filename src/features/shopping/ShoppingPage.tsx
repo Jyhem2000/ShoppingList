@@ -89,7 +89,7 @@ type Panel =
   | { kind: "quantity"; itemId: ID };
 
 /**
- * Mode courses (docs/03 C1 à C6, docs/04 § 2.3) : grandes lignes par rayon, tap =
+ * Mode courses : grandes lignes par rayon, tap =
  * dans le caddie, glisser = pas pris, appui long = changer de rayon, tap sur la
  * quantité = la changer ; le rayon
  * terminé se replie, le rayon en cours est mis en évidence. ✕ quitte sans clôturer.
@@ -146,7 +146,7 @@ function Shopping({
     setExpanded((current) => new Map(current).set(key, open));
   };
 
-  // Une ligne qui doit se montrer (article déjà dans la liste, docs/05 § 6) : son bloc
+  // Une ligne qui doit se montrer (article déjà dans la liste) : son bloc
   // et sa catégorie de « À placer » se déplient.
   useOnPulse((id) => {
     const item = data.items.find((i) => i.id === id);
@@ -189,7 +189,7 @@ function Shopping({
   }, []);
   const adding = useAddToList(data, onAdded);
 
-  /** Cocher un article de « À placer » : il est rangé dans le rayon en cours (C4). */
+  /** Cocher un article de « À placer » : il est rangé dans le rayon en cours. */
   const place = (item: ListItem) => {
     const article = data.articleById.get(item.articleId);
     if (!article) return;
@@ -514,7 +514,7 @@ function Shopping({
         }
       />
 
-      {/* Bulles d'aide de la première course (docs/03 H12), une à la fois. */}
+      {/* Bulles d'aide de la première course, une à la fois. */}
       <HelpTip
         id="shopping-place"
         text={texts.tips.place}

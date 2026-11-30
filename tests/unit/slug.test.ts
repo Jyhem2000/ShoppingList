@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { setAppLanguage } from "@/domain/language";
 import { searchKey, slugify } from "@/domain/slug";
 
-describe("slugify (docs/02 § 1)", () => {
+describe("slugify", () => {
   it.each([
     ["Œufs bio", "oeufs-bio"],
     ["Crème fraîche épaisse", "creme-fraiche-epaisse"],

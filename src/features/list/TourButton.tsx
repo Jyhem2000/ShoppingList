@@ -8,7 +8,7 @@ import { CountBadge } from "@/ui/CountBadge";
 const t = texts.tour;
 
 /**
- * « Rien oublié ? Faire le tour » (docs/03 D1, D2), au-dessus des lignes : un seul
+ * « Rien oublié ? Faire le tour », au-dessus des lignes : un seul
  * bouton compact, avec le nombre d'articles qu'il est temps de racheter.
  */
 export function TourButton({ count }: { count: number }) {

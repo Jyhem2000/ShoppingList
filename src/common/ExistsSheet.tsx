@@ -16,9 +16,9 @@ import { addQuantityNote } from "@/domain/listMerge";
 const t = texts.list.exists;
 
 /**
- * Article déjà dans la liste (docs/03 A3) : rien n'est modifié d'office. « Ne rien
+ * Article déjà dans la liste : rien n'est modifié d'office. « Ne rien
  * faire » est le choix par défaut (Entrée ou fermer). « Une autre sorte » ajoute une
- * ligne à part pour un type de l'article (docs/02 § 6).
+ * ligne à part pour un type de l'article.
  */
 export function ExistsSheet({
   pending,
@@ -41,7 +41,7 @@ export function ExistsSheet({
       )
     : { kind: "incompatible" as const };
   const existing = lineQuantity(item, data.unitById, "long");
-  // Quel que soit le choix, la ligne existante se montre (docs/05 § 6).
+  // Quel que soit le choix, la ligne existante se montre.
   const done = () => {
     pulse(item.id);
     onDone();

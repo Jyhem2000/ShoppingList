@@ -25,7 +25,7 @@ function Steps({ steps }: { steps: readonly string[] }) {
   );
 }
 
-/** Premier lancement dans le navigateur : explique comment installer l'app (docs/04 § 2.11). */
+/** Premier lancement dans le navigateur : explique comment installer l'app. */
 export function InstallScreen({
   context,
   onContinue,

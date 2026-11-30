@@ -24,7 +24,7 @@ export function joinDetails(
 }
 
 /**
- * Détail d'un ingrédient (docs/02 § 7) : `detail` (ses sortes, ou ce que l'import en
+ * Détail d'un ingrédient : `detail` (ses sortes, ou ce que l'import en
  * fera), « facultatif », « quantité fixe », puis `after` (ce que l'ajout à une liste
  * en fera). Sans ingrédient (ligne de liste importée), `detail` seul.
  */
@@ -41,15 +41,15 @@ export function ingredientDetails(
   );
 }
 
-/** Ordre des catégories du catalogue de départ (docs/06 § 2). */
+/** Ordre des catégories du catalogue de départ. */
 export const catalogOrder = categoriesData.map((c) => c.key);
 
-/** Unité suggérée d'une catégorie du catalogue (docs/06 § 2), « pièce » à défaut. */
+/** Unité suggérée d'une catégorie du catalogue, « pièce » à défaut. */
 export function suggestedUnitKey(catalogKey: string | undefined): string {
   return categoriesData.find((c) => c.key === catalogKey)?.unit ?? PIECE_UNIT;
 }
 
-/** « Gala uniquement », « Gala ou Golden », puis la note (docs/02 § 6). */
+/** « Gala uniquement », « Gala ou Golden », puis la note. */
 export function lineDetails(
   item: Pick<ListItem, "acceptedTypes" | "note">,
 ): string | undefined {
@@ -64,7 +64,7 @@ export function lineDetails(
 
 /**
  * Recettes d'où vient une ligne : « via Raclette », « via Raclette, Tartiflette »
- * (docs/03 E2). Une recette supprimée depuis n'apparaît plus.
+ *. Une recette supprimée depuis n'apparaît plus.
  */
 export function recipeOrigin(
   item: Pick<ListItem, "fromRecipes">,
@@ -117,7 +117,7 @@ export function quantitiesInList(
   return result;
 }
 
-/** Nom court d'une catégorie (docs/02 § 4) : le sien, sinon celui du catalogue, sinon son nom. */
+/** Nom court d'une catégorie : le sien, sinon celui du catalogue, sinon son nom. */
 export function categoryShortName(
   category: Pick<Category, "name" | "shortName" | "catalogKey">,
 ): string {
@@ -168,7 +168,7 @@ export function categoryWeights(
   return weights;
 }
 
-/** Comment désigner un rayon à l'écran (docs/02 § 4). */
+/** Comment désigner un rayon à l'écran. */
 export interface AisleText {
   /** « Rayon », au-dessus du titre ; absent pour « À placer ». */
   kicker?: string;

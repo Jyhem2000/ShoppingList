@@ -5,7 +5,7 @@ import { purchaseOccasions } from "./occasions";
 import { byName } from "./slug";
 
 /**
- * Anti-oubli et tour de la cuisine (docs/03 D1, D2, 07 § 7.7) : d'après les achats des
+ * Anti-oubli et tour de la cuisine : d'après les achats des
  * courses terminées, ce qu'il est temps de racheter, et les articles habituels de chaque
  * catégorie. Rien n'est stocké : tout se recalcule à la lecture de l'historique.
  */
@@ -102,7 +102,7 @@ export interface Suggestion {
 }
 
 /**
- * À racheter (D1) : 90 % de l'intervalle habituel écoulé depuis le dernier achat, absent
+ * À racheter : 90 % de l'intervalle habituel écoulé depuis le dernier achat, absent
  * de la liste, pas écarté. Les plus en retard (rapporté à leur rythme) d'abord ;
  * `MAX_SUGGESTIONS` au plus.
  */
@@ -142,7 +142,7 @@ export function restockSuggestions(
 }
 
 /**
- * Tour de la cuisine (D2) : chaque catégorie (dans l'ordre donné) avec ses articles
+ * Tour de la cuisine : chaque catégorie (dans l'ordre donné) avec ses articles
  * habituels, favoris ou achetés au moins `TOUR_MIN_PURCHASES` fois, les plus achetés
  * d'abord. Les catégories sans article habituel sont sautées.
  */

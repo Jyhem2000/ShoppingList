@@ -40,7 +40,7 @@ type Panel =
   | { kind: "merge"; sources: ID[] }
   | { kind: "start" };
 
-/** Écran Liste (docs/04 § 2.1) : la liste courante triée par rayon, et la barre d'ajout. */
+/** Écran Liste : la liste courante triée par rayon, et la barre d'ajout. */
 export function ListPage() {
   const data = useListData();
   const navigate = useNavigate();
@@ -56,7 +56,7 @@ export function ListPage() {
 
   if (!data) return <Loading>{t.loading}</Loading>;
 
-  /** Retire des lignes, avec « Annuler » pendant 4 secondes (docs/03 B4). */
+  /** Retire des lignes, avec « Annuler » pendant 4 secondes. */
   const removeItems = (ids: ID[]) => {
     void deleteItems(db, ids).then((removed) => {
       const { items } = removed;
@@ -163,7 +163,7 @@ export function ListPage() {
           onRemove={removeItem}
         />
       )}
-      {/* Oubli à la caisse (C8) : sous les lignes, la liste est courte après les courses. */}
+      {/* Oubli à la caisse : sous les lignes, la liste est courte après les courses. */}
       {session?.closedAt &&
         canReopen(
           session,
