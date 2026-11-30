@@ -30,4 +30,16 @@ describe("monogram", () => {
       setAppLanguage("fr");
     }
   });
+
+  it("en espagnol, saute les petits mots espagnols", () => {
+    setAppLanguage("es");
+    try {
+      expect(monogram("Atún al natural")).toBe("AN");
+      expect(monogram("Pan de molde")).toBe("PM");
+      expect(monogram("Queso para raclette")).toBe("QR");
+      expect(monogram("Arroz con leche")).toBe("AL");
+    } finally {
+      setAppLanguage("fr");
+    }
+  });
 });

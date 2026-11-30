@@ -184,7 +184,7 @@ Articles, catégories, unités : liste + recherche → fiche d'édition. La fich
 ```
 ┌──────────────────────────────────┐
 │ 🥜 Peanut butter        × 1 pot  │  ← article reçu
-│    Confitures & Pâtes à tartiner │
+│    Confiture & Pâte à tartiner   │
 │ Peut-être chez toi :             │
 │  ( 🥜 Beurre de cacahuète )      │  ← même icône + même catégorie
 │  ( 🍫 Pâte à tartiner )          │

@@ -6,6 +6,7 @@ import { changeLanguage } from "@/db/language";
 import { createRecipe } from "@/db/recipes";
 import { seedDatabase } from "@/db/seed";
 import { createEmptyStore } from "@/db/stores";
+import { isPlural, languageOfPhone, setAppLanguage } from "@/domain/language";
 
 let database: ShoppingDatabase | undefined;
 
@@ -121,6 +122,21 @@ describe("changer de langue (docs/03 I3)", () => {
     ]);
   });
 
+  it("passe à l'espagnol : articles, catégories, unités et première liste", async () => {
+    const db = await seeded();
+    await changeLanguage(db, "es");
+    expect((await db.meta.get("settings"))?.value.language).toBe("es");
+    expect((await byKey(db, "pommes-de-terre")).name).toBe("Patatas");
+    expect((await byKey(db, "pommes")).types).toContain("Reineta");
+    const fruit = await db.categories.where("slug").equals("frutas").first();
+    expect(fruit?.name).toBe("Frutas");
+    const tin = await db.units.where("slug").equals("boite").first();
+    expect(tin).toMatchObject({ singular: "lata", plural: "latas" });
+    expect((await db.lists.toArray()).map((list) => list.name)).toEqual([
+      "Lista 1",
+    ]);
+  });
+
   it("garde le nom d'un article quand le nouveau est déjà pris", async () => {
     const db = await seeded();
     const tomatoes = await byKey(db, "tomates");
@@ -137,5 +153,27 @@ describe("changer de langue (docs/03 I3)", () => {
 
     expect((await db.articles.get(tomatoes.id))?.name).toBe("Tomates");
     expect((await byKey(db, "beurre")).name).toBe("Butter");
+  });
+});
+
+describe("langue du téléphone et pluriel (docs/03 I3, I4)", () => {
+  it("la première langue du téléphone, si l'app la parle ; sinon le français", () => {
+    expect(languageOfPhone(["es-ES", "fr-FR"])).toBe("es");
+    expect(languageOfPhone(["es-MX"])).toBe("es");
+    expect(languageOfPhone(["en-US"])).toBe("en");
+    expect(languageOfPhone(["de-DE", "es-ES"])).toBe("fr");
+    expect(languageOfPhone([])).toBe("fr");
+  });
+
+  it("pluriel : à partir de 2 en français, tout sauf 1 en espagnol", () => {
+    expect(isPlural(1.5)).toBe(false);
+    setAppLanguage("es");
+    try {
+      expect(isPlural(1)).toBe(false);
+      expect(isPlural(1.5)).toBe(true);
+      expect(isPlural(0)).toBe(true);
+    } finally {
+      setAppLanguage("fr");
+    }
   });
 });

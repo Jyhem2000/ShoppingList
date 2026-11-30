@@ -130,6 +130,32 @@ describe("rendement en clair (docs/02 § 7)", () => {
       setAppLanguage("fr");
     }
   });
+
+  it("en espagnol : pluriel sauf pour 1, accord du premier mot", () => {
+    setAppLanguage("es");
+    try {
+      expect(yieldLabel(4, "persona")).toBe("4 personas");
+      expect(yieldLabel(1, "personas")).toBe("1 persona");
+      expect(yieldLabel(2, "ración")).toBe("2 raciones");
+      expect(yieldLabel(1, "raciones")).toBe("1 ración");
+      expect(yieldLabel(3, "pez")).toBe("3 peces");
+      expect(yieldLabel(1, "peces")).toBe("1 pez");
+      expect(yieldLabel(2, "pan")).toBe("2 panes");
+      expect(yieldLabel(1, "postres")).toBe("1 postre");
+      expect(yieldLabel(1, "dulces")).toBe("1 dulce");
+      expect(yieldLabel(1, "chiles")).toBe("1 chile");
+      expect(yieldLabel(1, "pasteles")).toBe("1 pastel");
+      expect(yieldLabel(1, "botellines")).toBe("1 botellín");
+      expect(yieldLabel(1, "almacenes")).toBe("1 almacén");
+      expect(yieldLabel(1, "panes")).toBe("1 pan");
+      expect(yieldLabel(1, "exámenes")).toBe("1 examen");
+      expect(yieldLabel(2, "cafés")).toBe("2 cafés");
+      expect(yieldLabel(1.5, "litro")).toBe("1,5 litros");
+      expect(yieldLabel(6, "trozo de tarta")).toBe("6 trozos de tarta");
+    } finally {
+      setAppLanguage("fr");
+    }
+  });
 });
 
 describe("nom d'une recette reçue (docs/03 E3)", () => {

@@ -272,10 +272,75 @@ function agreeEn(word: string, plural: boolean): string {
   return word;
 }
 
+const UNACCENTED: Readonly<Record<string, string>> = {
+  á: "a",
+  é: "e",
+  í: "i",
+  ó: "o",
+  ú: "u",
+};
+
+const ACCENTED: Readonly<Record<string, string>> = {
+  a: "á",
+  e: "é",
+  i: "í",
+  o: "ó",
+  u: "ú",
+};
+
+/**
+ * Pluriels espagnols irréguliers des rendements (singulier → pluriel) : la règle
+ * générale ne les devine pas (« chiles » → « chile », mais « pasteles » → « pastel »).
+ */
+const IRREGULAR_ES: readonly (readonly [string, string])[] = [
+  ["chile", "chiles"],
+  ["tamal", "tamales"],
+];
+
+/**
+ * En espagnol : « persona » ↔ « personas », « ración » ↔ « raciones », « pez » ↔
+ * « peces », « pan » ↔ « panes », « postre » ↔ « postres », « dulce » ↔ « dulces ».
+ * Un mot terminé par `s` est laissé tel quel au pluriel : « cafés » est déjà un
+ * pluriel (« compás » → « compases » n'est pas deviné).
+ */
+function agreeEs(word: string, plural: boolean): string {
+  const lower = word.toLowerCase();
+  const irregular = IRREGULAR_ES.find((pair) => pair.includes(lower));
+  if (irregular) return sameCase(word, irregular[plural ? 1 : 0]);
+  if (plural) {
+    if (/[sx]$/.test(lower)) return word;
+    if (lower.endsWith("z")) return `${word.slice(0, -1)}ces`;
+    const accented = /([áéíóú])n$/.exec(lower);
+    if (accented) {
+      const [, vowel = ""] = accented;
+      return `${word.slice(0, -2)}${UNACCENTED[vowel] ?? vowel}nes`;
+    }
+    if (/[aeiouáéíóú]$/.test(lower)) return `${word}s`;
+    return `${word}es`;
+  }
+  // « raciones » → « ración », « botellines » → « botellín », « almacenes » →
+  // « almacén » : mot de plusieurs syllabes en -n, accent sur la dernière ; « panes » →
+  // « pan » (une syllabe), « exámenes » → « examen » (accent du pluriel retiré).
+  if (/[aeiouáéíóú]nes$/.test(lower)) {
+    const stem = word.slice(0, -2);
+    if (/[áéíóú]/.test(lower))
+      return stem.replace(/[áéíóú]/g, (vowel) => UNACCENTED[vowel] ?? vowel);
+    const syllables = lower.slice(0, -2).match(/[aeiou]+/g)?.length ?? 0;
+    if (syllables < 2) return stem;
+    const vowel = stem.at(-2) ?? "";
+    return `${stem.slice(0, -2)}${ACCENTED[vowel] ?? vowel}n`;
+  }
+  if (/[aeiou]ces$/.test(lower)) return `${word.slice(0, -3)}z`;
+  if (/[aeiou][lnrdj]es$/.test(lower)) return word.slice(0, -2);
+  if (lower.endsWith("s")) return word.slice(0, -1);
+  return word;
+}
+
 /** Accord du premier mot de l'unité de rendement, selon la langue. */
 const AGREE: ByLanguage<(word: string, plural: boolean) => string> = {
   fr: agreeFr,
   en: agreeEn,
+  es: agreeEs,
 };
 
 /**

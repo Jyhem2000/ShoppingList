@@ -3,11 +3,13 @@
     "key": "fruits",
     "name": {
       "fr": "Fruits",
-      "en": "Fruit"
+      "en": "Fruit",
+      "es": "Frutas"
     },
     "short": {
       "fr": "Fruits",
-      "en": "Fruit"
+      "en": "Fruit",
+      "es": "Frutas"
     },
     "family": "fruits-legumes",
     "unit": "kg",
@@ -18,11 +20,13 @@
     "key": "legumes",
     "name": {
       "fr": "Légumes",
-      "en": "Vegetables"
+      "en": "Vegetables",
+      "es": "Verduras"
     },
     "short": {
       "fr": "Légumes",
-      "en": "Veg"
+      "en": "Veg",
+      "es": "Verduras"
     },
     "family": "fruits-legumes",
     "unit": "kg",
@@ -33,11 +37,13 @@
     "key": "herbes-aromatiques",
     "name": {
       "fr": "Herbes aromatiques",
-      "en": "Fresh herbs"
+      "en": "Fresh herbs",
+      "es": "Hierbas aromáticas"
     },
     "short": {
       "fr": "Herbes",
-      "en": "Herbs"
+      "en": "Herbs",
+      "es": "Hierbas"
     },
     "family": "fruits-legumes",
     "unit": "botte",
@@ -48,11 +54,13 @@
     "key": "pain-viennoiseries",
     "name": {
       "fr": "Pain & Viennoiseries",
-      "en": "Bread & Pastries"
+      "en": "Bread & Pastries",
+      "es": "Pan y bollería"
     },
     "short": {
       "fr": "Pain",
-      "en": "Bread"
+      "en": "Bread",
+      "es": "Pan"
     },
     "family": "boulangerie",
     "unit": "piece",
@@ -63,11 +71,13 @@
     "key": "viande",
     "name": {
       "fr": "Viande",
-      "en": "Meat"
+      "en": "Meat",
+      "es": "Carne"
     },
     "short": {
       "fr": "Viande",
-      "en": "Meat"
+      "en": "Meat",
+      "es": "Carne"
     },
     "family": "viandes-poissons",
     "unit": "g",
@@ -78,11 +88,13 @@
     "key": "volaille",
     "name": {
       "fr": "Volaille",
-      "en": "Poultry"
+      "en": "Poultry",
+      "es": "Aves"
     },
     "short": {
       "fr": "Volaille",
-      "en": "Poultry"
+      "en": "Poultry",
+      "es": "Aves"
     },
     "family": "viandes-poissons",
     "unit": "g",
@@ -93,11 +105,13 @@
     "key": "charcuterie",
     "name": {
       "fr": "Charcuterie",
-      "en": "Cooked meats & Charcuterie"
+      "en": "Charcuterie",
+      "es": "Charcutería y embutidos"
     },
     "short": {
       "fr": "Charcuterie",
-      "en": "Cooked meats"
+      "en": "Cooked meats",
+      "es": "Embutidos"
     },
     "family": "frais",
     "unit": "paquet",
@@ -108,11 +122,13 @@
     "key": "poisson-fruits-de-mer",
     "name": {
       "fr": "Poisson & Fruits de mer",
-      "en": "Fish & Seafood"
+      "en": "Fish & Seafood",
+      "es": "Pescado y marisco"
     },
     "short": {
       "fr": "Poisson",
-      "en": "Fish"
+      "en": "Fish",
+      "es": "Pescado"
     },
     "family": "viandes-poissons",
     "unit": "g",
@@ -123,11 +139,13 @@
     "key": "traiteur",
     "name": {
       "fr": "Traiteur & Plats préparés",
-      "en": "Deli & Ready meals"
+      "en": "Deli & Ready meals",
+      "es": "Platos preparados"
     },
     "short": {
       "fr": "Traiteur",
-      "en": "Deli"
+      "en": "Deli",
+      "es": "Preparados"
     },
     "family": "frais",
     "unit": "barquette",
@@ -138,11 +156,13 @@
     "key": "lait-creme-beurre",
     "name": {
       "fr": "Crèmerie & Œufs",
-      "en": "Dairy & Eggs"
+      "en": "Dairy & Eggs",
+      "es": "Lácteos y huevos"
     },
     "short": {
       "fr": "Crèmerie & Œufs",
-      "en": "Dairy & eggs"
+      "en": "Dairy & eggs",
+      "es": "Lácteos"
     },
     "family": "frais",
     "unit": "piece",
@@ -153,11 +173,13 @@
     "key": "yaourts-desserts",
     "name": {
       "fr": "Yaourts & Desserts frais",
-      "en": "Yoghurts & Chilled desserts"
+      "en": "Yoghurts & Desserts",
+      "es": "Yogures y postres"
     },
     "short": {
       "fr": "Yaourts",
-      "en": "Yoghurts"
+      "en": "Yoghurts",
+      "es": "Yogures"
     },
     "family": "frais",
     "unit": "piece",
@@ -168,11 +190,13 @@
     "key": "fromages",
     "name": {
       "fr": "Fromages",
-      "en": "Cheese"
+      "en": "Cheese",
+      "es": "Quesos"
     },
     "short": {
       "fr": "Fromages",
-      "en": "Cheese"
+      "en": "Cheese",
+      "es": "Quesos"
     },
     "family": "frais",
     "unit": "piece",
@@ -183,11 +207,13 @@
     "key": "pates-riz-feculents",
     "name": {
       "fr": "Pâtes, Riz & Féculents",
-      "en": "Pasta, Rice & Grains"
+      "en": "Pasta, Rice & Grains",
+      "es": "Pasta, arroz y legumbres"
     },
     "short": {
       "fr": "Pâtes & riz",
-      "en": "Pasta & rice"
+      "en": "Pasta & rice",
+      "es": "Pasta y arroz"
     },
     "family": "epicerie-salee",
     "unit": "paquet",
@@ -198,11 +224,13 @@
     "key": "conserves-bocaux",
     "name": {
       "fr": "Conserves & Bocaux",
-      "en": "Tins & Jars"
+      "en": "Tins & Jars",
+      "es": "Conservas"
     },
     "short": {
       "fr": "Conserves",
-      "en": "Tins"
+      "en": "Tins",
+      "es": "Conservas"
     },
     "family": "epicerie-salee",
     "unit": "boite",
@@ -213,11 +241,13 @@
     "key": "sauces-condiments",
     "name": {
       "fr": "Sauces & Condiments",
-      "en": "Sauces & Condiments"
+      "en": "Sauces & Condiments",
+      "es": "Salsas y condimentos"
     },
     "short": {
       "fr": "Sauces",
-      "en": "Sauces"
+      "en": "Sauces",
+      "es": "Salsas"
     },
     "family": "epicerie-salee",
     "unit": "pot",
@@ -228,11 +258,13 @@
     "key": "epices",
     "name": {
       "fr": "Sel, Poivre & Épices",
-      "en": "Salt, Pepper & Spices"
+      "en": "Salt, Pepper & Spices",
+      "es": "Sal, pimienta y especias"
     },
     "short": {
       "fr": "Épices",
-      "en": "Spices"
+      "en": "Spices",
+      "es": "Especias"
     },
     "family": "epicerie-salee",
     "unit": "pot",
@@ -244,11 +276,13 @@
     "key": "huiles-vinaigres",
     "name": {
       "fr": "Huiles & Vinaigres",
-      "en": "Oils & Vinegars"
+      "en": "Oils & Vinegars",
+      "es": "Aceites y vinagres"
     },
     "short": {
       "fr": "Huiles",
-      "en": "Oils"
+      "en": "Oils",
+      "es": "Aceites"
     },
     "family": "epicerie-salee",
     "unit": "bouteille",
@@ -259,11 +293,13 @@
     "key": "aperitif",
     "name": {
       "fr": "Apéritif",
-      "en": "Snacks & Nibbles"
+      "en": "Snacks & Nibbles",
+      "es": "Aperitivos"
     },
     "short": {
       "fr": "Apéro",
-      "en": "Snacks"
+      "en": "Snacks",
+      "es": "Aperitivos"
     },
     "family": "epicerie-salee",
     "unit": "sachet",
@@ -274,11 +310,13 @@
     "key": "cuisine-du-monde",
     "name": {
       "fr": "Cuisine du monde",
-      "en": "World foods"
+      "en": "World foods",
+      "es": "Cocina internacional"
     },
     "short": {
       "fr": "Monde",
-      "en": "World"
+      "en": "World",
+      "es": "Internacional"
     },
     "family": "epicerie-salee",
     "unit": "piece",
@@ -289,11 +327,13 @@
     "key": "farine-sucre-patisserie",
     "name": {
       "fr": "Farine, Sucre & Pâtisserie",
-      "en": "Flour, Sugar & Baking"
+      "en": "Flour, Sugar & Baking",
+      "es": "Harina, azúcar y repostería"
     },
     "short": {
       "fr": "Pâtisserie",
-      "en": "Baking"
+      "en": "Baking",
+      "es": "Repostería"
     },
     "family": "epicerie-sucree",
     "unit": "paquet",
@@ -304,11 +344,13 @@
     "key": "petit-dejeuner",
     "name": {
       "fr": "Céréales & Petit-déjeuner",
-      "en": "Cereals & Breakfast"
+      "en": "Cereals & Breakfast",
+      "es": "Cereales y desayuno"
     },
     "short": {
       "fr": "Petit-déj",
-      "en": "Breakfast"
+      "en": "Breakfast",
+      "es": "Desayuno"
     },
     "family": "epicerie-sucree",
     "unit": "paquet",
@@ -319,11 +361,13 @@
     "key": "biscuits-gateaux",
     "name": {
       "fr": "Biscuits & Gâteaux",
-      "en": "Biscuits & Cakes"
+      "en": "Biscuits & Cakes",
+      "es": "Galletas y bizcochos"
     },
     "short": {
       "fr": "Biscuits",
-      "en": "Biscuits"
+      "en": "Biscuits",
+      "es": "Galletas"
     },
     "family": "epicerie-sucree",
     "unit": "paquet",
@@ -334,11 +378,13 @@
     "key": "chocolat-confiserie",
     "name": {
       "fr": "Chocolat & Confiserie",
-      "en": "Chocolate & Sweets"
+      "en": "Chocolate & Sweets",
+      "es": "Chocolate y golosinas"
     },
     "short": {
       "fr": "Chocolat",
-      "en": "Chocolate"
+      "en": "Chocolate",
+      "es": "Chocolate"
     },
     "family": "epicerie-sucree",
     "unit": "piece",
@@ -348,12 +394,14 @@
   {
     "key": "confitures-tartiner",
     "name": {
-      "fr": "Confitures & Pâtes à tartiner",
-      "en": "Jams & Spreads"
+      "fr": "Confiture & Pâte à tartiner",
+      "en": "Jams & Spreads",
+      "es": "Mermeladas y cremas"
     },
     "short": {
       "fr": "Confitures",
-      "en": "Jams"
+      "en": "Jams",
+      "es": "Mermeladas"
     },
     "family": "epicerie-sucree",
     "unit": "pot",
@@ -364,11 +412,13 @@
     "key": "cafe-the",
     "name": {
       "fr": "Café & Thé",
-      "en": "Tea & Coffee"
+      "en": "Tea & Coffee",
+      "es": "Café e infusiones"
     },
     "short": {
       "fr": "Café & thé",
-      "en": "Tea & coffee"
+      "en": "Tea & coffee",
+      "es": "Café y té"
     },
     "family": "epicerie-sucree",
     "unit": "paquet",
@@ -379,11 +429,13 @@
     "key": "eaux",
     "name": {
       "fr": "Eaux",
-      "en": "Water"
+      "en": "Water",
+      "es": "Agua"
     },
     "short": {
       "fr": "Eaux",
-      "en": "Water"
+      "en": "Water",
+      "es": "Agua"
     },
     "family": "boissons",
     "unit": "pack",
@@ -394,11 +446,13 @@
     "key": "jus-sodas",
     "name": {
       "fr": "Jus & Sodas",
-      "en": "Juices & Soft drinks"
+      "en": "Juices & Soft drinks",
+      "es": "Zumos y refrescos"
     },
     "short": {
       "fr": "Jus & sodas",
-      "en": "Soft drinks"
+      "en": "Soft drinks",
+      "es": "Refrescos"
     },
     "family": "boissons",
     "unit": "bouteille",
@@ -409,11 +463,13 @@
     "key": "alcools",
     "name": {
       "fr": "Bières, Vins & Alcools",
-      "en": "Beer, Wine & Spirits"
+      "en": "Beer, Wine & Spirits",
+      "es": "Cerveza, vino y licores"
     },
     "short": {
       "fr": "Alcools",
-      "en": "Alcohol"
+      "en": "Alcohol",
+      "es": "Alcohol"
     },
     "family": "boissons",
     "unit": "bouteille",
@@ -424,11 +480,13 @@
     "key": "surgeles",
     "name": {
       "fr": "Surgelés",
-      "en": "Frozen"
+      "en": "Frozen",
+      "es": "Congelados"
     },
     "short": {
       "fr": "Surgelés",
-      "en": "Frozen"
+      "en": "Frozen",
+      "es": "Congelados"
     },
     "family": "surgeles",
     "unit": "sachet",
@@ -439,11 +497,13 @@
     "key": "glaces",
     "name": {
       "fr": "Glaces",
-      "en": "Ice cream"
+      "en": "Ice cream",
+      "es": "Helados"
     },
     "short": {
       "fr": "Glaces",
-      "en": "Ice cream"
+      "en": "Ice cream",
+      "es": "Helados"
     },
     "family": "surgeles",
     "unit": "piece",
@@ -454,11 +514,13 @@
     "key": "hygiene-beaute",
     "name": {
       "fr": "Hygiène & Beauté",
-      "en": "Health & Beauty"
+      "en": "Health & Beauty",
+      "es": "Higiene y belleza"
     },
     "short": {
       "fr": "Hygiène",
-      "en": "Toiletries"
+      "en": "Toiletries",
+      "es": "Higiene"
     },
     "family": "hygiene",
     "unit": "piece",
@@ -469,11 +531,13 @@
     "key": "papier-mouchoirs",
     "name": {
       "fr": "Papier toilette & Mouchoirs",
-      "en": "Toilet roll & Tissues"
+      "en": "Toilet roll & Tissues",
+      "es": "Papel y pañuelos"
     },
     "short": {
       "fr": "Papier",
-      "en": "Paper"
+      "en": "Paper",
+      "es": "Papel"
     },
     "family": "hygiene",
     "unit": "piece",
@@ -484,11 +548,13 @@
     "key": "entretien",
     "name": {
       "fr": "Entretien & Lessive",
-      "en": "Cleaning & Laundry"
+      "en": "Cleaning & Laundry",
+      "es": "Limpieza y lavado"
     },
     "short": {
       "fr": "Entretien",
-      "en": "Cleaning"
+      "en": "Cleaning",
+      "es": "Limpieza"
     },
     "family": "maison",
     "unit": "piece",
@@ -499,11 +565,13 @@
     "key": "cuisine-maison",
     "name": {
       "fr": "Cuisine & Maison",
-      "en": "Kitchen & Home"
+      "en": "Kitchen & Home",
+      "es": "Cocina y hogar"
     },
     "short": {
       "fr": "Maison",
-      "en": "Home"
+      "en": "Home",
+      "es": "Hogar"
     },
     "family": "maison",
     "unit": "piece",
@@ -514,11 +582,13 @@
     "key": "bebe",
     "name": {
       "fr": "Bébé",
-      "en": "Baby"
+      "en": "Baby",
+      "es": "Bebé"
     },
     "short": {
       "fr": "Bébé",
-      "en": "Baby"
+      "en": "Baby",
+      "es": "Bebé"
     },
     "family": "hygiene",
     "unit": "piece",
@@ -529,11 +599,13 @@
     "key": "animaux",
     "name": {
       "fr": "Animaux",
-      "en": "Pets"
+      "en": "Pets",
+      "es": "Mascotas"
     },
     "short": {
       "fr": "Animaux",
-      "en": "Pets"
+      "en": "Pets",
+      "es": "Mascotas"
     },
     "family": "maison",
     "unit": "piece",
@@ -544,7 +616,8 @@
     "key": "autres",
     "name": {
       "fr": "Autres",
-      "en": "Other"
+      "en": "Other",
+      "es": "Otros"
     },
     "unit": "piece",
     "color": "gris",
@@ -555,7 +628,8 @@
     "key": "achats-ponctuels",
     "name": {
       "fr": "Achats ponctuels",
-      "en": "One-off purchases"
+      "en": "One-off purchases",
+      "es": "Compras puntuales"
     },
     "unit": "piece",
     "color": "lilas",

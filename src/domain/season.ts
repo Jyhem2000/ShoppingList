@@ -70,6 +70,9 @@ export const regions = [
   "ch",
   "gb",
   "ie",
+  "es",
+  "pt",
+  "it",
   "south",
 ] as const;
 export type Region = (typeof regions)[number];
@@ -102,6 +105,9 @@ const ZONES: Record<Region, SeasonZone> = {
   ch: "temperate",
   gb: "temperate",
   ie: "temperate",
+  es: "mediterranean",
+  pt: "mediterranean",
+  it: "mediterranean",
   south: "southern",
 };
 
@@ -154,6 +160,15 @@ const TIME_ZONES: Record<string, Region> = {
   "Europe/Jersey": "gb",
   "Europe/Isle_of_Man": "gb",
   "Europe/Dublin": "ie",
+  "Europe/Madrid": "es",
+  "Atlantic/Canary": "es",
+  "Africa/Ceuta": "es",
+  "Europe/Lisbon": "pt",
+  "Atlantic/Madeira": "pt",
+  "Atlantic/Azores": "pt",
+  "Europe/Rome": "it",
+  "Europe/Vatican": "it",
+  "Europe/San_Marino": "it",
 };
 
 /** Fuseaux de l'hémisphère sud (préfixes de continent, puis fuseaux un à un). */
@@ -204,6 +219,9 @@ const COUNTRIES: Record<string, Region> = {
   GB: "gb",
   UK: "gb",
   IE: "ie",
+  ES: "es",
+  PT: "pt",
+  IT: "it",
   AU: "south",
   NZ: "south",
   ZA: "south",
@@ -221,7 +239,8 @@ const COUNTRIES: Record<string, Region> = {
 /**
  * Région du premier lancement : d'après le fuseau horaire du téléphone, plus fiable que
  * la langue (sa région suit souvent la langue choisie plutôt que le pays) ; à défaut, le
- * pays d'une de ses langues (`fr-CH`) ; sinon la France métropolitaine. Le Sud-Est de la
+ * pays d'une de ses langues (`fr-CH`) ; sinon l'Espagne pour un téléphone en espagnol
+ * (Mexique, Colombie…), la France métropolitaine pour les autres. Le Sud-Est de la
  * France ne se devine pas (même fuseau) : il se choisit.
  */
 export function regionOfPhone(
@@ -242,6 +261,7 @@ export function regionOfPhone(
     const region = country && COUNTRIES[country];
     if (region) return region;
   }
+  if (tags[0]?.toLowerCase().startsWith("es")) return "es";
   return DEFAULT_REGION;
 }
 

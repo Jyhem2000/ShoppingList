@@ -28,6 +28,8 @@ Fichiers prévus dans `src/data/` : `categories.json`, `units.json`, `store-temp
 
 En anglais (§ 4), dans le même ordre : piece, gram, kilogram, millilitre, centilitre, litre, pack, tin, bottle, bag, packet, jar, bunch, tray, slice ; pour les recettes, tablespoon (tbsp), teaspoon (tsp), pinch, glass, decilitre.
 
+En espagnol : unidad, gramo, kilogramo, mililitro, centilitro, litro, pack, lata, botella, bolsa, paquete, bote, manojo, bandeja, loncha ; pour les recettes, cucharada (cda.), cucharadita (cdta.), pizca, vaso, decilitro.
+
 Affichage :
 
 - dans les listes, le **symbole** pour les poids et volumes (`1,2 kg`, `50 cl`) ; le litre s'écrit **`L`** majuscule (symbole admis par le système international) pour ne jamais confondre `1 l` et `11` ; les autres unités **en toutes lettres** (« 2 tranches », « 1 barquette ») : une abréviation comme « tr. » ou « barq. » n'est pas claire (elles restent reconnues à la saisie) ;
@@ -127,7 +129,7 @@ Chaque catégorie (sauf les catégories système) a aussi un **nom court** et un
 | `petit-dejeuner`          | Céréales & Petit-déjeuner           | paquet                    | Petit-déj       | Épicerie sucrée    |
 | `biscuits-gateaux`        | Biscuits & Gâteaux                  | paquet                    | Biscuits        | Épicerie sucrée    |
 | `chocolat-confiserie`     | Chocolat & Confiserie               | pièce                     | Chocolat        | Épicerie sucrée    |
-| `confitures-tartiner`     | Confitures & Pâtes à tartiner       | pot                       | Confitures      | Épicerie sucrée    |
+| `confitures-tartiner`     | Confiture & Pâte à tartiner         | pot                       | Confitures      | Épicerie sucrée    |
 | `cafe-the`                | Café & Thé                          | paquet                    | Café & thé      | Épicerie sucrée    |
 | `eaux`                    | Eaux                                | pack                      | Eaux            | Boissons           |
 | `jus-sodas`               | Jus & Sodas                         | bouteille                 | Jus & sodas     | Boissons           |
@@ -154,11 +156,11 @@ Pas de modèles de magasin : ils regrouperaient les catégories de façon arbitr
 ## 4. Catalogue de départ
 
 - **~500 articles** courants en France (483 aujourd'hui), répartis dans toutes les catégories : 10 à 20 articles par catégorie, davantage pour les fruits et légumes. Un grand catalogue limite les créations manuelles, donc les doublons au moment du partage ([02 § 9](02-modele-metier.md#9-partage-dune-liste)).
-- Format de chaque entrée — les textes sont **par langue**, français (`fr`) et anglais (`en`) :
+- Format de chaque entrée — les textes sont **par langue**, français (`fr`), anglais (`en`) et espagnol (`es`) :
   ```json
   {
     "key": "pommes",
-    "name": { "fr": "Pommes", "en": "Apples" },
+    "name": { "fr": "Pommes", "en": "Apples", "es": "Manzanas" },
     "types": {
       "fr": [
         "Gala",
@@ -177,6 +179,15 @@ Pas de modèles de magasin : ils regrouperaient les catégories de façon arbitr
         "Reine des Reinettes",
         "Braeburn",
         "Cox"
+      ],
+      "es": [
+        "Gala",
+        "Golden",
+        "Granny Smith",
+        "Pink Lady",
+        "Reineta",
+        "Braeburn",
+        "Cox"
       ]
     },
     "category": "fruits",
@@ -184,13 +195,14 @@ Pas de modèles de magasin : ils regrouperaient les catégories de façon arbitr
     "icon": "red-apple"
   }
   ```
-  Chaque texte existe dans les deux langues (vérifié par les tests) ; les alias peuvent différer d'une langue à l'autre (mots courants du pays). Les **types** ont le même nombre dans chaque langue, dans le même ordre : le type à la même place est sa traduction (« Golden » = « Golden Delicious »), ce qui sert au changement de langue et à l'import d'un partage (vérifié par les tests). Un article créé depuis le catalogue prend les textes de la langue de l'app.
+  Chaque texte existe dans chaque langue (vérifié par les tests) ; les alias peuvent différer d'une langue à l'autre (mots courants du pays). Les **types** ont le même nombre dans chaque langue, dans le même ordre : le type à la même place est sa traduction (« Golden » = « Golden Delicious »), ce qui sert au changement de langue et à l'import d'un partage (vérifié par les tests). Un article créé depuis le catalogue prend les textes de la langue de l'app.
 - _v1.3 (I3)_ : **anglais britannique** (aubergine, courgette, coriander, crisps, tin) ; les mots américains sont des alias (eggplant, zucchini, cilantro, potato chips, can). Les articles génériques s'écrivent « Any … » (_Any fruit_, _Any cheese_). Unités : `boite` = tin (alias can), `sachet` = bag, `paquet` = packet (alias box), `pot` = jar (alias tub), `barquette` = tray (alias punnet), `botte` = bunch ; cuillères : tbsp, tsp.
+- _v1.5 (I4)_ : **espagnol d'Espagne** (patatas, melocotones, zumo, judías verdes, lata) ; les mots d'Amérique latine sont des alias (papas, duraznos, jugo, ejotes, frutillas, paltas, porotos, choclo). Les articles génériques s'écrivent « … variado(s) / variada » (_Fruta variada_, _Queso variado_). Unités : `piece` = unidad (alias ud.), `boite` = lata, `sachet` = bolsa, `paquet` = paquete, `pot` = bote (alias tarro), `barquette` = bandeja, `botte` = manojo, `tranche` = loncha ; cuillères : cda., cdta. Écrit d'après l'usage des supermarchés espagnols, relu par catégorie.
 - `key` = clé catalogue : identifiant technique **sans langue**, écrit sous forme de slug français pour rester lisible, **figé pour toujours** (même si le libellé change dans une version future). Il n'est jamais affiché.
 - `types` uniquement quand c'est utile (pommes, pommes de terre, lait, farine…), sinon absent.
 - `aliases` : synonymes, abréviations (`pdt`), marques passées dans le langage courant (`sopalin`, `kleenex`, `coca`), variantes régionales (`chocolatine`), orthographes alternatives (`nuoc mam`).
 - **Même structure pour les catégories et les unités** : `key` sans langue + `name` (et pluriel, abréviation pour les unités) par langue.
-- _v1.2 (D3, D4)_ : `season` pour les fruits, légumes et herbes aromatiques : mois de saison **par zone climatique**, sans lien avec la langue (`"season": { "temperate": [9, 10, 11, 12, 1, 2], "mediterranean": [10, 11, 12, 1, 2, 3, 4] }`, mois de début à fin). Deux zones écrites : `temperate` (France métropolitaine, Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande) et `mediterranean` (Sud-Est de la France, plus précoce : fraises dès mars, cerises dès avril, légumes d'hiver comme le brocoli, le fenouil ou les épinards) ; l'hémisphère sud n'a pas de mois écrits, il lit ceux de `temperate` décalés de six mois. Une région se rattache à une zone (`zoneOf`, `src/domain/season.ts`) : une nouvelle région d'un climat connu ne demande aucune donnée, une nouvelle zone demande une clé de plus pour chaque article. Écrits d'après les calendriers publics (ADEME, Interfel, calendriers régionaux), relus par catégorie ; chaque article qui a des mois tempérés a ses mois méditerranéens. Absent pour les produits importés (bananes, ananas, mangues, avocats, litchis, noix de coco, fruits de la passion, grenades, patates douces, gingembre, citronnelle) et les articles génériques ; les douze mois pour un produit de toute l'année (pommes de terre, carottes, oignons, champignons, thym, laurier, romarin ; en zone méditerranéenne, aussi le persil et la sauge).
+- _v1.2 (D3, D4)_ : `season` pour les fruits, légumes et herbes aromatiques : mois de saison **par zone climatique**, sans lien avec la langue (`"season": { "temperate": [9, 10, 11, 12, 1, 2], "mediterranean": [10, 11, 12, 1, 2, 3, 4] }`, mois de début à fin). Deux zones écrites : `temperate` (France métropolitaine, Belgique, Luxembourg, Suisse, Royaume-Uni, Irlande) et `mediterranean` (Sud-Est de la France, Espagne, Portugal, Italie, plus précoce : fraises dès mars, cerises dès avril, légumes d'hiver comme le brocoli, le fenouil ou les épinards) ; l'hémisphère sud n'a pas de mois écrits, il lit ceux de `temperate` décalés de six mois. Une région se rattache à une zone (`zoneOf`, `src/domain/season.ts`) : une nouvelle région d'un climat connu ne demande aucune donnée, une nouvelle zone demande une clé de plus pour chaque article. Écrits d'après les calendriers publics (ADEME, Interfel, calendriers régionaux), relus par catégorie ; chaque article qui a des mois tempérés a ses mois méditerranéens. Absent pour les produits importés (bananes, ananas, mangues, avocats, litchis, noix de coco, fruits de la passion, grenades, patates douces, gingembre, citronnelle) et les articles génériques ; les douze mois pour un produit de toute l'année (pommes de terre, carottes, oignons, champignons, thym, laurier, romarin ; en zone méditerranéenne, aussi le persil et la sauge).
 - **Production** : généré par l'agent IA pendant le développement, puis **relu par catégorie** avant validation. C'est la donnée qui fait la qualité perçue de l'app.
 
 ## 5. Dictionnaire de mots-clés
@@ -202,7 +214,8 @@ Sert à deviner, pour un **article créé par l'utilisateur** (absent du catalog
   {
     "match": {
       "fr": ["sauce", "ketchup", "mayonnaise", "moutarde", "pesto"],
-      "en": ["sauce", "ketchup", "mayonnaise", "mustard", "pesto"]
+      "en": ["sauce", "ketchup", "mayonnaise", "mustard", "pesto"],
+      "es": ["salsa", "kétchup", "mayonesa", "mostaza", "pesto"]
     },
     "category": "sauces-condiments",
     "unit": "pot",

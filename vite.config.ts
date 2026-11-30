@@ -79,10 +79,37 @@ function versionFile(): Plugin {
 }
 
 /**
- * Publie `licences.json` (écran Réglages → À propos → Licences) : nom, version, licence et texte de chaque
- * bibliothèque réellement incluse dans l'app (exigence des licences MIT, ISC, OFL…).
+ * Publie `licences.json` (écran Réglages → À propos → Licences) : chaque bibliothèque réellement
+ * incluse dans l'app, avec sa version, sa licence et son texte (exigence des licences MIT, ISC,
+ * OFL…). Les paquets au texte identique (les 18 de Radix…) forment un seul groupe, texte écrit
+ * une fois ; un paquet sans fichier de licence rejoint le groupe de son auteur.
  * Généré à chaque build : aucune liste à tenir à jour à la main.
  */
+interface LicenceGroup {
+  title: string;
+  license?: string;
+  authors: string[];
+  packages: { name: string; version: string }[];
+  text: string;
+}
+
+/**
+ * Titre d'un groupe de licences : le paquet seul, la portée commune (« @radix-ui »), le
+ * début commun (« prosemirror », « motion »), sinon le premier paquet et le nombre des
+ * autres (« react +3 »).
+ */
+function groupTitle(names: readonly string[]): string {
+  const [first = ""] = names;
+  if (names.length === 1) return first;
+  const scope = first.startsWith("@") ? first.split("/")[0] : undefined;
+  if (scope && names.every((name) => name.startsWith(`${scope}/`)))
+    return scope;
+  const base = first.split("-")[0] ?? first;
+  if (names.every((name) => name === base || name.startsWith(`${base}-`)))
+    return base;
+  return `${first} +${names.length - 1}`;
+}
+
 function licencesFile(): Plugin {
   /** Inclus via le CSS ou le service worker, donc absents des modules JavaScript. */
   const extraPackages = [
@@ -124,6 +151,7 @@ function licencesFile(): Plugin {
             name: string;
             version: string;
             license?: string;
+            author?: string | { name?: string };
           };
           const licenceFile = readdirSync(root).find((file) =>
             /^(licen[cs]e|copying)/i.test(file),
@@ -131,24 +159,80 @@ function licencesFile(): Plugin {
           const text = licenceFile
             ? readFileSync(join(root, licenceFile), "utf8").trim()
             : "";
-          return { ...meta, text };
+          const author =
+            typeof meta.author === "string" ? meta.author : meta.author?.name;
+          return {
+            name: meta.name,
+            version: meta.version,
+            license: meta.license,
+            author: author?.replace(/s*[<(].*$/, "").trim(),
+            text,
+          };
         })
         .sort((a, b) => a.name.localeCompare(b.name));
 
       const unique = entries.filter(
         (entry, i) => entries.findIndex((e) => e.name === entry.name) === i,
       );
+      const groups: LicenceGroup[] = [];
+      for (const entry of unique.filter((e) => e.text)) {
+        const package_ = { name: entry.name, version: entry.version };
+        const same = groups.find((g) => g.text === entry.text);
+        if (same) same.packages.push(package_);
+        else
+          groups.push({
+            title: "",
+            license: entry.license,
+            authors: [],
+            packages: [package_],
+            text: entry.text,
+          });
+        const group = same ?? groups.at(-1);
+        if (entry.author && !group?.authors.includes(entry.author))
+          group?.authors.push(entry.author);
+      }
+      for (const entry of unique.filter((e) => !e.text)) {
+        const package_ = { name: entry.name, version: entry.version };
+        const group = groups.find(
+          (g) =>
+            g.license === entry.license &&
+            entry.author !== undefined &&
+            g.authors.includes(entry.author),
+        );
+        if (group) group.packages.push(package_);
+        else
+          groups.push({
+            title: "",
+            license: entry.license,
+            authors: [],
+            packages: [package_],
+            text: "",
+          });
+      }
+      for (const group of groups) {
+        group.packages.sort((a, b) => a.name.localeCompare(b.name));
+        group.title = groupTitle(group.packages.map((p) => p.name));
+      }
+      groups.sort((a, b) => a.title.localeCompare(b.title));
       // Ressources hors npm : les sons (Kenney Interface Sounds, CC0).
-      unique.push({
-        name: "Kenney Interface Sounds (sons)",
-        version: "1.0",
+      groups.push({
+        title: "Kenney Interface Sounds (sons)",
         license: "CC0-1.0",
+        authors: [],
+        packages: [{ name: "Kenney Interface Sounds", version: "1.0" }],
         text: readFileSync("public/sounds/LICENSE-kenney.txt", "utf8").trim(),
       });
       this.emitFile({
         type: "asset",
         fileName: "licences.json",
-        source: JSON.stringify(unique),
+        source: JSON.stringify(
+          groups.map(({ title, license, packages, text }) => ({
+            title,
+            license,
+            packages,
+            text,
+          })),
+        ),
       });
     },
   };

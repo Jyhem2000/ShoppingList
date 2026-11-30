@@ -975,6 +975,7 @@ export const en: Texts = {
       confirmTitle: {
         fr: "Switch to French?",
         en: "Switch to English?",
+        es: "Switch to Spanish?",
       },
       confirmText:
         "Items, categories and units from the starter catalogue that you haven't renamed take their name in this language, as does the first list. Anything you created or renamed keeps its name.",
@@ -991,6 +992,9 @@ export const en: Texts = {
         ch: "Switzerland",
         gb: "United Kingdom",
         ie: "Ireland",
+        es: "Spain",
+        pt: "Portugal",
+        it: "Italy",
         south: "Southern hemisphere",
       },
       confirmTitle: "Change the months in season?",
@@ -1099,17 +1103,27 @@ export const en: Texts = {
     intro:
       "ShoppingList is built with these open-source libraries. Tap a line to read its licence.",
     unknown: "licence not specified",
+    packages: (count: number) => `${count} libraries`,
     noText: "Licence text not provided by the library.",
     unavailable: "List available in the installed version of the app.",
   },
   /**
    * Nouveautés de chaque version, en anglais : les mêmes versions que dans `fr.ts`
-   * (`npm run release` vérifie les deux langues).
+   * (`npm run release` vérifie les trois langues).
    */
   releaseNotes: {
     title: "What's new",
     version: (version: string) => `Version ${version}`,
     versions: [
+      {
+        version: "1.5.0",
+        date: "2026-11-29",
+        items: [
+          "The app now speaks Spanish: the interface and the starter catalogue, in the Spanish of Spain (Latin American words work too: papas, jugo, durazno). It starts in your phone's language; Settings → Preferences → Language switches it.",
+          "The add bar understands Spanish: “2 latas de tomate y media docena de huevos”.",
+          "New regions for seasons: Spain, Portugal and Italy.",
+        ],
+      },
       {
         version: "1.4.0",
         date: "2026-11-28",

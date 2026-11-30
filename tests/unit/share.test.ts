@@ -172,6 +172,28 @@ describe("lien de partage (docs/07 § 7.9)", () => {
     expect(same?.acceptedTypes).toEqual(["Golden Delicious", "Cox", "Bramley"]);
   });
 
+  it("un partage espagnol reçu en français : clé, types et noms dans la langue du destinataire", async () => {
+    const sender = await seeded();
+    await add(sender, await byKey(sender, "pommes"), 1, {
+      acceptedTypes: ["Golden", "Reineta", "Fuji"],
+    });
+    const shared = { ...(await share(sender)), l: "es" };
+    const recipient = await seeded();
+    const [line] = resolveImport(shared, await context(recipient));
+    expect(line?.received.name).toBe("Pommes");
+    expect(line?.acceptedTypes).toEqual([
+      "Golden",
+      "Reine des reinettes",
+      "Fuji",
+    ]);
+    const inSpanish = buildImportCatalog(
+      { articles: catalogData, categories: categoriesData, units: unitsData },
+      "es",
+    );
+    expect(inSpanish.articles.get("pommes-de-terre")?.name).toBe("Patatas");
+    expect(inSpanish.categories.get("fruits")?.name).toBe("Frutas");
+  });
+
   it("un lien abîmé ou absent ne donne rien", () => {
     expect(findShared("Des tomates et du pain")).toBeUndefined();
     expect(findShared("https://exemple.fr/#/import?d=abc")).toBeUndefined();

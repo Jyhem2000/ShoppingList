@@ -1,10 +1,12 @@
 import { appLanguage, type ByLanguage } from "./language";
+import { SPANISH_LINK_WORDS } from "./slug";
 
 /**
  * Monogramme d'un article sans icône (docs/05 § 4) : initiales des deux premiers
  * mots significatifs. « Sauce nuoc-mâm » → « SN », « Lessive » → « L »,
  * « Pain de mie » → « PM », « L'huile d'olive » → « HO » ; en anglais,
- * « Tuna in brine » → « TB », « Salt and vinegar crisps » → « SV ».
+ * « Tuna in brine » → « TB », « Salt and vinegar crisps » → « SV » ; en espagnol,
+ * « Atún al natural » → « AN », « Pan de molde » → « PM ».
  */
 const SMALL_WORDS: ByLanguage<ReadonlySet<string>> = {
   fr: new Set([
@@ -22,6 +24,7 @@ const SMALL_WORDS: ByLanguage<ReadonlySet<string>> = {
     "et",
   ]),
   en: new Set(["a", "an", "the", "of", "and", "in", "with", "for"]),
+  es: new Set(SPANISH_LINK_WORDS),
 };
 
 export function monogram(label: string): string {
