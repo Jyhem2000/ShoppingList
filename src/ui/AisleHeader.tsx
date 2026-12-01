@@ -96,6 +96,8 @@ export function AisleSection({
       aria-current={current || undefined}
       className={cn(
         "overflow-hidden rounded-2xl border-l-4 transition-shadow",
+        // Amené à l'écran : ni sous l'en-tête de l'écran, ni sous la barre d'ajout.
+        "scroll-mt-28 scroll-mb-40",
         palette[color].border,
         // Pas de fond sous les articles ; cadre complet en clair seulement.
         "[--row-bg:var(--bg)] light:border-y light:border-r",

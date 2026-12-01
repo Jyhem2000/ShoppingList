@@ -1,13 +1,6 @@
 import { ArrowDown, ArrowRightLeft, Ban, Check, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  Fragment,
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { Fragment, useCallback, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { routes, shoppingRecapPath } from "@/app/routes";
 import { db } from "@/db/database";
@@ -58,6 +51,7 @@ import { AisleSection, AisleSubgroup } from "@/ui/AisleHeader";
 import { Button } from "@/ui/button";
 import { ConfirmActions } from "@/ui/form";
 import { ItemRow } from "@/ui/ItemRow";
+import { holdInPlace } from "@/ui/holdInPlace";
 import { EmptyHint, Loading, PageHeader } from "@/ui/Page";
 import { useOnPulse } from "@/ui/pulse";
 import { PulseLine } from "@/ui/PulseLine";
@@ -122,6 +116,9 @@ export function ShoppingPage() {
 /** Clés des blocs repliables qui ne sont pas des rayons. */
 const UNPLACED = "unplaced";
 const PICK_UP = "pick-up";
+const UNPLACED_ELEMENT = aisleElementId(UNPLACED);
+/** Mise à jour de l'écran puis repli d'un rayon (0,22 s), avec de la marge. */
+const SETTLE_MS = 400;
 
 function Shopping({
   session,
@@ -163,21 +160,41 @@ function Shopping({
       if (aisle) setOpen(aisle.id, true);
     }
   });
-  // Après « Rayon suivant », l'écran va au rayon en cours dès qu'il est affiché, déplié.
-  const scrollToAisle = useRef<ID | undefined>(undefined);
   const reduceMotion = useReducedMotion();
-  const revealAisle = (id: ID) => {
-    setOpen(id, true);
+  /**
+   * « Rayon suivant » : le rayon fini se replie et le nouveau s'insère juste avant
+   * « À placer », qui reste sous le doigt (le défilement compense) ; ensuite seulement,
+   * l'écran va au nouveau rayon s'il est caché.
+   */
+  const nextAisle = () => {
+    const before = view.placing?.id;
+    const release = holdInPlace(UNPLACED_ELEMENT);
+    void openNextAisle(db, session, before)
+      .then((aisle) => {
+        feedback.add();
+        showToast(aisle.id === before ? t.aisleStillEmpty : t.aisleOpened, {
+          tone: "info",
+        });
+        // Ouvert tant qu'il est en cours, replié une fois fini (même replié à la main).
+        setExpanded((current) => {
+          const next = new Map(current);
+          next.delete(aisle.id);
+          return next;
+        });
+        // Le temps que l'écran se mette à jour et que le rayon fini se replie.
+        setTimeout(() => {
+          release();
+          document.getElementById(aisleElementId(aisle.id))?.scrollIntoView({
+            block: "nearest",
+            behavior: reduceMotion ? "auto" : "smooth",
+          });
+        }, SETTLE_MS);
+      })
+      .catch(() => {
+        release();
+        reportSaveError();
+      });
   };
-  useEffect(() => {
-    const id = scrollToAisle.current;
-    if (!id || id !== view.current) return;
-    scrollToAisle.current = undefined;
-    document.getElementById(aisleElementId(id))?.scrollIntoView({
-      block: "center",
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
-  });
   const textOf = (aisle: Aisle) =>
     aisleText(aisle, data.categoryById, data.categoryWeights);
   const close = () => {
@@ -305,6 +322,7 @@ function Shopping({
   const pickUpOpen = expanded.get(PICK_UP) ?? true;
   const unplacedBlock = unplacedGroups.length > 0 && (
     <AisleSection
+      id={UNPLACED_ELEMENT}
       label={texts.aisles.unplaced}
       icon={DEFAULT_AISLE_STYLE.icon}
       color={DEFAULT_AISLE_STYLE.color}
@@ -478,21 +496,7 @@ function Shopping({
               data-tip="next-aisle"
               className="mb-2 h-12 w-full shadow-lg shadow-overlay"
               aria-description={t.nextAisleHint}
-              onClick={() => {
-                const before = view.placing?.id;
-                void openNextAisle(db, session, before)
-                  .then((aisle) => {
-                    // Que le changement se voie : message, et l'écran va au rayon.
-                    feedback.add();
-                    showToast(
-                      aisle.id === before ? t.aisleStillEmpty : t.aisleOpened,
-                      { tone: "info" },
-                    );
-                    scrollToAisle.current = aisle.id;
-                    revealAisle(aisle.id);
-                  })
-                  .catch(reportSaveError);
-              }}
+              onClick={nextAisle}
             >
               <ArrowDown />
               {t.nextAisle}
