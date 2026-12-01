@@ -82,7 +82,7 @@
 
   /* Fond de l'app blanc, cartes et panneaux gris très clair, éléments surélevés violet très clair */
   --bg: #ffffff;
-  --surface: #f7f7fa;
+  --surface: #f0f0f5;
   --raised: #efeafc;
   --border: #d6d6df;
   /* Filet des icônes : fond de la ligne ou des cartes (repli de var(), packData.ts) */

@@ -13,7 +13,8 @@ const t = texts.guide;
 
 /**
  * Visite guidée : une bulle par étape, « Suivant » jusqu'à la dernière, « Passer »
- * à tout moment. `onDone` est appelé à la fin comme si l'on passe.
+ * à tout moment. `onDone` est appelé à la fin comme si l'on passe. La même bulle sert
+ * à toutes les étapes : le voile reste, la découpe glisse d'un élément à l'autre.
  */
 export function Tour({
   steps,
@@ -28,8 +29,6 @@ export function Tour({
   const last = index === steps.length - 1;
   return (
     <Tip
-      // Une bulle neuve par étape : elle cherche son propre élément.
-      key={index}
       title={step.title}
       text={step.text}
       target={step.target}

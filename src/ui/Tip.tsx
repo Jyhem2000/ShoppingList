@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/ui/utils";
@@ -38,8 +38,11 @@ export function Tip({
   skip?: string;
   onSkip?: () => void;
 }) {
-  const [rect, setRect] = useState<DOMRect | null>(null);
+  const [measured, setRect] = useState<DOMRect | null>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const reduce = useReducedMotion() ?? false;
+  // Sans élément visé (dernière étape d'une visite), l'ancienne mesure ne compte plus.
+  const rect = target ? measured : null;
 
   useLayoutEffect(() => {
     if (!show || !target) return;
@@ -103,25 +106,39 @@ export function Tip({
       }}
       className="fixed inset-0 z-50"
     >
-      {rect ? (
-        // L'élément visé reste éclairé : une découpe dans le voile sombre.
-        <div
-          aria-hidden
-          className={cn(
-            "pointer-events-none absolute ring-2 ring-primary transition-all duration-200",
-            pad > 0 ? "rounded-2xl" : "rounded-lg",
-          )}
-          style={{
-            top: rect.top - pad,
-            left: rect.left - pad,
-            width: rect.width + pad * 2,
-            height: rect.height + pad * 2,
-            boxShadow: "0 0 0 9999px var(--overlay)",
-          }}
-        />
-      ) : (
-        <div aria-hidden className="absolute inset-0 bg-overlay" />
-      )}
+      {/* L'élément visé reste éclairé : une découpe dans le voile sombre. D'une étape à
+          l'autre, elle glisse vers l'élément suivant ; sans élément, elle se referme au
+          centre de l'écran. */}
+      <motion.div
+        aria-hidden
+        initial={false}
+        animate={
+          rect
+            ? {
+                top: rect.top - pad,
+                left: rect.left - pad,
+                width: rect.width + pad * 2,
+                height: rect.height + pad * 2,
+              }
+            : {
+                top: window.innerHeight / 2,
+                left: window.innerWidth / 2,
+                width: 0,
+                height: 0,
+              }
+        }
+        transition={
+          reduce
+            ? { duration: 0 }
+            : { type: "spring", stiffness: 260, damping: 32 }
+        }
+        className={cn(
+          "pointer-events-none absolute",
+          rect && "ring-2 ring-primary",
+          pad > 0 ? "rounded-2xl" : "rounded-lg",
+        )}
+        style={{ boxShadow: "0 0 0 9999px var(--overlay)" }}
+      />
       <div
         className={cn(
           "absolute inset-x-4 mx-auto max-w-sm",
