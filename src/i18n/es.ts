@@ -1208,6 +1208,13 @@ export const es: Texts = {
     version: (version: string) => `Versión ${version}`,
     versions: [
       {
+        version: "1.6.0",
+        date: "2026-12-01",
+        items: [
+          "Un tutorial acompaña el primer uso y la ayuda se ha renovado.",
+        ],
+      },
+      {
         version: "1.5.1",
         date: "2026-11-30",
         items: [
