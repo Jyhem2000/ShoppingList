@@ -100,7 +100,7 @@ export function AddArticleBar({
 
   return (
     <div className="absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-bg via-bg/90 to-transparent px-3 pt-6 pb-3">
-      <div className="mx-auto max-w-xl">
+      <div data-tip="add-bar" className="mx-auto max-w-xl">
         {entry && (suggestions.length > 0 || canCreate) && (
           <SuggestionList aria-label={placeholder} className="mb-2">
             {suggestions.map(({ article, type }) => {

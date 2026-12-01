@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { enterApp } from "./app";
+import { enterApp, FIRST_LAUNCH_TIMEOUT } from "./app";
 import { fr } from "./texts";
 
 test("premier lancement dans le navigateur : explique comment installer l'app", async ({
@@ -31,6 +31,62 @@ test("le choix « Continuer dans le navigateur » est mémorisé", async ({
   await expect(
     page.getByRole("heading", { name: fr.install.title }),
   ).toHaveCount(0);
+});
+
+test("premier lancement : l'accueil, la visite de la liste, puis « Revoir le tutoriel »", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: fr.install.continue }).click();
+
+  // L'accueil : une carte après l'autre.
+  const cards = fr.welcome.cards;
+  for (const [index, card] of cards.entries()) {
+    await expect(page.getByRole("heading", { name: card.title })).toBeVisible();
+    await page
+      .getByRole("button", {
+        name: index === cards.length - 1 ? fr.welcome.start : fr.welcome.next,
+      })
+      .click();
+  }
+
+  // La visite de la liste, une fois les données de départ créées.
+  const steps = fr.guide.list;
+  for (const [index, step] of steps.entries()) {
+    const bubble = page.getByRole("dialog", { name: step.title });
+    await expect(bubble).toBeVisible({
+      timeout: index === 0 ? FIRST_LAUNCH_TIMEOUT : undefined,
+    });
+    await expect(
+      bubble.getByText(fr.guide.progress(index + 1, steps.length)),
+    ).toBeVisible();
+    await bubble
+      .getByRole("button", {
+        name: index === steps.length - 1 ? fr.guide.finish : fr.guide.next,
+      })
+      .click();
+  }
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Vu une fois : plus rien au lancement suivant.
+  await page.reload();
+  await expect(
+    page.getByRole("textbox", { name: fr.list.addPlaceholder }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  // Aide → « Revoir le tutoriel » : l'accueil revient ; « Passer » saute aussi la visite.
+  await page.getByRole("link", { name: fr.tabs.settings }).click();
+  await page.getByRole("link", { name: new RegExp(fr.help.title) }).click();
+  await page.getByRole("button", { name: fr.tips.resetAction }).click();
+  await expect(
+    page.getByRole("heading", { name: cards[0].title }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: fr.welcome.skip }).click();
+  await expect(
+    page.getByRole("textbox", { name: fr.list.addPlaceholder }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
 test("navigation entre les onglets et écran À propos avec la version", async ({

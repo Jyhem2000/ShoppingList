@@ -1,10 +1,11 @@
 import { usePreferences } from "@/app/preferences";
 import { dismissTip, type TipId } from "@/app/tips";
+import { texts } from "@/i18n";
 import { Tip } from "@/ui/Tip";
 
 /**
- * Bulle d'aide de l'app : montrée tant qu'elle n'a pas été vue, puis
- * plus jamais (Réglages → « Revoir les conseils » la fait revenir).
+ * Bulle d'aide du mode courses : montrée tant qu'elle n'a pas été vue, puis
+ * plus jamais (Aide → « Revoir le tutoriel » la fait revenir).
  */
 export function HelpTip({
   id,
@@ -22,7 +23,8 @@ export function HelpTip({
     <Tip
       {...props}
       show={show && !seenTips.includes(id)}
-      onDismiss={() => {
+      action={texts.guide.ok}
+      onAction={() => {
         dismissTip(id);
       }}
     />

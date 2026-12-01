@@ -24,6 +24,7 @@ export function ListHeader({
         <button
           type="button"
           onClick={onChooseList}
+          data-tip="list-name"
           aria-label={`${listName} — ${t.chooseList}`}
           className="-my-1.5 flex min-h-11 w-full items-center gap-2 text-left"
         >

@@ -36,11 +36,12 @@ export const fr = {
       {
         title: "Remplir la liste",
         points: [
-          "Tape «\u00a02 baguettes, du beurre\u00a0» dans la barre du bas : les articles s'ajoutent, rangés par catégorie. Tu peux aussi parcourir le Catalogue.",
+          "Tape «\u00a02 baguettes, du beurre\u00a0» dans la barre du bas : les articles s'ajoutent avec leur quantité, rangés par catégorie.",
           "Plusieurs articles d'un coup : sépare-les par une virgule ou par «\u00a0et\u00a0». À la dictée (micro du clavier), dis «\u00a0et\u00a0» (ou «\u00a0puis\u00a0», «\u00a0virgule\u00a0») entre deux articles : sinon, tout devient un seul article.",
-          "Une sorte précise ? Tape-la après le nom («\u00a0pommes golden\u00a0») ou choisis-la dans les suggestions. Pour une autre sorte du même article, retouche-le : «\u00a0Une autre sorte\u00a0» ajoute une ligne à part, avec sa propre quantité.",
+          "Une sorte précise ? Tape-la après le nom («\u00a0pommes golden\u00a0») ou choisis-la dans les suggestions. Pour une autre sorte d'un article déjà dans la liste, ajoute-le à nouveau et choisis «\u00a0d'une autre sorte\u00a0» : il aura sa propre ligne et sa propre quantité.",
+          "Dans le Catalogue, un toucher ajoute un article, un appui long ouvre sa fiche. Tes favoris et tes habituels sont en tête.",
           "Touche une ligne pour changer sa quantité, sa note ou les types qui te vont ; glisse-la vers la gauche pour la retirer.",
-          "Plusieurs listes : touche le nom de la liste en haut. Le menu ⋯ agit sur la liste affichée.",
+          "Plusieurs listes : touche le nom de la liste en haut. Le menu ⋯ agit sur la liste affichée : la compléter avec une autre, la partager, coller une liste reçue, la vider.",
           "«\u00a0Rien oublié\u00a0? Faire le tour\u00a0», au-dessus de la liste : d'abord ce qu'il est temps de racheter («\u00a0Pas cette fois\u00a0» le met de côté jusqu'aux prochaines courses), puis tes articles habituels, catégorie par catégorie.",
           "La feuille verte signale un fruit, un légume ou une herbe de saison ce mois-ci ; la puce «\u00a0De saison\u00a0» du Catalogue les montre tous. Ses mois se changent dans la fiche de l'article.",
         ],
@@ -51,6 +52,7 @@ export const fr = {
           "«\u00a0C'est parti\u00a0», puis choisis le magasin, ou donne son nom la première fois.",
           "Touche un article quand il est dans le caddie. Glisse-le s'il n'y en avait pas ; appui long pour le changer de rayon ; touche la quantité pour la corriger.",
           "Premières courses dans un magasin : tout est «\u00a0À placer\u00a0». Coche dans l'ordre où tu prends, et touche «\u00a0Rayon suivant\u00a0» quand tu changes de rayon : l'app construit ton magasin.",
+          "Un article ajouté en magasin dont le rayon est déjà passé t'attend en haut, dans «\u00a0À récupérer\u00a0».",
           "✕ en haut : tu quittes le mode courses sans les terminer, et tu pourras les reprendre.",
         ],
       },
@@ -62,28 +64,97 @@ export const fr = {
         ],
       },
       {
+        title: "Recettes",
+        points: [
+          "Onglet Recettes : une recette a ses ingrédients, pour un nombre de personnes, et ses étapes. Les cuillères et les pincées sont comprises.",
+          "«\u00a0Ajouter à une liste\u00a0» : dis pour combien de personnes, les quantités suivent. Coche ce qu'il te faut ; les ingrédients facultatifs arrivent décochés.",
+        ],
+      },
+      {
+        title: "Partager",
+        points: [
+          "Menu ⋯ → «\u00a0Partager la liste\u00a0» : un message lisible, avec un lien, entre iPhone et Android. Une recette se partage depuis sa fiche.",
+          "Tu reçois une liste ? Copie le message, puis ⋯ → «\u00a0Coller une liste\u00a0» (ou Recettes → «\u00a0Coller une recette\u00a0»). Sur Android, toucher le lien suffit souvent.",
+        ],
+      },
+      {
         title: "Ce que l'app règle toute seule",
         points: [
           "L'ordre des rayons et des articles, d'après l'ordre de tes coches, magasin par magasin.",
           "Le rayon d'un article : celui de sa catégorie, sauf si tu l'as rangé ailleurs.",
           "L'unité d'un article ajouté sans unité\u00a0: celle que tu achètes le plus pour lui, à partir de 3 achats, avec la quantité que tu prends d'habitude. Une unité ou une quantité choisie dans sa fiche l'emporte.",
           "Tes habitudes : ce que tu achètes souvent remonte dans la recherche et dans «\u00a0Habituels\u00a0» du Catalogue ; ce qu'il est temps de racheter passe en tête, d'après le rythme de tes achats.",
-          "Si l'ordre d'un magasin te convient, fige-le : Réglages → Magasins & rayons → ton magasin → «\u00a0Apprendre l'ordre de mes courses\u00a0».",
+          "Si l'ordre d'un magasin te convient, fige-le : Réglages → Magasins & rayons → ton magasin → désactive «\u00a0Apprendre l'ordre de mes courses\u00a0».",
+        ],
+      },
+      {
+        title: "Tes données",
+        points: [
+          "Tout reste sur ton téléphone : pas de compte, pas de serveur, et l'app marche hors ligne.",
+          "Avant de changer de téléphone, exporte tes données : Réglages → Sauvegarde. L'app garde aussi une copie par jour, à récupérer après une fausse manipulation.",
         ],
       },
     ],
   },
   tips: {
-    dismiss: "Touche l'écran pour continuer",
     place:
       "Touche un article quand il est dans le caddie : l'app retient dans quel rayon il se trouve.",
     next: "Tu changes de rayon ? Touche ici : les articles suivants iront dans le nouveau rayon.",
     stored:
       "Ton magasin est enregistré : la prochaine fois, ta liste suivra ton parcours.",
-    reset: "Revoir les conseils",
+    reset: "Revoir le tutoriel",
     resetAction: "Revoir",
-    resetHint: "Les bulles d'aide du premier usage reviendront.",
-    resetDone: "Les conseils reviendront.",
+    resetHint:
+      "L'accueil, la visite de la liste et les bulles du mode courses reviendront.",
+  },
+  guide: {
+    next: "Suivant",
+    skip: "Passer",
+    finish: "C'est compris",
+    ok: "OK",
+    progress: (step: number, total: number) => `${step}/${total}`,
+    list: [
+      {
+        title: "Ajoute tes articles",
+        text: "Tape «\u00a02 baguettes et du beurre\u00a0» : plusieurs articles d'un coup, avec leur quantité. Le micro du clavier marche aussi.",
+      },
+      {
+        title: "Le Catalogue",
+        text: "Tous les articles par catégorie, avec tes favoris et tes habituels : un toucher en ajoute un à la liste.",
+      },
+      {
+        title: "Tes listes",
+        text: "Touche le nom de la liste pour en changer ou en créer une autre. Le menu ⋯ sert à la partager ou à coller une liste reçue.",
+      },
+      {
+        title: "Tes recettes",
+        text: "Ajoute leurs ingrédients à la liste, pour le nombre de personnes que tu veux.",
+      },
+      {
+        title: "En magasin",
+        text: "«\u00a0C'est parti\u00a0», au-dessus de la liste, range tes articles par rayon. Coche chacun au moment où tu le prends. Le reste est dans Réglages → Aide.",
+      },
+    ],
+  },
+  welcome: {
+    label: "Bienvenue",
+    skip: "Passer",
+    next: "Suivant",
+    start: "Commencer",
+    cards: [
+      {
+        title: "Écris comme tu parles",
+        text: "«\u00a02 baguettes, du beurre et 6 œufs\u00a0» : tape ou dicte ta liste, les articles se rangent tout seuls.",
+      },
+      {
+        title: "L'app apprend ton magasin",
+        text: "En magasin, coche chaque article au moment où tu le prends. La fois suivante, ta liste suit ton parcours, rayon par rayon.",
+      },
+      {
+        title: "Tout reste sur ton téléphone",
+        text: "Pas de compte, pas de serveur, et ça marche hors ligne. Avant de changer de téléphone, exporte tes données depuis les Réglages.",
+      },
+    ],
   },
   sheet: { close: "Fermer", back: "Retour" },
   /** Glisser-déposer annoncé au lecteur d'écran (src/ui/sortable.ts). */
@@ -1149,6 +1220,13 @@ export const fr = {
     title: "Nouveautés",
     version: (version: string) => `Version ${version}`,
     versions: [
+      {
+        version: "1.6.0",
+        date: "2026-12-01",
+        items: [
+          "Un tutoriel accompagne le premier usage, et l'aide est revue.",
+        ],
+      },
       {
         version: "1.5.1",
         date: "2026-11-30",
