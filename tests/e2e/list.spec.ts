@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
   addToList,
   aisleNames,
+  longPress,
   backToList,
   check,
   enterApp,
@@ -10,7 +11,7 @@ import {
   nextAisle,
   startShopping,
 } from "./app";
-import { aisle, category, fr } from "./texts";
+import { aisle, category, fr, short } from "./texts";
 
 /** Scénarios de bout en bout de la liste. */
 
@@ -162,7 +163,7 @@ test("3. liste par catégorie ; la première course construit le magasin, la sui
   await place.getByRole("button", { name: fr.guide.ok }).click();
   await expect(place).toBeHidden();
 
-  // On coche dans l'ordre du parcours, « Rayon suivant » à chaque changement de rayon.
+  // On coche dans l'ordre du parcours, « Changer de rayon » à chaque changement de rayon.
   await line(page, "Pommes").click();
   const next = page.getByRole("dialog", { name: fr.tips.next });
   await next.getByRole("button", { name: fr.guide.ok }).click();
@@ -188,7 +189,7 @@ test("3. liste par catégorie ; la première course construit le magasin, la sui
 
   // La course suivante : rangée par rayon, dans l'ordre du parcours, rien à placer.
   await addToList(page, "beurre, bananes");
-  // Les deux lignes d'abord : chacune décale « C'est parti », qui raterait le clic.
+  // Les deux lignes d'abord : chacune décale « Commencer les courses », qui raterait le clic.
   await expect(line(page, "Bananes")).toBeVisible();
   await startShopping(page, "Marché");
   await expect(line(page, "Bananes")).toBeVisible();
@@ -198,6 +199,39 @@ test("3. liste par catégorie ; la première course construit le magasin, la sui
   await expect(
     page.getByRole("button", { name: fr.shopping.nextAisle }),
   ).toBeHidden();
+  // Des rayons enregistrés à parcourir : la bulle de l'appui long qui corrige un rayon.
+  const move = page.getByRole("dialog", { name: fr.tips.move });
+  await move.getByRole("button", { name: fr.guide.ok }).click();
+  await expect(move).toBeHidden();
+
+  // Les bananes prises, le beurre est ailleurs, dans un rayon pas encore enregistré :
+  // appui long, nouveau rayon juste après les fruits, seulement cet article.
+  await check(page, "Bananes");
+  await longPress(page, "Beurre");
+  const sheet = page.getByRole("dialog", {
+    name: fr.shopping.move.title("Beurre"),
+  });
+  await expect(sheet).toContainText(
+    fr.shopping.move.newAisleAfter(short("fruits")),
+  );
+  await sheet.getByRole("button", { name: fr.shopping.move.newAisle }).click();
+  // Le panneau change de titre : « Ranger dans le nouveau rayon ».
+  const scope = page.getByRole("button", {
+    name: fr.shopping.move.onlyArticle("Beurre"),
+  });
+  await scope.click();
+  await expect(scope).toBeHidden();
+  const here = page.locator("main section[aria-current]");
+  await expect(here.getByRole("button", { name: /^Beurre/ })).toBeVisible();
+  // La Crèmerie, sans rien à prendre, ne s'affiche plus.
+  await expect
+    .poll(() => aisleNames(page))
+    .toEqual([aisle("fruits"), expect.stringContaining(fr.aisles.newAisle)]);
+  // Ce rayon a déjà le beurre : un autre nouveau rayon s'ouvrirait après lui.
+  await longPress(page, "Beurre");
+  await expect(sheet).toContainText(fr.shopping.move.newAisleAfterCurrent);
+  await sheet.getByRole("button", { name: fr.sheet.close }).click();
+  await expect(sheet).toBeHidden();
 });
 test("6. les données restent après un rechargement", async ({ page }) => {
   await enterApp(page);

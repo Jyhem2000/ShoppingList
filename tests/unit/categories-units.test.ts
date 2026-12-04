@@ -37,7 +37,6 @@ describe("catégories", () => {
     const created = await createCategory(db, {
       name: "Bio",
       icon: "tag",
-      color: "sauge",
     });
     if (created.kind !== "saved") throw new Error("création");
     const fruits = await category("fruits");
@@ -71,8 +70,7 @@ describe("catégories", () => {
     const glaces = await category("glaces");
     const autres = await category("autres");
     expect(
-      (await createCategory(db, { name: "Glaces", icon: "tag", color: "gris" }))
-        .kind,
+      (await createCategory(db, { name: "Glaces", icon: "tag" })).kind,
     ).toBe("nameTaken");
     const count = await db.articles
       .where("categoryId")

@@ -366,7 +366,7 @@ export function ImportPage() {
         onOpen={() => {
           setOpen(index);
         }}
-        icon={<ArticleIcon article={shown.article} category={shown.category} />}
+        icon={<ArticleIcon article={shown.article} />}
         title={shown.article.name}
         detail={shown.detail}
         quantity={shown.quantity}

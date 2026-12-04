@@ -143,6 +143,18 @@ const familyNames = new Map(
   familiesData.map((f) => [f.key, f.name[appLanguage()]]),
 );
 
+/**
+ * Famille du catalogue d'une catégorie (« viandes-poissons »), même renommée : pour
+ * rapprocher des catégories voisines, jamais pour l'afficher.
+ */
+export function categoryFamilyKey(
+  category: Pick<Category, "catalogKey"> | undefined,
+): string | undefined {
+  return category?.catalogKey
+    ? catalogCategories.get(category.catalogKey)?.family
+    : undefined;
+}
+
 /** Nom de la famille d'une catégorie du catalogue (« Épicerie sucrée »). */
 function categoryFamily(
   category: Pick<Category, "name" | "catalogKey">,

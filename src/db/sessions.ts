@@ -219,7 +219,7 @@ async function openAisleAfter(
 }
 
 /**
- * « Rayon suivant » : ouvre un rayon juste après le rayon en cours, qui
+ * « Changer de rayon » : ouvre un rayon juste après le rayon en cours, qui
  * devient le rayon en cours. Si le rayon en cours vient d'être ouvert et est encore
  * vide, il sert tel quel : jamais deux rayons vides à la suite.
  */
@@ -257,7 +257,7 @@ export async function openNextAisle(
  * Cocher un article de « À placer » : il est rangé dans le rayon en cours
  * (ouvert en tête du magasin s'il n'y en a pas encore) — toute sa catégorie, ou lui
  * seul (`placementScope`) —, puis coché. Un rayon qui reçoit sa première catégorie
- * prend son icône et sa couleur. Renvoie le rayon choisi.
+ * prend son icône et une couleur libre du magasin. Renvoie le rayon choisi.
  */
 export async function placeAndCheck(
   database: ShoppingDatabase,
@@ -284,16 +284,23 @@ export async function placeAndCheck(
         (await openAisleAfter(database, session.storeId, undefined, now));
       const category = await database.categories.get(article.categoryId);
       if (placementScope(category, aisles) === "category" && category) {
+        const secondary = target.categories.some(
+          (c) => c.categoryId === category.id && !c.primary,
+        );
         await setArticleOverride(database, session.storeId, article);
         await database.aisles.update(target.id, {
-          ...withPrimaryCategory(target, category),
+          ...withPrimaryCategory(target, category, aisles),
           updatedAt: now,
         });
         const current = await database.sessions.get(session.id);
         await database.sessions.update(session.id, {
           placedCategories: [
             ...(current?.placedCategories ?? []),
-            { categoryId: category.id, at: now },
+            {
+              categoryId: category.id,
+              at: now,
+              ...(secondary && { secondary }),
+            },
           ],
         });
       } else
@@ -392,7 +399,7 @@ export async function closeSession(
     async () => {
       const session = await database.sessions.get(sessionId);
       if (session?.status !== "open") return;
-      // Rayons ouverts par « Rayon suivant » restés vides : ils n'apprennent rien. Le
+      // Rayons ouverts par « Changer de rayon » restés vides : ils n'apprennent rien. Le
       // rayon en cours peut en faire partie : on l'oublie aussi, pour qu'une réouverture
       // range la suite après le rayon de la dernière coche, pas en tête du magasin.
       const withOverrides = await aislesWithOverrides(
@@ -565,6 +572,65 @@ export async function moveArticle(
           .equals(sessionId)
           .filter((p) => p.articleId === article.id)
           .modify({ aisleId });
+    },
+  );
+}
+
+/**
+ * Déplacer un article dans un nouveau rayon, là où l'on est : le rayon s'ouvre juste
+ * après le rayon en cours (en tête du magasin s'il n'y en a pas), ou c'est le rayon
+ * vide qu'on vient d'ouvrir, et il devient le rayon en cours (comme « Changer de
+ * rayon »). Il prend l'icône de la catégorie de l'article et une couleur libre du
+ * magasin, puis l'article y va comme avec `moveArticle`. Renvoie le rayon.
+ */
+export async function moveArticleToNewAisle(
+  database: ShoppingDatabase,
+  input: {
+    session: Pick<ShoppingSession, "id" | "storeId" | "startedAt">;
+    article: Pick<Article, "id" | "categoryId">;
+    currentId: ID | undefined;
+    scope: MoveScope;
+  },
+  now = Date.now(),
+): Promise<Aisle> {
+  const { session, article, currentId, scope } = input;
+  return database.transaction(
+    "rw",
+    [
+      database.aisles,
+      database.overrides,
+      database.sessions,
+      database.purchases,
+      database.categories,
+    ],
+    async () => {
+      const aisle = await openNextAisle(database, session, currentId, now);
+      const category = await database.categories.get(article.categoryId);
+      const others = (await storeAisles(database, session.storeId)).filter(
+        (other) => other.id !== aisle.id,
+      );
+      const style = withPrimaryCategory(
+        aisle,
+        { id: article.categoryId, icon: category?.icon },
+        others,
+      );
+      await database.aisles.update(aisle.id, {
+        icon: style.icon,
+        color: style.color,
+        updatedAt: now,
+      });
+      await moveArticle(
+        database,
+        {
+          storeId: session.storeId,
+          article,
+          aisleId: aisle.id,
+          scope,
+          sessionId: session.id,
+        },
+        now,
+      );
+      return (await database.aisles.get(aisle.id)) ?? aisle;
     },
   );
 }

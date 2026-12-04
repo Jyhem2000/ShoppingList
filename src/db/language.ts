@@ -14,14 +14,14 @@ import { getSettings, updateSettings } from "./settings";
 
 /** Noms donnés par l'app, dans chaque langue. */
 const defaultNames = Object.fromEntries(
-  languages.map((language) => {
+  languages.map((language): [Language, DefaultNames] => {
     const t = textsByLanguage[language];
     return [
       language,
       {
         listName: t.defaults.listName,
         unsortedAisle: t.defaults.unsortedAisle,
-        yieldUnits: t.recipes.yieldUnits,
+        yieldUnits: t.recipes.yieldUnits.map((item) => item.unit),
       },
     ];
   }),

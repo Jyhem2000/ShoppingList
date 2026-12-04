@@ -103,13 +103,11 @@ describe("saisie naturelle : tableau des fonctionnalités", () => {
   });
 
   it("reconnaît les types malgré les mots de liaison", () => {
-    expect(enter("jus d'orange")).toEqual([
-      "Jus de fruits : 1 bouteille (orange)",
-    ]);
+    expect(enter("jus d'orange")).toEqual(["Jus de fruits : 1 bout. (orange)"]);
     expect(enter("2 citrons verts")).toEqual(["Citrons : × 2 (verts)"]);
     expect(enter("crème liquide")).toEqual(["Crème fraîche : × 1 (liquide)"]);
     expect(enter("champignons de Paris")).toEqual([
-      "Champignons : 1 barquette (de Paris)",
+      "Champignons : 1 barq. (de Paris)",
     ]);
     expect(enter("compote de pomme")).toEqual(["Compotes : × 4 (pomme)"]);
     expect(enter("pommes gala ou golden")).toEqual([
@@ -150,9 +148,7 @@ describe("saisie naturelle : tableau des fonctionnalités", () => {
     ]);
     // Ni un nombre, ni une abréviation.
     expect(enter("1.5 kg de pommes")).toEqual(["Pommes : 1,5 kg"]);
-    expect(enter("2 barq. de champignons")).toEqual([
-      "Champignons : 2 barquettes",
-    ]);
+    expect(enter("2 barq. de champignons")).toEqual(["Champignons : 2 barq."]);
   });
 
   it("2 baguettes, du beurre et 6 œufs → 3 lignes", () => {
@@ -174,9 +170,7 @@ describe("saisie naturelle : tableau des fonctionnalités", () => {
   it("ignore les partitifs", () => {
     expect(enter("de la moutarde")).toEqual(["Moutarde : 1 pot"]);
     expect(enter("des chips")).toEqual(["Chips : 1 sachet"]);
-    expect(enter("de l'huile d'olive")).toEqual([
-      "Huile d'olive : 1 bouteille",
-    ]);
+    expect(enter("de l'huile d'olive")).toEqual(["Huile d'olive : 1 bout."]);
   });
 
   it("l'unité saisie l'emporte sur l'unité par défaut", () => {
@@ -480,7 +474,7 @@ describe("saisie en espagnol", () => {
   });
 
   it("unités de cuisine : devant « de » ou abrégées (« 2 cda. azúcar »)", () => {
-    expect(enterEs("1 vaso de vino")).toEqual(["Vino : 1 botella"]);
+    expect(enterEs("1 vaso de vino")).toEqual(["Vino : 1 bot."]);
     expect(
       parseEntry("2 cda. azúcar, una pizca de sal", es.units, {
         recipe: true,

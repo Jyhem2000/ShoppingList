@@ -231,7 +231,6 @@ describe("lien de partage", () => {
       updatedAt: now,
       slug: "vrac",
       name: "Vrac",
-      color: "vert",
       useIconAsFallback: true,
       isSystem: false,
     };

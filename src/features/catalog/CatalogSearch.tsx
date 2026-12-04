@@ -10,6 +10,7 @@ import { GroupIcon } from "@/ui/GroupIcon";
 import { SearchField } from "@/ui/SearchField";
 import { showToast } from "@/ui/toast";
 import { useCatalogPick } from "@/common/useCatalogPick";
+import { QuantityText } from "@/ui/PreviewRow";
 import { RowButton } from "@/ui/RowButton";
 import { SuggestionList } from "@/ui/SuggestionList";
 import { ArticleIcon } from "@/ui/ArticleIcon";
@@ -131,13 +132,12 @@ export function CatalogSearch({
             <li key={category.id} role="option" aria-selected={false}>
               <RowButton
                 inset="popover"
-                className="border-b border-border/60"
+                className="border-b border-border"
                 icon={
                   <span className="flex size-7 shrink-0 items-center justify-center">
                     <GroupIcon
                       name={category.icon}
-                      palette={category.color}
-                      className="size-6"
+                      className="size-6 text-muted-foreground"
                     />
                   </span>
                 }
@@ -161,16 +161,10 @@ export function CatalogSearch({
               <li key={article.id} role="option" aria-selected={false}>
                 <RowButton
                   inset="popover"
-                  icon={<ArticleIcon article={article} category={category} />}
+                  icon={<ArticleIcon article={article} />}
                   title={highlight(article.name, query)}
                   detail={category?.name}
-                  trailing={
-                    quantity && (
-                      <span className="shrink-0 text-sm font-bold text-primary tabular-nums">
-                        {quantity}
-                      </span>
-                    )
-                  }
+                  trailing={quantity && <QuantityText>{quantity}</QuantityText>}
                   onClick={() => {
                     choose(article);
                   }}
@@ -183,7 +177,7 @@ export function CatalogSearch({
               <button
                 type="button"
                 onClick={onShowAll}
-                className="flex min-h-12 w-full items-center justify-center px-3 font-semibold text-primary active:bg-raised"
+                className="flex min-h-12 w-full items-center justify-center px-3 font-semibold text-primary hover:bg-raised active:bg-raised"
               >
                 {t.showAll(results.length)}
               </button>

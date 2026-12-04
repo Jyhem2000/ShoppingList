@@ -90,7 +90,7 @@ export function DragHandle({
       type="button"
       {...props}
       className={cn(
-        "flex size-11 shrink-0 touch-none items-center justify-center text-muted-foreground",
+        "flex size-11 shrink-0 touch-none items-center justify-center text-muted-foreground hover:text-text",
         className,
       )}
     >

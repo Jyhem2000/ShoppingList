@@ -203,7 +203,7 @@ export function AisleSheet({
                         setRole(category.id, primary ? "secondary" : "primary");
                       }}
                       className={cn(
-                        "flex min-h-11 items-center gap-1.5 rounded-l-full border border-r-0 py-1 pr-2 pl-3 text-sm font-semibold",
+                        "flex min-h-11 items-center gap-1.5 rounded-l-full border border-r-0 py-1 pr-2 pl-3 text-sm font-semibold hover:brightness-95",
                         primary
                           ? cn(
                               palette[color].border,
@@ -223,7 +223,7 @@ export function AisleSheet({
                         setRole(category.id, "none");
                       }}
                       className={cn(
-                        "flex min-h-11 items-center rounded-r-full border border-l-0 pr-2.5 pl-1",
+                        "flex min-h-11 items-center rounded-r-full border border-l-0 pr-2.5 pl-1 hover:brightness-95",
                         primary
                           ? cn(
                               palette[color].border,

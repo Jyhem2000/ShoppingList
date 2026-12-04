@@ -107,10 +107,11 @@ describe("données initiales", () => {
     expect(uneven).toEqual([]);
   });
 
-  it("n'utilise que des icônes connues : pack pour les articles, Lucide pour les catégories", () => {
+  it("n'utilise que des icônes connues : pack pour les articles et la grille du catalogue, Lucide pour les catégories", () => {
     const articleIcons = [
       ...data.articles.map((a) => a.icon),
       ...keywordRules.map((r) => r.icon),
+      ...categoriesData.map((c) => c.cover),
     ].filter((icon) => icon !== undefined);
     expect(articleIcons.filter((icon) => !(icon in pack))).toEqual([]);
     const groupIconNames = data.categories.map((c) => c.icon);
@@ -171,7 +172,7 @@ describe("premier lancement", () => {
     expect(await seedDatabase(db)).toBe(false);
 
     expect(await db.articles.count()).toBe(catalogData.length);
-    // Aucun magasin : le premier se crée au premier « C'est parti ».
+    // Aucun magasin : le premier se crée au premier « Commencer les courses ».
     expect(await db.stores.count()).toBe(0);
     expect(await db.aisles.count()).toBe(0);
     const lists = await db.lists.toArray();

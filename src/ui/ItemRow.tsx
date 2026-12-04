@@ -1,22 +1,23 @@
-import { Check } from "lucide-react";
 import { ProductIcon } from "@/ui/ProductIcon";
 import { SeasonLabel } from "@/ui/SeasonBadge";
 import { useLongPress } from "@/ui/useLongPress";
 import { cn } from "@/ui/utils";
 
 /**
- * Ligne d'article, indentée sous l'en-tête de son rayon : icône ·
- * libellé · détails (types acceptés, note) · quantité en violet à droite. Toute la ligne
+ * Ligne d'article, dans la carte de son rayon : icône ·
+ * libellé · détails (types acceptés, note) · quantité en gras à droite. Toute la ligne
  * est cliquable. Texte en 16 px, plus petit que l'en-tête du rayon (18 px).
- * `shopping` : mode courses (cible de 48 px, texte de 18 px, coche).
+ * `checked` : dans le caddie (icône grisée, libellé barré ; pas de coche, l'état est dit
+ * par `aria-pressed` en mode courses). `shopping` : mode courses (cible de 48 px, texte
+ * de 18 px).
  * `unavailable` : pas pris (grisée). `onLongPress` : appui long (changer de rayon).
  * `onQuantityClick` : la quantité devient un bouton à part (la changer en magasin).
- * `inSeason` : pastille « de saison » après le libellé.
+ * `inSeason` : pastille « de saison » après le libellé. `--row-indent` : retrait à gauche
+ * (articles d'une catégorie de la liste).
  */
 export function ItemRow({
   label,
   icon,
-  color,
   details,
   quantity,
   checked = false,
@@ -30,7 +31,6 @@ export function ItemRow({
 }: {
   label: string;
   icon?: string;
-  color?: string;
   details?: string;
   quantity?: string;
   checked?: boolean;
@@ -49,10 +49,11 @@ export function ItemRow({
   const { handlers, wrapClick } = useLongPress(onLongPress);
   const muted = checked || unavailable;
 
+  // Un cran sous le nom de l'article, en poids moyen : elle se lit sans crier.
   const quantityClass = cn(
-    "shrink-0 font-bold tabular-nums",
-    shopping && "text-lg",
-    muted ? "text-muted-foreground" : "text-primary",
+    "shrink-0 font-medium tabular-nums",
+    shopping ? "text-base" : "text-sm",
+    muted && "text-muted-foreground",
   );
   const separate = quantity !== undefined && onQuantityClick !== undefined;
 
@@ -63,25 +64,17 @@ export function ItemRow({
       {...handlers}
       aria-pressed={shopping ? checked : undefined}
       className={cn(
-        "flex w-full min-w-0 items-center gap-3 py-2 pl-9 text-left transition-colors select-none [-webkit-touch-callout:none] active:bg-raised",
-        separate ? "pr-1" : "pr-4",
+        "flex w-full min-w-0 items-center gap-3 py-2 pl-[var(--row-indent,0.75rem)] text-left transition-colors select-none [-webkit-touch-callout:none] hover:bg-raised active:bg-raised",
+        separate ? "pr-1" : "pr-3",
         shopping ? "min-h-12" : "min-h-11",
       )}
     >
-      <span className="relative">
-        <ProductIcon
-          icon={icon}
-          label={label}
-          color={color}
-          size={shopping ? 32 : 28}
-          className={cn(muted && "opacity-40 grayscale")}
-        />
-        {checked && (
-          <span className="absolute -right-1.5 -bottom-1 flex size-4 items-center justify-center rounded-full bg-success text-bg">
-            <Check className="size-3" strokeWidth={3.5} aria-hidden />
-          </span>
-        )}
-      </span>
+      <ProductIcon
+        icon={icon}
+        label={label}
+        size={shopping ? 32 : 28}
+        className={cn(muted && "opacity-40 grayscale")}
+      />
       <span className="min-w-0 flex-1">
         <SeasonLabel
           inSeason={inSeason && !muted}
@@ -122,7 +115,7 @@ export function ItemRow({
         aria-label={quantityLabel}
         onClick={onQuantityClick}
         className={cn(
-          "flex min-w-14 shrink-0 items-center justify-end pr-4 pl-2 underline decoration-dotted underline-offset-4 active:bg-raised",
+          "flex min-w-14 shrink-0 items-center justify-end pr-3 pl-2 hover:bg-raised active:bg-raised",
           quantityClass,
         )}
       >

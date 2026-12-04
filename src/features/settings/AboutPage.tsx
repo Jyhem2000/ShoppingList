@@ -8,6 +8,7 @@ import {
 import { routes } from "@/app/routes";
 import { appLocale } from "@/domain/language";
 import { texts } from "@/i18n";
+import { AppLogo } from "@/ui/AppLogo";
 import { Button } from "@/ui/button";
 import { LinkRow, PageHeader, Row, Section } from "@/ui/Page";
 import { buildInfo, formatVersion } from "@/version";
@@ -35,8 +36,8 @@ export function AboutPage() {
   return (
     <>
       <PageHeader title={t.title} backTo={routes.settings} />
-      <div className="flex flex-col items-center px-8 pt-4 pb-2 text-center">
-        <img src="/logo.svg" alt="" className="mb-4 size-20 rounded-3xl" />
+      <div className="flex flex-col items-center px-8 pb-2 text-center">
+        <AppLogo className="mb-4" />
         <p className="text-xl font-extrabold">{texts.appName}</p>
         <p className="mt-1 max-w-xs text-muted-foreground">{t.tagline}</p>
       </div>
@@ -44,7 +45,7 @@ export function AboutPage() {
         <Row label={t.version}>
           <span
             data-testid="app-version"
-            className="text-right font-semibold text-primary tabular-nums"
+            className="text-right font-semibold tabular-nums"
           >
             {formatVersion(buildInfo)}
           </span>
@@ -94,7 +95,7 @@ export function AboutPage() {
           href={REPOSITORY}
           target="_blank"
           rel="noreferrer"
-          className="flex min-h-14 items-center gap-3 px-4 py-3 active:bg-raised"
+          className="flex min-h-14 items-center gap-3 px-4 py-3 hover:bg-raised active:bg-raised"
         >
           <Code className="size-5 shrink-0 text-primary" aria-hidden />
           <span className="flex-1 font-semibold">{t.source}</span>

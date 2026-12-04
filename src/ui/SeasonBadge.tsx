@@ -4,8 +4,8 @@ import { texts } from "@/i18n";
 import { cn } from "@/ui/utils";
 
 /**
- * Pastille « de saison » : une feuille verte, couleur propre à la saison
- * pour ne pas la confondre avec l'or des aplats. Lue « De saison » par le lecteur d'écran,
+ * Pastille « de saison » : une feuille verte sur un rond vert pâle, couleur propre à la
+ * saison pour ne pas la confondre avec l'or des aplats. Lue « De saison » par le lecteur d'écran,
  * sauf `decorative` : à côté d'un texte qui le dit déjà (filtre « De saison »).
  */
 export function SeasonBadge({
@@ -16,13 +16,17 @@ export function SeasonBadge({
   decorative?: boolean;
 }) {
   return (
-    <Leaf
+    <span
       {...(decorative
         ? { "aria-hidden": true }
         : { role: "img", "aria-label": texts.season.badge })}
-      strokeWidth={2.5}
-      className={cn("size-4 shrink-0 fill-season/25 text-season", className)}
-    />
+      className={cn(
+        "flex size-5 shrink-0 items-center justify-center rounded-full bg-season-soft text-season",
+        className,
+      )}
+    >
+      <Leaf aria-hidden strokeWidth={2.5} className="size-3.5" />
+    </span>
   );
 }
 
@@ -40,7 +44,7 @@ export function SeasonLabel({
   className?: string;
 }) {
   return (
-    <span className={cn("flex min-w-0 items-center gap-1.5", className)}>
+    <span className={cn("flex min-w-0 items-center gap-2", className)}>
       {children}
       {inSeason && <SeasonBadge />}
     </span>

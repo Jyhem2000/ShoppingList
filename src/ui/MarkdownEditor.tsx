@@ -149,7 +149,7 @@ export function MarkdownEditor({
               tool.run(editor);
             }}
             className={cn(
-              "flex h-11 items-center justify-center rounded-xl text-text active:bg-raised aria-pressed:bg-raised aria-pressed:text-primary [&_svg]:size-5",
+              "flex h-11 items-center justify-center rounded-xl text-text hover:bg-raised active:bg-raised aria-pressed:bg-raised aria-pressed:text-primary [&_svg]:size-5",
               tool.icon ? "w-11" : "px-3 text-sm font-semibold",
               tool.name === "bold" && "font-extrabold",
             )}

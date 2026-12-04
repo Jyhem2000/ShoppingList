@@ -98,12 +98,7 @@ function RecipeView({ recipe, data }: { recipe: Recipe; data: ListData }) {
     const article = data.articleById.get(item.articleId);
     if (!article) return null;
     const props = {
-      icon: (
-        <ArticleIcon
-          article={article}
-          category={data.categoryById.get(article.categoryId)}
-        />
-      ),
+      icon: <ArticleIcon article={article} />,
       title: article.name,
       detail: ingredientDetails(lineDetails(item), item),
       trailing: (
@@ -162,7 +157,7 @@ function RecipeView({ recipe, data }: { recipe: Recipe; data: ListData }) {
 
       {editing ? (
         <>
-          <div className="px-4 pt-2 pb-2">
+          <div className="px-4 pb-2">
             <IconChangeButton
               icon={recipe.icon}
               label={recipe.name}
@@ -196,9 +191,7 @@ function RecipeView({ recipe, data }: { recipe: Recipe; data: ListData }) {
             {editing ? t.noIngredientsEdit : t.noIngredients}
           </EmptyHint>
         ) : (
-          <ul className="divide-y divide-border/50">
-            {recipe.ingredients.map(ingredient)}
-          </ul>
+          <ul>{recipe.ingredients.map(ingredient)}</ul>
         )}
       </Section>
 

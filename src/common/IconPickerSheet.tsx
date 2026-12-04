@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { searchKey } from "@/domain/slug";
 import { texts } from "@/i18n";
 import { SearchField } from "@/ui/SearchField";
@@ -15,20 +15,25 @@ const t = texts.manage.icon;
  * Choix de l'icône d'un article ou d'une recette : la grille des icônes
  * dessinées, avec une recherche par mots-clés français, et « Aucune » (les initiales).
  * `featuredCategories` : catégories dont les icônes passent en tête, dans cet ordre et
- * sous leur propre titre (plats puis desserts pour une recette).
+ * sous leur propre titre (plats puis desserts pour une recette). `none` : libellé et
+ * aperçu du choix « Aucune » quand ce ne sont pas les initiales (catégorie : son icône
+ * des courses).
  */
 export function IconPickerSheet({
   label,
   color,
   value,
   featuredCategories,
+  none,
   onPick,
   onClose,
 }: {
   label: string;
-  color: PaletteColor;
+  /** Couleur du monogramme (« Aucune ») ; absente : gris. */
+  color?: PaletteColor;
   value: string | undefined;
   featuredCategories?: ReadonlySet<string>;
+  none?: { label: string; preview: ReactNode };
   onPick: (icon: string | undefined) => void;
   onClose: () => void;
 }) {
@@ -73,8 +78,8 @@ export function IconPickerSheet({
       className={cn(
         "flex aspect-square items-center justify-center rounded-xl border",
         name === value
-          ? "border-primary bg-primary/10"
-          : "border-transparent active:bg-raised",
+          ? "border-primary ring-[0.5px] ring-primary ring-inset"
+          : "border-transparent hover:bg-raised active:bg-raised",
       )}
     >
       <ProductIcon icon={name} label={label} size={40} />
@@ -105,16 +110,20 @@ export function IconPickerSheet({
             type="button"
             role="radio"
             aria-checked={!value}
-            aria-label={t.none}
+            aria-label={none?.label ?? t.none}
             onClick={() => {
               choose(undefined);
             }}
             className={cn(
               "flex aspect-square items-center justify-center rounded-xl border",
-              !value ? "border-primary bg-primary/10" : "border-border",
+              !value
+                ? "border-primary ring-[0.5px] ring-primary ring-inset"
+                : "border-border hover:bg-raised",
             )}
           >
-            <ProductIcon label={label} color={color} size={40} />
+            {none?.preview ?? (
+              <ProductIcon label={label} color={color} size={40} />
+            )}
           </button>
           {!grouped && others.map(iconButton)}
         </div>

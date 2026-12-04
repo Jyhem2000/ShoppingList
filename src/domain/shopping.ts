@@ -3,6 +3,7 @@ import type {
   Aisle,
   Article,
   ArticleAisleOverride,
+  Category,
   ID,
   ListItem,
   Purchase,
@@ -141,7 +142,7 @@ export function countTodo(items: readonly Pick<ListItem, "status">[]): number {
 
 /**
  * Lignes encore à acheter, vues de la liste : à prendre ou pas prises la dernière fois
- * (elles redeviennent à prendre au prochain « C'est parti »).
+ * (elles redeviennent à prendre au prochain « Commencer les courses »).
  */
 export function countToBuy(items: readonly Pick<ListItem, "status">[]): number {
   return items.filter((item) => item.status !== "checked").length;
@@ -198,27 +199,8 @@ export function pickUpItems<
 }
 
 /**
- * Rayon courant : le premier rayon qui a encore des articles à prendre, à partir
- * du rayon de la dernière coche ; sinon le premier de la liste qui en a.
- * `aisles` : dans l'ordre d'affichage.
- */
-export function currentAisle(
-  aisles: readonly { id: ID; hasTodo: boolean }[],
-  lastCheckedAisle: ID | undefined,
-): ID | undefined {
-  const start = Math.max(
-    0,
-    aisles.findIndex((a) => a.id === lastCheckedAisle),
-  );
-  return (
-    aisles.slice(start).find((a) => a.hasTodo)?.id ??
-    aisles.find((a) => a.hasTodo)?.id
-  );
-}
-
-/**
  * Rayon en cours pour ranger ce qu'on coche dans « À placer » : celui ouvert par
- * « Rayon suivant » s'il est plus récent que la dernière coche, sinon celui de la
+ * « Changer de rayon » s'il est plus récent que la dernière coche, sinon celui de la
  * dernière coche.
  */
 export function placingAisle(
@@ -273,25 +255,30 @@ export function lastActivity(
 export interface ShoppingGroup extends AisleGroup<Aisle, ListItem> {
   /** Plus rien à prendre dans ce rayon : replié, avec une coche. */
   done: boolean;
+  /**
+   * La ligne de parcours arrive ici en violet : le rayon précédent est fini, et celui-ci
+   * fini ou en cours. Le tronçon qui en repart suit le rayon suivant.
+   */
+  reached: boolean;
 }
 
 export interface ShoppingView {
   /** Rayons qui ont des lignes, dans l'ordre du parcours, plus le rayon en cours (même vide). */
   groups: ShoppingGroup[];
-  /** « À récupérer », en haut. */
+  /** « À récupérer », en haut, hors de la ligne de parcours. */
   pickUp: ListItem[];
   /**
-   * « À placer » : lignes dont la catégorie n'a pas encore de rayon dans ce
-   * magasin, ou vient d'en recevoir un pendant ces courses, rangées dans le rayon en
-   * cours quand on les coche.
+   * « À placer », sous « À récupérer », hors de la ligne : lignes dont la catégorie n'a
+   * pas encore de rayon dans ce magasin, ou vient d'en recevoir un pendant ces courses,
+   * rangées dans le rayon en cours quand on les coche.
    */
   unplaced: ListItem[];
   /**
-   * Rayon en cours pour ranger ce qu'on coche dans « À placer », qui s'affiche
-   * après lui (en tête sans lui).
+   * Rayon en cours (« Vous êtes ici ») : là où va ce qu'on coche dans « À placer ».
+   * Aucun avant la première coche ou le premier « Changer de rayon » : on ne sait pas
+   * encore où l'on est, et ce qu'on coche ouvre un rayon en tête du magasin.
    */
   placing: Aisle | undefined;
-  current: ID | undefined;
   /** Rayon de la dernière coche : là où l'on est. */
   here: ID | undefined;
   aisleOf: Map<ID, Aisle>;
@@ -379,7 +366,7 @@ export function buildShoppingView(
   );
   // Le rayon en cours reste affiché même vide : c'est là que vont les coches.
   if (placing && !byAisle.has(placing.id)) byAisle.set(placing.id, []);
-  const groups = sortAisles(data.aisles).flatMap((aisle) => {
+  const shown = sortAisles(data.aisles).flatMap((aisle) => {
     const items = byAisle.get(aisle.id);
     if (!items) return [];
     const own = items.filter(
@@ -403,22 +390,65 @@ export function buildShoppingView(
       ?.items.filter((item) => !pickUpIds.has(item.id)) ?? []),
     ...data.items.filter((item) => staying.has(item.id)),
   ];
-  const current =
-    placing?.id ??
-    currentAisle(
-      groups.map((g) => ({ id: g.aisle.id, hasTodo: !g.done })),
-      last?.aisleId,
-    );
+  // Ligne violette seulement d'un rayon fini à un rayon fini ou en cours : un rayon
+  // sauté laisse la piste, même si l'on a fini un rayon plus loin.
+  const groups = shown.map((group, index) => ({
+    ...group,
+    reached:
+      shown[index - 1]?.done === true &&
+      (group.done || group.aisle.id === placing?.id),
+  }));
   return {
     groups,
     pickUp: data.items.filter((item) => pickUpIds.has(item.id)),
     unplaced,
     placing,
-    current,
     here: last?.aisleId,
     aisleOf,
     progress: shoppingProgress(data.items),
   };
+}
+
+/**
+ * Ordre des catégories de « À placer », pour trouver vite ce qu'on a sous la main :
+ * d'abord celles que le rayon en cours a en catégorie secondaire, puis celles de la même
+ * famille du catalogue qu'une de ses catégories principales (bœuf rangé en Viande : la
+ * volaille est sans doute à côté), puis les autres ; l'ordre reçu départage. Seules
+ * comptent les catégories qu'il avait avant ces courses : une catégorie qu'on y range
+ * ne fait pas remonter ses voisines sous le doigt, et une secondaire qu'on y range
+ * (devenue principale) garde sa place. L'ordre ne change donc que quand le rayon en
+ * cours change.
+ */
+export function sortUnplaced<G extends { category: Pick<Category, "id"> }>(
+  groups: readonly G[],
+  placing: Pick<Aisle, "categories"> | undefined,
+  session: Pick<ShoppingSession, "placedCategories">,
+  familyOf: (categoryId: ID) => string | undefined,
+): G[] {
+  if (!placing) return [...groups];
+  const placed = new Set(
+    (session.placedCategories ?? []).map((p) => p.categoryId),
+  );
+  const known = placing.categories.filter((c) => !placed.has(c.categoryId));
+  const here = new Set(placing.categories.map((c) => c.categoryId));
+  const secondary = new Set([
+    ...known.filter((c) => !c.primary).map((c) => c.categoryId),
+    ...(session.placedCategories ?? [])
+      .filter((p) => p.secondary === true && here.has(p.categoryId))
+      .map((p) => p.categoryId),
+  ]);
+  const families = new Set(
+    known.filter((c) => c.primary).map((c) => familyOf(c.categoryId)),
+  );
+  families.delete(undefined);
+  const rank = ({ category }: G) =>
+    secondary.has(category.id)
+      ? 0
+      : families.has(familyOf(category.id))
+        ? 1
+        : 2;
+  // Tri stable : à rang égal, l'ordre reçu.
+  return [...groups].sort((a, b) => rank(a) - rank(b));
 }
 
 /**

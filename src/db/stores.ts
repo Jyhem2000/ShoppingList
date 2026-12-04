@@ -3,6 +3,7 @@ import type { Aisle, Article, Category, ID, Store } from "@/domain/model";
 import {
   type CategoryRole,
   DEFAULT_AISLE_STYLE,
+  freeAisleColor,
   mergeAisles,
   newAisle,
   primaryAisleOf,
@@ -195,7 +196,7 @@ export type DeleteStoreResult = "deleted" | "shopping";
 
 /**
  * Supprimer un magasin, ses rayons et ses exceptions, même le dernier : le prochain
- * « C'est parti » en fera créer un. Refusé pendant des courses ouvertes dans ce
+ * « Commencer les courses » en fera créer un. Refusé pendant des courses ouvertes dans ce
  * magasin. L'historique des achats reste.
  */
 export async function deleteStore(
@@ -241,7 +242,11 @@ export async function addAisle(
     const sorted = sortAisles(await storeAisles(database, storeId)).filter(
       (a) => !a.isUnsorted,
     );
-    const aisle = newAisle(crypto.randomUUID(), storeId, now);
+    // Ajouté à la main : une couleur libre du magasin, pas le gris d'un rayon neuf.
+    const aisle = {
+      ...newAisle(crypto.randomUUID(), storeId, now),
+      color: freeAisleColor(sorted),
+    };
     const positions = spreadPositions([...sorted.map((a) => a.id), aisle.id]);
     for (const a of sorted)
       if (positions[a.id] !== a.position)

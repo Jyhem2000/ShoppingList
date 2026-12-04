@@ -3,7 +3,6 @@ import type { Aisle, Article, ListItem } from "@/domain/model";
 import {
   buildShoppingView,
   checkAction,
-  currentAisle,
   isStale,
   lastActivity,
   learnAislePositions,
@@ -12,6 +11,7 @@ import {
   pickUpItems,
   STALE_AFTER_MS,
   canReopen,
+  sortUnplaced,
 } from "@/domain/shopping";
 
 const aisles = [
@@ -132,25 +132,6 @@ describe("pendant les courses", () => {
     expect([...result]).toEqual(["ajoutee"]);
   });
 
-  it("le rayon en cours suit la dernière coche, puis revient au premier rayon non fini", () => {
-    const groups = [
-      { id: "fruits", hasTodo: true },
-      { id: "pain", hasTodo: false },
-      { id: "epicerie", hasTodo: true },
-    ];
-    expect(currentAisle(groups, undefined)).toBe("fruits");
-    expect(currentAisle(groups, "pain")).toBe("epicerie");
-    expect(
-      currentAisle(
-        [
-          { id: "fruits", hasTodo: true },
-          { id: "pain", hasTodo: false },
-        ],
-        "pain",
-      ),
-    ).toBe("fruits");
-  });
-
   it("une session est oubliée après 3 heures sans coche", () => {
     expect(isStale(0, STALE_AFTER_MS - 1)).toBe(false);
     expect(isStale(0, STALE_AFTER_MS)).toBe(true);
@@ -160,7 +141,7 @@ describe("pendant les courses", () => {
     const purchases = [{ at: 1000 }, { at: 5000 }];
     expect(lastActivity({ startedAt: 0 }, purchases)).toBe(5000);
     expect(lastActivity({ startedAt: 0 }, [])).toBe(0);
-    // Courses terminées le matin, rouvertes le soir : pas de « Tu as terminé ? ».
+    // Courses terminées le matin, rouvertes le soir : pas de « Avez-vous terminé ? ».
     expect(
       lastActivity({ startedAt: 0, reopenedAt: STALE_AFTER_MS * 2 }, purchases),
     ).toBe(STALE_AFTER_MS * 2);
@@ -252,7 +233,9 @@ describe("vue des courses : rangement en cochant", () => {
         [pommes.id, fruits],
       ]),
       unplaced: [],
-      groups: [{ aisle: fruits, items: [cerises], done: false }],
+      groups: [
+        { aisle: fruits, items: [cerises], done: false, reached: false },
+      ],
       pickUp: [pommes],
     };
     expect(checkAction(view, cerises)).toEqual({
@@ -260,6 +243,186 @@ describe("vue des courses : rangement en cochant", () => {
       aisleId: "fruits",
       lastOfAisle: false,
     });
+  });
+});
+
+describe("vue des courses : ligne de parcours", () => {
+  const base = { createdAt: 0, updatedAt: 0 };
+  const aisle = (id: string, position: number): Aisle => ({
+    ...base,
+    id,
+    storeId: "magasin",
+    name: id,
+    color: "gris",
+    position,
+    categories: [{ categoryId: id, primary: true }],
+    isUnsorted: false,
+  });
+  const item = (id: string, status: ListItem["status"]): ListItem => ({
+    ...base,
+    id,
+    listId: "liste",
+    articleId: id,
+    quantity: 1,
+    unitId: "piece",
+    acceptedTypes: [],
+    status,
+    fromRecipes: [],
+  });
+
+  it("violette seulement d'un rayon fini à un rayon fini ou en cours, dans l'ordre du magasin", () => {
+    // A fini, B sauté, C fini hors ordre, D en cours (dernière coche), E à venir.
+    const ids = ["a", "b", "c", "d", "e"];
+    const items = [
+      item("a", "checked"),
+      item("b", "todo"),
+      item("c", "checked"),
+      item("d", "checked"),
+      item("d2", "todo"),
+      item("e", "todo"),
+    ];
+    const view = buildShoppingView(
+      {
+        items,
+        articleById: new Map(
+          items.map((i) => [
+            i.id,
+            { id: i.id, categoryId: i.id.slice(0, 1), name: i.id } as Article,
+          ]),
+        ),
+        store: { ...base, id: "magasin", name: "Magasin", orderLocked: false },
+        aisles: ids.map((id, index) => aisle(id, index / 4)),
+        overrides: [],
+      },
+      { storeId: "magasin", startedAt: 0 },
+      trip(["a", "c", "d"]).map((p, index) => ({
+        ...p,
+        sessionId: "s",
+        storeId: "magasin",
+        itemId: ["a", "c", "d"][index] ?? "",
+        quantity: 1,
+        unitId: "piece",
+      })),
+    );
+    expect(view.groups.map((g) => g.aisle.id)).toEqual(ids);
+    expect(view.placing?.id).toBe("d");
+    expect(view.groups.map((g) => [g.aisle.id, g.done, g.reached])).toEqual([
+      ["a", true, false],
+      ["b", false, false],
+      ["c", true, false],
+      ["d", false, true],
+      ["e", false, false],
+    ]);
+  });
+});
+
+describe("vue des courses : avant la première coche", () => {
+  it("aucun rayon en cours : on ne sait pas encore où l'on est", () => {
+    const base = { createdAt: 0, updatedAt: 0 };
+    const view = buildShoppingView(
+      {
+        items: [
+          {
+            ...base,
+            id: "pommes",
+            listId: "liste",
+            articleId: "pommes",
+            quantity: 1,
+            unitId: "piece",
+            acceptedTypes: [],
+            status: "todo",
+            fromRecipes: [],
+          },
+        ],
+        articleById: new Map([
+          [
+            "pommes",
+            { id: "pommes", categoryId: "fruits", name: "pommes" } as Article,
+          ],
+        ]),
+        store: { ...base, id: "magasin", name: "Magasin", orderLocked: false },
+        aisles: [
+          {
+            ...base,
+            id: "fruits",
+            storeId: "magasin",
+            name: "",
+            color: "vert",
+            position: 0,
+            categories: [{ categoryId: "fruits", primary: true }],
+            isUnsorted: false,
+          },
+        ],
+        overrides: [],
+      },
+      { storeId: "magasin", startedAt: 0 },
+      [],
+    );
+    expect(view.placing).toBeUndefined();
+    expect(view.groups.map((g) => [g.aisle.id, g.done, g.reached])).toEqual([
+      ["fruits", false, false],
+    ]);
+  });
+});
+
+describe("ordre de « À placer »", () => {
+  const families: Record<string, string> = {
+    boeuf: "viandes",
+    volaille: "viandes",
+    poisson: "viandes",
+    pain: "boulangerie",
+  };
+  const familyOf = (id: string) => families[id];
+  const groups = ["fruits", "pain", "poisson", "epices", "volaille"].map(
+    (id) => ({ category: { id } }),
+  );
+  const ordered = (
+    categories: { categoryId: string; primary: boolean }[] | undefined,
+    placed: string[] = [],
+  ) =>
+    sortUnplaced(
+      groups,
+      categories && { categories },
+      { placedCategories: placed.map((categoryId) => ({ categoryId, at: 0 })) },
+      familyOf,
+    ).map((g) => g.category.id);
+
+  it("secondaires du rayon en cours, puis même famille qu'une principale, puis l'ordre reçu", () => {
+    expect(
+      ordered([
+        { categoryId: "boeuf", primary: true },
+        { categoryId: "epices", primary: false },
+      ]),
+    ).toEqual(["epices", "poisson", "volaille", "fruits", "pain"]);
+  });
+
+  it("sans rayon en cours, ou sans voisine : l'ordre reçu", () => {
+    const received = groups.map((g) => g.category.id);
+    expect(ordered(undefined)).toEqual(received);
+    expect(ordered([{ categoryId: "lait", primary: true }])).toEqual(received);
+  });
+
+  it("une secondaire rangée ici pendant ces courses (devenue principale) garde sa place", () => {
+    const sorted = sortUnplaced(
+      groups,
+      { categories: [{ categoryId: "epices", primary: true }] },
+      { placedCategories: [{ categoryId: "epices", at: 0, secondary: true }] },
+      familyOf,
+    );
+    expect(sorted.map((g) => g.category.id)).toEqual([
+      "epices",
+      "fruits",
+      "pain",
+      "poisson",
+      "volaille",
+    ]);
+  });
+
+  it("une catégorie rangée pendant ces courses ne fait pas remonter ses voisines", () => {
+    // Volaille vient d'être rangée ici : poisson garde sa place.
+    expect(
+      ordered([{ categoryId: "volaille", primary: true }], ["volaille"]),
+    ).toEqual(groups.map((g) => g.category.id));
   });
 });
 

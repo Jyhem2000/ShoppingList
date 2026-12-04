@@ -73,22 +73,16 @@ test("13. région des saisons : l'hémisphère sud décale les mois du catalogue
       name: new RegExp(`^${fr.settings.preferences.title}`),
     })
     .click();
-  const regions = page.getByRole("radiogroup", {
+  const region = page.getByRole("combobox", {
     name: fr.settings.region.title,
   });
-  await expect(
-    regions.getByRole("radio", { name: fr.settings.region.options.fr }),
-  ).toHaveAttribute("aria-checked", "true");
-  await regions
-    .getByRole("radio", { name: fr.settings.region.options.south })
-    .click();
+  await expect(region).toHaveValue("fr");
+  await region.selectOption({ label: fr.settings.region.options.south });
   await page
     .getByRole("dialog", { name: fr.settings.region.confirmTitle })
     .getByRole("button", { name: fr.settings.region.confirm })
     .click();
-  await expect(
-    regions.getByRole("radio", { name: fr.settings.region.options.south }),
-  ).toHaveAttribute("aria-checked", "true");
+  await expect(region).toHaveValue("south");
 
   // Mi-novembre dans l'hémisphère sud : les fraises sont de saison, plus les poireaux.
   await page

@@ -158,10 +158,7 @@ function groupTitle(names: readonly string[]): string {
 
 function licencesFile(): Plugin {
   /** Inclus via le CSS ou le service worker, donc absents des modules JavaScript. */
-  const extraPackages = [
-    "@fontsource-variable/plus-jakarta-sans",
-    "workbox-window",
-  ];
+  const extraPackages = ["@fontsource-variable/figtree", "workbox-window"];
 
   const packageRoot = (id: string): string | null => {
     const file = id.replaceAll("\\", "/");
@@ -311,14 +308,16 @@ export default defineConfig({
         name: appName,
         short_name: appName,
         description:
-          "Liste de courses triée par rayon, dans l'ordre de ton magasin.",
+          "Liste de courses triée par rayon, dans l'ordre de votre magasin.",
         lang: "fr",
         start_url: "/",
         scope: "/",
         display: "standalone",
         orientation: "portrait",
-        background_color: "#111114",
-        theme_color: "#111114",
+        // Écran de lancement Android : le manifeste n'a qu'un jeu de couleurs, celui du
+        // thème clair (le logo a le même fond blanc). La barre d'état suit ensuite le thème.
+        background_color: "#ffffff",
+        theme_color: "#ffffff",
         icons: [
           { src: "pwa-64x64.png", sizes: "64x64", type: "image/png" },
           { src: "pwa-192x192.png", sizes: "192x192", type: "image/png" },
@@ -337,6 +336,8 @@ export default defineConfig({
           "**/*.{js,css,html,svg,png,ico,woff2,mp3,m4a,wav}",
           "licences.json",
         ],
+        // Écrans de lancement de l'iPhone : lus par le téléphone à l'installation, pas par l'app.
+        globIgnores: ["splash/**"],
         navigateFallback: "index.html",
         cleanupOutdatedCaches: true,
       },

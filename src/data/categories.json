@@ -13,8 +13,8 @@
     },
     "family": "fruits-legumes",
     "unit": "kg",
-    "color": "ambre",
-    "icon": "apple"
+    "icon": "apple",
+    "cover": "pommes"
   },
   {
     "key": "legumes",
@@ -30,8 +30,8 @@
     },
     "family": "fruits-legumes",
     "unit": "kg",
-    "color": "sauge",
-    "icon": "carrot"
+    "icon": "carrot",
+    "cover": "carottes"
   },
   {
     "key": "herbes-aromatiques",
@@ -47,8 +47,8 @@
     },
     "family": "fruits-legumes",
     "unit": "botte",
-    "color": "sauge",
-    "icon": "sprout"
+    "icon": "sprout",
+    "cover": "basilic"
   },
   {
     "key": "pain-viennoiseries",
@@ -64,8 +64,8 @@
     },
     "family": "boulangerie",
     "unit": "piece",
-    "color": "ble",
-    "icon": "croissant"
+    "icon": "croissant",
+    "cover": "baguette"
   },
   {
     "key": "viande",
@@ -81,8 +81,8 @@
     },
     "family": "viandes-poissons",
     "unit": "g",
-    "color": "corail",
-    "icon": "beef"
+    "icon": "beef",
+    "cover": "boeuf"
   },
   {
     "key": "volaille",
@@ -98,8 +98,8 @@
     },
     "family": "viandes-poissons",
     "unit": "g",
-    "color": "terre",
-    "icon": "drumstick"
+    "icon": "drumstick",
+    "cover": "poulet"
   },
   {
     "key": "charcuterie",
@@ -115,8 +115,8 @@
     },
     "family": "frais",
     "unit": "paquet",
-    "color": "rose",
-    "icon": "ham"
+    "icon": "ham",
+    "cover": "saucisson"
   },
   {
     "key": "poisson-fruits-de-mer",
@@ -132,8 +132,8 @@
     },
     "family": "viandes-poissons",
     "unit": "g",
-    "color": "canard",
-    "icon": "fish"
+    "icon": "fish",
+    "cover": "dorade"
   },
   {
     "key": "traiteur",
@@ -149,8 +149,8 @@
     },
     "family": "frais",
     "unit": "barquette",
-    "color": "prune",
-    "icon": "cooking-pot"
+    "icon": "cooking-pot",
+    "cover": "pizza"
   },
   {
     "key": "lait-creme-beurre",
@@ -166,8 +166,8 @@
     },
     "family": "frais",
     "unit": "piece",
-    "color": "creme",
-    "icon": "milk"
+    "icon": "milk",
+    "cover": "lait"
   },
   {
     "key": "yaourts-desserts",
@@ -183,8 +183,8 @@
     },
     "family": "frais",
     "unit": "piece",
-    "color": "glacier",
-    "icon": "dessert"
+    "icon": "dessert",
+    "cover": "skyr"
   },
   {
     "key": "fromages",
@@ -200,8 +200,8 @@
     },
     "family": "frais",
     "unit": "piece",
-    "color": "ble",
-    "icon": "triangle"
+    "icon": "triangle",
+    "cover": "emmental"
   },
   {
     "key": "pates-riz-feculents",
@@ -217,8 +217,8 @@
     },
     "family": "epicerie-salee",
     "unit": "paquet",
-    "color": "ble",
-    "icon": "wheat"
+    "icon": "wheat",
+    "cover": "pates"
   },
   {
     "key": "conserves-bocaux",
@@ -234,8 +234,8 @@
     },
     "family": "epicerie-salee",
     "unit": "boite",
-    "color": "ardoise",
-    "icon": "can"
+    "icon": "can",
+    "cover": "conserves"
   },
   {
     "key": "sauces-condiments",
@@ -251,8 +251,8 @@
     },
     "family": "epicerie-salee",
     "unit": "pot",
-    "color": "ambre",
-    "icon": "amphora"
+    "icon": "amphora",
+    "cover": "moutarde"
   },
   {
     "key": "epices",
@@ -268,8 +268,8 @@
     },
     "family": "epicerie-salee",
     "unit": "pot",
-    "color": "terre",
     "icon": "flame",
+    "cover": "epices",
     "since": 2
   },
   {
@@ -286,8 +286,8 @@
     },
     "family": "epicerie-salee",
     "unit": "bouteille",
-    "color": "sauge",
-    "icon": "droplet"
+    "icon": "droplet",
+    "cover": "huile-d-olive"
   },
   {
     "key": "aperitif",
@@ -303,8 +303,8 @@
     },
     "family": "epicerie-salee",
     "unit": "sachet",
-    "color": "corail",
-    "icon": "popcorn"
+    "icon": "popcorn",
+    "cover": "biscuits-aperitif"
   },
   {
     "key": "cuisine-du-monde",
@@ -320,8 +320,8 @@
     },
     "family": "epicerie-salee",
     "unit": "piece",
-    "color": "prune",
-    "icon": "globe"
+    "icon": "globe",
+    "cover": "tortillas"
   },
   {
     "key": "farine-sucre-patisserie",
@@ -337,8 +337,8 @@
     },
     "family": "epicerie-sucree",
     "unit": "paquet",
-    "color": "creme",
-    "icon": "cupcake"
+    "icon": "cupcake",
+    "cover": "cassonade"
   },
   {
     "key": "petit-dejeuner",
@@ -354,8 +354,8 @@
     },
     "family": "epicerie-sucree",
     "unit": "paquet",
-    "color": "ble",
-    "icon": "sunrise"
+    "icon": "sunrise",
+    "cover": "cereales"
   },
   {
     "key": "biscuits-gateaux",
@@ -371,8 +371,8 @@
     },
     "family": "epicerie-sucree",
     "unit": "paquet",
-    "color": "ambre",
-    "icon": "cookie"
+    "icon": "cookie",
+    "cover": "cookies"
   },
   {
     "key": "chocolat-confiserie",
@@ -388,8 +388,8 @@
     },
     "family": "epicerie-sucree",
     "unit": "piece",
-    "color": "terre",
-    "icon": "candy"
+    "icon": "candy",
+    "cover": "chocolat"
   },
   {
     "key": "confitures-tartiner",
@@ -405,8 +405,8 @@
     },
     "family": "epicerie-sucree",
     "unit": "pot",
-    "color": "corail",
-    "icon": "cherry"
+    "icon": "cherry",
+    "cover": "confiture"
   },
   {
     "key": "cafe-the",
@@ -422,8 +422,8 @@
     },
     "family": "epicerie-sucree",
     "unit": "paquet",
-    "color": "terre",
-    "icon": "coffee"
+    "icon": "coffee",
+    "cover": "cafe"
   },
   {
     "key": "eaux",
@@ -439,8 +439,8 @@
     },
     "family": "boissons",
     "unit": "pack",
-    "color": "ciel",
-    "icon": "glass-water"
+    "icon": "glass-water",
+    "cover": "eau"
   },
   {
     "key": "jus-sodas",
@@ -456,8 +456,8 @@
     },
     "family": "boissons",
     "unit": "bouteille",
-    "color": "lilas",
-    "icon": "cup-soda"
+    "icon": "cup-soda",
+    "cover": "sirop"
   },
   {
     "key": "alcools",
@@ -473,8 +473,8 @@
     },
     "family": "boissons",
     "unit": "bouteille",
-    "color": "prune",
-    "icon": "wine"
+    "icon": "wine",
+    "cover": "vin"
   },
   {
     "key": "surgeles",
@@ -490,8 +490,8 @@
     },
     "family": "surgeles",
     "unit": "sachet",
-    "color": "glacier",
-    "icon": "snowflake"
+    "icon": "snowflake",
+    "cover": "pizza-surgelee"
   },
   {
     "key": "glaces",
@@ -507,8 +507,8 @@
     },
     "family": "surgeles",
     "unit": "piece",
-    "color": "rose",
-    "icon": "ice-cream-cone"
+    "icon": "ice-cream-cone",
+    "cover": "batonnets-glaces"
   },
   {
     "key": "hygiene-beaute",
@@ -524,8 +524,8 @@
     },
     "family": "hygiene",
     "unit": "piece",
-    "color": "lilas",
-    "icon": "soap-dispenser-droplet"
+    "icon": "soap-dispenser-droplet",
+    "cover": "savon"
   },
   {
     "key": "papier-mouchoirs",
@@ -541,8 +541,8 @@
     },
     "family": "hygiene",
     "unit": "piece",
-    "color": "ciel",
-    "icon": "toilet"
+    "icon": "toilet",
+    "cover": "papier-toilette"
   },
   {
     "key": "entretien",
@@ -558,8 +558,8 @@
     },
     "family": "maison",
     "unit": "piece",
-    "color": "canard",
-    "icon": "spray-can"
+    "icon": "spray-can",
+    "cover": "lessive"
   },
   {
     "key": "cuisine-maison",
@@ -575,8 +575,8 @@
     },
     "family": "maison",
     "unit": "piece",
-    "color": "ardoise",
-    "icon": "house"
+    "icon": "house",
+    "cover": "ampoules"
   },
   {
     "key": "bebe",
@@ -592,8 +592,8 @@
     },
     "family": "hygiene",
     "unit": "piece",
-    "color": "rose",
-    "icon": "baby"
+    "icon": "baby",
+    "cover": "couches"
   },
   {
     "key": "animaux",
@@ -609,8 +609,8 @@
     },
     "family": "maison",
     "unit": "piece",
-    "color": "terre",
-    "icon": "paw-print"
+    "icon": "paw-print",
+    "cover": "croquettes-chat"
   },
   {
     "key": "autres",
@@ -620,7 +620,6 @@
       "es": "Otros"
     },
     "unit": "piece",
-    "color": "gris",
     "icon": "shopping-basket",
     "system": true
   },
@@ -632,7 +631,6 @@
       "es": "Compras puntuales"
     },
     "unit": "piece",
-    "color": "lilas",
     "icon": "tag",
     "system": true
   }

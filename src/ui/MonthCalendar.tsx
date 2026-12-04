@@ -32,8 +32,8 @@ export function MonthCalendar({
             className={cn(
               "min-h-11 rounded-xl border text-sm font-semibold transition-colors",
               selected
-                ? "border-season bg-season/15 text-season"
-                : "border-border text-muted-foreground active:bg-raised",
+                ? "border-season bg-season-soft text-season"
+                : "border-border text-muted-foreground hover:bg-raised active:bg-raised",
               month === current && "underline decoration-2 underline-offset-4",
             )}
           >

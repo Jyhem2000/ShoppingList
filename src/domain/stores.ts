@@ -6,6 +6,7 @@ import type {
   ID,
   ShoppingSession,
 } from "./model";
+import { type PaletteColor, paletteColors } from "./palette";
 
 /**
  * Édition des magasins et des rayons. Fonctions pures : elles
@@ -50,7 +51,7 @@ export function primaryAisleOf<A extends Pick<Aisle, "categories">>(
 }
 
 /**
- * Rayon ouvert par « Rayon suivant » pendant ces courses, encore vide : ni nom, ni
+ * Rayon ouvert par « Changer de rayon » pendant ces courses, encore vide : ni nom, ni
  * repère, ni catégorie, ni exception (`withOverrides` : rayons visés par au moins
  * une exception). Un rayon créé ou nommé dans Gérer est gardé.
  */
@@ -66,24 +67,52 @@ export function isFreshEmptyAisle(
 }
 
 /**
+ * Rayon sans titre (« Nouveau rayon ») : ni nom, ni catégorie principale dont tirer
+ * son titre.
+ */
+export function isUntitledAisle(
+  aisle: Pick<Aisle, "name" | "categories">,
+): boolean {
+  return !aisle.name.trim() && !aisle.categories.some((c) => c.primary);
+}
+
+/**
+ * Couleur d'un rayon qui reçoit sa première catégorie : la première de la palette
+ * qu'aucun rayon du magasin n'a encore, sinon la moins prise (à égalité, l'ordre de
+ * la palette). Jamais le gris, couleur d'un rayon neuf et de « À placer ».
+ */
+export function freeAisleColor(
+  aisles: readonly Pick<Aisle, "color">[],
+): PaletteColor {
+  const choices = paletteColors.filter((c) => c !== DEFAULT_AISLE_STYLE.color);
+  const uses = (color: PaletteColor) =>
+    aisles.filter((a) => a.color === color).length;
+  return choices.reduce((best, c) => (uses(c) < uses(best) ? c : best));
+}
+
+/**
  * Le rayon devient le rayon principal de la catégorie (rangement en
- * cochant). Un rayon neuf qui reçoit sa première catégorie prend son icône et sa couleur.
+ * cochant). Un rayon neuf qui reçoit sa première catégorie prend son icône et, s'il
+ * est encore gris, une couleur libre du magasin (`freeAisleColor` des rayons
+ * `storeAisles`) ; un rayon ajouté à la main a déjà la sienne.
  */
 export function withPrimaryCategory(
   aisle: Pick<Aisle, "categories" | "icon" | "color">,
-  category: Pick<Category, "id" | "icon" | "color">,
+  category: Pick<Category, "id" | "icon">,
+  storeAisles: readonly Pick<Aisle, "color">[],
 ): Pick<Aisle, "categories" | "icon" | "color"> {
   const fresh =
-    aisle.categories.length === 0 &&
-    aisle.icon === DEFAULT_AISLE_STYLE.icon &&
-    aisle.color === DEFAULT_AISLE_STYLE.color;
+    aisle.categories.length === 0 && aisle.icon === DEFAULT_AISLE_STYLE.icon;
   return {
     categories: [
       ...aisle.categories.filter((c) => c.categoryId !== category.id),
       { categoryId: category.id, primary: true },
     ],
     icon: fresh ? category.icon : aisle.icon,
-    color: fresh ? category.color : aisle.color,
+    color:
+      fresh && aisle.color === DEFAULT_AISLE_STYLE.color
+        ? freeAisleColor(storeAisles)
+        : aisle.color,
   };
 }
 

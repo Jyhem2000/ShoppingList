@@ -178,7 +178,7 @@ async function importArticles(
       slug: desc.slug,
       name: desc.name,
       icon: desc.icon,
-      color: desc.color,
+      cover: desc.cover,
       useIconAsFallback: desc.catalogKey === undefined,
       isSystem: false,
       catalogKey: desc.catalogKey,

@@ -15,7 +15,7 @@ const insets: Record<RowInset, string> = {
 /** Classes d'une ligne touchable (aussi utilisées par MenuItem). */
 export function rowClass(inset: RowInset): string {
   return cn(
-    "flex min-h-12 w-full items-center gap-3 py-1.5 text-left active:bg-raised disabled:opacity-40",
+    "flex min-h-12 w-full items-center gap-3 py-1.5 text-left hover:bg-raised active:bg-raised disabled:opacity-40 disabled:hover:bg-transparent",
     insets[inset],
   );
 }

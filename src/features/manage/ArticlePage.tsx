@@ -41,7 +41,6 @@ import { IconPickerSheet } from "@/common/IconPickerSheet";
 import { NameField } from "@/common/NameField";
 import { RowButton } from "@/ui/RowButton";
 import { ArticleIcon } from "@/ui/ArticleIcon";
-import { paletteColor } from "@/ui/palette";
 import { usePendingSave } from "@/ui/usePendingSave";
 import { feedback } from "@/feedback";
 const t = texts.manage.article;
@@ -82,7 +81,6 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
   const usage = useLiveQuery(() => articleUsage(db, article.id), [article.id]);
   const category = data.categoryById.get(article.categoryId);
   const month = useMonth();
-  const color = paletteColor(category?.color);
   const save = (changes: Parameters<typeof updateArticle>[2]) =>
     void updateArticle(db, article.id, changes).then((result) => {
       if (result === "nameTaken") showToast(t.nameTaken, { tone: "warning" });
@@ -111,11 +109,10 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
   return (
     <>
       <PageHeader title={article.name} backTo={routes.manageArticles} />
-      <div className="px-4 pt-2 pb-4">
+      <div className="px-4 pb-4">
         <IconChangeButton
           icon={article.icon}
           label={article.name}
-          color={color}
           onClick={() => {
             setPanel("icon");
           }}
@@ -253,11 +250,6 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
       </Section>
 
       <div className="flex flex-col gap-3 px-4 pt-6 pb-8">
-        {usage && (
-          <p className="text-center text-sm text-muted-foreground">
-            {t.usage(usage.lines, usage.lists, usage.recipes)}
-          </p>
-        )}
         <MergeDeleteActions
           mergeLabel={t.merge}
           deleteLabel={t.delete}
@@ -273,7 +265,6 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
       {panel === "icon" && (
         <IconPickerSheet
           label={article.name}
-          color={color}
           value={article.icon}
           onPick={(icon) => {
             save({ icon });
@@ -413,7 +404,7 @@ function TagEditor({
                 onClick={() => {
                   onRemove(value);
                 }}
-                className="flex size-9 items-center justify-center rounded-full text-muted-foreground active:bg-raised"
+                className="flex size-9 items-center justify-center rounded-full text-muted-foreground hover:bg-raised active:bg-raised"
               >
                 <X className="size-4" aria-hidden />
               </button>
@@ -522,7 +513,7 @@ function MergeArticleSheet({
                 <li key={article.id}>
                   <RowButton
                     inset="sheet"
-                    icon={<ArticleIcon article={article} category={category} />}
+                    icon={<ArticleIcon article={article} />}
                     title={article.name}
                     detail={category?.name}
                     onClick={() => {

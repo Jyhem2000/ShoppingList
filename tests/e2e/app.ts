@@ -18,6 +18,7 @@ export async function enterApp(
         "tour-list",
         "shopping-place",
         "shopping-next",
+        "shopping-move",
         "shopping-stored",
       ];
   await page.addInitScript((seen) => {
@@ -107,7 +108,7 @@ export async function tapUntil(
 }
 
 /**
- * « C'est parti » dans ce magasin ; `create` : un nouveau magasin, vide (ses rayons se
+ * « Commencer les courses » dans ce magasin ; `create` : un nouveau magasin, vide (ses rayons se
  * rangent pendant les courses).
  */
 export async function startShopping(
@@ -129,7 +130,7 @@ export async function startShopping(
 }
 
 /**
- * « Rayon suivant » : les articles cochés ensuite iront dans un nouveau rayon. Le
+ * « Changer de rayon » : les articles cochés ensuite iront dans un nouveau rayon. Le
  * retoucher sur un rayon neuf et vide ne fait rien de plus (src/db/sessions.ts).
  */
 export async function nextAisle(page: Page) {
@@ -144,24 +145,27 @@ export async function nextAisle(page: Page) {
   );
 }
 
-/** « Terminer » puis confirmer : le bilan s'affiche. */
+/**
+ * « Terminer », puis confirmer s'il reste des articles (tout pris : le bilan vient
+ * directement) ; le bilan s'affiche.
+ */
 export async function finishShopping(page: Page) {
   const confirm = page.getByRole("dialog", {
     name: fr.shopping.finishTitle,
   });
+  const recap = page.getByRole("heading", { name: fr.shopping.recap.title });
   await tapUntil(
     () =>
       page
         .getByRole("button", { name: fr.shopping.finishLong })
         .click({ timeout: 3000 }),
-    (timeout) => expect(confirm).toBeVisible({ timeout }),
+    (timeout) => expect(confirm.or(recap)).toBeVisible({ timeout }),
   );
-  await confirm
-    .getByRole("button", { name: fr.shopping.finishConfirm, exact: true })
-    .click();
-  await expect(
-    page.getByRole("heading", { name: fr.shopping.recap.title }),
-  ).toBeVisible();
+  if (await confirm.isVisible())
+    await confirm
+      .getByRole("button", { name: fr.shopping.finishConfirm, exact: true })
+      .click();
+  await expect(recap).toBeVisible();
 }
 
 /** Bilan des courses → « Retour à la liste ». */
@@ -182,6 +186,28 @@ export function line(page: Page, name: string) {
     .locator("main section")
     .getByRole("button", { name: new RegExp(`^${name}`) })
     .and(page.locator("button:not([aria-expanded])"));
+}
+
+/**
+ * Mode courses : appui long sur une ligne (souris enfoncée plus longtemps que l'appui
+ * long), rejoué jusqu'à l'ouverture du panneau « Déplacer » (une ligne qui vient de
+ * changer de rayon bouge encore : le doigt glisse, l'appui long est annulé).
+ */
+export async function longPress(page: Page, name: string) {
+  await tapUntil(
+    async () => {
+      const box = await line(page, name).boundingBox();
+      if (!box) throw new Error(`ligne ${name} absente`);
+      await page.mouse.move(box.x + box.width / 3, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.waitForTimeout(800);
+      await page.mouse.up();
+    },
+    (timeout) =>
+      expect(
+        page.getByRole("dialog", { name: fr.shopping.move.title(name) }),
+      ).toBeVisible({ timeout }),
+  );
 }
 
 /** En mode courses : toucher un article et attendre qu'il soit coché (enregistré). */

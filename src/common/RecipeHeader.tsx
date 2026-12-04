@@ -21,7 +21,7 @@ export function RecipeHeader({
     yieldLabel(recipe.yield.quantity, recipe.yield.unit),
   );
   return (
-    <div className={cn("flex items-center gap-4 px-4 pt-1", className)}>
+    <div className={cn("flex items-center gap-4 px-4", className)}>
       <RecipeIcon recipe={recipe} size={56} />
       {withName ? (
         <div className="min-w-0">

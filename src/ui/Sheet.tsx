@@ -19,6 +19,7 @@ const CLOSE_DISTANCE = 90;
  * retour à l'étape précédente. Le contenu défile sous l'en-tête.
  * `autoFocus={false}` : aucun champ ne prend le focus à l'ouverture, donc le clavier
  * ne s'ouvre pas et ne cache pas le reste du panneau (fiches à consulter d'abord).
+ * `icon` : à gauche du titre (le dessin de l'article d'une ligne).
  * `tall` : toujours à sa hauteur maximale, pour un panneau de recherche. Sinon, avec peu
  * de résultats, il rapetisse et ses résultats passent sous le clavier ; ainsi, ils
  * restent juste sous le champ, en haut de l'écran.
@@ -31,6 +32,7 @@ export function Sheet({
   onClose,
   title,
   description,
+  icon,
   children,
   autoFocus = true,
   tall = false,
@@ -41,6 +43,7 @@ export function Sheet({
   onClose: () => void;
   title: string;
   description?: string;
+  icon?: ReactNode;
   children: ReactNode;
   onBack?: () => void;
 }) {
@@ -103,8 +106,9 @@ export function Sheet({
                     <ArrowLeft aria-hidden />
                   </Button>
                 )}
+                {icon && <div className="mt-0.5 mr-2 shrink-0">{icon}</div>}
                 <div className="min-w-0 flex-1 py-2">
-                  <Dialog.Title className="text-lg leading-tight font-extrabold">
+                  <Dialog.Title className="text-lg leading-tight font-bold">
                     {title}
                   </Dialog.Title>
                   {description ? (

@@ -3,10 +3,13 @@ import type { ReactNode } from "react";
 import { CheckRow } from "@/ui/form";
 import { RowText } from "@/ui/RowButton";
 
-/** Quantité à droite d'une ligne (aperçu, ingrédient) : en violet, en gras. */
+/**
+ * Quantité à droite d'une ligne (aperçu, ingrédient, recherche du catalogue) : un cran
+ * sous le libellé, en poids moyen, comme dans la liste.
+ */
 export function QuantityText({ children }: { children: ReactNode }) {
   return (
-    <span className="shrink-0 font-bold text-primary tabular-nums">
+    <span className="shrink-0 text-sm font-medium tabular-nums">
       {children}
     </span>
   );
@@ -61,12 +64,15 @@ export function PreviewRow({
       <button
         type="button"
         onClick={onOpen}
-        className="-mr-2 flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl py-1 pr-2 text-left active:bg-raised"
+        className="-mr-2 flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl py-1 pr-2 text-left hover:bg-raised active:bg-raised"
       >
         {icon}
         <RowText title={title} detail={detail} />
         <QuantityText>{quantity}</QuantityText>
-        <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
+        <ChevronRight
+          className="size-5 shrink-0 text-muted-foreground light:text-primary"
+          aria-hidden
+        />
       </button>
     </div>
   );

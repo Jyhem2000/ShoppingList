@@ -168,12 +168,7 @@ export function RecipeAddSheet({
                         new Map(current).set(line.index, checked),
                       );
                     }}
-                    icon={
-                      <ArticleIcon
-                        article={article}
-                        category={data.categoryById.get(article.categoryId)}
-                      />
-                    }
+                    icon={<ArticleIcon article={article} />}
                     title={article.name}
                     detail={ingredientDetails(
                       lineDetails(line),

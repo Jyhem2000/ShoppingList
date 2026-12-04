@@ -271,7 +271,7 @@ describe("ranger en cochant", () => {
     expect(placementScope(fruits, [])).toBe("category");
   });
 
-  it("« Rayon suivant » s'insère juste après le rayon en cours", () => {
+  it("« Changer de rayon » s'insère juste après le rayon en cours", () => {
     const positions = insertAisleAfter(aisles, aisle("Crèmerie").id, "new");
     const order = [...aisles.filter((a) => !a.isUnsorted), { id: "new" }]
       .sort((a, b) => (positions[a.id] ?? 0) - (positions[b.id] ?? 0))
@@ -286,7 +286,7 @@ describe("ranger en cochant", () => {
     expect(Math.min(...Object.values(first))).toBe(first.new);
   });
 
-  it("le rayon en cours : celui de « Rayon suivant » s'il est plus récent que la dernière coche", () => {
+  it("le rayon en cours : celui de « Changer de rayon » s'il est plus récent que la dernière coche", () => {
     const opened = { aisleId: "b", at: 20 };
     expect(placingAisle(opened, { aisleId: "a", at: 10 })).toBe("b");
     expect(placingAisle(opened, { aisleId: "a", at: 30 })).toBe("a");

@@ -1,5 +1,6 @@
 import type { Recipe } from "@/domain/model";
 import { stepCount } from "@/domain/quantity";
+import { usualYield } from "@/domain/recipes";
 import { searchKey } from "@/domain/slug";
 import { texts } from "@/i18n";
 import { Chip, Field, TextInput } from "@/ui/form";
@@ -9,7 +10,8 @@ const t = texts.recipes;
 
 /**
  * Rendement d'une recette : un nombre (− / +) et une unité, choisie
- * parmi les propositions ou saisie librement (« 24 cookies »).
+ * parmi les propositions ou saisie librement (« 24 cookies »). Choisir une autre unité
+ * proposée remet sa quantité habituelle (personnes → 4, cake → 1).
  */
 export function YieldFields({
   value,
@@ -50,17 +52,25 @@ export function YieldFields({
         </Field>
       </div>
       <div className="flex flex-wrap gap-2">
-        {t.yieldUnits.map((unit) => (
-          <Chip
-            key={unit}
-            selected={searchKey(unit) === searchKey(value.unit)}
-            onClick={() => {
-              onChange({ ...value, unit });
-            }}
-          >
-            {unit}
-          </Chip>
-        ))}
+        {t.yieldUnits.map(({ unit }) => {
+          const selected = searchKey(unit) === searchKey(value.unit);
+          return (
+            <Chip
+              key={unit}
+              selected={selected}
+              onClick={() => {
+                onChange({
+                  unit,
+                  quantity: selected
+                    ? value.quantity
+                    : (usualYield(unit, t.yieldUnits) ?? value.quantity),
+                });
+              }}
+            >
+              {unit}
+            </Chip>
+          );
+        })}
       </div>
     </div>
   );

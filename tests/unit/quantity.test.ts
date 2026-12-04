@@ -162,13 +162,16 @@ describe("mergeQuantity", () => {
 });
 
 describe("formatQuantity", () => {
-  it("affiche l'abréviation, « × n » pour les pièces, le pluriel des mots", () => {
+  it("affiche l'abréviation (invariable), « × n » pour les pièces, le pluriel des mots", () => {
     expect(formatQuantity(1.2, unit("kg"))).toBe("1,2 kg");
     expect(formatQuantity(6, unit("l"))).toBe("6 L");
     expect(formatQuantity(3, unit("piece"))).toBe("× 3");
     expect(formatQuantity(2, unit("boite"))).toBe("2 boîtes");
     expect(formatQuantity(1, unit("boite"))).toBe("1 boîte");
-    expect(formatQuantity(3, unit("bouteille"))).toBe("3 bouteilles");
+    expect(formatQuantity(3, unit("sachet"))).toBe("3 sachets");
+    // Un mot long a une vraie abréviation, qui ne prend pas de pluriel.
+    expect(formatQuantity(3, unit("bouteille"))).toBe("3 bout.");
+    expect(formatQuantity(3, unit("bouteille"), "long")).toBe("3 bouteilles");
   });
 
   it("écrit l'unité en toutes lettres dans les phrases", () => {

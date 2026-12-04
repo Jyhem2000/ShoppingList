@@ -31,6 +31,10 @@ test("4. mode courses : rayon replié, « À récupérer », clôture, réouvert
     page.getByRole("navigation", { name: fr.tabs.navigation }),
   ).toBeHidden();
 
+  // « À placer », en tête, dit où va ce qu'on coche : d'abord un premier rayon.
+  const unplaced = aisle(page, fr.aisles.unplaced);
+  await expect(unplaced).toContainText(fr.shopping.placeIntoFirst);
+
   // Cocher tout un rayon puis passer au suivant : il se replie, avec une coche.
   await check(page, "Pommes");
   await expect(page.getByTestId("shopping-progress")).toHaveText("1 / 3");
@@ -38,13 +42,13 @@ test("4. mode courses : rayon replié, « À récupérer », clôture, réouvert
   await expect(
     aisle(page, aisleTitle("fruits")).getByRole("button", { expanded: false }),
   ).toBeVisible();
-  // Le changement se voit : message, et « Tu es ici » sur le nouveau rayon, vide.
-  await expect(page.getByText(fr.shopping.aisleOpened)).toBeVisible();
+  // Le changement se voit : « Vous êtes ici » sur le nouveau rayon, vide.
   const here = page.locator("main section[aria-current]");
   await expect(here).toHaveCount(1);
   await expect(here).toContainText(fr.shopping.current);
   await expect(here).toContainText(fr.shopping.emptyAisle);
-  // Retoucher « Rayon suivant » sur ce rayon encore vide : on le dit.
+  await expect(unplaced).toContainText(fr.shopping.placeIntoNew);
+  // Retoucher « Changer de rayon » sur ce rayon encore vide : on le dit.
   await page.getByRole("button", { name: fr.shopping.nextAisle }).click();
   await expect(page.getByText(fr.shopping.aisleStillEmpty)).toBeVisible();
 
@@ -56,9 +60,10 @@ test("4. mode courses : rayon replié, « À récupérer », clôture, réouvert
       .getByRole("button", { name: /^Lait/ })
       .and(page.locator("button:not([aria-expanded])")),
   ).toBeVisible();
-  await expect(
-    aisle(page, fr.aisles.unplaced).getByRole("button", { name: /^Beurre/ }),
-  ).toBeVisible();
+  await expect(unplaced.getByRole("button", { name: /^Beurre/ })).toBeVisible();
+  await expect(unplaced).toContainText(
+    fr.shopping.placeInto(fr.aisles.into(short("lait-creme-beurre"))),
+  );
   await addToList(page, "bananes", fr.shopping.addPlaceholder);
   const added = page.getByRole("dialog", {
     name: fr.shopping.added.title("Bananes"),
@@ -115,7 +120,7 @@ test("4 bis. pas pris : la ligne reste, et on peut repartir la chercher", async 
   await finishShopping(page);
   await backToList(page);
 
-  // Plus rien à prendre, mais une ligne pas prise : « C'est parti » est là.
+  // Plus rien à prendre, mais une ligne pas prise : « Commencer les courses » est là.
   await expect(line(page, "Pommes")).toContainText(fr.list.unavailableLastTime);
   await startShopping(page, "Supermarché");
   await expect(page.getByTestId("shopping-progress")).toHaveText("0 / 1");

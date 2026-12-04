@@ -1,62 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <g transform="translate(3 -1) rotate(-140 16 13)">
-  <path fill="#dfeaf2" d="M11 9.6h10l-1.2 13a1.8 1.8 0 0 1-1.8 1.6h-4a1.8 1.8 0 0 1-1.8-1.6z"/>
+  <g data-rim="1">
+    <path d="M10 13h12l-1.2 13.6a2 2 0 0 1-2 1.8h-5.6a2 2 0 0 1-2-1.8z" fill="#93adc1" stroke="#93adc1" stroke-width="1.4" stroke-linejoin="round" />
+    <g clip-path="url(#sl)">
+      <path d="M0 17.6c5 .8 10.6-.8 16-.2s10.6.9 16 .2V32H0z" fill="#b4a7a7" stroke="#b4a7a7" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="13" cy="20.4" r="0.3" fill="#98acc2" stroke="#98acc2" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="16.6" cy="19.2" r="0.3" fill="#98acc2" stroke="#98acc2" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="18.8" cy="22.4" r="0.3" fill="#98acc2" stroke="#98acc2" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="14.6" cy="24" r="0.3" fill="#98acc2" stroke="#98acc2" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="17.2" cy="25.8" r="0.3" fill="#98acc2" stroke="#98acc2" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="12.6" cy="26.2" r="0.3" fill="#98acc2" stroke="#98acc2" stroke-width="1.4" stroke-linejoin="round" />
+    </g>
+    <rect rx="0.55" x="11.8" y="14.6" width="1.1" height="11" fill="#a3abb1" stroke="#a3abb1" stroke-width="1.4" stroke-linejoin="round" />
+    <path d="M9.6 13c0-4.2 2.8-7 6.4-7s6.4 2.8 6.4 7z" fill="#a2aab6" stroke="#a2aab6" stroke-width="1.4" stroke-linejoin="round" />
+    <path d="M16 6c3.6 0 6.4 2.8 6.4 7h-2.2c0-3.6-1.8-6.2-4.2-7" fill="#828b96" stroke="#828b96" stroke-width="1.4" stroke-linejoin="round" />
+    <rect rx="0.9" x="9.2" y="12" width="13.6" height="1.8" fill="#6f7781" stroke="#6f7781" stroke-width="1.4" stroke-linejoin="round" />
+    <circle cx="13.8" cy="9.4" r="0.5" fill="#4a5057" stroke="#4a5057" stroke-width="1.4" stroke-linejoin="round" />
+    <circle cx="16" cy="8.4" r="0.5" fill="#4a5057" stroke="#4a5057" stroke-width="1.4" stroke-linejoin="round" />
+    <circle cx="18.2" cy="9.4" r="0.5" fill="#4a5057" stroke="#4a5057" stroke-width="1.4" stroke-linejoin="round" />
+    <circle cx="16" cy="10.6" r="0.5" fill="#4a5057" stroke="#4a5057" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <path fill="#d5e2ec" d="M10 13h12l-1.2 13.6a2 2 0 0 1-2 1.8h-5.6a2 2 0 0 1-2-1.8z" />
   <clipPath id="sl">
-  <path fill="#000" d="M11.6 10.2h8.8l-1.1 12.2a1.4 1.4 0 0 1-1.4 1.2h-3.8a1.4 1.4 0 0 1-1.4-1.2z"/>
+    <path d="M10.7 13.6h10.6l-1.1 12.9a1.4 1.4 0 0 1-1.4 1.3h-5.6a1.4 1.4 0 0 1-1.4-1.3z" />
   </clipPath>
   <g clip-path="url(#sl)">
-  <rect width="32" height="17.6" x="0" y="0" fill="#ffffff" rx="0"/>
-  <circle cx="16.16" cy="11.19" r="0.28" fill="#d6dde6"/>
-  <circle cx="16.61" cy="14.47" r="0.28" fill="#d6dde6"/>
-  <circle cx="14.87" cy="12.68" r="0.28" fill="#d6dde6"/>
-  <circle cx="14.3" cy="13.25" r="0.28" fill="#d6dde6"/>
-  <circle cx="17.09" cy="10.88" r="0.28" fill="#d6dde6"/>
-  <circle cx="17.1" cy="16.9" r="0.28" fill="#d6dde6"/>
-  <circle cx="14.14" cy="13.78" r="0.28" fill="#d6dde6"/>
-  <circle cx="17.5" cy="13.1" r="0.28" fill="#d6dde6"/>
-  <circle cx="14.82" cy="12.26" r="0.28" fill="#d6dde6"/>
-  <circle cx="18.35" cy="14.99" r="0.28" fill="#d6dde6"/>
-  <circle cx="12.5" cy="16.73" r="0.28" fill="#d6dde6"/>
-  <circle cx="18.68" cy="14.15" r="0.28" fill="#d6dde6"/>
-  <circle cx="13.6" cy="12.46" r="0.28" fill="#d6dde6"/>
-  <circle cx="12.76" cy="10.76" r="0.28" fill="#d6dde6"/>
+    <path fill="#ffffff" d="M0 17.6c5 .8 10.6-.8 16-.2s10.6.9 16 .2V32H0z" />
+    <circle cx="13" cy="20.4" r="0.3" fill="#c9d3de" />
+    <circle cx="16.6" cy="19.2" r="0.3" fill="#c9d3de" />
+    <circle cx="18.8" cy="22.4" r="0.3" fill="#c9d3de" />
+    <circle cx="14.6" cy="24" r="0.3" fill="#c9d3de" />
+    <circle cx="17.2" cy="25.8" r="0.3" fill="#c9d3de" />
+    <circle cx="12.6" cy="26.2" r="0.3" fill="#c9d3de" />
   </g>
-  <rect width="1.1" height="10.6" x="12.6" y="11.4" fill="#ffffffaa" rx="0.55"/>
-  <path fill="#c9cdd3" d="M10.4 9.8c0-3.4 2.5-5.6 5.6-5.6s5.6 2.2 5.6 5.6z"/>
-  <path fill="#a8aeb6" d="M16 4.2c3.1 0 5.6 2.2 5.6 5.6h-2c0-3-1.6-5-3.6-5.6"/>
-  <circle cx="14" cy="6.8" r="0.45" fill="#5d646d"/>
-  <circle cx="16" cy="6" r="0.45" fill="#5d646d"/>
-  <circle cx="18" cy="6.8" r="0.45" fill="#5d646d"/>
-  <circle cx="15" cy="8.4" r="0.45" fill="#5d646d"/>
-  <circle cx="17" cy="8.4" r="0.45" fill="#5d646d"/>
-  </g>
-  <g transform="rotate(13.446373456790123 11.272949245541838 19.4)">
-  <rect width="1" height="1" x="10.77" y="18.9" fill="#ffffff" rx="0.15"/>
-  </g>
-  <g transform="rotate(60.11844135802469 11.56090534979424 20.349999999999998)">
-  <rect width="1" height="1" x="11.06" y="19.85" fill="#ffffff" rx="0.15"/>
-  </g>
-  <g transform="rotate(0.03125 10.089190672153636 21.299999999999997)">
-  <rect width="1" height="1" x="9.59" y="20.8" fill="#ffffff" rx="0.15"/>
-  </g>
-  <g transform="rotate(37.629243827160494 10.25533607681756 22.25)">
-  <rect width="1" height="1" x="9.76" y="21.75" fill="#ffffff" rx="0.15"/>
-  </g>
-  <g transform="rotate(14.023533950617285 10.775390946502057 23.2)">
-  <rect width="1" height="1" x="10.28" y="22.7" fill="#ffffff" rx="0.15"/>
-  </g>
-  <g transform="rotate(16.99189814814815 9.595034293552812 24.15)">
-  <rect width="1" height="1" x="9.1" y="23.65" fill="#ffffff" rx="0.15"/>
-  </g>
-  <g transform="rotate(60.97878086419753 8.867352537722908 25.099999999999998)">
-  <rect width="1" height="1" x="8.37" y="24.6" fill="#ffffff" rx="0.15"/>
-  </g>
-  <g transform="rotate(7.095293209876543 8.197283950617285 26.049999999999997)">
-  <rect width="1" height="1" x="7.7" y="25.55" fill="#ffffff" rx="0.15"/>
-  </g>
-  <g transform="rotate(83.11921296296296 8.552729766803843 27)">
-  <rect width="1" height="1" x="8.05" y="26.5" fill="#ffffff" rx="0.15"/>
-  </g>
-  <path fill="#e3e8ef" d="M3.5 30c.9-2.8 3-4.4 5.6-4.4s4.7 1.6 5.6 4.4z"/>
-  <ellipse cx="7.6" cy="27.6" rx="1.8" ry="0.5" fill="#ffffff" transform="rotate(-15 7.6 27.6)"/>
+  <rect width="1.1" height="11" x="11.8" y="14.6" fill="#f4f8fb" rx="0.55" />
+  <path fill="#c9cdd3" d="M9.6 13c0-4.2 2.8-7 6.4-7s6.4 2.8 6.4 7z" />
+  <path fill="#a8aeb6" d="M16 6c3.6 0 6.4 2.8 6.4 7h-2.2c0-3.6-1.8-6.2-4.2-7" />
+  <rect width="13.6" height="1.8" x="9.2" y="12" fill="#8e959e" rx="0.9" />
+  <circle cx="13.8" cy="9.4" r="0.5" fill="#5d646d" />
+  <circle cx="16" cy="8.4" r="0.5" fill="#5d646d" />
+  <circle cx="18.2" cy="9.4" r="0.5" fill="#5d646d" />
+  <circle cx="16" cy="10.6" r="0.5" fill="#5d646d" />
 </svg>

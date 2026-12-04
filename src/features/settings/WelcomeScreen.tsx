@@ -1,26 +1,26 @@
-import { ListChecks, ShieldCheck, Store } from "lucide-react";
 import {
   AnimatePresence,
   MotionConfig,
   motion,
-  useReducedMotion,
   type Transition,
 } from "motion/react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { texts } from "@/i18n";
 import { Button } from "@/ui/button";
 import { PageTitle } from "@/ui/Page";
-import { cn } from "@/ui/utils";
+import { ProductIcon } from "@/ui/ProductIcon";
+import { BigRouteLeg, BigStation } from "@/ui/Route";
 
 const t = texts.welcome;
-const icons = [ListChecks, Store, ShieldCheck];
+/** Une station par carte : la liste de la première (« 6 pommes, des carottes et une pizza »). */
+const stops = ["pommes", "carottes", "pizza"];
 
-/** Un ressort doux, sans rebond : cartes et points glissent ensemble. */
+/** Un ressort doux, sans rebond. */
 const spring: Transition = { type: "spring", stiffness: 260, damping: 32 };
 
 /**
- * Une carte arrive du côté où l'on va et part de l'autre ; son icône, son titre et
- * son texte la suivent l'un après l'autre.
+ * Une carte arrive du côté où l'on va et part de l'autre ; son titre et son texte la
+ * suivent l'un après l'autre.
  */
 const slide = {
   enter: (direction: number) => ({ opacity: 0, x: direction * 140 }),
@@ -52,6 +52,9 @@ const SWIPE = 60;
 /**
  * Accueil du premier lancement : quelques cartes à faire glisser (ou « Suivant »)
  * qui disent l'essentiel, puis la visite de la liste. « Passer » saute aussi la visite.
+ * Au-dessus des cartes, une ligne de parcours tient lieu de pagination : une station
+ * par carte, celle de la carte affichée cerclée d'or, la ligne remplie jusqu'à elle.
+ * Toucher une station mène à sa carte.
  */
 export function WelcomeScreen({
   onStart,
@@ -65,11 +68,9 @@ export function WelcomeScreen({
   const card = cards[index];
   const last = index === cards.length - 1;
   const go = (next: number) => {
-    if (next < 0 || next >= cards.length) return;
+    if (next < 0 || next >= cards.length || next === index) return;
     setPage([next, next > index ? 1 : -1]);
   };
-  const Icon = icons[index] ?? ListChecks;
-  const reduce = useReducedMotion() ?? false;
 
   return (
     // Avant la coquille de l'app : ses animations suivent aussi le réglage du téléphone.
@@ -91,63 +92,71 @@ export function WelcomeScreen({
             </Button>
           </motion.div>
 
-          <div className="relative flex flex-1 items-center">
-            <AnimatePresence
-              initial={false}
-              mode="popLayout"
-              custom={direction}
-            >
-              <motion.section
-                key={index}
-                custom={direction}
-                aria-live="polite"
-                aria-label={card?.title}
-                variants={slide}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                drag="x"
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.4}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -SWIPE) go(index + 1);
-                  else if (info.offset.x > SWIPE) go(index - 1);
-                }}
-                className="w-full touch-pan-y text-center"
-              >
-                <motion.div
-                  variants={rise}
-                  className="mx-auto mb-8 flex size-24 items-center justify-center rounded-3xl bg-primary/15 text-primary"
-                >
-                  <Icon className="size-12" aria-hidden />
-                </motion.div>
-                <motion.div variants={rise}>
-                  <PageTitle className="mb-3 text-3xl">{card?.title}</PageTitle>
-                </motion.div>
-                <motion.p
-                  variants={rise}
-                  className="text-lg text-muted-foreground"
-                >
-                  {card?.text}
-                </motion.p>
-              </motion.section>
-            </AnimatePresence>
-          </div>
+          <div className="flex flex-1 flex-col justify-center pb-8">
+            <div className="flex items-center px-1.5">
+              {stops.map((icon, stop) => (
+                <Fragment key={icon}>
+                  {stop > 0 && <BigRouteLeg passed={stop <= index} />}
+                  <button
+                    type="button"
+                    aria-label={t.goTo(stop + 1, stops.length)}
+                    aria-current={stop === index ? "step" : undefined}
+                    onClick={() => {
+                      go(stop);
+                    }}
+                    // Au-dessus des tronçons : agrandie au survol, elle passerait dessous.
+                    className="relative z-10 rounded-full transition-transform hover:scale-105 active:scale-95 motion-reduce:transition-none"
+                  >
+                    <BigStation
+                      state={
+                        stop < index ? "past" : stop === index ? "here" : "next"
+                      }
+                    >
+                      <ProductIcon icon={icon} label={icon} size={52} />
+                    </BigStation>
+                  </button>
+                </Fragment>
+              ))}
+            </div>
 
-          <div className="mb-6 flex justify-center gap-2" aria-hidden>
-            {cards.map((item, dot) => (
-              // Le point de la carte affichée s'allonge pendant que l'ancien rétrécit.
-              <motion.span
-                key={item.title}
+            <div className="relative mt-10 min-h-44">
+              <AnimatePresence
                 initial={false}
-                animate={{ width: dot === index ? 24 : 8 }}
-                transition={reduce ? { duration: 0 } : spring}
-                className={cn(
-                  "h-2 rounded-full transition-colors duration-300",
-                  dot === index ? "bg-primary" : "bg-border",
-                )}
-              />
-            ))}
+                mode="popLayout"
+                custom={direction}
+              >
+                <motion.section
+                  key={index}
+                  custom={direction}
+                  aria-live="polite"
+                  aria-label={card?.title}
+                  variants={slide}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  drag="x"
+                  dragConstraints={{ left: 0, right: 0 }}
+                  dragElastic={0.4}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -SWIPE) go(index + 1);
+                    else if (info.offset.x > SWIPE) go(index - 1);
+                  }}
+                  className="w-full touch-pan-y"
+                >
+                  <motion.div variants={rise}>
+                    <PageTitle className="mb-3 text-3xl leading-9">
+                      {card?.title}
+                    </PageTitle>
+                  </motion.div>
+                  <motion.p
+                    variants={rise}
+                    className="text-lg text-muted-foreground"
+                  >
+                    {card?.text}
+                  </motion.p>
+                </motion.section>
+              </AnimatePresence>
+            </div>
           </div>
 
           <Button

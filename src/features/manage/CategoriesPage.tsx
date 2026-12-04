@@ -16,15 +16,19 @@ import { AddButton } from "@/ui/AddButton";
 import { Button } from "@/ui/button";
 import {
   Field,
+  FieldLabel,
   TextInput,
   ConfirmActions,
   MergeDeleteActions,
 } from "@/ui/form";
 import { CategorySelect } from "@/ui/CategorySelect";
+import { GroupIcon } from "@/ui/GroupIcon";
+import { IconChangeButton } from "@/ui/IconChangeButton";
+import { IconPickerSheet } from "@/common/IconPickerSheet";
 import { PageHeader, Section } from "@/ui/Page";
-import { type PaletteColor, paletteColor } from "@/ui/palette";
 import { Sheet } from "@/ui/Sheet";
 import { StylePicker } from "@/ui/StylePicker";
+import { cn } from "@/ui/utils";
 import { showToast } from "@/ui/toast";
 import { NameField } from "@/common/NameField";
 import { RowButton } from "@/ui/RowButton";
@@ -56,7 +60,7 @@ export function CategoriesPage() {
         />
       </div>
       <Section className="pb-6">
-        <ul className="divide-y divide-border/50">
+        <ul>
           {sorted.map((category) => (
             <li key={category.id}>
               <RowButton
@@ -119,13 +123,11 @@ function NewCategorySheet({
         onSubmit={(event) => {
           event.preventDefault();
           if (!name.trim()) return;
-          void createCategory(db, { name, icon: "tag", color: "gris" }).then(
-            (result) => {
-              if (result.kind === "nameTaken")
-                showToast(t.nameTaken, { tone: "warning" });
-              else onCreated(result.category.id);
-            },
-          );
+          void createCategory(db, { name, icon: "tag" }).then((result) => {
+            if (result.kind === "nameTaken")
+              showToast(t.nameTaken, { tone: "warning" });
+            else onCreated(result.category.id);
+          });
         }}
       >
         <Field label={t.name}>
@@ -158,10 +160,19 @@ function CategorySheet({
   onClose: () => void;
 }) {
   const [step, setStep] = useState<Step>("edit");
+  const [pickingCover, setPickingCover] = useState(false);
   const others = categories.filter((c) => c.id !== category.id);
   const fallback = othersCategory(categories) ?? others[0];
   const [moveTo, setMoveTo] = useState<ID>(fallback?.id ?? "");
-  const color = paletteColor(category.color);
+  // Sans icône du catalogue, la grille du catalogue montre l'icône des courses.
+  // Dans un carré de la taille d'un dessin (72 ou 40 px), comme la tuile du catalogue.
+  const shoppingIcon = (className: string) => (
+    <GroupIcon
+      name={category.icon}
+      className={cn(className, "text-muted-foreground")}
+      strokeWidth={1.75}
+    />
+  );
   const save = (changes: Parameters<typeof updateCategory>[2]) =>
     void updateCategory(db, category.id, changes).then((result) => {
       if (result === "nameTaken") showToast(t.nameTaken, { tone: "warning" });
@@ -243,7 +254,7 @@ function CategorySheet({
         </div>
       )}
       {step === "edit" && (
-        <div className="flex flex-col gap-5 pb-1">
+        <div className="flex flex-col gap-8 pb-1">
           <NameField
             key={category.name}
             label={t.name}
@@ -268,14 +279,27 @@ function CategorySheet({
           {category.isSystem && (
             <p className="text-sm text-muted-foreground">{t.system}</p>
           )}
+          <div>
+            <FieldLabel>{t.coverIcon}</FieldLabel>
+            <p className="-mt-1 mb-2 text-sm text-muted-foreground">
+              {t.coverHint}
+            </p>
+            <IconChangeButton
+              icon={category.cover}
+              label={category.name}
+              actionLabel={t.coverChange}
+              preview={category.cover ? undefined : shoppingIcon("m-2 size-14")}
+              onClick={() => {
+                setPickingCover(true);
+              }}
+            />
+          </div>
           <StylePicker
             icon={category.icon}
-            color={color}
+            iconLabel={t.shoppingIcon}
+            iconHint={t.shoppingHint}
             onIconChange={(icon) => {
               save({ icon });
-            }}
-            onColorChange={(c: PaletteColor) => {
-              save({ color: c });
             }}
           />
           {!category.isSystem && (
@@ -293,6 +317,19 @@ function CategorySheet({
           )}
           <Button onClick={onClose}>{t.done}</Button>
         </div>
+      )}
+      {pickingCover && (
+        <IconPickerSheet
+          label={category.name}
+          value={category.cover}
+          none={{ label: t.coverNone, preview: shoppingIcon("m-1 size-8") }}
+          onPick={(cover) => {
+            save({ cover });
+          }}
+          onClose={() => {
+            setPickingCover(false);
+          }}
+        />
       )}
     </Sheet>
   );

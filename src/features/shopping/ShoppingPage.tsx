@@ -1,7 +1,8 @@
-import { ArrowDown, ArrowRightLeft, Ban, Check, X } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { Fragment, useCallback, useMemo, useState } from "react";
+import { ArrowRightLeft, Ban, Check, Footprints, X } from "lucide-react";
+import { motion } from "motion/react";
+import { useCallback, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
+import { usePreferences } from "@/app/preferences";
 import { routes, shoppingRecapPath } from "@/app/routes";
 import { db } from "@/db/database";
 import {
@@ -19,12 +20,13 @@ import {
   uncheckItem,
 } from "@/db/sessions";
 import { groupListByCategory } from "@/domain/categories";
-import { DEFAULT_AISLE_STYLE } from "@/domain/stores";
+import { DEFAULT_AISLE_STYLE, isUntitledAisle } from "@/domain/stores";
 import {
   buildShoppingView,
   checkAction,
   countTodo,
   type ShoppingView,
+  sortUnplaced,
 } from "@/domain/shopping";
 import type {
   Aisle,
@@ -39,6 +41,7 @@ import { AddArticleBar } from "@/common/AddArticleBar";
 import {
   aisleText,
   catalogOrder,
+  categoryFamilyKey,
   joinDetails,
   lineDetails,
   lineQuantity,
@@ -49,9 +52,9 @@ import { type ListData, useListDataOf } from "@/common/useListData";
 import { texts } from "@/i18n";
 import { AisleSection, AisleSubgroup } from "@/ui/AisleHeader";
 import { Button } from "@/ui/button";
+import { CountBadge } from "@/ui/CountBadge";
 import { ConfirmActions } from "@/ui/form";
 import { ItemRow } from "@/ui/ItemRow";
-import { holdInPlace } from "@/ui/holdInPlace";
 import { EmptyHint, Loading, PageHeader } from "@/ui/Page";
 import { useOnPulse } from "@/ui/pulse";
 import { PulseLine } from "@/ui/PulseLine";
@@ -59,11 +62,11 @@ import { Sheet } from "@/ui/Sheet";
 import { SwipeAction } from "@/ui/SwipeToDelete";
 import { HelpTip } from "./HelpTip";
 import { showToast, reportSaveError } from "@/ui/toast";
+import { cn } from "@/ui/utils";
 import { AddedInStoreSheet } from "./AddedInStoreSheet";
 import { MoveAisleSheet } from "./MoveAisleSheet";
 import { StaleSessionPrompt } from "@/common/StaleSessionPrompt";
 import { useWakeLock } from "@/app/useWakeLock";
-import { withMember } from "@/domain/collections";
 
 const t = texts.shopping;
 /** Identifiant du bloc d'un rayon dans la page, pour y faire défiler l'écran. */
@@ -84,8 +87,10 @@ type Panel =
 /**
  * Mode courses : grandes lignes par rayon, tap =
  * dans le caddie, glisser = pas pris, appui long = changer de rayon, tap sur la
- * quantité = la changer ; le rayon
- * terminé se replie, le rayon en cours est mis en évidence. ✕ quitte sans clôturer.
+ * quantité = la changer. Les rayons sont les stations de la ligne de parcours, dans
+ * l'ordre du magasin : le rayon terminé se replie et la ligne passée devient violette,
+ * le rayon en cours a la grande station or. « À récupérer » puis « À placer » sont en
+ * tête, hors de la ligne : ils ne bougent pas quand on coche. ✕ quitte sans clôturer.
  */
 export function ShoppingPage() {
   const current = useCurrentList();
@@ -105,7 +110,7 @@ export function ShoppingPage() {
 
   if (lists && !listId) return <Navigate to={routes.list} replace />;
   if (listId && session === null) return <Navigate to={routes.list} replace />;
-  // Courses terminées (ici ou depuis la question « Tu as terminé… ? ») : le bilan.
+  // Courses terminées (ici ou depuis la question « Avez-vous terminé… ? ») : le bilan.
   if (session?.status === "closed")
     return <Navigate to={shoppingRecapPath(session.id)} replace />;
   if (!session || !data || !view)
@@ -117,8 +122,6 @@ export function ShoppingPage() {
 const UNPLACED = "unplaced";
 const PICK_UP = "pick-up";
 const UNPLACED_ELEMENT = aisleElementId(UNPLACED);
-/** Mise à jour de l'écran puis repli d'un rayon (0,22 s), avec de la marge. */
-const SETTLE_MS = 400;
 
 function Shopping({
   session,
@@ -131,69 +134,44 @@ function Shopping({
 }) {
   useWakeLock();
   const navigate = useNavigate();
+  const { seenTips } = usePreferences();
   const [panel, setPanel] = useState<Panel | null>(null);
   const [expanded, setExpanded] = useState<ReadonlyMap<ID, boolean>>(new Map());
-  // Catégories repliées dans « À placer » (toutes dépliées au départ).
-  const [foldedCategories, setFoldedCategories] = useState<ReadonlySet<ID>>(
-    new Set(),
-  );
   /** Déplie (ou replie) un bloc : rayon, « À récupérer » ou « À placer ». */
   const setOpen = (key: string, open: boolean) => {
     setExpanded((current) => new Map(current).set(key, open));
   };
 
-  // Une ligne qui doit se montrer (article déjà dans la liste) : son bloc
-  // et sa catégorie de « À placer » se déplient.
+  // Une ligne qui doit se montrer (article déjà dans la liste) : son bloc se déplie.
   useOnPulse((id) => {
     const item = data.items.find((i) => i.id === id);
     if (!item) return;
-    if (view.unplaced.some((i) => i.id === id)) {
-      setOpen(UNPLACED, true);
-      const categoryId = data.articleById.get(item.articleId)?.categoryId;
-      if (categoryId)
-        setFoldedCategories((current) =>
-          withMember(current, categoryId, false),
-        );
-    } else if (view.pickUp.some((i) => i.id === id)) setOpen(PICK_UP, true);
+    if (view.unplaced.some((i) => i.id === id)) setOpen(UNPLACED, true);
+    else if (view.pickUp.some((i) => i.id === id)) setOpen(PICK_UP, true);
     else {
       const aisle = view.aisleOf.get(id);
       if (aisle) setOpen(aisle.id, true);
     }
   });
-  const reduceMotion = useReducedMotion();
   /**
-   * « Rayon suivant » : le rayon fini se replie et le nouveau s'insère juste avant
-   * « À placer », qui reste sous le doigt (le défilement compense) ; ensuite seulement,
-   * l'écran va au nouveau rayon s'il est caché.
+   * « Changer de rayon » : le rayon fini se replie et le nouveau s'insère après lui,
+   * sous « À placer », dont l'en-tête dit où iront les articles suivants. L'écran ne
+   * défile pas : rien ne bouge au-dessus de « À placer ».
    */
   const nextAisle = () => {
     const before = view.placing?.id;
-    const release = holdInPlace(UNPLACED_ELEMENT);
-    void openNextAisle(db, session, before)
-      .then((aisle) => {
-        feedback.add();
-        showToast(aisle.id === before ? t.aisleStillEmpty : t.aisleOpened, {
-          tone: "info",
-        });
-        // Ouvert tant qu'il est en cours, replié une fois fini (même replié à la main).
-        setExpanded((current) => {
-          const next = new Map(current);
-          next.delete(aisle.id);
-          return next;
-        });
-        // Le temps que l'écran se mette à jour et que le rayon fini se replie.
-        setTimeout(() => {
-          release();
-          document.getElementById(aisleElementId(aisle.id))?.scrollIntoView({
-            block: "nearest",
-            behavior: reduceMotion ? "auto" : "smooth",
-          });
-        }, SETTLE_MS);
-      })
-      .catch(() => {
-        release();
-        reportSaveError();
+    void openNextAisle(db, session, before).then((aisle) => {
+      feedback.add();
+      // Le bouton n'a rien fait : on dit pourquoi. Sinon, le repli et l'en-tête de
+      // « À placer » suffisent (la bulle d'aide l'a expliqué avant).
+      if (aisle.id === before) showToast(t.aisleStillEmpty, { tone: "info" });
+      // Ouvert tant qu'il est en cours, replié une fois fini (même replié à la main).
+      setExpanded((current) => {
+        const next = new Map(current);
+        next.delete(aisle.id);
+        return next;
       });
+    }, reportSaveError);
   };
   const textOf = (aisle: Aisle) =>
     aisleText(aisle, data.categoryById, data.categoryWeights);
@@ -253,7 +231,6 @@ function Shopping({
   const row = (item: ListItem) => {
     const article = data.articleById.get(item.articleId);
     if (!article) return null;
-    const category = data.categoryById.get(article.categoryId);
     const isUnavailable = item.status === "unavailable";
     const quantity = lineQuantity(item, data.unitById);
     const line = (
@@ -261,7 +238,6 @@ function Shopping({
         shopping
         label={article.name}
         icon={article.icon}
-        color={category?.color}
         details={joinDetails(isUnavailable && t.unavailable, lineDetails(item))}
         quantity={quantity}
         checked={item.status === "checked"}
@@ -308,63 +284,84 @@ function Shopping({
     );
   };
 
-  // « À placer » : rangé par catégorie (ordre du catalogue), un intertitre par
-  // catégorie pour s'y retrouver ; dans une catégorie, l'ordre habituel des lignes.
-  const unplacedGroups = groupListByCategory(
-    view.unplaced,
-    data.articleById,
-    data.categories,
-    catalogOrder,
+  // « À placer » : rangé par catégorie, un intertitre par catégorie pour s'y
+  // retrouver, les voisines du rayon en cours d'abord ; dans une catégorie, l'ordre
+  // habituel des lignes.
+  const unplacedGroups = sortUnplaced(
+    groupListByCategory(
+      view.unplaced,
+      data.articleById,
+      data.categories,
+      catalogOrder,
+    ),
+    view.placing,
+    session,
+    (id) => categoryFamilyKey(data.categoryById.get(id)),
   );
+  // Où va ce qu'on coche : le rayon en cours ; sans lui, un rayon qui s'ouvrira en tête
+  // du magasin (le premier, s'il n'en a pas encore).
+  const placingInto = view.placing
+    ? isUntitledAisle(view.placing)
+      ? t.placeIntoNew
+      : t.placeInto(textOf(view.placing).into)
+    : data.aisles.some((aisle) => !aisle.isUnsorted)
+      ? t.placeIntoHead
+      : t.placeIntoFirst;
   const toPlace = countTodo(view.unplaced);
   const firstUnplaced = unplacedGroups[0]?.items[0]?.id;
+  // Premier article encore à prendre d'un rayon enregistré (dès la 2ᵉ course), même
+  // après un rayon en cours où tout est coché : la bulle qui apprend à corriger un
+  // article mal rangé le montre.
+  const firstPlaced = view.groups
+    .flatMap(({ done, items }) => (done ? [] : items))
+    .find((item) => item.status === "todo")?.id;
   const unplacedOpen = expanded.get(UNPLACED) ?? true;
   const pickUpOpen = expanded.get(PICK_UP) ?? true;
   const unplacedBlock = unplacedGroups.length > 0 && (
     <AisleSection
       id={UNPLACED_ELEMENT}
       label={texts.aisles.unplaced}
+      description={placingInto}
       icon={DEFAULT_AISLE_STYLE.icon}
       color={DEFAULT_AISLE_STYLE.color}
       count={toPlace}
       expanded={unplacedOpen}
+      grouped
       onToggle={() => {
         setOpen(UNPLACED, !unplacedOpen);
       }}
     >
-      {unplacedGroups.map(({ category, items }) => {
-        const folded = foldedCategories.has(category.id);
-        return (
-          <AisleSubgroup
-            key={category.id}
-            label={category.name}
-            icon={category.icon}
-            color={category.color}
-            count={countTodo(items)}
-            expanded={!folded}
-            onToggle={() => {
-              setFoldedCategories((current) =>
-                withMember(current, category.id, !folded),
-              );
-            }}
-          >
-            {items.map((item) =>
-              item.id === firstUnplaced ? (
-                <div key={item.id} data-tip="first-unplaced">
-                  {row(item)}
-                </div>
-              ) : (
-                row(item)
-              ),
-            )}
-          </AisleSubgroup>
-        );
-      })}
+      {unplacedGroups.map(({ category, items }) => (
+        <AisleSubgroup
+          key={category.id}
+          label={category.name}
+          icon={category.icon}
+        >
+          {items.map((item) =>
+            item.id === firstUnplaced ? (
+              <div key={item.id} data-tip="first-unplaced">
+                {row(item)}
+              </div>
+            ) : (
+              row(item)
+            ),
+          )}
+        </AisleSubgroup>
+      ))}
     </AisleSection>
   );
 
   const remaining = countTodo(data.items);
   const { checked, total } = view.progress;
+  // Tout est dans le caddie : « Terminer » devient le bouton principal et termine sans
+  // demander (plus rien à prendre).
+  const allTaken = remaining === 0 && total > 0;
+  const finish = () => {
+    void closeSession(db, session.id).then(() => {
+      feedback.done();
+      void navigate(shoppingRecapPath(session.id), { replace: true });
+    }, reportSaveError);
+  };
   const added =
     panel?.kind === "added"
       ? {
@@ -400,32 +397,21 @@ function Shopping({
         action={
           <>
             {/* « 3/7 » à l'écran, une phrase entière pour le lecteur d'écran. */}
-            <span
+            <CountBadge
               data-testid="shopping-progress"
               aria-hidden
-              className="text-lg font-extrabold text-primary tabular-nums"
+              className="px-3 text-lg"
             >
               {t.progress(checked, total)}
-            </span>
+            </CountBadge>
             <span className="sr-only">{t.progressLabel(checked, total)}</span>
           </>
         }
-        below={
-          <div
-            aria-hidden
-            className="mt-2 h-1.5 overflow-hidden rounded-full bg-raised"
-          >
-            <motion.div
-              className="h-full rounded-full bg-gold"
-              initial={false}
-              animate={{ width: `${total ? (checked / total) * 100 : 0}%` }}
-            />
-          </div>
-        }
       />
 
-      <div className="flex flex-col gap-4 px-3 pt-4">
-        {view.pickUp.length > 0 && (
+      {/* « À récupérer » et « À placer », hors de la ligne : chacun seul dans son bloc. */}
+      {view.pickUp.length > 0 && (
+        <div className="px-3">
           <AisleSection
             label={t.pickUp}
             icon="rotate-ccw"
@@ -438,48 +424,62 @@ function Shopping({
           >
             {view.pickUp.map(row)}
           </AisleSection>
-        )}
-        {view.placing === undefined && unplacedBlock}
-        {view.groups.map(({ aisle, items, done }) => {
+        </div>
+      )}
+      {unplacedBlock && <div className="px-3">{unplacedBlock}</div>}
+      {/* La ligne de parcours : seuls les arrêts sont enfants de ce bloc. */}
+      <div className="flex flex-col px-3">
+        {view.groups.map(({ aisle, items, done, reached }, index) => {
           const open = expanded.get(aisle.id) ?? !done;
           const text = textOf(aisle);
+          const taken = items.filter((item) => item.status === "checked");
           return (
-            <Fragment key={aisle.id}>
-              <AisleSection
-                label={text.title}
-                description={text.description}
-                icon={aisle.icon}
-                color={aisle.color}
-                count={countTodo(items)}
-                expanded={open}
-                done={done}
-                id={aisleElementId(aisle.id)}
-                current={aisle.id === view.current}
-                currentLabel={t.current}
-                kicker={text.kicker}
-                wrap
-                onToggle={() => {
-                  setOpen(aisle.id, !open);
-                }}
-              >
-                {items.length > 0 ? (
-                  items.map(row)
-                ) : (
-                  <EmptyHint inset>{t.emptyAisle}</EmptyHint>
-                )}
-              </AisleSection>
-              {aisle.id === view.placing?.id && unplacedBlock}
-            </Fragment>
+            <AisleSection
+              key={aisle.id}
+              label={text.title}
+              description={text.description}
+              icon={aisle.icon}
+              color={aisle.color}
+              count={countTodo(items)}
+              note={done ? t.taken(taken.length) : undefined}
+              expanded={open}
+              done={done}
+              id={aisleElementId(aisle.id)}
+              current={aisle.id === view.placing?.id}
+              reached={reached}
+              passed={view.groups[index + 1]?.reached ?? false}
+              currentLabel={t.current}
+              kicker={text.kicker}
+              onToggle={() => {
+                setOpen(aisle.id, !open);
+              }}
+            >
+              {items.length > 0 ? (
+                items.map((item) =>
+                  item.id === firstPlaced ? (
+                    <div key={item.id} data-tip="first-placed">
+                      {row(item)}
+                    </div>
+                  ) : (
+                    row(item)
+                  ),
+                )
+              ) : (
+                <EmptyHint inset justify>
+                  {t.emptyAisle}
+                </EmptyHint>
+              )}
+            </AisleSection>
           );
         })}
-        {remaining === 0 && total > 0 && (
-          <p className="flex items-center justify-center gap-2 py-4 text-lg font-bold text-success">
-            <Check className="size-6" aria-hidden />
-            {t.allDone}
-          </p>
-        )}
       </div>
-      {/* Place pour la barre d'ajout flottante, et « Rayon suivant » au-dessus. */}
+      {allTaken && (
+        <p className="flex items-center justify-center gap-2 py-4 text-lg font-bold text-success">
+          <Check className="size-6" aria-hidden />
+          {t.allDone}
+        </p>
+      )}
+      {/* Place pour la barre d'ajout flottante, et « Changer de rayon » au-dessus. */}
       <div aria-hidden className={toPlace > 0 ? "h-40" : "h-24"} />
 
       <AddArticleBar
@@ -494,22 +494,28 @@ function Shopping({
           toPlace > 0 && (
             <Button
               data-tip="next-aisle"
-              className="mb-2 h-12 w-full shadow-lg shadow-overlay"
+              className="mb-2 h-12 w-full shadow-md shadow-shadow/40"
               aria-description={t.nextAisleHint}
               onClick={nextAisle}
             >
-              <ArrowDown />
+              <Footprints />
               {t.nextAisle}
             </Button>
           )
         }
         trailing={
+          // Hauteur du champ d'ajout ; secondaire : fond opaque, même au survol et à
+          // l'appui.
           <Button
-            variant="gold"
-            className="h-12 rounded-full px-4"
+            variant={allTaken ? "default" : "outline"}
+            className={cn(
+              "h-auto self-stretch px-4",
+              !allTaken && "bg-bg hover:bg-surface active:bg-raised",
+            )}
             aria-label={t.finishLong}
             onClick={() => {
-              setPanel({ kind: "finish" });
+              if (allTaken) finish();
+              else setPanel({ kind: "finish" });
             }}
           >
             <Check />
@@ -531,6 +537,20 @@ function Shopping({
         text={texts.tips.next}
         target='[data-tip="next-aisle"]'
         show={!panel && toPlace > 0 && view.placing !== undefined}
+      />
+      {/* Après les deux premières (dès la 2ᵉ course) : corriger un article mal rangé. */}
+      <HelpTip
+        id="shopping-move"
+        text={texts.tips.move}
+        target='[data-tip="first-placed"]'
+        pad={-3}
+        show={
+          !panel &&
+          firstPlaced !== undefined &&
+          (toPlace === 0 ||
+            (seenTips.includes("shopping-place") &&
+              seenTips.includes("shopping-next")))
+        }
       />
 
       <PendingAddSheets adding={adding} data={data} />
@@ -589,7 +609,8 @@ function Shopping({
           article={moving}
           currentAisleId={panel.aisleId}
           hereAisleId={view.here}
-          sessionId={session.id}
+          placingId={view.placing?.id}
+          session={session}
           onMoved={(aisleId) => {
             const item =
               panel.checkItemId &&
@@ -610,11 +631,11 @@ function Shopping({
           }}
           actions={
             // Les gestes de la ligne (glisser, appui long), en boutons (VoiceOver).
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {quantityItem.status !== "unavailable" && (
                 <Button
                   variant="outline"
-                  className="flex-1"
+                  className="flex-auto"
                   onClick={() => {
                     close();
                     unavailable(quantityItem);
@@ -626,7 +647,7 @@ function Shopping({
               )}
               <Button
                 variant="outline"
-                className="flex-1"
+                className="flex-auto"
                 onClick={() => {
                   setPanel({
                     kind: "move",
@@ -652,18 +673,11 @@ function Shopping({
           description={t.finishText(remaining)}
         >
           <ConfirmActions
-            variant="gold"
+            variant="default"
             label={t.finishConfirm}
             cancelLabel={t.cancel}
             onCancel={close}
-            onConfirm={() => {
-              void closeSession(db, session.id).then(() => {
-                feedback.done();
-                void navigate(shoppingRecapPath(session.id), {
-                  replace: true,
-                });
-              }, reportSaveError);
-            }}
+            onConfirm={finish}
           />
         </Sheet>
       )}

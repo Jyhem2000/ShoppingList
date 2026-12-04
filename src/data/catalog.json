@@ -3411,13 +3411,18 @@
       "es": "Azúcar"
     },
     "types": {
-      "fr": ["en poudre", "en morceaux", "glace"],
-      "en": ["caster", "cubes", "icing"],
-      "es": ["blanquilla", "en terrones", "glas"]
+      "fr": ["en poudre", "en morceaux", "glace", "perlé"],
+      "en": ["caster", "cubes", "icing", "pearl"],
+      "es": ["blanquilla", "en terrones", "glas", "perlado"]
     },
     "category": "farine-sucre-patisserie",
     "unit": "paquet",
-    "icon": "sucre"
+    "icon": "sucre",
+    "aliases": {
+      "fr": ["sucre perlé", "sucre en grains"],
+      "en": ["pearl sugar", "nib sugar"],
+      "es": ["azúcar perlado", "azúcar en grano"]
+    }
   },
   {
     "key": "levure",
@@ -6058,23 +6063,6 @@
     "since": 7
   },
   {
-    "key": "sucre-perle",
-    "name": {
-      "fr": "Sucre perlé",
-      "en": "Pearl sugar",
-      "es": "Azúcar perlado"
-    },
-    "aliases": {
-      "fr": ["sucre en grains"],
-      "en": ["nib sugar"],
-      "es": ["azúcar en grano"]
-    },
-    "category": "farine-sucre-patisserie",
-    "unit": "paquet",
-    "icon": "sucre-perle",
-    "since": 7
-  },
-  {
     "key": "agar-agar",
     "name": {
       "fr": "Agar-agar",
@@ -7347,8 +7335,8 @@
       "es": "Merluza"
     },
     "aliases": {
-      "fr": ["lieu"],
-      "en": ["pollock"],
+      "fr": ["lieu", "merlu", "lieu noir"],
+      "en": ["pollock", "coley"],
       "es": ["abadejo", "colín"]
     },
     "category": "poisson-fruits-de-mer",
@@ -7390,6 +7378,61 @@
     "unit": "piece",
     "icon": "bar",
     "since": 6
+  },
+  {
+    "key": "sole",
+    "name": {
+      "fr": "Sole",
+      "en": "Sole",
+      "es": "Lenguado"
+    },
+    "category": "poisson-fruits-de-mer",
+    "unit": "piece",
+    "icon": "sole",
+    "since": 11
+  },
+  {
+    "key": "sardines-fraiches",
+    "name": {
+      "fr": "Sardines fraîches",
+      "en": "Fresh sardines",
+      "es": "Sardinas frescas"
+    },
+    "category": "poisson-fruits-de-mer",
+    "unit": "g",
+    "quantity": 500,
+    "icon": "sardines-fraiches",
+    "since": 11
+  },
+  {
+    "key": "maquereaux-frais",
+    "name": {
+      "fr": "Maquereaux frais",
+      "en": "Fresh mackerel",
+      "es": "Caballa fresca"
+    },
+    "category": "poisson-fruits-de-mer",
+    "unit": "piece",
+    "icon": "maquereaux-frais",
+    "since": 11
+  },
+  {
+    "key": "thon-frais",
+    "name": {
+      "fr": "Thon frais",
+      "en": "Fresh tuna",
+      "es": "Atún fresco"
+    },
+    "aliases": {
+      "fr": ["pavé de thon", "steak de thon"],
+      "en": ["tuna steak"],
+      "es": ["lomo de atún"]
+    },
+    "category": "poisson-fruits-de-mer",
+    "unit": "g",
+    "quantity": 400,
+    "icon": "thon-frais",
+    "since": 11
   },
   {
     "key": "saint-jacques",
@@ -7462,6 +7505,24 @@
     "unit": "piece",
     "icon": "crabe",
     "since": 6
+  },
+  {
+    "key": "langoustines",
+    "name": {
+      "fr": "Langoustines",
+      "en": "Langoustines",
+      "es": "Cigalas"
+    },
+    "aliases": {
+      "fr": [],
+      "en": ["Dublin Bay prawns", "scampi"],
+      "es": []
+    },
+    "category": "poisson-fruits-de-mer",
+    "unit": "g",
+    "quantity": 500,
+    "icon": "langoustines",
+    "since": 11
   },
   {
     "key": "pains-burger",

@@ -126,7 +126,7 @@ export function CatalogPage() {
                   setSeasonOnly(!seasonOnly);
                 }}
               >
-                <SeasonBadge decorative className="fill-transparent" />
+                <SeasonBadge decorative />
                 {t.seasonFilter(texts.season.monthNames[month - 1] ?? "")}
               </Chip>
             </div>
@@ -164,13 +164,13 @@ export function CatalogPage() {
                     <SectionTitle>{t.categories}</SectionTitle>
                   </div>
                 )}
-                <div className="grid grid-cols-3 gap-2 px-3">
+                <div className="grid grid-cols-3 gap-2.5 px-4">
                   {home.categories.map((category) => (
                     <CategoryCard
                       key={category.id}
                       label={category.name}
                       icon={category.icon}
-                      color={category.color}
+                      cover={category.cover}
                       onClick={() => {
                         void navigate(catalogCategoryPath(category.id));
                       }}

@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { routes } from "@/app/routes";
 import { texts } from "@/i18n";
 import { GroupIcon } from "@/ui/GroupIcon";
+import { ProductIcon } from "@/ui/ProductIcon";
 import { EmptyState, PageHeader } from "@/ui/Page";
 import { useListData } from "@/common/useListData";
 import { ArticleGrid } from "@/common/ArticleGrid";
@@ -26,13 +27,20 @@ export function CategoryPage() {
       others: articles.filter((a) => !a.generic),
     };
   }, [data, categoryId]);
+  const cover = category?.cover;
 
   return (
     <>
       <PageHeader title={category?.name ?? t.title} backTo={routes.catalog} />
       {data && generic.length === 0 && others.length === 0 && (
         <EmptyState
-          icon={<GroupIcon name={category?.icon} />}
+          icon={
+            cover ? (
+              <ProductIcon icon={cover} label="" size={52} />
+            ) : (
+              <GroupIcon name={category?.icon} />
+            )
+          }
           title={t.emptyCategory}
         >
           {t.emptyCategoryText}

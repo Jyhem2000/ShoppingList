@@ -19,20 +19,22 @@ const prefixIds = (body: string, prefix: string) =>
  * Le filet sombre qui détache deux objets est dessiné dans la couleur du
  * fond des cartes, #18181d en thème sombre (`--icon-gap`) ; en thème clair, il prend le
  * fond de la ligne (`--row-bg`) ou des cartes (`--surface`), sinon il ferait un trait
- * noir sur fond blanc.
+ * noir sur fond blanc. Dans un dessin pâle, il porte sa teinte claire (`data-light` :
+ * celle du liseré, un peu plus foncée que l'objet), qui le garde visible sur blanc.
  */
 const GAP = "#18181d";
 const themeGap = (body: string) =>
   body.replace(/<[^>]+>/g, (tag) => {
     if (!tag.includes(GAP)) return tag;
+    const light = /\sdata-light="(#[0-9a-f]{6})"/.exec(tag)?.[1];
+    const fallback = light ?? "var(--row-bg,var(--surface))";
     const styles: string[] = [];
-    const cleaned = tag.replace(
-      /\s(fill|stroke)="#18181d"/g,
-      (_, prop: string) => {
-        styles.push(`${prop}:var(--icon-gap,var(--row-bg,var(--surface)))`);
+    const cleaned = tag
+      .replace(/\sdata-light="[^"]*"/, "")
+      .replace(/\s(fill|stroke)="#18181d"/g, (_, prop: string) => {
+        styles.push(`${prop}:var(--icon-gap,${fallback})`);
         return "";
-      },
-    );
+      });
     return cleaned.replace(/^<(\w+)/, `<$1 style="${styles.join(";")}"`);
   });
 

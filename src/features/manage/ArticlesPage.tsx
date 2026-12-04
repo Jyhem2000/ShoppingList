@@ -72,7 +72,7 @@ export function ArticlesPage() {
               <p className="px-4 pt-3 text-sm text-warning">
                 {t.duplicatesHint}
               </p>
-              <ul className="divide-y divide-border/50">
+              <ul>
                 {duplicates.map(([a, b]) => (
                   <li
                     key={`${a.id}-${b.id}`}
@@ -120,16 +120,14 @@ export function ArticlesPage() {
             {view.shown.length === 0 ? (
               <EmptyHint inset>{t.noResult}</EmptyHint>
             ) : (
-              <ul className="divide-y divide-border/50">
+              <ul>
                 {view.shown.map((article) => {
                   const category = data.categoryById.get(article.categoryId);
                   return (
                     <li key={article.id}>
                       <RowButton
                         to={manageArticlePath(article.id)}
-                        icon={
-                          <ArticleIcon article={article} category={category} />
-                        }
+                        icon={<ArticleIcon article={article} />}
                         title={article.name}
                         detail={category?.name}
                         chevron

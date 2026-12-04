@@ -70,7 +70,6 @@ export function CreateArticleSheet({
   const icon = guessFromKeywords(name, keywordRules)?.icon ?? guess?.icon;
   const savedCategoryId =
     oneOff && oneOffCategory ? oneOffCategory.id : categoryId;
-  const category = data.categoryById.get(savedCategoryId);
 
   return (
     <Sheet
@@ -98,12 +97,7 @@ export function CreateArticleSheet({
         }}
       >
         <div className="flex items-end gap-3">
-          <ProductIcon
-            icon={icon}
-            label={name || "?"}
-            color={category?.color}
-            size={48}
-          />
+          <ProductIcon icon={icon} label={name || "?"} size={48} />
           <Field label={t.name} className="flex-1">
             <TextInput
               value={name}

@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Lightbulb } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, type PanInfo } from "motion/react";
 import { useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
@@ -12,6 +12,7 @@ import { useListData } from "@/common/useListData";
 import { useRestockSuggestions, useTourCategories } from "@/common/useRestock";
 import { Button } from "@/ui/button";
 import { EmptyState, Intro, Loading, PageHeader } from "@/ui/Page";
+import { ProductIcon } from "@/ui/ProductIcon";
 import { useFirstDefined } from "@/ui/useFirstDefined";
 import { useNow } from "@/ui/useNow";
 import { RestockRows } from "./RestockRows";
@@ -61,7 +62,7 @@ export function TourPage() {
       <>
         <PageHeader title={t.title} backTo={routes.list} />
         <EmptyState
-          icon={<Lightbulb />}
+          icon={<ProductIcon icon="fruits" label="" size={52} />}
           title={t.emptyTitle}
           action={
             <Button variant="outline" onClick={back}>

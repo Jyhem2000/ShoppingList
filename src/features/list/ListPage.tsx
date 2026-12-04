@@ -10,6 +10,7 @@ import { canReopen, countToBuy } from "@/domain/shopping";
 import type { ID, ListItem } from "@/domain/model";
 import { feedback } from "@/feedback";
 import { formatClock } from "@/common/time";
+import { ProductIcon } from "@/ui/ProductIcon";
 import { StaleSessionPrompt } from "@/common/StaleSessionPrompt";
 import { StartShoppingSheet } from "./StartShoppingSheet";
 import { texts } from "@/i18n";
@@ -146,7 +147,7 @@ export function ListPage() {
 
       {data.items.length === 0 ? (
         <EmptyState
-          icon={<ShoppingCart />}
+          icon={<ProductIcon icon="pommes" label="" size={52} />}
           title={t.emptyTitle}
           action={
             <Button

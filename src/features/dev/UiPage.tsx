@@ -1,26 +1,42 @@
-import { Play, ShoppingCart, Trash2 } from "lucide-react";
+import { Lightbulb, Play, ShoppingCart, Trash2 } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { soundEvents } from "@/app/preferences";
+import {
+  soundEvents,
+  type ThemePreference,
+  themePreferences,
+} from "@/app/preferences";
 import { routes } from "@/app/routes";
+import { DEFAULT_AISLE_STYLE } from "@/domain/stores";
 import { feedback, previewSound } from "@/feedback";
 import { texts } from "@/i18n";
 import { useIconPack } from "@/icons/pack";
 import { AddBar } from "@/ui/AddBar";
-import { AisleSection } from "@/ui/AisleHeader";
+import { AisleSection, AisleSubgroup, CategorySection } from "@/ui/AisleHeader";
 import { Button } from "@/ui/button";
 import { CatalogCard } from "@/ui/CatalogCard";
+import { CountBadge } from "@/ui/CountBadge";
+import { Chip, Field, SegmentedControl, Select, TextInput } from "@/ui/form";
 import { ItemRow } from "@/ui/ItemRow";
-import { Intro, PageHeader, SectionTitle } from "@/ui/Page";
+import {
+  Intro,
+  PageHeader,
+  PageTitle,
+  Row,
+  Section,
+  SectionTitle,
+} from "@/ui/Page";
 import { palette, paletteColors } from "@/ui/palette";
 import { ProductIcon } from "@/ui/ProductIcon";
 import { Sheet } from "@/ui/Sheet";
 import { Switch } from "@/ui/switch";
+import { Tip } from "@/ui/Tip";
 import {
   type MockAisle,
   mockAisles,
   mockCatalog,
   mockColors,
   mockShoppingAisle,
+  mockUnplaced,
 } from "./mockData";
 
 const t = texts.devUi;
@@ -50,38 +66,83 @@ function Aisle({ aisle, large }: { aisle: MockAisle; large?: boolean }) {
     : aisle.items;
   const remaining = aisle.items.filter((i) => !checked.has(i.label)).length;
 
-  return (
+  const rows = items.map((item) => (
+    <ItemRow
+      key={item.label}
+      label={item.label}
+      icon={item.icon}
+      details={item.details}
+      quantity={item.quantity}
+      inSeason={item.inSeason}
+      shopping={large}
+      checked={checked.has(item.label)}
+      onClick={() => {
+        if (!large) return;
+        const next = new Set(checked);
+        if (next.has(item.label)) next.delete(item.label);
+        else {
+          next.add(item.label);
+          feedback.check();
+        }
+        setChecked(next);
+      }}
+    />
+  ));
+  const onToggle = () => setExpanded((value) => !value);
+  return large ? (
     <AisleSection
       label={aisle.label}
       icon={aisle.icon}
       color={aisle.color}
-      count={large ? remaining : aisle.items.length}
+      count={remaining}
       expanded={expanded}
-      done={large && remaining === 0}
-      kicker={large ? texts.aisles.kicker : undefined}
-      onToggle={() => setExpanded((value) => !value)}
+      done={remaining === 0}
+      kicker={texts.aisles.kicker}
+      onToggle={onToggle}
     >
-      {items.map((item) => (
-        <ItemRow
-          key={item.label}
-          label={item.label}
-          icon={item.icon}
-          color={aisle.color}
-          details={item.details}
-          quantity={item.quantity}
-          shopping={large}
-          checked={large && checked.has(item.label)}
-          onClick={() => {
-            if (!large) return;
-            const next = new Set(checked);
-            if (next.has(item.label)) next.delete(item.label);
-            else {
-              next.add(item.label);
-              feedback.check();
-            }
-            setChecked(next);
-          }}
-        />
+      {rows}
+    </AisleSection>
+  ) : (
+    <CategorySection
+      label={aisle.label}
+      icon={aisle.icon}
+      count={remaining}
+      expanded={expanded}
+      onToggle={onToggle}
+    >
+      {rows}
+    </CategorySection>
+  );
+}
+
+/** « À placer » en mode courses : un sous-groupe par catégorie, chacun dans sa carte. */
+function Unplaced() {
+  const [expanded, setExpanded] = useState(true);
+  return (
+    <AisleSection
+      label={texts.aisles.unplaced}
+      icon={DEFAULT_AISLE_STYLE.icon}
+      color={DEFAULT_AISLE_STYLE.color}
+      count={mockUnplaced.reduce((sum, group) => sum + group.items.length, 0)}
+      expanded={expanded}
+      grouped
+      onToggle={() => {
+        setExpanded((value) => !value);
+      }}
+    >
+      {mockUnplaced.map((group) => (
+        <AisleSubgroup key={group.label} label={group.label} icon={group.icon}>
+          {group.items.map((item) => (
+            <ItemRow
+              key={item.label}
+              label={item.label}
+              icon={item.icon}
+              details={item.details}
+              quantity={item.quantity}
+              shopping
+            />
+          ))}
+        </AisleSubgroup>
       ))}
     </AisleSection>
   );
@@ -96,6 +157,11 @@ export function UiPage() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [toggle, setToggle] = useState(true);
   const [lastAdded, setLastAdded] = useState<string>();
+  const [theme, setTheme] = useState<ThemePreference>("auto");
+  const [season, setSeason] = useState(false);
+  const [tip, setTip] = useState(false);
+  const themes = texts.settings.theme.options;
+  const regions = texts.settings.region.options;
 
   return (
     <>
@@ -119,7 +185,10 @@ export function UiPage() {
             </div>
           ))}
         </div>
-        <div className="mt-3 flex flex-wrap gap-2 px-4">
+        <p className="mt-3 px-4 text-sm text-muted-foreground">
+          {t.aisleColors}
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2 px-4">
           {paletteColors.map((color) => (
             <span
               key={color}
@@ -133,12 +202,10 @@ export function UiPage() {
 
       <Block title={t.typography}>
         <div className="space-y-1 px-5">
-          <p className="text-2xl font-extrabold tracking-tight text-primary">
-            {t.typeTitle}
-          </p>
+          <PageTitle>{t.typeTitle}</PageTitle>
           <p className="text-[17px] font-semibold">{t.typeBody}</p>
           <p className="text-sm text-muted-foreground">{t.typeMuted}</p>
-          <p className="font-bold text-primary tabular-nums">1,2 kg · × 6</p>
+          <p className="text-sm font-medium tabular-nums">1,2 kg · × 6</p>
         </div>
       </Block>
 
@@ -149,10 +216,13 @@ export function UiPage() {
             {t.letsGo}
           </Button>
           <Button variant="outline">{t.outline}</Button>
-          <Button variant="destructive">
+          <Button variant="dangerOutline">
             <Trash2 />
             {t.delete}
           </Button>
+          <Button variant="destructive">{t.confirmDelete}</Button>
+          <Button variant="help">{texts.tips.reset}</Button>
+          <Button disabled>{t.disabled}</Button>
           <Button variant="icon" size="icon" aria-label={t.listen}>
             <Play />
           </Button>
@@ -162,19 +232,20 @@ export function UiPage() {
             aria-label={t.toggle}
           />
         </div>
+        <div className="px-4 pt-3">
+          <Button variant="outline" className="w-full">
+            <Lightbulb />
+            <span className="truncate">{texts.tour.open}</span>
+            <CountBadge>3</CountBadge>
+          </Button>
+        </div>
       </Block>
 
       <Block title={t.list}>
-        <div className="space-y-4 px-3">
+        <div className="flex flex-col px-3">
           {mockAisles.map((aisle) => (
             <Aisle key={aisle.label} aisle={aisle} />
           ))}
-        </div>
-        <div className="flex justify-center pt-5">
-          <Button size="lg">
-            <ShoppingCart />
-            {t.letsGo}
-          </Button>
         </div>
       </Block>
 
@@ -184,6 +255,7 @@ export function UiPage() {
         </Intro>
         <div className="px-3">
           <Aisle aisle={mockShoppingAisle} large />
+          <Unplaced />
         </div>
       </Block>
 
@@ -193,6 +265,64 @@ export function UiPage() {
             <CatalogCard key={card.label} {...card} />
           ))}
         </div>
+      </Block>
+
+      <Block title={t.fields}>
+        <div className="flex flex-col gap-4 px-4">
+          <Field label={t.nameLabel}>
+            <TextInput placeholder={t.namePlaceholder} />
+          </Field>
+          <Select aria-label={texts.settings.region.title} defaultValue="fr">
+            {Object.entries(regions).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </Select>
+          <SegmentedControl
+            label={texts.settings.theme.title}
+            options={themePreferences.map((value) => ({
+              value,
+              label: themes[value],
+            }))}
+            value={theme}
+            onChange={setTheme}
+          />
+          <div>
+            <Chip
+              selected={season}
+              onClick={() => {
+                setSeason((value) => !value);
+              }}
+            >
+              {texts.season.badge}
+            </Chip>
+          </div>
+        </div>
+      </Block>
+
+      <Block title={t.tip}>
+        <div className="px-4">
+          <Button
+            data-tip="ui-tip"
+            variant="outline"
+            onClick={() => {
+              setTip(true);
+            }}
+          >
+            {t.tipOpen}
+          </Button>
+        </div>
+        <Tip
+          show={tip}
+          target="[data-tip='ui-tip']"
+          title={t.tipTitle}
+          text={t.tipText}
+          action={t.tipAction}
+          onAction={() => {
+            setTip(false);
+          }}
+        />
       </Block>
 
       <Block title={t.sheet}>
@@ -233,15 +363,9 @@ export function UiPage() {
         <Intro page className="pb-3">
           {t.soundsHint}
         </Intro>
-        <div className="space-y-2 px-3">
+        <Section className="pt-0">
           {soundEvents.map((name) => (
-            <div
-              key={name}
-              className="flex items-center gap-2 rounded-2xl bg-surface p-3"
-            >
-              <p className="min-w-0 flex-1 font-semibold">
-                {texts.soundsPage.events[name]}
-              </p>
+            <Row key={name} label={texts.soundsPage.events[name]}>
               <Button
                 variant="icon"
                 size="icon"
@@ -254,9 +378,9 @@ export function UiPage() {
               >
                 <Play />
               </Button>
-            </div>
+            </Row>
           ))}
-        </div>
+        </Section>
       </Block>
 
       <Block title={t.icons(pack ? Object.keys(pack).length : 0)}>

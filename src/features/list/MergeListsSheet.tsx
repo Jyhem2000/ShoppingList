@@ -90,7 +90,6 @@ export function MergeListsSheet({
             lines.map((line) => {
               const article = data.articleById.get(line.articleId);
               if (!article) return null;
-              const category = data.categoryById.get(article.categoryId);
               return (
                 <PreviewRow
                   key={lineKey(line)}
@@ -100,7 +99,7 @@ export function MergeListsSheet({
                       withMember(current, lineKey(line), !checked),
                     );
                   }}
-                  icon={<ArticleIcon article={article} category={category} />}
+                  icon={<ArticleIcon article={article} />}
                   title={article.name}
                   detail={
                     (line.kind === "new"

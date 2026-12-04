@@ -11,6 +11,7 @@ import {
   closeSession,
   markUnavailable,
   moveArticle,
+  moveArticleToNewAisle,
   openNextAisle,
   placeAndCheck,
   closedPurchases,
@@ -40,6 +41,7 @@ import { getSettings } from "@/db/settings";
 import { groupListForStore } from "@/domain/aisles";
 import type { ID } from "@/domain/model";
 import { learnAislePositions } from "@/domain/shopping";
+import { DEFAULT_AISLE_STYLE } from "@/domain/stores";
 
 let database: ShoppingDatabase | undefined;
 
@@ -337,8 +339,54 @@ describe("changer un article de rayon", () => {
   });
 });
 
+describe("changer un article de rayon, vers un nouveau rayon", () => {
+  it("il s'ouvre après le rayon en cours et le devient, à l'icône de la catégorie ; seulement cet article, puis toute la catégorie", async () => {
+    const { db, list, store, article, aisleOf } = await setup();
+    const lait = await article("lait");
+    const frais = await aisleOf("Charcuterie & Traiteur");
+    const session = await startSession(db, list.id, store.id, 1000);
+    const before = await displayedAisles(db, store.id);
+
+    const aisle = await moveArticleToNewAisle(
+      db,
+      { session, article: lait, currentId: frais.id, scope: "article" },
+      2000,
+    );
+    const after = (await db.aisles.where("storeId").equals(store.id).toArray())
+      .filter((a) => !a.isUnsorted)
+      .sort((a, b) => a.position - b.position)
+      .map((a) => a.id);
+    expect(after).toHaveLength(before.length + 1);
+    expect(after[after.indexOf(frais.id) + 1]).toBe(aisle.id);
+    expect((await db.sessions.get(session.id))?.openedAisle).toEqual({
+      aisleId: aisle.id,
+      at: 2000,
+    });
+    const category = await db.categories.get(lait.categoryId);
+    const stored = await db.aisles.get(aisle.id);
+    expect(stored?.icon).toBe(category?.icon);
+    expect(stored?.color).not.toBe(DEFAULT_AISLE_STYLE.color);
+    expect(stored?.categories).toEqual([]);
+    expect(
+      (await db.overrides.toArray()).map((o) => [o.articleId, o.aisleId]),
+    ).toEqual([[lait.id, aisle.id]]);
+
+    // Toute la catégorie : un autre rayon (le premier n'est plus vide), principal.
+    const whole = await moveArticleToNewAisle(
+      db,
+      { session, article: lait, currentId: aisle.id, scope: "category" },
+      3000,
+    );
+    expect(whole.id).not.toBe(aisle.id);
+    expect((await db.aisles.get(whole.id))?.categories).toEqual([
+      { categoryId: lait.categoryId, primary: true },
+    ]);
+    expect(await db.overrides.count()).toBe(0);
+  });
+});
+
 describe("magasin construit pendant les courses", () => {
-  it("ranger en cochant, « Rayon suivant », rayons vides retirés à la clôture", async () => {
+  it("ranger en cochant, « Changer de rayon », rayons vides retirés à la clôture", async () => {
     database = new ShoppingDatabase(`test-${crypto.randomUUID()}`);
     const db = database;
     await seedDatabase(db, 0);
@@ -396,7 +444,7 @@ describe("magasin construit pendant les courses", () => {
       { categoryId: fruits?.id, at: 2000 },
     ]);
 
-    // Rayon suivant (deux fois de suite : un seul rayon vide), puis le lait.
+    // Changer de rayon (deux fois de suite : un seul rayon vide), puis le lait.
     const next = await openNextAisle(db, session, first, 3000);
     const again = await openNextAisle(db, session, next.id, 3500);
     expect(again.id).toBe(next.id);
@@ -658,6 +706,14 @@ describe("deux lignes d'un même article (types différents)", () => {
 });
 
 describe("rayons modifiés pendant les courses", () => {
+  it("un rayon ajouté à la main prend une couleur libre du magasin", async () => {
+    const { db, store } = await setup();
+    const others = await db.aisles.where("storeId").equals(store.id).toArray();
+    const aisle = await addAisle(db, store.id, 2000);
+    expect(aisle.color).not.toBe("gris");
+    expect(others.map((a) => a.color)).not.toContain(aisle.color);
+  });
+
   it("un rayon créé et nommé dans Gérer reste à la clôture", async () => {
     const { db, list, store } = await setup();
     const session = await startSession(db, list.id, store.id, 1000);

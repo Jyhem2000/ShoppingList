@@ -56,13 +56,7 @@ export function RestockRows({
               >
                 <RowButton
                   className="min-w-0 flex-1 pr-2"
-                  icon={
-                    <ArticleIcon
-                      article={article}
-                      category={data.categoryById.get(article.categoryId)}
-                      size={32}
-                    />
-                  }
+                  icon={<ArticleIcon article={article} size={32} />}
                   trailing={
                     quantity !== undefined && (
                       <QuantityText>{quantity}</QuantityText>

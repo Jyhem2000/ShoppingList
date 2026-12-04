@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/figtree";
 
 /* Styles propres au thème clair : `light:bg-transparent`… */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
@@ -7,50 +7,73 @@
 /*
  * Design system — thème sombre (par défaut) et thème clair, choisis dans
  * Réglages → Thème et posés sur <html data-theme="dark|light"> (src/app/theme.ts).
- * Fonds neutres ; deux couleurs, les mêmes rôles dans les deux thèmes :
- * - `--primary`, violet : tout ce qui s'actionne (boutons, interrupteurs, liens), les titres
- *   d'écran et les repères au trait (quantités, onglet actif, chevrons) ;
- * - `--gold`, or : les aplats, rares (bouton Terminer, barre de progression, pastilles,
- *   trait de l'onglet actif) et, en sombre, la coche du choix retenu.
- * Une icône placée dans un bouton prend la couleur du texte du bouton.
+ * Fonds teintés de violet en clair, graphite (gris neutres) en sombre ; deux couleurs, les
+ * mêmes rôles dans les deux thèmes :
+ * - `--primary`, violet : ce qui s'actionne (bord et texte des boutons secondaires, icône
+ *   seule, champ qui a le focus), l'onglet actif et la ligne parcourue ;
+ *   `--primary-fill`, violet plein (bouton principal, « + », interrupteur allumé) : le même
+ *   en clair ; en sombre, un violet profond à texte blanc, trop foncé pour un texte ;
+ * - `--gold`, or : l'endroit où l'on est (station en cours, trait de l'onglet actif,
+ *   compteur des courses), les pastilles de nombre (`CountBadge`), les bulles d'aide et,
+ *   en sombre, la coche du choix retenu ;
+ *   `--gold-soft`, or très pâle (clair seulement) : de grandes surfaces (carte du rayon
+ *   en cours, bulle d'aide), jamais un bouton.
+ * Jamais de violet sur fond or ni d'or sur fond violet ; côte à côte, oui. Les titres
+ * sont dans la couleur du texte. Une icône placée dans un bouton prend la couleur du
+ * texte du bouton.
  */
 :root {
   color-scheme: dark;
 
-  /* Fonds, du plus profond au plus haut */
-  --bg: #111114; /* fond 1 : l'app */
-  --surface: #1f1f26; /* fond 2 : cartes, lignes, panneaux */
-  --raised: #2e2e38; /* fond 3 : éléments surélevés, champs, boutons neutres */
-  --border: #3e3e4a;
+  /* Fonds graphite, du plus profond au plus haut : gris neutres, sans teinte, pour que
+     seuls les dessins et ce qui s'actionne portent de la couleur */
+  --bg: #121214; /* fond 1 : l'app */
+  --surface: #1c1c20; /* fond 2 : blocs, lignes, panneaux */
+  --raised: #27272c; /* fond 3 : éléments surélevés, boutons neutres */
+  --border: #303036;
+  /* Contour d'un champ ou d'un bouton secondaire : gris neutre, 3:1 sur le fond */
+  --outline: #6c6c75;
   /* Filet qui détache deux objets dans une icône d'article (src/icons/packData.ts) */
   --icon-gap: #18181d;
-  /* Bordure des champs mis en avant (barre d'ajout, recherche du catalogue) */
-  --field-border: color-mix(in srgb, var(--primary) 60%, transparent);
+  /* Piste de la ligne de parcours qui relie les rayons */
+  --track: #38383f;
 
   /* Textes */
-  --text: #e4e4e8; /* texte principal */
-  --text-muted: #a3a3ad; /* texte secondaire */
+  --text: #e7e7eb; /* texte principal */
+  --text-muted: #a0a0a8; /* texte secondaire */
+  /* Libellé discret (onglets inactifs) : le texte secondaire en sombre */
+  --text-faint: var(--text-muted);
 
-  /* Couleur principale : violet */
-  --primary: #a37ef2;
-  --primary-strong: #8e67e4;
-  --on-primary: #140d22; /* texte sur fond violet */
+  /* Couleur principale : violet, de la même teinte que le violet plein, assez clair pour
+     un texte (5,9:1 sur le fond) */
+  --primary: #9d81da;
+  --on-primary: #170d2a; /* texte ou icône sur fond --primary (station franchie) */
+  /* Violet plein des boutons : profond, texte blanc ; plus foncé à l'appui */
+  --primary-fill: #6a3fc4;
+  --primary-fill-strong: #5c34ad;
+  --on-primary-fill: #ffffff;
 
   /* Or : les aplats */
-  --gold: #f5c451;
-  --gold-strong: #e0a92e;
-  --on-gold: #1d1606; /* texte sur fond or */
+  --gold: #f2c14e;
+  --on-gold: #241803; /* texte sur fond or */
+  /* Or très pâle (là où l'on est, ce qu'on suggère) : en sombre il tournerait au
+     marron, ces éléments gardent le fond 2 (voir les variantes `light:`). */
+  --gold-soft: var(--surface);
 
-  /* Fond d'un bouton désactivé : gris */
-  --disabled: var(--raised);
+  /* Fond d'un bouton désactivé : gris neutre, pour ne pas se lire comme du violet pâli */
+  --disabled: #2c2c31;
 
   /* États : couleurs franches, ce sont des messages importants */
   --success: #2ec27e;
   --info: #3d9bff;
   --warning: #ff7b3a;
   --danger: #f2484f;
-  /* Feuille « de saison » : vert, pour ne pas la confondre avec les repères or */
+  /* Rouge plein au survol et à l'appui (bouton « Supprimer » plein), comme le violet */
+  --danger-strong: #da4249;
+  /* Feuille « de saison » : vert, pour ne pas la confondre avec les repères or, sur une
+     pastille vert pâle (vert sombre en thème sombre) */
   --season: #5fd38a;
+  --season-soft: #1d3526;
 
   /* Voile sous les panneaux et les bulles d'aide, ombre des éléments flottants */
   --overlay: rgb(0 0 0 / 0.6);
@@ -73,42 +96,50 @@
   --pal-ardoise: #a2afc1;
   --pal-gris: #94949e;
 
-  --radius: 1rem;
+  --radius: 0.875rem;
 }
 
 /* Thème clair : mêmes rôles, valeurs lisibles sur fond blanc. */
 :root[data-theme="light"] {
   color-scheme: light;
 
-  /* Fond de l'app blanc, cartes et panneaux gris très clair, éléments surélevés violet très clair */
+  /* Fond de l'app blanc, blocs et panneaux violet très pâle, sans bordure */
   --bg: #ffffff;
-  --surface: #f0f0f5;
-  --raised: #efeafc;
-  --border: #d6d6df;
-  /* Filet des icônes : fond de la ligne ou des cartes (repli de var(), packData.ts) */
+  --surface: #f4f0fb;
+  --raised: #ebe4f7;
+  --border: #e4dcf1;
+  --outline: #8e8799;
+  /* Filet des icônes : fond de la ligne ou des blocs (repli de var(), packData.ts) */
   --icon-gap: initial;
-  --field-border: #fbbf24;
+  --track: #e2dbef;
 
-  --text: #16161b;
-  --text-muted: #5b5b67;
+  /* Textes en gris neutres (les fonds restent teintés de violet) : un noir adouci */
+  --text: #26262b;
+  --text-muted: #5e5e66;
+  /* Plus clair que le texte secondaire, juste au-dessus de 4,5:1 sur blanc */
+  --text-faint: #74747c;
 
-  --primary: #5b21b6;
-  --primary-strong: #4c1d95;
+  --primary: #5b2a9e;
   --on-primary: #ffffff;
+  --primary-fill: var(--primary);
+  --primary-fill-strong: #4a2085;
+  --on-primary-fill: var(--on-primary);
 
   /* Or : aplats seulement, trop pâle sur blanc pour un texte ou une icône au trait. */
-  --gold: #fbbf24;
-  --gold-strong: #f59e0b;
-  --on-gold: #1d1606;
+  --gold: #e8b130;
+  --on-gold: #2a1d03;
+  --gold-soft: #fbf1d6;
 
-  /* Le fond 3 est violet très clair : un bouton désactivé prend le gris du séparateur. */
-  --disabled: var(--border);
+  --disabled: #e3e2e6;
 
-  --success: #15803d;
+  /* Assez foncés pour rester lisibles sur les blocs violet pâle */
+  --success: #137538;
   --info: #1d4ed8;
-  --warning: #c2410c;
-  --danger: #dc2626;
-  --season: #15803d;
+  --warning: #b8400b;
+  --danger: #c42424;
+  --danger-strong: #a51e1e;
+  --season: #137538;
+  --season-soft: #def1e4;
 
   /* Palette : mêmes teintes, plus soutenues pour rester lisibles sur blanc */
   --pal-sauge: #28763c;
@@ -128,8 +159,7 @@
 }
 
 @theme inline {
-  --font-sans:
-    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -137,21 +167,27 @@
   --color-overlay: var(--overlay);
   --color-shadow: var(--shadow);
   --color-border: var(--border);
-  --color-field-border: var(--field-border);
+  --color-outline: var(--outline);
+  --color-track: var(--track);
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
   --color-primary: var(--primary);
-  --color-primary-strong: var(--primary-strong);
   --color-on-primary: var(--on-primary);
+  --color-primary-fill: var(--primary-fill);
+  --color-primary-fill-strong: var(--primary-fill-strong);
+  --color-on-primary-fill: var(--on-primary-fill);
   --color-gold: var(--gold);
-  --color-gold-strong: var(--gold-strong);
   --color-on-gold: var(--on-gold);
+  --color-gold-soft: var(--gold-soft);
   --color-disabled: var(--disabled);
   --color-success: var(--success);
   --color-info: var(--info);
   --color-warning: var(--warning);
   --color-season: var(--season);
+  --color-season-soft: var(--season-soft);
   --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
 
   /* Alias attendus par les composants shadcn/ui */
   --color-background: var(--bg);
@@ -191,6 +227,22 @@
   --color-gris: var(--pal-gris);
 }
 
+/*
+ * Contour d'un champ (saisie, liste déroulante, barre d'ajout ou de recherche) : gris
+ * au repos ; avec le focus, violet et un demi-pixel plus épais (ombre interne : le texte
+ * ne bouge pas), sans anneau autour.
+ */
+@utility field-frame {
+  border: 1.5px solid var(--outline);
+  transition-property: border-color, box-shadow;
+  transition-duration: 150ms;
+
+  &:focus-within {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 0.5px var(--primary);
+  }
+}
+
 /* Zone qui défile sans barre de défilement visible. */
 @utility scrollbar-none {
   scrollbar-width: none;
@@ -226,7 +278,7 @@
   /*
    * Le fond de la page prend la couleur de la barre d'onglets : si l'iPhone affiche
    * au lancement une bande sous la coquille de l'app (bug connu des apps installées),
-   * elle se confond avec la barre. Les écrans posent eux-mêmes le fond --bg.
+   * elle se confond avec la barre (fond --bg, comme les écrans).
    */
   /*
    * Pas de rebond de la page (seul le contenu défile) : sur iPhone, après un rebond,
@@ -234,7 +286,7 @@
    * qui défile ; sur body, iOS l'ignore.
    */
   html {
-    background: var(--surface);
+    background: var(--bg);
     -webkit-text-size-adjust: 100%;
     overscroll-behavior: none;
   }
@@ -242,7 +294,7 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background: var(--surface);
+    background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 16px;
@@ -251,12 +303,38 @@
     overscroll-behavior-y: none;
   }
 
+  /* Main au survol de ce qui se touche (Tailwind v4 ne la met plus sur les boutons). */
+  button:not(:disabled),
+  [role="button"],
+  a[href],
+  summary,
+  select {
+    cursor: pointer;
+  }
+
   button,
   /* Pas d'aperçu ni de glisser au long appui sur un lien (iPhone) : ce sont des onglets. */
   a {
     touch-action: manipulation;
     -webkit-touch-callout: none;
     -webkit-user-drag: none;
+  }
+
+  /*
+   * Un appui long sur ce qui se touche ne sélectionne pas son texte (app installée). Pas
+   * sur `label` : sur iPhone, un champ placé dans un parent non sélectionnable ne se
+   * remplit plus.
+   */
+  button,
+  [role="button"],
+  [role="tab"],
+  [role="option"],
+  [role="menuitem"],
+  a[href],
+  summary {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
 }
 

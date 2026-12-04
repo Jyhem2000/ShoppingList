@@ -19,7 +19,7 @@ const answered = new Set<ID>();
 
 /**
  * Session oubliée : courses restées ouvertes plus de 3 heures après la
- * dernière activité (`lastActivity`) → « Tu as terminé tes courses de hier 18 h ? ».
+ * dernière activité (`lastActivity`) → « Avez-vous terminé vos courses de hier 18 h ? ».
  */
 export function StaleSessionPrompt({ session }: { session: ShoppingSession }) {
   const purchases = useSessionPurchases(session.id);
@@ -46,7 +46,6 @@ export function StaleSessionPrompt({ session }: { session: ShoppingSession }) {
     >
       <div className="flex flex-col gap-3">
         <Button
-          variant="gold"
           onClick={() => {
             answer();
             void closeSession(db, session.id).then(() => {

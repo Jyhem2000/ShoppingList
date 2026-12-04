@@ -61,7 +61,7 @@ export function Toaster() {
               if (info.offset.y < -30 || info.velocity.y < -300) dismissToast();
             }}
             className={cn(
-              "pointer-events-auto relative col-start-1 row-start-1 flex touch-none items-center gap-2 self-start rounded-2xl border-2 bg-raised py-1 pr-1 pl-3 shadow-xl shadow-overlay",
+              "pointer-events-auto relative col-start-1 row-start-1 flex touch-none items-center gap-2 self-start rounded-2xl border-2 bg-raised py-2.5 pr-1.5 pl-3.5 shadow-xl shadow-overlay",
               tones[toast.tone].className,
             )}
           >
@@ -76,7 +76,7 @@ export function Toaster() {
                   toast.action?.run();
                   dismissToast();
                 }}
-                className="min-h-11 shrink-0 rounded-xl px-3 font-bold text-primary active:bg-surface"
+                className="min-h-11 shrink-0 rounded-xl px-3 font-bold text-primary hover:bg-surface active:bg-surface"
               >
                 {toast.action.label}
               </button>
