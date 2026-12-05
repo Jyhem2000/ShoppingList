@@ -64,6 +64,20 @@ Chercher le composant commun (`src/ui/SuggestionList.tsx`, `AddBar`, `Ingredient
 
 - [ ] En clair, pas de rond vert pâle quand la pastille n'est pas sur le fond de l'app (vert pâle sur violet pâle ne se voit pas).
 
-## 10. Supprimer et restaurer catégories et articles — effort max (modèle de données)
+## 10. Cacher des articles — effort moyen
 
-- [ ] Pouvoir supprimer une catégorie entière avec ses articles (ex. Bébé), ou des articles un à un, et les restaurer plus tard. Concevoir d'abord : masquage ou corbeille, effet sur les listes, recettes, historique, rayons, mises à jour du catalogue, sauvegarde et partage. Plan avant d'implémenter.
+Pas de suppression : on cache, et on peut ré-afficher.
+
+- [ ] Cacher un article, ou d'un coup tous les articles d'une catégorie (ex. Bébé).
+- [ ] Catalogue : une catégorie n'apparaît que si elle a au moins un article visible.
+- [ ] Recherche (barre d'ajout, ingrédients) : sans les articles cachés.
+- [ ] Ré-afficher : choisir où (fiche de l'article, de la catégorie, filtre « Cachés » dans la gestion des articles…).
+
+Décidé :
+
+- Un article caché déjà dans une liste ou une recette y reste.
+- Seuls les articles se cachent. « Cacher la catégorie » n'est qu'un raccourci qui cache tous ses articles d'un coup ; une catégorie est dite masquée quand tous ses articles sont cachés (rien à stocker sur la catégorie).
+- Un article créé (ou rattaché) dans une catégorie masquée n'est pas caché : on vient de l'ajouter. Un message d'avertissement dit que les autres articles de cette catégorie sont cachés.
+- Un article caché qui revient (lien de partage, restauration d'une sauvegarde) est ré-affiché.
+
+Mettre à jour `docs/fonctionnalites.md` § 7 et `docs/architecture.md` (données).
