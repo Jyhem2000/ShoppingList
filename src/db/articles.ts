@@ -23,6 +23,7 @@ export type ArticleChanges = Partial<
     | "aliases"
     | "icon"
     | "favorite"
+    | "hidden"
     | "generic"
     | "seasonMonths"
   >
@@ -53,6 +54,30 @@ export async function updateArticle(
     }
     await database.articles.update(id, next);
     return "saved";
+  });
+}
+
+/**
+ * Cache ou ré-affiche d'un coup tous les articles d'une catégorie (« Cacher la
+ * catégorie »). Renvoie le nombre d'articles changés.
+ */
+export async function setCategoryHidden(
+  database: ShoppingDatabase,
+  categoryId: ID,
+  hidden: boolean,
+  now = Date.now(),
+): Promise<number> {
+  return database.transaction("rw", database.articles, async () => {
+    const changed = (
+      await database.articles.where("categoryId").equals(categoryId).toArray()
+    ).filter((article) => (article.hidden === true) !== hidden);
+    await database.articles.bulkUpdate(
+      changed.map((article) => ({
+        key: article.id,
+        changes: { hidden: hidden || undefined, updatedAt: now },
+      })),
+    );
+    return changed.length;
   });
 }
 

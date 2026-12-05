@@ -49,7 +49,15 @@ export function CatalogPage() {
   // À racheter, figé à l'ouverture (comme dans le tour) : un article touché reste à sa
   // place dans les habituels, avec sa pastille de quantité, au lieu de sauter.
   const due = useFirstDefined(useRestockSuggestions(data, useNow()));
-  const { articles, articleById, purchaseCounts, categories } = data ?? {};
+  // Les articles cachés n'y sont pas (sauf dans la recherche), ni une catégorie dont
+  // tous les articles le sont.
+  const {
+    visibleArticles: articles,
+    articles: allArticles,
+    articleById,
+    purchaseCounts,
+    categories,
+  } = data ?? {};
   // Ce qui ne dépend pas de la saisie : calculé une fois, pas à chaque lettre.
   const home = useMemo(() => {
     if (!articles || !articleById || !purchaseCounts || !categories)
@@ -63,6 +71,7 @@ export function CatalogPage() {
     const usual = [...new Set([...dueIds, ...mostBought])]
       .map((id) => articleById.get(id))
       .filter((a) => a !== undefined)
+      .filter((a) => !a.hidden)
       .slice(0, MAX_USUAL);
     const counts = countBy(articles, (article) => article.categoryId);
     // Même ordre que la liste : catalogue de départ, puis les catégories
@@ -89,10 +98,13 @@ export function CatalogPage() {
   // Une seule recherche, pour les suggestions et pour « Voir les N résultats ».
   const results = useMemo(
     () =>
-      articles && purchaseCounts && query.trim()
-        ? searchArticles(query, articles, purchaseCounts).map((r) => r.article)
+      allArticles && purchaseCounts && query.trim()
+        ? // Articles cachés compris, marqués « Caché » dans les suggestions.
+          searchArticles(query, allArticles, purchaseCounts).map(
+            (r) => r.article,
+          )
         : [],
-    [query, articles, purchaseCounts],
+    [query, allArticles, purchaseCounts],
   );
 
   return (

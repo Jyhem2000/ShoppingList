@@ -18,19 +18,22 @@ import { cn } from "@/ui/utils";
  * toucher). `leading` : un bouton à gauche du titre (quitter les courses), `action`
  * un bouton à droite.
  * `backTo` : la flèche revient à l'écran précédent ; cet écran-ci seulement si
- * l'on n'en a pas.
+ * l'on n'en a pas. `tight` : le contenu se rapproche de l'en-tête (mode courses, où le
+ * premier bloc commence par un en-tête de rayon, jamais par une carte d'articles).
  */
 export function PageHeader({
   title,
   backTo,
   leading,
   action,
+  tight = false,
 }: {
   title: ReactNode;
   backTo?: string;
   leading?: ReactNode;
   /** À droite du titre (« Modifier » d'une recette). */
   action?: ReactNode;
+  tight?: boolean;
 }) {
   const goBack = useGoBack(backTo ?? "/");
   const header = useRef<HTMLElement>(null);
@@ -54,7 +57,10 @@ export function PageHeader({
     // premier bloc qui suit n'en ajoute pas.
     <header
       ref={header}
-      className="sticky top-0 z-20 mb-2 border-b border-border bg-bg px-4 pt-7 pb-2"
+      className={cn(
+        "sticky top-0 z-20 border-b border-border bg-bg px-4 pt-7 pb-2",
+        tight ? "mb-0.5" : "mb-2",
+      )}
     >
       <div className="flex items-center gap-2">
         {backTo && (

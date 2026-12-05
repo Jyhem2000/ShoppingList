@@ -275,7 +275,6 @@ export const en: Texts = {
       `${name} dropped at position ${position} of ${count}.`,
     cancelled: (name: string) => `Move cancelled: ${name} stays where it was.`,
   },
-  toast: { close: "Close the message" },
   startup: {
     title: "Can't open your data",
     text: "The phone's storage may be full, or private browsing may be blocking it. Free up some space or open the app normally, then reload.",
@@ -540,6 +539,7 @@ export const en: Texts = {
       "Its aisles sort themselves out while you shop: tap an item once it's in the trolley, and “Change aisle” when you move on.",
     go: "Let's go",
     nextAisle: "Change aisle",
+    nextAisleDone: "New aisle started",
     nextAisleHint: "Items ticked next will go in a new aisle",
     placeInto: (into: string) => `Once ticked, they go ${into}`,
     placeIntoNew: "Once ticked, they go in the new aisle",
@@ -720,6 +720,10 @@ export const en: Texts = {
       hint: "Names, icons and colours, merging",
       count: items,
       add: "New category",
+      masked: "all hidden",
+      hide: "Hide its items",
+      hideHint:
+        "They no longer appear in the catalogue or in suggestions, nor does the category (search still offers them, marked “Hidden”). They stay in the lists and recipes that already have them. Turned off, all its items are shown again, even those hidden one by one.",
       newTitle: "New category",
       name: "Name",
       create: "Create the category",
@@ -804,6 +808,7 @@ export const en: Texts = {
       notDuplicate: "These aren't duplicates",
       notDuplicateDone: "Got it, they won't be suggested again",
       noResult: "No items found.",
+      hiddenFilter: "Hidden",
     },
     article: {
       name: "Name",
@@ -831,6 +836,11 @@ export const en: Texts = {
       removeAlias: (alias: string) => `Remove the name ${alias}`,
       favorite: "Favourite",
       favoriteHint: "Always at the top of the catalogue.",
+      hidden: "Hidden",
+      hiddenHint:
+        "No longer appears in the catalogue or in suggestions. Search still offers it, marked “Hidden”: choosing it shows it again. Stays in the lists and recipes that already have it.",
+      categoryMasked: (category: string) =>
+        `The other items in “${category}” are hidden.`,
       season: "Months in season",
       seasonHint: (region: string) =>
         `The months when it's in season where you shop (${region}). Tap a month to add or remove it. No months or all twelve: no “in season” badge.`,

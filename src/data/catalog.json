@@ -3043,13 +3043,18 @@
   {
     "key": "sardines",
     "name": {
-      "fr": "Sardines",
-      "en": "Sardines",
-      "es": "Sardinas"
+      "fr": "Sardines en boîte",
+      "en": "Tinned sardines",
+      "es": "Sardinas en lata"
     },
     "category": "conserves-bocaux",
     "unit": "boite",
-    "icon": "sardines"
+    "icon": "sardines",
+    "aliases": {
+      "fr": ["sardines à l'huile", "boîte de sardines"],
+      "en": ["canned sardines", "sardines in oil"],
+      "es": ["sardinas en aceite", "lata de sardinas"]
+    }
   },
   {
     "key": "moutarde",
@@ -3744,7 +3749,7 @@
       "es": "Bebidas variadas"
     },
     "aliases": {
-      "fr": ["breuvages", "boissons gazeuses"],
+      "fr": ["breuvages"],
       "en": [],
       "es": ["bebidas"]
     },
@@ -3829,9 +3834,16 @@
       "es": ["jarabe", "concentrado de frutas"]
     },
     "types": {
-      "fr": ["grenadine", "menthe", "citron"],
-      "en": ["grenadine", "mint", "lemon"],
-      "es": ["de granadina", "de menta", "de limón"]
+      "fr": ["grenadine", "menthe", "citron", "fraise", "pêche", "orgeat"],
+      "en": ["grenadine", "mint", "lemon", "strawberry", "peach", "orgeat"],
+      "es": [
+        "de granadina",
+        "de menta",
+        "de limón",
+        "de fresa",
+        "de melocotón",
+        "de horchata"
+      ]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
@@ -4344,18 +4356,40 @@
   {
     "key": "nettoyant-menager",
     "name": {
-      "fr": "Nettoyant ménager",
-      "en": "Household cleaner",
+      "fr": "Nettoyant multi-surfaces",
+      "en": "Multi-surface spray",
       "es": "Limpiador multiusos"
     },
     "aliases": {
-      "fr": ["nettoyant", "produit ménager"],
-      "en": ["cleaner", "multi-surface cleaner"],
-      "es": ["limpiador", "limpiahogar"]
+      "fr": ["nettoyant", "spray nettoyant", "dégraissant"],
+      "en": ["household cleaner", "cleaning spray", "cleaner"],
+      "es": ["limpiador", "espray limpiador", "desengrasante"]
     },
     "category": "entretien",
     "unit": "bouteille",
     "icon": "nettoyant-menager"
+  },
+  {
+    "key": "nettoyant-sols",
+    "name": {
+      "fr": "Nettoyant sols",
+      "en": "Floor cleaner",
+      "es": "Friegasuelos"
+    },
+    "aliases": {
+      "fr": [
+        "produit pour le sol",
+        "lave-sol",
+        "produit ménager",
+        "nettoyant ménager"
+      ],
+      "en": ["floor wash", "mopping liquid"],
+      "es": ["limpiasuelos", "limpiador de suelos"]
+    },
+    "category": "entretien",
+    "unit": "bouteille",
+    "icon": "nettoyant-sols",
+    "since": 12
   },
   {
     "key": "javel",
@@ -4402,9 +4436,9 @@
       "es": []
     },
     "types": {
-      "fr": ["30 L", "50 L", "100 L"],
-      "en": ["30 L", "50 L", "100 L"],
-      "es": ["30 l", "50 l", "100 l"]
+      "fr": ["10 L", "20 L", "30 L", "50 L", "100 L"],
+      "en": ["10 L", "20 L", "30 L", "50 L", "100 L"],
+      "es": ["10 l", "20 l", "30 l", "50 l", "100 l"]
     },
     "category": "cuisine-maison",
     "unit": "piece",
@@ -4821,14 +4855,14 @@
   {
     "key": "maquereaux",
     "name": {
-      "fr": "Maquereaux",
-      "en": "Mackerel",
-      "es": "Caballa"
+      "fr": "Maquereaux en boîte",
+      "en": "Tinned mackerel",
+      "es": "Caballa en lata"
     },
     "aliases": {
-      "fr": ["filets de maquereau"],
-      "en": ["mackerel fillets"],
-      "es": ["filetes de caballa", "jurel"]
+      "fr": ["filets de maquereau", "maquereaux au vin blanc"],
+      "en": ["canned mackerel", "mackerel fillets"],
+      "es": ["filetes de caballa", "caballa en conserva"]
     },
     "types": {
       "fr": ["au vin blanc", "à la moutarde", "à la tomate"],
@@ -7394,27 +7428,37 @@
   {
     "key": "sardines-fraiches",
     "name": {
-      "fr": "Sardines fraîches",
-      "en": "Fresh sardines",
-      "es": "Sardinas frescas"
+      "fr": "Sardines",
+      "en": "Sardines",
+      "es": "Sardinas"
     },
     "category": "poisson-fruits-de-mer",
     "unit": "g",
     "quantity": 500,
     "icon": "sardines-fraiches",
-    "since": 11
+    "since": 11,
+    "aliases": {
+      "fr": ["sardines fraîches"],
+      "en": ["fresh sardines"],
+      "es": ["sardinas frescas"]
+    }
   },
   {
     "key": "maquereaux-frais",
     "name": {
-      "fr": "Maquereaux frais",
-      "en": "Fresh mackerel",
-      "es": "Caballa fresca"
+      "fr": "Maquereaux",
+      "en": "Mackerel",
+      "es": "Caballa"
     },
     "category": "poisson-fruits-de-mer",
     "unit": "piece",
     "icon": "maquereaux-frais",
-    "since": 11
+    "since": 11,
+    "aliases": {
+      "fr": ["maquereaux frais", "maquereau"],
+      "en": ["fresh mackerel"],
+      "es": ["caballa fresca", "jurel"]
+    }
   },
   {
     "key": "thon-frais",
@@ -7644,21 +7688,26 @@
     "since": 6
   },
   {
-    "key": "soda-orange",
+    "key": "sodas",
     "name": {
-      "fr": "Soda à l'orange",
-      "en": "Orange soda",
-      "es": "Refresco de naranja"
+      "fr": "Sodas",
+      "en": "Fizzy drinks",
+      "es": "Refrescos"
     },
     "aliases": {
-      "fr": ["orangeade"],
-      "en": ["orangeade"],
-      "es": ["Fanta", "naranjada"]
+      "fr": ["soda", "boissons gazeuses", "orangeade"],
+      "en": ["soda", "soft drinks", "orangeade"],
+      "es": ["refresco", "Fanta", "naranjada"]
+    },
+    "types": {
+      "fr": ["orange", "citron", "tropical", "pomme", "pamplemousse"],
+      "en": ["orange", "lemon", "tropical", "apple", "grapefruit"],
+      "es": ["de naranja", "de limón", "tropical", "de manzana", "de pomelo"]
     },
     "category": "jus-sodas",
     "unit": "bouteille",
-    "icon": "soda-orange",
-    "since": 6
+    "icon": "sodas",
+    "since": 12
   },
   {
     "key": "tonic",

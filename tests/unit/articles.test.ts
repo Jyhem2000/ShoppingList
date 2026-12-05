@@ -1,6 +1,11 @@
 import "fake-indexeddb/auto";
 import { afterEach, describe, expect, it } from "vitest";
-import { deleteArticle, mergeArticles, updateArticle } from "@/db/articles";
+import {
+  deleteArticle,
+  mergeArticles,
+  setCategoryHidden,
+  updateArticle,
+} from "@/db/articles";
 import { createArticle } from "@/db/catalog";
 import { ShoppingDatabase } from "@/db/database";
 import { addListItem } from "@/db/items";
@@ -10,6 +15,8 @@ import {
   findLikelyDuplicates,
   mergedArticleFields,
 } from "@/domain/duplicates";
+import { resolveEntry } from "@/domain/entry";
+import { categoryMasked, visibleArticles } from "@/domain/hidden";
 import type { Article } from "@/domain/model";
 
 function article(
@@ -151,5 +158,68 @@ describe("fiche article", () => {
     await deleteArticle(db, pommes.id);
     expect(await db.items.where("articleId").equals(pommes.id).count()).toBe(0);
     expect(await db.articles.get(pommes.id)).toBeUndefined();
+  });
+});
+
+describe("articles cachés", () => {
+  it("un article caché est hors du catalogue, mais la saisie le retrouve", () => {
+    const articles = [
+      article("pommes", "Pommes", { hidden: true }),
+      article("poires", "Poires"),
+    ];
+    expect(visibleArticles(articles).map((a) => a.id)).toEqual(["poires"]);
+    expect(resolveEntry("pomm", articles).article?.id).toBe("pommes");
+  });
+
+  it("la fusion avec un article caché donne un article visible", () => {
+    expect(
+      mergedArticleFields(
+        article("a", "Pommes", { hidden: true }),
+        article("b", "Pomme"),
+      ).hidden,
+    ).toBeUndefined();
+  });
+
+  it("cacher une catégorie cache tous ses articles ; elle est masquée, un article ajouté reste visible", async () => {
+    const { db, pommes } = await setup();
+    const category = pommes.categoryId;
+    const count = await db.articles
+      .where("categoryId")
+      .equals(category)
+      .count();
+    expect(await setCategoryHidden(db, category, true)).toBe(count);
+    let articles = await db.articles.toArray();
+    expect(categoryMasked(category, articles)).toBe(true);
+    expect(
+      visibleArticles(articles).some((a) => a.categoryId === category),
+    ).toBe(false);
+
+    // Un article créé dans la catégorie masquée n'est pas caché.
+    const created = await createArticle(db, {
+      name: "Nashi",
+      categoryId: category,
+      defaultUnitId: pommes.defaultUnitId,
+    });
+    expect(created.article.hidden).toBeUndefined();
+    articles = await db.articles.toArray();
+    expect(categoryMasked(category, articles)).toBe(false);
+    expect(categoryMasked(category, articles, created.article.id)).toBe(true);
+
+    // Créer sous le nom d'un article caché le ré-affiche.
+    const again = await createArticle(db, {
+      name: "Pommes",
+      categoryId: category,
+      defaultUnitId: pommes.defaultUnitId,
+    });
+    expect(again).toMatchObject({ kind: "exists" });
+    expect((await db.articles.get(pommes.id))?.hidden).toBeUndefined();
+
+    // Ré-afficher la catégorie : plus aucun article caché.
+    await setCategoryHidden(db, category, false);
+    expect(
+      (await db.articles.where("categoryId").equals(category).toArray()).some(
+        (a) => a.hidden,
+      ),
+    ).toBe(false);
   });
 });

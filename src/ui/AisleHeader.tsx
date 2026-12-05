@@ -163,8 +163,6 @@ export function AisleSection({
         onClick={onToggle}
         className={cn(
           "relative flex min-h-13 w-full items-center gap-3 rounded-lg py-1.5 pr-1 text-left transition-colors hover:bg-surface active:bg-raised",
-          // Rayon en cours : dans la teinte de sa carte (or pâle en clair).
-          current && "light:hover:bg-gold-soft light:active:bg-gold-soft",
         )}
       >
         <StopHeading
@@ -195,7 +193,7 @@ export function AisleSection({
           {grouped ? (
             <div className="flex flex-col gap-5 pt-1">{children}</div>
           ) : (
-            <AisleCard here={current}>{children}</AisleCard>
+            <AisleCard>{children}</AisleCard>
           )}
         </div>
       </Fold>
@@ -300,16 +298,14 @@ function StopNote({ children }: { children: ReactNode }) {
 
 /**
  * Carte des articles d'un bloc : fond des blocs, articles séparés d'un filet.
- * `inset` : alignée après la ligne de parcours (`AisleStop`) ;
- * `here` : rayon en cours, sur or très pâle en clair (fond normal en sombre).
+ * `inset` : alignée après la ligne de parcours (`AisleStop`). Le rayon en cours a la
+ * même carte que les autres : sa grande station or et son étiquette suffisent.
  */
 function AisleCard({
   inset = false,
-  here = false,
   children,
 }: {
   inset?: boolean;
-  here?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -317,7 +313,6 @@ function AisleCard({
       className={cn(
         "mt-1 divide-y divide-border overflow-hidden rounded-lg bg-surface [--row-bg:var(--surface)]",
         inset && "ml-13",
-        here && "light:bg-gold-soft light:[--row-bg:var(--gold-soft)]",
       )}
     >
       {children}

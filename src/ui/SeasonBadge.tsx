@@ -7,13 +7,18 @@ import { cn } from "@/ui/utils";
  * Pastille « de saison » : une feuille verte sur un rond vert pâle, couleur propre à la
  * saison pour ne pas la confondre avec l'or des aplats. Lue « De saison » par le lecteur d'écran,
  * sauf `decorative` : à côté d'un texte qui le dit déjà (filtre « De saison »).
+ * En clair, le rond n'est dessiné que sur le fond de l'app (`onAppBackground`, carte du
+ * catalogue) : sur un fond violet pâle (ligne, bouton), le vert pâle ne se voit pas, la
+ * feuille reste seule.
  */
 export function SeasonBadge({
   className,
   decorative = false,
+  onAppBackground = false,
 }: {
   className?: string;
   decorative?: boolean;
+  onAppBackground?: boolean;
 }) {
   return (
     <span
@@ -22,6 +27,7 @@ export function SeasonBadge({
         : { role: "img", "aria-label": texts.season.badge })}
       className={cn(
         "flex size-5 shrink-0 items-center justify-center rounded-full bg-season-soft text-season",
+        !onAppBackground && "light:bg-transparent",
         className,
       )}
     >

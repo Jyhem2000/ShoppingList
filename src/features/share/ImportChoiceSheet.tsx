@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Article, Category, ID } from "@/domain/model";
 import { searchArticles } from "@/domain/search";
+import { hiddenDetail } from "@/common/format";
 import {
   canKeep,
   defaultOneOff,
@@ -95,7 +96,7 @@ export function ImportChoiceSheet({
       inset="sheet"
       icon={<ArticleIcon article={article} />}
       title={article.name}
-      detail={categoryById.get(article.categoryId)?.name}
+      detail={hiddenDetail(article, categoryById.get(article.categoryId)?.name)}
       trailing={<ChoiceMark selected={article.id === chosenId} />}
       onClick={() => {
         onChoose({ kind: "use", articleId: article.id });

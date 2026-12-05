@@ -25,53 +25,53 @@ Mettre à jour `docs/fonctionnalites.md` § 3 avec les règles retenues.
 
 ## 3. Suggestions de recherche : le toucher traverse — effort élevé (bug WebKit)
 
-- [ ] En tapant un article (barre d'ajout, ajout d'ingrédients d'une recette), toucher une proposition active souvent l'élément **derrière** la liste plutôt que la proposition.
-- [ ] Dans l'ajout d'ingrédients d'une recette, même problème, plus le **décalage du curseur sur iPhone** déjà rencontré (clavier ouvert).
+- [x] En tapant un article (barre d'ajout, ajout d'ingrédients d'une recette), toucher une proposition active souvent l'élément **derrière** la liste plutôt que la proposition.
+- [x] Dans l'ajout d'ingrédients d'une recette, même problème, plus le **décalage du curseur sur iPhone** déjà rencontré (clavier ouvert).
 
 Chercher le composant commun (`src/ui/SuggestionList.tsx`, `AddBar`, `IngredientSheet`) et corriger à un seul endroit ; E2E sur WebKit.
 
 ## 4. Mode courses : retouches visuelles — effort moyen
 
-- [ ] Le rayon en cours a le même fond que les autres : plus d'or pâle sous ses articles (la grande station or et la pastille suffisent). Vérifier partout l'état appuyé violet sur un fond or pâle (bulles d'aide, conseil de l'Aide…) : jamais violet sur or.
-- [ ] « Changer de rayon » : rendre le changement évident sans compter sur le son (téléphone en silencieux) ; l'utilisateur a touché plusieurs fois le bouton faute de voir l'effet.
-- [ ] Rapprocher la liste de la barre de progression : gagner quelques pixels, sans que le cadre des articles touche la ligne.
+- [x] Le rayon en cours a le même fond que les autres : plus d'or pâle sous ses articles (la grande station or et la pastille suffisent). Vérifier partout l'état appuyé violet sur un fond or pâle (bulles d'aide, conseil de l'Aide…) : jamais violet sur or.
+- [x] « Changer de rayon » : rendre le changement évident sans compter sur le son (téléphone en silencieux) ; l'utilisateur a touché plusieurs fois le bouton faute de voir l'effet.
+- [x] Rapprocher la liste de la barre de progression : gagner quelques pixels, sans que le cadre des articles touche la ligne.
 
 ## 5. Messages (toasts) — effort moyen
 
-- [ ] Fond pâle selon le ton (succès, info, avertissement, erreur), bordure du même ton plus foncé ; plus de fond violet.
-- [ ] Retirer la croix de fermeture (le glissé vers le haut suffit) ; « Annuler » bien à droite du message, plus visible.
+- [x] Fond pâle selon le ton (succès, info, avertissement, erreur), bordure du même ton plus foncé ; plus de fond violet.
+- [x] Retirer la croix de fermeture (le glissé vers le haut suffit) ; « Annuler » bien à droite du message, plus visible.
 
 ## 6. Recettes — effort moyen
 
-- [ ] En modification d'une recette : pas de boutons Dupliquer, Partager, Supprimer (réservés à la lecture).
-- [ ] Sur la page d'une recette, un bouton pour ajouter une nouvelle recette.
+- [x] En modification d'une recette : pas de boutons Dupliquer, Partager, Supprimer (réservés à la lecture).
+- [x] ~~Sur la page d'une recette, un bouton pour ajouter une nouvelle recette.~~ Abandonné : pas utile.
 
 ## 7. Catalogue : articles — effort moyen
 
-- [ ] « Sardines fraîches », « Maquereaux frais » → sans « frais » (attention : « Sardines » et « Maquereaux » existent déjà, en conserve sans doute ; décider comment les distinguer).
-- [ ] « Soda à l'orange » trop précis : des articles génériques jus de fruits, sodas, sirops ; le parfum passe par les types.
-- [ ] Sacs poubelle : types 10 L et 20 L.
-- [ ] Produit pour laver le sol (à diluer) ; « Nettoyant ménager » ne parle pas avec l'icône du pulvérisateur.
-- [ ] Traductions anglaises et espagnoles, mots-clés.
+- [x] « Sardines fraîches », « Maquereaux frais » → sans « frais » (attention : « Sardines » et « Maquereaux » existent déjà, en conserve sans doute ; décider comment les distinguer).
+- [x] « Soda à l'orange » trop précis : des articles génériques jus de fruits, sodas, sirops ; le parfum passe par les types.
+- [x] Sacs poubelle : types 10 L et 20 L.
+- [x] Produit pour laver le sol (à diluer) ; « Nettoyant ménager » ne parle pas avec l'icône du pulvérisateur.
+- [x] Traductions anglaises et espagnoles, mots-clés.
 
 ## 8. Icônes dessinées — effort moyen
 
-- [ ] « Boisson au choix » : la bouteille de droite se fond dans le décor en clair, la colorer.
-- [ ] Lapin : une tête de lapin, comme la vache et la volaille, au lieu de l'icône de viande.
-- [ ] Liseré oublié lors de la refonte : lait de coco, moutarde, tabasco.
+- [x] « Boisson au choix » : la bouteille de droite se fond dans le décor en clair, la colorer.
+- [x] Lapin : une tête de lapin, comme la vache et la volaille, au lieu de l'icône de viande.
+- [x] Liseré oublié lors de la refonte : lait de coco, moutarde, tabasco.
 
 ## 9. Pastille de saison — effort bas
 
-- [ ] En clair, pas de rond vert pâle quand la pastille n'est pas sur le fond de l'app (vert pâle sur violet pâle ne se voit pas).
+- [x] En clair, pas de rond vert pâle quand la pastille n'est pas sur le fond de l'app (vert pâle sur violet pâle ne se voit pas).
 
 ## 10. Cacher des articles — effort moyen
 
 Pas de suppression : on cache, et on peut ré-afficher.
 
-- [ ] Cacher un article, ou d'un coup tous les articles d'une catégorie (ex. Bébé).
-- [ ] Catalogue : une catégorie n'apparaît que si elle a au moins un article visible.
-- [ ] Recherche (barre d'ajout, ingrédients) : sans les articles cachés.
-- [ ] Ré-afficher : choisir où (fiche de l'article, de la catégorie, filtre « Cachés » dans la gestion des articles…).
+- [x] Cacher un article, ou d'un coup tous les articles d'une catégorie (ex. Bébé).
+- [x] Catalogue : une catégorie n'apparaît que si elle a au moins un article visible.
+- [x] Recherche (barre d'ajout, ingrédients) : sans les articles cachés.
+- [x] Ré-afficher : choisir où (fiche de l'article, de la catégorie, filtre « Cachés » dans la gestion des articles…).
 
 Décidé :
 

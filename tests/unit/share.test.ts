@@ -305,6 +305,18 @@ describe("lien de partage", () => {
 });
 
 describe("resolveImport", () => {
+  it("un article caché chez le destinataire est reconnu et ré-affiché", async () => {
+    const sender = await seeded();
+    await add(sender, await byKey(sender, "coca-cola"), 2);
+    const recipient = await seeded();
+    const coca = await byKey(recipient, "coca-cola");
+    await recipient.articles.update(coca.id, { hidden: true });
+    const lines = resolveImport(await share(sender), await context(recipient));
+    expect(lines[0]?.match).toEqual({ kind: "known", articleId: coca.id });
+    await applyImport(recipient, lines, [], { kind: "new", name: "Reçue" });
+    expect((await recipient.articles.get(coca.id))?.hidden).toBeUndefined();
+  });
+
   it("reconnaît par la clé catalogue, même renommé chez le destinataire", async () => {
     const sender = await seeded();
     await add(sender, await byKey(sender, "coca-cola"), 2);

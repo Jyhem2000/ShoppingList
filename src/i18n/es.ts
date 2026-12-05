@@ -278,7 +278,6 @@ export const es: Texts = {
     cancelled: (name: string) =>
       `Movimiento cancelado: ${name} se queda donde estaba.`,
   },
-  toast: { close: "Cerrar el mensaje" },
   startup: {
     title: "No se pueden abrir tus datos",
     text: "Puede que el almacenamiento del teléfono esté lleno o que la navegación privada lo bloquee. Libera espacio o abre la app con normalidad y vuelve a cargarla.",
@@ -545,6 +544,7 @@ export const es: Texts = {
       "Sus pasillos se organizan mientras compras: toca un artículo en cuanto esté en el carro, y «Cambiar de pasillo» al pasar a otro.",
     go: "Vamos",
     nextAisle: "Cambiar de pasillo",
+    nextAisleDone: "Pasillo nuevo abierto",
     nextAisleHint: "Los artículos que marques ahora irán a un pasillo nuevo",
     placeInto: (into: string) => `Al marcarlos, se colocan ${into}`,
     placeIntoNew: "Al marcarlos, se colocan en el pasillo nuevo",
@@ -732,6 +732,10 @@ export const es: Texts = {
       hint: "Nombres, iconos y colores, fusión",
       count: items,
       add: "Categoría nueva",
+      masked: "todos ocultos",
+      hide: "Ocultar sus artículos",
+      hideHint:
+        "Ya no aparecen en el catálogo ni en las sugerencias, y la categoría tampoco (la búsqueda los sigue proponiendo, marcados «Oculto»). Se quedan en las listas y recetas que ya los tienen. Al desactivarlo, todos sus artículos vuelven a mostrarse, incluso los ocultados uno a uno.",
       newTitle: "Categoría nueva",
       name: "Nombre",
       create: "Crear la categoría",
@@ -817,6 +821,7 @@ export const es: Texts = {
       notDuplicate: "No son duplicados",
       notDuplicateDone: "Entendido, no se volverán a proponer",
       noResult: "Ningún artículo encontrado.",
+      hiddenFilter: "Ocultos",
     },
     article: {
       name: "Nombre",
@@ -844,6 +849,11 @@ export const es: Texts = {
       removeAlias: (alias: string) => `Quitar el nombre ${alias}`,
       favorite: "Favorito",
       favoriteHint: "Siempre arriba del catálogo.",
+      hidden: "Oculto",
+      hiddenHint:
+        "Ya no aparece en el catálogo ni en las sugerencias. La búsqueda lo sigue proponiendo, marcado «Oculto»: al elegirlo, vuelve a mostrarse. Se queda en las listas y recetas que ya lo tienen.",
+      categoryMasked: (category: string) =>
+        `Los demás artículos de «${category}» están ocultos.`,
       season: "Meses de temporada",
       seasonHint: (region: string) =>
         `Los meses en que es de temporada donde compras (${region}). Toca un mes para añadirlo o quitarlo. Ningún mes o los doce: sin distintivo «de temporada».`,

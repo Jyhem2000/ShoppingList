@@ -23,6 +23,14 @@ export function joinDetails(
   return kept.length ? kept.join(" · ") : undefined;
 }
 
+/** Détail sous un article (sa catégorie…), précédé de « Caché » s'il l'est. */
+export function hiddenDetail(
+  article: Pick<Article, "hidden">,
+  detail: string | undefined,
+): string | undefined {
+  return joinDetails(article.hidden && texts.manage.article.hidden, detail);
+}
+
 /**
  * Détail d'un ingrédient : `detail` (ses sortes, ou ce que l'import en
  * fera), « facultatif », « quantité fixe », puis `after` (ce que l'ajout à une liste

@@ -5,28 +5,39 @@ import {
   Info,
   type LucideIcon,
   Undo2,
-  X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { texts } from "@/i18n";
-import { Button } from "@/ui/button";
+import { buttonVariants } from "@/ui/buttonVariants";
 import { dismissToast, type ToastTone, useToast } from "@/ui/toast";
 import { cn } from "@/ui/utils";
 
 const tones: Record<ToastTone, { icon: LucideIcon; className: string }> = {
-  neutral: { icon: Undo2, className: "border-primary text-primary" },
-  success: { icon: CircleCheck, className: "border-success text-success" },
-  info: { icon: Info, className: "border-info text-info" },
-  warning: { icon: CircleAlert, className: "border-warning text-warning" },
-  error: { icon: CircleX, className: "border-danger text-danger" },
+  neutral: {
+    icon: Undo2,
+    className: "border-outline bg-neutral-soft text-muted-foreground",
+  },
+  success: {
+    icon: CircleCheck,
+    className: "border-success bg-success-soft text-success",
+  },
+  info: { icon: Info, className: "border-info bg-info-soft text-info" },
+  warning: {
+    icon: CircleAlert,
+    className: "border-warning bg-warning-soft text-warning",
+  },
+  error: {
+    icon: CircleX,
+    className: "border-danger bg-danger-soft text-danger",
+  },
 };
 
 /**
  * Affiche le message en cours (voir toast.ts) en haut de l'écran, au-dessus de tout
  * (panneaux compris) et jamais caché par le clavier : il descend, puis remonte tout seul.
  * Posé sous le flou qu'iOS 26 met sous la barre d'état (même marge que les titres d'écran).
- * Bordure épaisse et icône de la couleur du ton, sur un fond plus clair que l'interface.
- * Se ferme aussi d'un ✕ ou en le poussant vers le haut. Un nouveau message prend la
+ * Fond pâle du ton (succès, information, attention, erreur ; gris pour un retrait
+ * annulable), bordure et icône de la couleur franche du ton. L'action (« Annuler ») est
+ * un bouton secondaire, tout à droite. Se ferme aussi en le poussant vers le haut. Un nouveau message prend la
  * place de l'ancien, posé au même endroit, par-dessus : l'ancien s'en va dessous, au
  * lieu de pousser le nouveau plus bas le temps de sortir.
  */
@@ -61,7 +72,7 @@ export function Toaster() {
               if (info.offset.y < -30 || info.velocity.y < -300) dismissToast();
             }}
             className={cn(
-              "pointer-events-auto relative col-start-1 row-start-1 flex touch-none items-center gap-2 self-start rounded-2xl border-2 bg-raised py-2.5 pr-1.5 pl-3.5 shadow-xl shadow-overlay",
+              "pointer-events-auto relative col-start-1 row-start-1 flex touch-none items-center gap-2 self-start rounded-2xl border-2 py-2.5 pr-2.5 pl-3.5 shadow-xl shadow-overlay",
               tones[toast.tone].className,
             )}
           >
@@ -76,21 +87,11 @@ export function Toaster() {
                   toast.action?.run();
                   dismissToast();
                 }}
-                className="min-h-11 shrink-0 rounded-xl px-3 font-bold text-primary hover:bg-surface active:bg-surface"
+                className={buttonVariants({ variant: "outline" })}
               >
                 {toast.action.label}
               </button>
             )}
-            <Button
-              variant="iconMuted"
-              size="icon"
-              aria-label={texts.toast.close}
-              onClick={dismissToast}
-              // Sur le fond du message (--raised), l'appui se voit en --surface.
-              className="hover:bg-surface active:bg-surface"
-            >
-              <X aria-hidden />
-            </Button>
           </motion.div>
         )}
       </AnimatePresence>

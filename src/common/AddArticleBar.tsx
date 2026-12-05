@@ -13,7 +13,8 @@ import { searchKey } from "@/domain/slug";
 import { texts } from "@/i18n";
 import { AddBar } from "@/ui/AddBar";
 import { BottomBar } from "@/ui/BottomBar";
-import { quantitiesInList } from "./format";
+import { hiddenDetail, quantitiesInList } from "./format";
+import { revealIfHidden } from "./revealArticle";
 import type { ListData } from "./useListData";
 import { RowButton } from "@/ui/RowButton";
 import { SuggestionList } from "@/ui/SuggestionList";
@@ -70,6 +71,7 @@ export function AddArticleBar({
     const [first] = entries;
     if (!first || entries.length > 1)
       return { entry: undefined, suggestions: [], canCreate: false };
+    // Articles cachés compris, marqués « Caché » : choisis, ils sont ré-affichés.
     const byType = typeSuggestions(first.text, data.articles);
     const results = [
       ...byType,
@@ -112,14 +114,16 @@ export function AddArticleBar({
                   inset="popover"
                   icon={<ArticleIcon article={article} />}
                   title={type ? t.withType(article.name, type) : article.name}
-                  detail={
+                  detail={hiddenDetail(
+                    article,
                     type
                       ? t.typesOne(type)
                       : quantity && showInList
                         ? t.inList(quantity)
-                        : category?.name
-                  }
+                        : category?.name,
+                  )}
                   onClick={() => {
+                    revealIfHidden(article);
                     onPick(article, entry, type ? [type] : []);
                     done();
                   }}

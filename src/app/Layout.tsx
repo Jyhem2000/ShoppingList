@@ -1,11 +1,12 @@
 import { MotionConfig } from "motion/react";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   NavigationType,
   Outlet,
   useLocation,
   useNavigationType,
 } from "react-router";
+import { BottomBarSlot } from "@/ui/bottomBarSlot";
 import { Toaster } from "@/ui/Toaster";
 import { ListTour } from "./ListTour";
 import { UpdateBanner } from "./pwa/UpdateBanner";
@@ -83,6 +84,9 @@ export function Layout() {
     };
   }, []);
 
+  // Emplacement des barres du bas, hors de la zone qui défile (voir BottomBar).
+  const [bottomSlot, setBottomSlot] = useState<HTMLDivElement | null>(null);
+
   // Le contenu a grandi (chargé après coup) : la position à reprendre devient possible.
   const content = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -107,9 +111,12 @@ export function Layout() {
             className="scrollbar-none h-full overflow-y-auto overscroll-contain"
           >
             <div ref={content} className="mx-auto max-w-xl pb-4">
-              <Outlet />
+              <BottomBarSlot value={bottomSlot}>
+                <Outlet />
+              </BottomBarSlot>
             </div>
           </main>
+          <div ref={setBottomSlot} />
           <Toaster />
           <UpdateBanner />
           {pathname === routes.list && <ListTour />}

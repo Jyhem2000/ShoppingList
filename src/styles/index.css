@@ -70,6 +70,13 @@
   --danger: #f2484f;
   /* Rouge plein au survol et à l'appui (bouton « Supprimer » plein), comme le violet */
   --danger-strong: #da4249;
+  /* Fonds des messages (toasts), un par ton, bordés de la couleur franche du ton ;
+     message neutre (retrait annulable) : le fond 3, bordé du contour gris */
+  --success-soft: #16301f;
+  --info-soft: #14253a;
+  --warning-soft: #3a2115;
+  --danger-soft: #3b191b;
+  --neutral-soft: var(--raised);
   /* Feuille « de saison » : vert, pour ne pas la confondre avec les repères or, sur une
      pastille vert pâle (vert sombre en thème sombre) */
   --season: #5fd38a;
@@ -138,6 +145,11 @@
   --warning: #b8400b;
   --danger: #c42424;
   --danger-strong: #a51e1e;
+  --success-soft: #e2f3e7;
+  --info-soft: #e6edfc;
+  --warning-soft: #fcebe0;
+  --danger-soft: #fbe6e6;
+  --neutral-soft: #f1f1f3;
   --season: #137538;
   --season-soft: #def1e4;
 
@@ -188,6 +200,11 @@
   --color-season-soft: var(--season-soft);
   --color-danger: var(--danger);
   --color-danger-strong: var(--danger-strong);
+  --color-success-soft: var(--success-soft);
+  --color-info-soft: var(--info-soft);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-neutral-soft: var(--neutral-soft);
 
   /* Alias attendus par les composants shadcn/ui */
   --color-background: var(--bg);

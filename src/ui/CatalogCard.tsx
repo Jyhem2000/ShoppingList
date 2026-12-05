@@ -38,7 +38,9 @@ export function CatalogCard({
           {quantity}
         </CountBadge>
       )}
-      {inSeason && <SeasonBadge className="absolute top-2.5 left-2.5" />}
+      {inSeason && (
+        <SeasonBadge onAppBackground className="absolute top-2.5 left-2.5" />
+      )}
       <ProductIcon icon={icon} label={label} size={56} />
       <span className="line-clamp-2 text-sm leading-tight font-semibold">
         {label}

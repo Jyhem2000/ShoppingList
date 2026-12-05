@@ -11,7 +11,8 @@ import { byName } from "@/domain/slug";
 
 /**
  * Articles d'une catégorie du catalogue : les articles génériques
- * (« Fruits au choix ») en tête, à part, puis les autres par ordre alphabétique.
+ * (« Fruits au choix ») en tête, à part, puis les autres par ordre alphabétique ; sans
+ * les articles cachés.
  */
 export function CategoryPage() {
   const { categoryId } = useParams();
@@ -20,8 +21,9 @@ export function CategoryPage() {
   const t = texts.catalog;
   const { generic, others } = useMemo(() => {
     const articles =
-      data?.articles.filter((a) => a.categoryId === categoryId).sort(byName) ??
-      [];
+      data?.visibleArticles
+        .filter((a) => a.categoryId === categoryId)
+        .sort(byName) ?? [];
     return {
       generic: articles.filter((a) => a.generic),
       others: articles.filter((a) => !a.generic),

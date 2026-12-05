@@ -56,8 +56,9 @@ type Panel =
 /**
  * Fiche recette : en lecture, le rendement fixe, les ingrédients, les
  * étapes, puis « Ajouter à une liste » en bas ; « Modifier » ouvre l'édition sur la même fiche
- * (nom, rendement, icône, ingrédients par la barre d'ajout, étapes). Dupliquer (sous un
- * nom demandé tout de suite), partager et supprimer en bas.
+ * (nom, rendement, icône, ingrédients par la barre d'ajout, étapes). En lecture, en bas :
+ * partager, dupliquer (sous un nom demandé tout de suite) et supprimer ; rien de tout
+ * cela en modification.
  */
 export function RecipePage() {
   const { recipeId } = useParams();
@@ -207,8 +208,8 @@ function RecipeView({ recipe, data }: { recipe: Recipe; data: ListData }) {
         )}
       </Section>
 
-      <div className="flex flex-col gap-3 px-4 pt-6 pb-8">
-        {!editing && (
+      {!editing && (
+        <div className="flex flex-col gap-3 px-4 pt-6 pb-8">
           <Button
             size="lg"
             disabled={recipe.ingredients.length === 0}
@@ -219,38 +220,38 @@ function RecipeView({ recipe, data }: { recipe: Recipe; data: ListData }) {
             <ListPlus />
             {t.addToList}
           </Button>
-        )}
-        <Button
-          variant="outline"
-          onClick={() => {
-            void sendMessage(
-              recipeMessage(recipe, data),
-              texts.share.recipeCopied,
-            );
-          }}
-        >
-          <Share />
-          {texts.share.sendRecipe}
-        </Button>
-        <Button
-          variant="outline"
-          onClick={() => {
-            setPanel({ kind: "duplicate" });
-          }}
-        >
-          <Copy />
-          {t.duplicate}
-        </Button>
-        <Button
-          variant="dangerOutline"
-          onClick={() => {
-            setPanel({ kind: "delete" });
-          }}
-        >
-          <Trash2 />
-          {t.delete}
-        </Button>
-      </div>
+          <Button
+            variant="outline"
+            onClick={() => {
+              void sendMessage(
+                recipeMessage(recipe, data),
+                texts.share.recipeCopied,
+              );
+            }}
+          >
+            <Share />
+            {texts.share.sendRecipe}
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => {
+              setPanel({ kind: "duplicate" });
+            }}
+          >
+            <Copy />
+            {t.duplicate}
+          </Button>
+          <Button
+            variant="dangerOutline"
+            onClick={() => {
+              setPanel({ kind: "delete" });
+            }}
+          >
+            <Trash2 />
+            {t.delete}
+          </Button>
+        </div>
+      )}
 
       {editing && (
         <>

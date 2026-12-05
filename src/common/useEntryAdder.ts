@@ -7,6 +7,7 @@ import {
 } from "@/domain/entry";
 import type { Article, Unit } from "@/domain/model";
 import { reportSaveError } from "@/ui/toast";
+import { revealIfHidden } from "./revealArticle";
 
 /**
  * Saisie naturelle d'articles (liste, ingrédients d'une recette) : le texte est découpé
@@ -45,6 +46,8 @@ export function useEntryAdder<Pending>(
             entry.text,
             data.articles,
           );
+          // Un article caché retrouvé par la saisie est ré-affiché.
+          if (article) revealIfHidden(article);
           const wait = article
             ? await add(article, entry, acceptedTypes)
             : toCreate(entry);

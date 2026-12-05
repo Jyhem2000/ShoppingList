@@ -89,6 +89,11 @@ export interface Article extends Base {
   icon?: string;
   favorite: boolean;
   /**
+   * Caché par l'utilisateur : absent du catalogue et de la recherche, mais gardé dans
+   * les listes et les recettes qui l'ont déjà. Absent : visible.
+   */
+  hidden?: boolean;
+  /**
    * Mois de saison (1 à 12) là où l'on fait ses courses : copiés du
    * catalogue, modifiables dans la fiche article ; absents ou vides : pas de saison.
    */

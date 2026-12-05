@@ -88,18 +88,21 @@ test("2. ajout éclair, article déjà présent, création d'un article inconnu"
     line(page, "Pommes").filter({ hasText: fr.list.typesOne("Granny Smith") }),
   ).toContainText("3");
 
-  // Suggestion par type : « pommes gal » propose « Pommes · Gala ».
-  await page
-    .getByRole("textbox", { name: fr.list.addPlaceholder })
-    .fill("pommes gal");
+  // Suggestion par type : « pommes gal » propose « Pommes · Gala ». Touchée au doigt
+  // par-dessus les lignes de la liste : la suggestion est choisie (pas la ligne dessous)
+  // et le champ garde le focus.
+  await input.fill("pommes gal");
   await page
     .getByRole("button", {
       name: new RegExp(`^${fr.list.withType("Pommes", "Gala")}`),
     })
-    .click();
+    .tap();
   await expect(
     line(page, "Pommes").filter({ hasText: fr.list.typesOne("Gala") }),
   ).toBeVisible();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("");
 
   // Catalogue : toucher un article déjà présent montre toutes ses lignes ; une autre sorte
   // s'y ajoute avec la quantité par défaut, réglable sur place.
@@ -239,4 +242,59 @@ test("6. les données restent après un rechargement", async ({ page }) => {
   await expect(line(page, "Pommes")).toContainText("1,5 kg");
   await page.reload();
   await expect(line(page, "Pommes")).toContainText("1,5 kg");
+});
+
+test("7. cacher les articles d'une catégorie, puis en retrouver un par la recherche", async ({
+  page,
+}) => {
+  await enterApp(page);
+  const baby = category("bebe");
+  const babyCard = page.getByRole("button", { name: new RegExp(`^${baby}`) });
+
+  // Réglages → Catégories → Bébé → « Cacher ses articles ».
+  await page.getByRole("link", { name: fr.tabs.settings }).click();
+  await page
+    .getByRole("link", { name: new RegExp(`^${fr.manage.categories.title}`) })
+    .click();
+  await babyCard.click();
+  const sheet = page.getByRole("dialog", { name: baby });
+  const hide = sheet.getByRole("switch", { name: fr.manage.categories.hide });
+  await hide.click();
+  await expect(hide).toBeChecked();
+  await sheet.getByRole("button", { name: fr.manage.categories.done }).click();
+  await expect(babyCard).toContainText(fr.manage.categories.masked);
+
+  // Catalogue : plus de catégorie Bébé.
+  await page.getByRole("link", { name: fr.tabs.catalog }).click();
+  await expect(
+    page.getByRole("button", { name: new RegExp(`^${category("fruits")}`) }),
+  ).toBeVisible();
+  await expect(babyCard).toHaveCount(0);
+
+  // Barre d'ajout : les couches restent proposées, marquées « Caché » ; choisies,
+  // elles s'ajoutent et sont ré-affichées.
+  await page.getByRole("link", { name: fr.tabs.list }).click();
+  const input = page.getByRole("textbox", { name: fr.list.addPlaceholder });
+  await input.fill("couch");
+  const couches = page.getByRole("button", { name: /^Couches/ });
+  await expect(couches).toContainText(fr.manage.article.hidden);
+  await couches.click();
+  await expect(line(page, "Couches")).toBeVisible();
+
+  // Réglages → Articles → « Cachés » : les couches n'y sont plus.
+  await page.getByRole("link", { name: fr.tabs.settings }).click();
+  await page
+    .getByRole("link", { name: new RegExp(`^${fr.manage.articles.title}`) })
+    .click();
+  await page
+    .getByRole("button", { name: fr.manage.articles.hiddenFilter })
+    .click();
+  await expect(page.getByRole("link", { name: /^Lingettes/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Couches/ })).toHaveCount(0);
+
+  // La catégorie revient au catalogue, avec les couches seulement.
+  await page.getByRole("link", { name: fr.tabs.catalog }).click();
+  await babyCard.click();
+  await expect(page.getByRole("button", { name: /Couches$/ })).toBeVisible();
+  await expect(page.locator("main").getByRole("button")).toHaveCount(1);
 });

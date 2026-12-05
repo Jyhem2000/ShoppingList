@@ -21,6 +21,7 @@ import { CategorySelect } from "@/ui/CategorySelect";
 import { ProductIcon } from "@/ui/ProductIcon";
 import { Sheet } from "@/ui/Sheet";
 import { UnitSelect } from "@/ui/UnitSelect";
+import { warnIfCategoryMasked } from "./maskedCategory";
 import type { ListData } from "./useListData";
 const t = texts.list.createSheet;
 /**
@@ -91,6 +92,8 @@ export function CreateArticleSheet({
             icon,
           })
             .then((result) => {
+              if (result.kind === "created")
+                warnIfCategoryMasked(savedCategoryId, result.article.id, data);
               onCreated(result.article, result.kind === "exists");
             })
             .catch(reportSaveError);

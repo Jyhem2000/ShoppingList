@@ -6,10 +6,12 @@ import {
   mergeCategoryInto,
   updateCategory,
 } from "@/db/categories";
+import { setCategoryHidden } from "@/db/articles";
 import { db } from "@/db/database";
 import { useArticles, useCategories } from "@/db/hooks";
 import type { Category, ID } from "@/domain/model";
 import { othersCategory } from "@/domain/categories";
+import { visibleArticles } from "@/domain/hidden";
 import { categoryShortName } from "@/common/format";
 import { texts } from "@/i18n";
 import { AddButton } from "@/ui/AddButton";
@@ -25,24 +27,35 @@ import { CategorySelect } from "@/ui/CategorySelect";
 import { GroupIcon } from "@/ui/GroupIcon";
 import { IconChangeButton } from "@/ui/IconChangeButton";
 import { IconPickerSheet } from "@/common/IconPickerSheet";
-import { PageHeader, Section } from "@/ui/Page";
+import { PageHeader, Row, Section } from "@/ui/Page";
 import { Sheet } from "@/ui/Sheet";
 import { StylePicker } from "@/ui/StylePicker";
 import { cn } from "@/ui/utils";
-import { showToast } from "@/ui/toast";
+import { reportSaveError, showToast } from "@/ui/toast";
+import { Switch } from "@/ui/switch";
 import { NameField } from "@/common/NameField";
 import { RowButton } from "@/ui/RowButton";
 import { feedback } from "@/feedback";
 import { byName } from "@/domain/slug";
 import { countBy } from "@/domain/collections";
 const t = texts.manage.categories;
-/** Catégories : la liste, la création, et la fiche de chacune. */
+/**
+ * Catégories : la liste, la création, et la fiche de chacune. « Cacher ses articles »
+ * cache d'un coup tous les articles d'une catégorie (la catégorie n'a rien à elle).
+ */
 export function CategoriesPage() {
   const categories = useCategories();
   const articles = useArticles();
   const [open, setOpen] = useState<ID | null>(null);
   const [creating, setCreating] = useState(false);
   const counts = countBy(articles ?? [], (a) => a.categoryId);
+  const visibleCounts = countBy(
+    visibleArticles(articles ?? []),
+    (a) => a.categoryId,
+  );
+  /** Masquée : des articles, tous cachés. */
+  const masked = (id: ID) =>
+    (counts.get(id) ?? 0) > 0 && !visibleCounts.has(id);
   const sorted = [...(categories ?? [])].sort(
     (a, b) => Number(a.isSystem) - Number(b.isSystem) || byName(a, b),
   );
@@ -66,7 +79,11 @@ export function CategoriesPage() {
               <RowButton
                 group={category}
                 title={category.name}
-                detail={t.count(counts.get(category.id) ?? 0)}
+                detail={
+                  masked(category.id)
+                    ? `${t.count(counts.get(category.id) ?? 0)}, ${t.masked}`
+                    : t.count(counts.get(category.id) ?? 0)
+                }
                 chevron
                 onClick={() => {
                   setOpen(category.id);
@@ -82,6 +99,7 @@ export function CategoriesPage() {
           category={editing}
           categories={sorted}
           count={counts.get(editing.id) ?? 0}
+          masked={masked(editing.id)}
           onClose={() => {
             setOpen(null);
           }}
@@ -152,11 +170,14 @@ function CategorySheet({
   category,
   categories,
   count,
+  masked,
   onClose,
 }: {
   category: Category;
   categories: Category[];
   count: number;
+  /** Tous ses articles sont cachés. */
+  masked: boolean;
   onClose: () => void;
 }) {
   const [step, setStep] = useState<Step>("edit");
@@ -299,6 +320,22 @@ function CategorySheet({
               save({ icon });
             }}
           />
+          {count > 0 && (
+            // Ligne de réglage pleine largeur : le texte reste aligné sur le panneau.
+            <div className="-mx-4 -my-3">
+              <Row label={t.hide} hint={t.hideHint}>
+                <Switch
+                  checked={masked}
+                  aria-label={t.hide}
+                  onCheckedChange={(hidden) => {
+                    void setCategoryHidden(db, category.id, hidden).catch(
+                      reportSaveError,
+                    );
+                  }}
+                />
+              </Row>
+            </div>
+          )}
           {!category.isSystem && (
             <MergeDeleteActions
               className="pt-2"

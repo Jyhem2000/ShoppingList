@@ -272,7 +272,6 @@ export const fr = {
     cancelled: (name: string) =>
       `Déplacement annulé\u00a0: ${name} reste à sa place.`,
   },
-  toast: { close: "Fermer le message" },
   /** Base de données impossible à ouvrir au démarrage (src/app/StartupError.tsx). */
   startup: {
     title: "Impossible d'ouvrir vos données",
@@ -546,6 +545,7 @@ export const fr = {
       "Ses rayons se rangent pendant vos courses\u00a0: touchez un article au moment où vous le prenez, et «\u00a0Changer de rayon\u00a0» quand vous en changez.",
     go: "Commencer",
     nextAisle: "Changer de rayon",
+    nextAisleDone: "Nouveau rayon ouvert",
     placeInto: (into: string) => `Cochés, ils vont ${into}`,
     placeIntoNew: "Cochés, ils vont au nouveau rayon",
     placeIntoFirst: "Cochés, ils vont au premier rayon",
@@ -740,6 +740,10 @@ export const fr = {
       count: (count: number) =>
         count > 1 ? `${count} articles` : `${count} article`,
       add: "Nouvelle catégorie",
+      masked: "tous cachés",
+      hide: "Cacher ses articles",
+      hideHint:
+        "Ils n'apparaissent plus dans le catalogue ni dans les suggestions, la catégorie non plus (la recherche les propose encore, marqués « Caché »). Ils restent dans les listes et les recettes qui les ont déjà. Désactivé, tous ses articles sont ré-affichés, même ceux cachés un par un.",
       newTitle: "Nouvelle catégorie",
       name: "Nom",
       create: "Créer la catégorie",
@@ -827,6 +831,7 @@ export const fr = {
       notDuplicate: "Ce ne sont pas des doublons",
       notDuplicateDone: "C'est noté, ils ne seront plus proposés",
       noResult: "Aucun article trouvé.",
+      hiddenFilter: "Cachés",
     },
     article: {
       name: "Nom",
@@ -855,6 +860,11 @@ export const fr = {
       removeAlias: (alias: string) => `Retirer le nom ${alias}`,
       favorite: "Favori",
       favoriteHint: "Toujours en tête du catalogue.",
+      hidden: "Caché",
+      hiddenHint:
+        "N'apparaît plus dans le catalogue ni dans les suggestions. La recherche le propose encore, marqué « Caché » : le choisir le ré-affiche. Reste dans les listes et les recettes qui l'ont déjà.",
+      categoryMasked: (category: string) =>
+        `Les autres articles de «\u00a0${category}\u00a0» sont cachés.`,
       season: "Mois de saison",
       seasonHint: (region: string) =>
         `Les mois où il est de saison là où vous faites vos courses (${region}). Touchez un mois pour l'ajouter ou le retirer. Aucun mois ou les douze\u00a0: pas de pastille «\u00a0de saison\u00a0».`,

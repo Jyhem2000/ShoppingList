@@ -1,4 +1,4 @@
-import { ArrowRightLeft, Ban, Check, Footprints, X } from "lucide-react";
+import { ArrowRightLeft, Ban, Check, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useCallback, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
@@ -60,6 +60,7 @@ import { PulseLine } from "@/ui/PulseLine";
 import { Sheet } from "@/ui/Sheet";
 import { SwipeAction } from "@/ui/SwipeToDelete";
 import { HelpTip } from "./HelpTip";
+import { NextAisleButton } from "./NextAisleButton";
 import { showToast, reportSaveError } from "@/ui/toast";
 import { cn } from "@/ui/utils";
 import { AddedInStoreSheet } from "./AddedInStoreSheet";
@@ -154,20 +155,24 @@ function Shopping({
    * sous « À placer », dont l'en-tête dit où iront les articles suivants. L'écran ne
    * défile pas : rien ne bouge au-dessus de « À placer ».
    */
-  const nextAisle = () => {
+  const nextAisle = async (): Promise<boolean> => {
     const before = view.placing?.id;
-    void openNextAisle(db, session, before).then((aisle) => {
+    try {
+      const aisle = await openNextAisle(db, session, before);
       feedback.add();
-      // Le bouton n'a rien fait : on dit pourquoi. Sinon, le repli et l'en-tête de
-      // « À placer » suffisent (la bulle d'aide l'a expliqué avant).
-      if (aisle.id === before) showToast(t.aisleStillEmpty, { tone: "info" });
       // Ouvert tant qu'il est en cours, replié une fois fini (même replié à la main).
       setExpanded((current) => {
         const next = new Map(current);
         next.delete(aisle.id);
         return next;
       });
-    }, reportSaveError);
+      // Le bouton n'a rien fait : on dit pourquoi. Sinon, le bouton le confirme.
+      if (aisle.id !== before) return true;
+      showToast(t.aisleStillEmpty, { tone: "info" });
+    } catch {
+      reportSaveError();
+    }
+    return false;
   };
   const textOf = (aisle: Aisle) =>
     aisleText(aisle, data.categoryById, data.categoryWeights);
@@ -373,6 +378,7 @@ function Shopping({
   return (
     <>
       <PageHeader
+        tight
         title={data.store?.name ?? ""}
         leading={
           <Button
@@ -479,20 +485,7 @@ function Shopping({
           void adding.pick(article, entry, types)
         }
         onCreate={adding.create}
-        above={
-          toPlace > 0 && (
-            <Button
-              data-tip="next-aisle"
-              size="lg"
-              className="mb-2 w-full shadow-md shadow-shadow/40"
-              aria-description={t.nextAisleHint}
-              onClick={nextAisle}
-            >
-              <Footprints />
-              {t.nextAisle}
-            </Button>
-          )
-        }
+        above={toPlace > 0 && <NextAisleButton onNext={nextAisle} />}
         trailing={
           // Hauteur du champ d'ajout ; secondaire : fond opaque, même au survol et à
           // l'appui.

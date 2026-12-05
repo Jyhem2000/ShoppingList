@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { catalogCategoryPath } from "@/app/routes";
 import type { Article, ID } from "@/domain/model";
 import { searchKey } from "@/domain/slug";
-import { quantitiesInList } from "@/common/format";
+import { hiddenDetail, quantitiesInList } from "@/common/format";
 import type { ListData } from "@/common/useListData";
 import { texts } from "@/i18n";
 import { GroupIcon } from "@/ui/GroupIcon";
@@ -163,7 +163,7 @@ export function CatalogSearch({
                   inset="popover"
                   icon={<ArticleIcon article={article} />}
                   title={highlight(article.name, query)}
-                  detail={category?.name}
+                  detail={hiddenDetail(article, category?.name)}
                   trailing={quantity && <QuantityText>{quantity}</QuantityText>}
                   onClick={() => {
                     choose(article);

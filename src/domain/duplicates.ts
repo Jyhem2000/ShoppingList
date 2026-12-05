@@ -79,7 +79,10 @@ export function findLikelyDuplicates<A extends DuplicateCandidate>(
   return pairs;
 }
 
-/** Ce que devient l'article gardé lors d'une fusion : noms, types et alias réunis. */
+/**
+ * Ce que devient l'article gardé lors d'une fusion : noms, types et alias réunis ;
+ * toujours visible, même fusionné avec un article caché (`hidden` absent).
+ */
 export function mergedArticleFields(
   keep: Pick<
     Article,
@@ -89,7 +92,10 @@ export function mergedArticleFields(
     Article,
     "id" | "name" | "aliases" | "types" | "notDuplicateOf" | "favorite"
   >,
-): Pick<Article, "aliases" | "types" | "notDuplicateOf" | "favorite"> {
+): Pick<
+  Article,
+  "aliases" | "types" | "notDuplicateOf" | "favorite" | "hidden"
+> {
   const keepSlug = slugify(keep.name);
   const aliases = [
     ...new Set([...keep.aliases, slugify(removed.name), ...removed.aliases]),
@@ -103,5 +109,6 @@ export function mergedArticleFields(
     types,
     notDuplicateOf,
     favorite: keep.favorite || removed.favorite,
+    hidden: undefined,
   };
 }

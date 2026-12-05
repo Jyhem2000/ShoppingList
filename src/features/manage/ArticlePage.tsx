@@ -39,6 +39,8 @@ import { Switch } from "@/ui/switch";
 import { showToast } from "@/ui/toast";
 import { IconPickerSheet } from "@/common/IconPickerSheet";
 import { NameField } from "@/common/NameField";
+import { hiddenDetail } from "@/common/format";
+import { warnIfCategoryMasked } from "@/common/maskedCategory";
 import { RowButton } from "@/ui/RowButton";
 import { ArticleIcon } from "@/ui/ArticleIcon";
 import { usePendingSave } from "@/ui/usePendingSave";
@@ -50,7 +52,7 @@ const aliasLabel = (alias: string) => alias.replaceAll("-", " ");
 
 /**
  * Fiche article : nom, catégorie, unité et quantité par
- * défaut, types, autres noms, icône, favori, mois de saison ; fusion et suppression en bas, en rouge,
+ * défaut, types, autres noms, icône, favori, caché, mois de saison ; fusion et suppression en bas, en rouge,
  * avec leurs conséquences. Tout est enregistré au fil de l'eau.
  */
 export function ArticlePage() {
@@ -135,6 +137,7 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
               value={article.categoryId}
               onChange={(categoryId) => {
                 save({ categoryId });
+                warnIfCategoryMasked(categoryId, article.id, data);
               }}
             />
           </Field>
@@ -198,6 +201,15 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
             aria-label={t.favorite}
             onCheckedChange={(favorite) => {
               save({ favorite });
+            }}
+          />
+        </Row>
+        <Row label={t.hidden} hint={t.hiddenHint}>
+          <Switch
+            checked={article.hidden === true}
+            aria-label={t.hidden}
+            onCheckedChange={(hidden) => {
+              save({ hidden: hidden || undefined });
             }}
           />
         </Row>
@@ -515,7 +527,7 @@ function MergeArticleSheet({
                     inset="sheet"
                     icon={<ArticleIcon article={article} />}
                     title={article.name}
-                    detail={category?.name}
+                    detail={hiddenDetail(article, category?.name)}
                     onClick={() => {
                       setOther(article);
                     }}
