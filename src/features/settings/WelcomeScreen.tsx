@@ -8,12 +8,23 @@ import { Fragment, useState } from "react";
 import { texts } from "@/i18n";
 import { Button } from "@/ui/button";
 import { PageTitle } from "@/ui/Page";
-import { ProductIcon } from "@/ui/ProductIcon";
+import carottes from "@/icons/drawn/carottes.svg?icon";
+import pizza from "@/icons/drawn/pizza.svg?icon";
+import pommes from "@/icons/drawn/pommes.svg?icon";
+import { DrawnIcon } from "@/ui/ProductIcon";
 import { BigRouteLeg, BigStation } from "@/ui/Route";
 
 const t = texts.welcome;
-/** Une station par carte : la liste de la première (« 6 pommes, des carottes et une pizza »). */
-const stops = ["pommes", "carottes", "pizza"];
+/**
+ * Une station par carte : la liste de la première (« 6 pommes, des carottes et une
+ * pizza »). Dessins importés seuls : le pack d'icônes n'est pas encore chargé au
+ * premier lancement.
+ */
+const stops = [
+  { name: "pommes", body: pommes },
+  { name: "carottes", body: carottes },
+  { name: "pizza", body: pizza },
+];
 
 /** Un ressort doux, sans rebond. */
 const spring: Transition = { type: "spring", stiffness: 260, damping: 32 };
@@ -95,7 +106,7 @@ export function WelcomeScreen({
           <div className="flex flex-1 flex-col justify-center pb-8">
             <div className="flex items-center px-1.5">
               {stops.map((icon, stop) => (
-                <Fragment key={icon}>
+                <Fragment key={icon.name}>
                   {stop > 0 && <BigRouteLeg passed={stop <= index} />}
                   <button
                     type="button"
@@ -112,7 +123,7 @@ export function WelcomeScreen({
                         stop < index ? "past" : stop === index ? "here" : "next"
                       }
                     >
-                      <ProductIcon icon={icon} label={icon} size={52} />
+                      <DrawnIcon name={icon.name} body={icon.body} size={52} />
                     </BigStation>
                   </button>
                 </Fragment>

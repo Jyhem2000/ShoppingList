@@ -68,10 +68,7 @@ export function StylePicker({
         </div>
       )}
       <div>
-        <FieldLabel>{iconLabel}</FieldLabel>
-        {iconHint && (
-          <p className="-mt-1 mb-2 text-sm text-muted-foreground">{iconHint}</p>
-        )}
+        <FieldLabel hint={iconHint}>{iconLabel}</FieldLabel>
         <div
           role="radiogroup"
           aria-label={iconLabel}

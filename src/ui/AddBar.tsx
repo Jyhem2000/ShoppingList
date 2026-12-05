@@ -1,5 +1,6 @@
 import { Plus, Search } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { buttonVariants } from "@/ui/buttonVariants";
 import { cn } from "@/ui/utils";
 
 /**
@@ -105,7 +106,7 @@ export function AddBar({
         type="submit"
         aria-label={addLabel}
         disabled={!text.trim()}
-        className="flex size-11 shrink-0 items-center justify-center rounded-md bg-primary-fill text-on-primary-fill transition-colors hover:bg-primary-fill-strong active:bg-primary-fill-strong disabled:bg-disabled disabled:text-muted-foreground"
+        className={cn(buttonVariants({ size: "icon" }), "rounded-md")}
       >
         <Plus className="size-5" aria-hidden />
       </button>

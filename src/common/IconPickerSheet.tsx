@@ -78,7 +78,7 @@ export function IconPickerSheet({
       className={cn(
         "flex aspect-square items-center justify-center rounded-xl border",
         name === value
-          ? "border-primary ring-[0.5px] ring-primary ring-inset"
+          ? "selected-frame"
           : "border-transparent hover:bg-raised active:bg-raised",
       )}
     >
@@ -116,9 +116,7 @@ export function IconPickerSheet({
             }}
             className={cn(
               "flex aspect-square items-center justify-center rounded-xl border",
-              !value
-                ? "border-primary ring-[0.5px] ring-primary ring-inset"
-                : "border-border hover:bg-raised",
+              !value ? "selected-frame" : "border-border hover:bg-raised",
             )}
           >
             {none?.preview ?? (

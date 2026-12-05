@@ -56,18 +56,17 @@ export async function updateArticle(
   });
 }
 
-/** Où l'article est utilisé : lignes à acheter (toutes listes confondues), recettes. */
+/** Où l'article est utilisé : listes où il reste à acheter, recettes. */
 export async function articleUsage(
   database: ShoppingDatabase,
   id: ID,
-): Promise<{ lines: number; lists: number; recipes: number }> {
+): Promise<{ lists: number; recipes: number }> {
   const items = await database.items
     .where("articleId")
     .equals(id)
     .filter((item) => !item.closedInSessionId)
     .toArray();
   return {
-    lines: items.length,
     lists: new Set(items.map((item) => item.listId)).size,
     recipes: await database.recipes
       .filter((recipe) => recipe.ingredients.some((i) => i.articleId === id))

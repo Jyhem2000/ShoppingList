@@ -50,10 +50,7 @@ export function CategorySection({
           />
           <SmallCaps className="flex-1">{label}</SmallCaps>
           <Count count={count} />
-          <FoldChevron
-            expanded={expanded}
-            className="size-5 text-muted-foreground light:text-primary"
-          />
+          <FoldChevron expanded={expanded} className="light:text-primary" />
         </button>
         <Fold expanded={expanded}>
           <div className="divide-y divide-border">{children}</div>
@@ -191,10 +188,7 @@ export function AisleSection({
         ) : (
           <Count count={count} filled />
         )}
-        <FoldChevron
-          expanded={expanded}
-          className="size-5 text-muted-foreground"
-        />
+        <FoldChevron expanded={expanded} />
       </button>
       <Fold expanded={expanded}>
         <div className="ml-13">
@@ -210,15 +204,14 @@ export function AisleSection({
 }
 
 /**
- * Arrêt de la ligne de parcours qui ne se replie pas (bilan des courses) : l'en-tête
- * d'un rayon (station · nom · `note` à droite) puis la carte de ses articles, alignée
- * après la ligne. `state` : état de la station, et de la ligne jusqu'à elle.
+ * Arrêt passé de la ligne de parcours, qui ne se replie pas (bilan des courses) :
+ * l'en-tête d'un rayon (station · nom · `note` à droite) puis la carte de ses articles,
+ * alignée après la ligne.
  */
 export function AisleStop({
   label,
   icon,
   color,
-  state,
   note,
   children,
 }: {
@@ -226,16 +219,15 @@ export function AisleStop({
   icon?: string;
   /** Couleur de la palette, normalisée par l'icône (inconnue → gris). */
   color?: string;
-  state: StationState;
   /** À droite du nom : « 3 articles ». */
   note?: string;
   children: ReactNode;
 }) {
   return (
     <section aria-label={label} className={cn(routeStop, "pb-3")}>
-      <RouteLeg passed={state === "past"} reached={state !== "next"} />
+      <RouteLeg passed />
       <div className="relative flex min-h-13 items-center gap-3 py-1.5 pr-1">
-        <StopHeading icon={icon} color={color} state={state} label={label} />
+        <StopHeading icon={icon} color={color} state="past" label={label} />
         {note !== undefined && <StopNote>{note}</StopNote>}
       </div>
       <AisleCard inset>{children}</AisleCard>

@@ -280,10 +280,7 @@ function CategorySheet({
             <p className="text-sm text-muted-foreground">{t.system}</p>
           )}
           <div>
-            <FieldLabel>{t.coverIcon}</FieldLabel>
-            <p className="-mt-1 mb-2 text-sm text-muted-foreground">
-              {t.coverHint}
-            </p>
+            <FieldLabel hint={t.coverHint}>{t.coverIcon}</FieldLabel>
             <IconChangeButton
               icon={category.cover}
               label={category.name}

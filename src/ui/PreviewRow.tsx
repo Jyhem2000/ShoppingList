@@ -1,6 +1,6 @@
-import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { CheckRow } from "@/ui/form";
+import { NavChevron } from "@/ui/NavChevron";
 import { RowText } from "@/ui/RowButton";
 
 /**
@@ -69,10 +69,7 @@ export function PreviewRow({
         {icon}
         <RowText title={title} detail={detail} />
         <QuantityText>{quantity}</QuantityText>
-        <ChevronRight
-          className="size-5 shrink-0 text-muted-foreground light:text-primary"
-          aria-hidden
-        />
+        <NavChevron />
       </button>
     </div>
   );

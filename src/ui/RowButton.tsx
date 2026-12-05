@@ -1,7 +1,7 @@
-import { ChevronRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { GroupIcon } from "@/ui/GroupIcon";
 import { NavButton } from "@/ui/NavButton";
+import { NavChevron } from "@/ui/NavChevron";
 import { type RowInset, rowClass } from "@/ui/rowClass";
 import { cn } from "@/ui/utils";
 
@@ -51,12 +51,7 @@ export function RowButton({
       {title !== undefined ? <RowText title={title} detail={detail} /> : null}
       {children}
       {trailing}
-      {chevron && (
-        <ChevronRight
-          className="size-5 shrink-0 text-muted-foreground light:text-primary"
-          aria-hidden
-        />
-      )}
+      {chevron && <NavChevron />}
     </>
   );
   const classes = cn(rowClass(inset), className);
@@ -117,12 +112,7 @@ export function InfoRow({
   trailing?: ReactNode;
 }) {
   return (
-    <div
-      className={cn(
-        rowClass("section"),
-        "hover:bg-transparent active:bg-transparent",
-      )}
-    >
+    <div className={rowClass("section", false)}>
       {icon}
       <RowText title={title} detail={detail} />
       {trailing}

@@ -1,9 +1,10 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { motion } from "motion/react";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { texts } from "@/i18n";
 import { buttonVariants } from "@/ui/buttonVariants";
 import { NavButton } from "@/ui/NavButton";
+import { NavChevron } from "@/ui/NavChevron";
 import { BigStation } from "@/ui/Route";
 import { useGoBack } from "@/ui/navigation";
 import { cn } from "@/ui/utils";
@@ -336,10 +337,7 @@ export function LinkRow({
           <span className="block text-sm text-muted-foreground">{hint}</span>
         )}
       </span>
-      <ChevronRight
-        className="size-5 text-muted-foreground light:text-primary"
-        aria-hidden
-      />
+      <NavChevron />
     </NavButton>
   );
 }

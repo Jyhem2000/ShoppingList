@@ -234,7 +234,13 @@ describe("vue des courses : rangement en cochant", () => {
       ]),
       unplaced: [],
       groups: [
-        { aisle: fruits, items: [cerises], done: false, reached: false },
+        {
+          aisle: fruits,
+          items: [cerises],
+          done: false,
+          reached: false,
+          passed: false,
+        },
       ],
       pickUp: [pommes],
     };
@@ -306,12 +312,14 @@ describe("vue des courses : ligne de parcours", () => {
     );
     expect(view.groups.map((g) => g.aisle.id)).toEqual(ids);
     expect(view.placing?.id).toBe("d");
-    expect(view.groups.map((g) => [g.aisle.id, g.done, g.reached])).toEqual([
-      ["a", true, false],
-      ["b", false, false],
-      ["c", true, false],
-      ["d", false, true],
-      ["e", false, false],
+    expect(
+      view.groups.map((g) => [g.aisle.id, g.done, g.reached, g.passed]),
+    ).toEqual([
+      ["a", true, false, false],
+      ["b", false, false, false],
+      ["c", true, false, true],
+      ["d", false, true, false],
+      ["e", false, false, false],
     ]);
   });
 });

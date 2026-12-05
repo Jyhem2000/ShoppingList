@@ -58,7 +58,7 @@ function Question({ question, answer }: { question: string; answer: string }) {
         )}
       >
         <span className="min-w-0 flex-1">{question}</span>
-        <FoldChevron expanded={open} className="size-5 text-muted-foreground" />
+        <FoldChevron expanded={open} />
       </button>
       <Fold expanded={open}>
         <p className="pr-5 pb-3.5 pl-7 text-[0.9375rem] leading-normal text-muted-foreground">
@@ -96,7 +96,7 @@ function Theme({
         <span className="text-sm whitespace-nowrap text-muted-foreground">
           {t.questionCount(questions.length)}
         </span>
-        <FoldChevron expanded={open} className="size-5 text-muted-foreground" />
+        <FoldChevron expanded={open} />
       </button>
       <Fold expanded={open}>
         <div className="border-t border-border py-1">

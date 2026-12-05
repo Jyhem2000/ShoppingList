@@ -14,6 +14,7 @@ import {
   learnArticleOrder,
 } from "@/domain/shopping";
 import {
+  firstCategoryStyle,
   insertAisleAfter,
   isFreshEmptyAisle,
   newAisle,
@@ -606,17 +607,12 @@ export async function moveArticleToNewAisle(
     async () => {
       const aisle = await openNextAisle(database, session, currentId, now);
       const category = await database.categories.get(article.categoryId);
-      const others = (await storeAisles(database, session.storeId)).filter(
-        (other) => other.id !== aisle.id,
-      );
-      const style = withPrimaryCategory(
-        aisle,
-        { id: article.categoryId, icon: category?.icon },
-        others,
-      );
       await database.aisles.update(aisle.id, {
-        icon: style.icon,
-        color: style.color,
+        ...firstCategoryStyle(
+          aisle,
+          category?.icon,
+          await storeAisles(database, session.storeId),
+        ),
         updatedAt: now,
       });
       await moveArticle(

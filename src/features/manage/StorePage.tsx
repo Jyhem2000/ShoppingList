@@ -338,7 +338,8 @@ function AisleRow({
         isDragging && "z-10 rounded-xl bg-raised shadow-lg",
       )}
     >
-      <RouteLeg hidden={isDragging} />
+      {/* Arrêt en train d'être glissé : sa ligne ne suit pas. */}
+      {!isDragging && <RouteLeg />}
       <button
         type="button"
         onClick={onOpen}

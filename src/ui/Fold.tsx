@@ -4,22 +4,21 @@ import type { ReactNode } from "react";
 import { cn } from "@/ui/utils";
 
 /**
- * Chevron d'un groupe repliable : vers le bas déplié, vers la droite replié. Sa couleur
- * vient de `className` (violet dans la liste, gris en mode courses
- * et dans l'aide).
+ * Chevron d'un groupe repliable : vers le bas déplié, vers la droite replié. Gris
+ * (mode courses, aide) ; `className` pour une autre couleur (violet en clair dans la liste).
  */
 export function FoldChevron({
   expanded,
   className,
 }: {
   expanded: boolean;
-  className: string;
+  className?: string;
 }) {
   return (
     <ChevronDown
       aria-hidden
       className={cn(
-        "shrink-0 transition-transform duration-200 motion-reduce:transition-none",
+        "size-5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none",
         className,
         !expanded && "-rotate-90",
       )}

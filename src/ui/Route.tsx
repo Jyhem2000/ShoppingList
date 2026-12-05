@@ -32,17 +32,13 @@ export const stationColumn = "relative z-[2] flex w-10 shrink-0 justify-center";
 export function RouteLeg({
   passed = false,
   reached = passed,
-  hidden = false,
   help = false,
 }: {
   passed?: boolean;
   reached?: boolean;
-  /** Arrêt en train d'être glissé : sa ligne ne suit pas. */
-  hidden?: boolean;
   /** Étapes de l'aide : une piste or adoucie (pas de violet sur l'or pâle de la carte). */
   help?: boolean;
 }) {
-  if (hidden) return null;
   // Sans arrondi : chaque bout est sous une station ou rejoint le tronçon voisin, et
   // un remplissage arrondi laisserait voir la piste sur ses bords. Au-dessus de l'en-tête
   // de l'arrêt : son fond de survol ne la cache pas.
@@ -91,8 +87,8 @@ export type StationState = "next" | "past" | "here";
  * Station de la ligne de parcours : l'icône Lucide du rayon dans un cercle. À venir :
  * cercle et icône dans la couleur du rayon (violet sans couleur). Passée : disque violet.
  * Ici : plus grand disque or, sans violet, avec un rebond quand elle le devient (pas à
- * l'ouverture de l'écran). `children` : à la place de l'icône (numéro d'une étape).
- * `help` : étape de l'aide, un disque or de la taille ordinaire, numéro foncé.
+ * l'ouverture de l'écran). `children` : à la place de l'icône, le numéro d'une étape
+ * (station à venir, `NumberedSteps`) ; `help` : étape de l'aide, un disque or, numéro foncé.
  */
 export function Station({
   icon,
@@ -146,11 +142,7 @@ export function Station({
         <span
           className={cn(
             "text-sm font-bold",
-            state === "here" || help
-              ? "text-on-gold"
-              : state === "past"
-                ? "text-on-primary"
-                : "text-primary",
+            help ? "text-on-gold" : "text-primary",
           )}
         >
           {children}

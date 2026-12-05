@@ -26,6 +26,7 @@ import {
   SectionTitle,
 } from "@/ui/Page";
 import { palette, paletteColors } from "@/ui/palette";
+import { QuantityText } from "@/ui/PreviewRow";
 import { ProductIcon } from "@/ui/ProductIcon";
 import { Sheet } from "@/ui/Sheet";
 import { Switch } from "@/ui/switch";
@@ -185,9 +186,7 @@ export function UiPage() {
             </div>
           ))}
         </div>
-        <p className="mt-3 px-4 text-sm text-muted-foreground">
-          {t.aisleColors}
-        </p>
+        <Intro className="mt-3">{t.aisleColors}</Intro>
         <div className="mt-2 flex flex-wrap gap-2 px-4">
           {paletteColors.map((color) => (
             <span
@@ -205,7 +204,9 @@ export function UiPage() {
           <PageTitle>{t.typeTitle}</PageTitle>
           <p className="text-[17px] font-semibold">{t.typeBody}</p>
           <p className="text-sm text-muted-foreground">{t.typeMuted}</p>
-          <p className="text-sm font-medium tabular-nums">1,2 kg · × 6</p>
+          <p>
+            <QuantityText>1,2 kg · × 6</QuantityText>
+          </p>
         </div>
       </Block>
 

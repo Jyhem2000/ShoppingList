@@ -243,6 +243,12 @@
   }
 }
 
+/* Choix retenu (puce, icône d'une grille) : le contour violet d'un champ actif. */
+@utility selected-frame {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 0.5px var(--primary);
+}
+
 /* Zone qui défile sans barre de défilement visible. */
 @utility scrollbar-none {
   scrollbar-width: none;

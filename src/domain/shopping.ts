@@ -257,9 +257,11 @@ export interface ShoppingGroup extends AisleGroup<Aisle, ListItem> {
   done: boolean;
   /**
    * La ligne de parcours arrive ici en violet : le rayon précédent est fini, et celui-ci
-   * fini ou en cours. Le tronçon qui en repart suit le rayon suivant.
+   * fini ou en cours.
    */
   reached: boolean;
+  /** La ligne repart d'ici en violet : le rayon suivant est atteint (`reached`). */
+  passed: boolean;
 }
 
 export interface ShoppingView {
@@ -392,11 +394,18 @@ export function buildShoppingView(
   ];
   // Ligne violette seulement d'un rayon fini à un rayon fini ou en cours : un rayon
   // sauté laisse la piste, même si l'on a fini un rayon plus loin.
+  const reached = (index: number) => {
+    const group = shown[index];
+    return (
+      group !== undefined &&
+      shown[index - 1]?.done === true &&
+      (group.done || group.aisle.id === placing?.id)
+    );
+  };
   const groups = shown.map((group, index) => ({
     ...group,
-    reached:
-      shown[index - 1]?.done === true &&
-      (group.done || group.aisle.id === placing?.id),
+    reached: reached(index),
+    passed: reached(index + 1),
   }));
   return {
     groups,
@@ -480,4 +489,24 @@ export function checkAction(
     (other) => other.id !== item.id && other.status === "todo",
   );
   return { kind: "check", aisleId: target, lastOfAisle };
+}
+
+/**
+ * Achats groupés par rayon (bilan des courses), dans l'ordre où l'on est passé par
+ * chaque rayon. Un achat dont le rayon n'existe plus (supprimé depuis) va dans
+ * « À placer » (`unsortedId`), sinon sous sa propre clé : aucun achat ne disparaît.
+ */
+export function purchasesByAisle(
+  purchases: readonly Purchase[],
+  aisleById: ReadonlyMap<ID, unknown>,
+  unsortedId: ID,
+): [ID, Purchase[]][] {
+  const groups = new Map<ID, Purchase[]>();
+  for (const purchase of [...purchases].sort((a, b) => a.at - b.at)) {
+    const key = aisleById.has(purchase.aisleId) ? purchase.aisleId : unsortedId;
+    const group = groups.get(key);
+    if (group) group.push(purchase);
+    else groups.set(key, [purchase]);
+  }
+  return [...groups];
 }

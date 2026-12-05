@@ -2,7 +2,6 @@ import { ArrowRightLeft, Ban, Check, Footprints, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useCallback, useMemo, useState } from "react";
 import { Navigate, useNavigate } from "react-router";
-import { usePreferences } from "@/app/preferences";
 import { routes, shoppingRecapPath } from "@/app/routes";
 import { db } from "@/db/database";
 import {
@@ -134,7 +133,6 @@ function Shopping({
 }) {
   useWakeLock();
   const navigate = useNavigate();
-  const { seenTips } = usePreferences();
   const [panel, setPanel] = useState<Panel | null>(null);
   const [expanded, setExpanded] = useState<ReadonlyMap<ID, boolean>>(new Map());
   /** Déplie (ou replie) un bloc : rayon, « À récupérer » ou « À placer ». */
@@ -144,8 +142,6 @@ function Shopping({
 
   // Une ligne qui doit se montrer (article déjà dans la liste) : son bloc se déplie.
   useOnPulse((id) => {
-    const item = data.items.find((i) => i.id === id);
-    if (!item) return;
     if (view.unplaced.some((i) => i.id === id)) setOpen(UNPLACED, true);
     else if (view.pickUp.some((i) => i.id === id)) setOpen(PICK_UP, true);
     else {
@@ -228,7 +224,8 @@ function Shopping({
     }, reportSaveError);
   };
 
-  const row = (item: ListItem) => {
+  /** Ligne d'un article ; `tip` : cible d'une bulle d'aide. */
+  const row = (item: ListItem, tip?: string) => {
     const article = data.articleById.get(item.articleId);
     if (!article) return null;
     const isUnavailable = item.status === "unavailable";
@@ -261,6 +258,7 @@ function Shopping({
     return (
       <motion.div
         key={item.id}
+        data-tip={tip}
         layout="position"
         transition={{ duration: 0.25 }}
       >
@@ -338,13 +336,7 @@ function Shopping({
           icon={category.icon}
         >
           {items.map((item) =>
-            item.id === firstUnplaced ? (
-              <div key={item.id} data-tip="first-unplaced">
-                {row(item)}
-              </div>
-            ) : (
-              row(item)
-            ),
+            row(item, item.id === firstUnplaced ? "first-unplaced" : undefined),
           )}
         </AisleSubgroup>
       ))}
@@ -422,14 +414,14 @@ function Shopping({
               setOpen(PICK_UP, !pickUpOpen);
             }}
           >
-            {view.pickUp.map(row)}
+            {view.pickUp.map((item) => row(item))}
           </AisleSection>
         </div>
       )}
       {unplacedBlock && <div className="px-3">{unplacedBlock}</div>}
       {/* La ligne de parcours : seuls les arrêts sont enfants de ce bloc. */}
       <div className="flex flex-col px-3">
-        {view.groups.map(({ aisle, items, done, reached }, index) => {
+        {view.groups.map(({ aisle, items, done, reached, passed }) => {
           const open = expanded.get(aisle.id) ?? !done;
           const text = textOf(aisle);
           const taken = items.filter((item) => item.status === "checked");
@@ -447,7 +439,7 @@ function Shopping({
               id={aisleElementId(aisle.id)}
               current={aisle.id === view.placing?.id}
               reached={reached}
-              passed={view.groups[index + 1]?.reached ?? false}
+              passed={passed}
               currentLabel={t.current}
               kicker={text.kicker}
               onToggle={() => {
@@ -456,12 +448,9 @@ function Shopping({
             >
               {items.length > 0 ? (
                 items.map((item) =>
-                  item.id === firstPlaced ? (
-                    <div key={item.id} data-tip="first-placed">
-                      {row(item)}
-                    </div>
-                  ) : (
-                    row(item)
+                  row(
+                    item,
+                    item.id === firstPlaced ? "first-placed" : undefined,
                   ),
                 )
               ) : (
@@ -494,7 +483,8 @@ function Shopping({
           toPlace > 0 && (
             <Button
               data-tip="next-aisle"
-              className="mb-2 h-12 w-full shadow-md shadow-shadow/40"
+              size="lg"
+              className="mb-2 w-full shadow-md shadow-shadow/40"
               aria-description={t.nextAisleHint}
               onClick={nextAisle}
             >
@@ -544,13 +534,8 @@ function Shopping({
         text={texts.tips.move}
         target='[data-tip="first-placed"]'
         pad={-3}
-        show={
-          !panel &&
-          firstPlaced !== undefined &&
-          (toPlace === 0 ||
-            (seenTips.includes("shopping-place") &&
-              seenTips.includes("shopping-next")))
-        }
+        show={!panel && firstPlaced !== undefined}
+        after={toPlace === 0 ? [] : ["shopping-place", "shopping-next"]}
       />
 
       <PendingAddSheets adding={adding} data={data} />

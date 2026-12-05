@@ -14,9 +14,12 @@ import {
   useStores,
 } from "@/db/hooks";
 import { reopenSession } from "@/db/sessions";
-import { aisleOrderChanged, canReopen } from "@/domain/shopping";
+import {
+  aisleOrderChanged,
+  canReopen,
+  purchasesByAisle,
+} from "@/domain/shopping";
 import { DEFAULT_AISLE_STYLE } from "@/domain/stores";
-import type { ID, Purchase } from "@/domain/model";
 import { texts } from "@/i18n";
 import { AisleStop } from "@/ui/AisleHeader";
 import { BottomBar } from "@/ui/BottomBar";
@@ -121,7 +124,7 @@ export function RecapPage() {
           </div>
           {/* La ligne de parcours : seuls les arrêts sont enfants de ce bloc. */}
           <div className="flex flex-col">
-            {byAisle(purchases, aisleById, unsortedId).map(
+            {purchasesByAisle(purchases, aisleById, unsortedId).map(
               ([aisleId, bought]) => {
                 // Rayon supprimé depuis, magasin sans « À placer » : rangé à part.
                 const aisle = aisleById.get(aisleId);
@@ -139,7 +142,6 @@ export function RecapPage() {
                     label={label}
                     icon={aisle?.icon ?? DEFAULT_AISLE_STYLE.icon}
                     color={aisle?.color ?? DEFAULT_AISLE_STYLE.color}
-                    state="past"
                     note={isNew ? `${count} · ${t.newAisle}` : count}
                   >
                     {bought.map((purchase) => {
@@ -165,7 +167,7 @@ export function RecapPage() {
       {/* Pas d'onglets sur cet écran : on n'en sort que par ces boutons. */}
       <BottomBar className="flex flex-col gap-3">
         <Button
-          className="h-12"
+          size="lg"
           onClick={() => {
             void navigate(routes.list, { replace: true });
           }}
@@ -175,7 +177,8 @@ export function RecapPage() {
         {reopenable && (
           <Button
             variant="outline"
-            className="h-12 bg-bg"
+            size="lg"
+            className="bg-bg"
             onClick={() => {
               void reopenSession(db, session.id).then((reopened) => {
                 if (reopened) void navigate(routes.shopping, { replace: true });
@@ -189,22 +192,4 @@ export function RecapPage() {
       <HelpTip id="shopping-stored" text={texts.tips.stored} />
     </>
   );
-}
-
-/**
- * Achats groupés par rayon, dans l'ordre où l'on est passé par chaque rayon. Un achat
- * dont le rayon n'existe plus (supprimé depuis) va dans « À placer » (`unsortedId`),
- * sinon sous sa propre clé : aucun achat ne disparaît du bilan.
- */
-function byAisle(
-  purchases: readonly Purchase[],
-  aisleById: ReadonlyMap<ID, unknown>,
-  unsortedId: ID,
-): [ID, Purchase[]][] {
-  const groups = new Map<ID, Purchase[]>();
-  for (const purchase of [...purchases].sort((a, b) => a.at - b.at)) {
-    const key = aisleById.has(purchase.aisleId) ? purchase.aisleId : unsortedId;
-    groups.set(key, [...(groups.get(key) ?? []), purchase]);
-  }
-  return [...groups];
 }

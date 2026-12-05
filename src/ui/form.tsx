@@ -29,15 +29,23 @@ export function Field({
  */
 export function FieldLabel({
   as: Tag = "p",
+  hint,
   children,
 }: {
   as?: "p" | "span" | "legend";
+  /** Explication sous le libellé. */
+  hint?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <Tag className="mb-1.5 block text-sm font-semibold text-muted-foreground">
-      {children}
-    </Tag>
+    <>
+      <Tag className="mb-1.5 block text-sm font-semibold text-muted-foreground">
+        {children}
+      </Tag>
+      {hint && (
+        <p className="-mt-1 mb-2 text-sm text-muted-foreground">{hint}</p>
+      )}
+    </>
   );
 }
 
@@ -277,7 +285,7 @@ export function Chip({
       className={cn(
         "min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors",
         selected
-          ? "border-primary text-primary ring-[0.5px] ring-primary ring-inset"
+          ? "selected-frame text-primary"
           : "border-border text-muted-foreground hover:bg-raised active:bg-raised",
         className,
       )}
