@@ -18,7 +18,13 @@ import { cn } from "@/ui/utils";
  * retenus (`holdToasts`), sauf les erreurs. `pad` : écart entre l'élément et sa découpe
  * (négatif : la découpe reste à l'intérieur, pour une ligne d'un bloc de rayon qui ne
  * doit pas déborder du bloc).
+ * La bulle n'apparaît (et ne fait défiler l'écran jusqu'à l'élément) que si `show`
+ * reste vrai un instant (`SETTLE_MS`) : les données de la base arrivent table par
+ * table, et un état intermédiaire d'un instant (en mode courses, une ligne rangée pas
+ * encore cochée) ne doit ni faire sauter l'écran ni montrer une bulle aussitôt effacée.
  */
+const SETTLE_MS = 400;
+
 export function Tip({
   title,
   text,
@@ -48,9 +54,21 @@ export function Tip({
   const reduce = useReducedMotion() ?? false;
   // Sans élément visé (dernière étape d'une visite), l'ancienne mesure ne compte plus.
   const rect = target ? measured : null;
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (!show) return;
+    const timer = setTimeout(() => {
+      setSettled(true);
+    }, SETTLE_MS);
+    return () => {
+      clearTimeout(timer);
+      setSettled(false);
+    };
+  }, [show]);
+  const active = show && settled;
 
   useLayoutEffect(() => {
-    if (!show || !target) return;
+    if (!active || !target) return;
     let found = false;
     const measure = () => {
       const element = document.querySelector(target);
@@ -82,9 +100,9 @@ export function Tip({
       clearInterval(polling);
       window.removeEventListener("resize", measure);
     };
-  }, [show, target]);
+  }, [active, target]);
 
-  const visible = show && (!target || rect !== null);
+  const visible = active && (!target || rect !== null);
   useEffect(() => {
     if (visible) button.current?.focus();
   }, [visible, text]);

@@ -125,3 +125,52 @@ test("4 bis. pas pris : la ligne reste, et on peut repartir la chercher", async 
   await startShopping(page, "Supermarché");
   await expect(page.getByTestId("shopping-progress")).toHaveText("0 / 1");
 });
+
+test("4 ter. une coche ne fait pas défiler l'écran", async ({ page }) => {
+  // Bulles d'aide actives : celle de l'appui long ne doit pas surgir le temps d'une
+  // coche (ligne déjà rangée, pas encore cochée) et faire défiler l'écran.
+  await enterApp(page, { tips: true });
+  const tip = async (text: string) => {
+    const dialog = page.getByRole("dialog", { name: text });
+    await dialog.getByRole("button", { name: fr.guide.ok }).click();
+    await expect(dialog).toBeHidden();
+  };
+  await addToList(
+    page,
+    "pommes, bananes, poires, lait, beurre, crème fraîche, yaourts, emmental, comté, jambon, saucisson, pâtes, riz, farine, sucre, café, thé, chocolat, eau, jus d'orange, bière, vin rouge, éponges, liquide vaisselle, papier toilette, dentifrice, shampooing",
+  );
+  await expect(line(page, "Shampooing")).toBeVisible();
+  await startShopping(page, "Supermarché", { create: true });
+  await tip(fr.tips.place);
+  await check(page, "Pommes");
+  await tip(fr.tips.next);
+  await nextAisle(page);
+  await check(page, "Lait");
+  await check(page, "Beurre");
+  await nextAisle(page);
+
+  // Café au milieu de l'écran, assez bas dans la page : la coche le range dans le
+  // nouveau rayon. Le navigateur ne doit pas ramener l'écran en haut (ancrage du
+  // défilement, bulle d'aide). Toucher à l'endroit de la ligne, sans le défilement de
+  // Playwright.
+  const main = page.locator("main");
+  const cafe = line(page, "Café");
+  await cafe.evaluate((element) => {
+    element.scrollIntoView({ block: "center" });
+  });
+  await expect
+    .poll(() => main.evaluate((element) => element.scrollTop))
+    .toBeGreaterThan(300);
+  const before = await main.evaluate((element) => element.scrollTop);
+  const box = await cafe.boundingBox();
+  if (!box) throw new Error("ligne Café absente");
+  await page.mouse.click(box.x + box.width / 3, box.y + box.height / 2);
+  await expect(cafe).toHaveAttribute("aria-pressed", "true");
+  // Relevé tout au long du glissement des lignes et du délai de la bulle d'aide :
+  // l'écran ne doit jamais partir, même un instant.
+  for (let i = 0; i < 15; i++) {
+    const now = await main.evaluate((element) => element.scrollTop);
+    expect(Math.abs(now - before)).toBeLessThan(50);
+    await page.waitForTimeout(100);
+  }
+});

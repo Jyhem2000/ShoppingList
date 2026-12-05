@@ -21,7 +21,12 @@ import {
 } from "@/db/stores";
 import type { Aisle, Category, ID } from "@/domain/model";
 import { sortAisles, unattachedCategories } from "@/domain/stores";
-import { type AisleText, aisleText, categoryWeights } from "@/common/format";
+import {
+  type AisleText,
+  aisleText,
+  categoryWeights,
+  exceptionNames,
+} from "@/common/format";
 import { texts } from "@/i18n";
 import { AddButton } from "@/ui/AddButton";
 import { Button } from "@/ui/button";
@@ -96,7 +101,9 @@ export function StorePage() {
   const articleById = byId(articles);
   const categoryById = byId(categories);
   const weights = categoryWeights(articles, purchaseCounts);
-  const textOf = (aisle: Aisle) => aisleText(aisle, categoryById, weights);
+  const exceptionsOf = exceptionNames(store.id, overrides, articleById);
+  const textOf = (aisle: Aisle) =>
+    aisleText(aisle, categoryById, weights, exceptionsOf.get(aisle.id));
   const unattached = unattachedCategories(aisles, categories);
   const exceptions = overrides.filter((o) => o.storeId === store.id);
 
@@ -241,6 +248,7 @@ export function StorePage() {
           categories={categories}
           categoryById={categoryById}
           weights={weights}
+          exceptions={exceptionsOf}
           onClose={() => {
             setPanel(null);
           }}

@@ -8,6 +8,7 @@ import {
   useCategories,
   useLatestSession,
   useListItems,
+  useOverrides,
   usePurchaseCounts,
   useSession,
   useSessionPurchases,
@@ -28,7 +29,7 @@ import { EmptyState, PageHeader, SectionTitle } from "@/ui/Page";
 import { InfoRow } from "@/ui/RowButton";
 import { HelpTip } from "./HelpTip";
 import { formatDuration } from "@/common/time";
-import { aisleText, categoryWeights } from "@/common/format";
+import { aisleText, categoryWeights, exceptionNames } from "@/common/format";
 import { ArticleIcon } from "@/ui/ArticleIcon";
 import { useNow } from "@/ui/useNow";
 import { byId } from "@/domain/collections";
@@ -51,6 +52,7 @@ export function RecapPage() {
   const latest = useLatestSession(session?.listId);
   const stores = useStores();
   const purchaseCounts = usePurchaseCounts();
+  const overrides = useOverrides();
   const now = useNow();
   const listId = session?.listId;
   const unavailable = useListItems(listId)?.filter(
@@ -70,7 +72,8 @@ export function RecapPage() {
     !articles ||
     !categories ||
     !aisles ||
-    !purchaseCounts
+    !purchaseCounts ||
+    !overrides
   )
     return null;
 
@@ -80,6 +83,7 @@ export function RecapPage() {
   // Clé des achats sans rayon connu : « À placer » du magasin, sinon une clé à part.
   const unsortedId = aisles.find((aisle) => aisle.isUnsorted)?.id ?? "";
   const weights = categoryWeights(articles, purchaseCounts);
+  const exceptions = exceptionNames(session.storeId, overrides, articleById);
   const snapshot = session.learningSnapshot;
   const learned =
     snapshot !== undefined &&
@@ -129,7 +133,12 @@ export function RecapPage() {
                 // Rayon supprimé depuis, magasin sans « À placer » : rangé à part.
                 const aisle = aisleById.get(aisleId);
                 const label = aisle
-                  ? aisleText(aisle, categoryById, weights).title
+                  ? aisleText(
+                      aisle,
+                      categoryById,
+                      weights,
+                      exceptions.get(aisle.id),
+                    ).title
                   : texts.aisles.unplaced;
                 const count = t.items(bought.length);
                 const isNew =

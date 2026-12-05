@@ -114,7 +114,7 @@ export const fr = {
           {
             question: "Un article n'est pas dans le bon rayon\u00a0?",
             answer:
-              "L'application range toute une catégorie dans le rayon où vous avez pris son premier article. Si l'un d'eux est ailleurs, appuyez longuement sur sa ligne, choisissez son rayon (ou «\u00a0Dans un nouveau rayon\u00a0»), puis «\u00a0Seulement\u00a0» cet article\u00a0: les autres ne bougent pas, et l'application s'en souviendra dans ce magasin.",
+              "L'application range toute une catégorie dans le rayon où vous avez pris son premier article. Si l'un d'eux est ailleurs, appuyez longuement sur sa ligne, choisissez son rayon (ou «\u00a0À placer\u00a0» si vous ne savez pas encore où il est), puis «\u00a0Seulement\u00a0» cet article\u00a0: les autres ne bougent pas, et l'application s'en souviendra dans ce magasin.",
           },
           {
             question: "Pourquoi tout est-il «\u00a0À placer\u00a0»\u00a0?",
@@ -601,12 +601,9 @@ export const fr = {
     move: {
       title: (name: string) => `Déplacer ${name}`,
       text: "Vers quel rayon de ce magasin\u00a0?",
-      newAisle: "Dans un nouveau rayon",
-      newAisleAfter: (title: string) => `Ici, juste après le rayon ${title}`,
-      newAisleHere: "Ici, là où vous êtes",
-      newAisleAfterCurrent: "Ici, juste après le rayon où vous êtes",
-      newAisleHead: "Ici, en tête du magasin",
-      newAisleInto: "dans le nouveau rayon",
+      unplacedHint: "Il sera rangé dans le rayon où vous le cocherez.",
+      unplacedScopeText:
+        "Il sera rangé dans le rayon où vous le cocherez. Qu'est-ce qui revient dans «\u00a0À placer\u00a0»\u00a0?",
       hereSection: "Le rayon où vous êtes",
       withCategory: "Où l'on trouve sa catégorie",
       others: "Autres rayons",

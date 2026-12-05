@@ -11,7 +11,7 @@ import {
   closeSession,
   markUnavailable,
   moveArticle,
-  moveArticleToNewAisle,
+  moveArticleToUnplaced,
   openNextAisle,
   placeAndCheck,
   closedPurchases,
@@ -339,49 +339,173 @@ describe("changer un article de rayon", () => {
   });
 });
 
-describe("changer un article de rayon, vers un nouveau rayon", () => {
-  it("il s'ouvre après le rayon en cours et le devient, à l'icône de la catégorie ; seulement cet article, puis toute la catégorie", async () => {
+describe("changer un article de rayon, retour dans « À placer »", () => {
+  it("ni rayon créé, ni ordre ni rayon en cours changés ; rangé ensuite dans le rayon en cours à la coche", async () => {
     const { db, list, store, article, aisleOf } = await setup();
     const lait = await article("lait");
     const frais = await aisleOf("Charcuterie & Traiteur");
+    const { item } = await addListItem(db, {
+      listId: list.id,
+      articleId: lait.id,
+      quantity: 1,
+      unitId: lait.defaultUnitId,
+    });
     const session = await startSession(db, list.id, store.id, 1000);
-    const before = await displayedAisles(db, store.id);
+    await openNextAisle(db, session, frais.id, 1500);
+    const opened = (await db.sessions.get(session.id))?.openedAisle;
+    const before = await db.aisles.where("storeId").equals(store.id).toArray();
+    const placeOf = async () => {
+      const aisles = await db.aisles
+        .where("storeId")
+        .equals(store.id)
+        .toArray();
+      const [group] = groupListForStore(
+        [item],
+        new Map([[lait.id, lait]]),
+        store.id,
+        aisles,
+        await db.overrides.toArray(),
+      );
+      return group?.aisle;
+    };
 
-    const aisle = await moveArticleToNewAisle(
+    // Seulement cet article : une exception vers « À placer ».
+    await moveArticleToUnplaced(
       db,
-      { session, article: lait, currentId: frais.id, scope: "article" },
+      { storeId: store.id, article: lait, scope: "article" },
       2000,
     );
-    const after = (await db.aisles.where("storeId").equals(store.id).toArray())
-      .filter((a) => !a.isUnsorted)
-      .sort((a, b) => a.position - b.position)
-      .map((a) => a.id);
-    expect(after).toHaveLength(before.length + 1);
-    expect(after[after.indexOf(frais.id) + 1]).toBe(aisle.id);
-    expect((await db.sessions.get(session.id))?.openedAisle).toEqual({
-      aisleId: aisle.id,
-      at: 2000,
-    });
-    const category = await db.categories.get(lait.categoryId);
-    const stored = await db.aisles.get(aisle.id);
-    expect(stored?.icon).toBe(category?.icon);
-    expect(stored?.color).not.toBe(DEFAULT_AISLE_STYLE.color);
-    expect(stored?.categories).toEqual([]);
-    expect(
-      (await db.overrides.toArray()).map((o) => [o.articleId, o.aisleId]),
-    ).toEqual([[lait.id, aisle.id]]);
+    expect((await placeOf())?.isUnsorted).toBe(true);
+    const after = await db.aisles.where("storeId").equals(store.id).toArray();
+    expect(after.map((a) => [a.id, a.position])).toEqual(
+      before.map((a) => [a.id, a.position]),
+    );
+    expect((await db.sessions.get(session.id))?.openedAisle).toEqual(opened);
 
-    // Toute la catégorie : un autre rayon (le premier n'est plus vide), principal.
-    const whole = await moveArticleToNewAisle(
+    // Toute la catégorie : elle quitte son rayon principal, l'exception disparaît.
+    await moveArticleToUnplaced(
       db,
-      { session, article: lait, currentId: aisle.id, scope: "category" },
+      { storeId: store.id, article: lait, scope: "category" },
       3000,
     );
-    expect(whole.id).not.toBe(aisle.id);
-    expect((await db.aisles.get(whole.id))?.categories).toEqual([
-      { categoryId: lait.categoryId, primary: true },
-    ]);
     expect(await db.overrides.count()).toBe(0);
+    expect((await placeOf())?.isUnsorted).toBe(true);
+    const cremerie = await aisleOf("Crèmerie");
+    expect(
+      cremerie.categories.some((c) => c.categoryId === lait.categoryId),
+    ).toBe(false);
+
+    // Cochée, elle est rangée dans le rayon en cours, avec toute sa catégorie.
+    const target = await placeAndCheck(
+      db,
+      session,
+      item,
+      lait,
+      opened?.aisleId,
+      4000,
+    );
+    expect(target).toBe(opened?.aisleId);
+    expect((await placeOf())?.id).toBe(opened?.aisleId);
+  });
+});
+
+describe("rayon neuf qui ne reçoit qu'un article", () => {
+  it("catégorie déjà rangée ailleurs : exception, et le rayon prend l'icône de la catégorie et une couleur", async () => {
+    database = new ShoppingDatabase(`test-${crypto.randomUUID()}`);
+    const db = database;
+    await seedDatabase(db, 0);
+    const list = await db.lists.toCollection().first();
+    if (!list) throw new Error("liste");
+    const store = await createEmptyStore(db, "Marché", 0);
+    const add = async (key: string) => {
+      const found = await db.articles.where("catalogKey").equals(key).first();
+      if (!found) throw new Error(key);
+      const { item } = await addListItem(db, {
+        listId: list.id,
+        articleId: found.id,
+        quantity: 1,
+        unitId: found.defaultUnitId,
+      });
+      return { article: found, item };
+    };
+    const lait = await add("lait");
+    const beurre = await add("beurre");
+    const session = await startSession(db, list.id, store.id, 1000);
+    const first = await placeAndCheck(
+      db,
+      session,
+      lait.item,
+      lait.article,
+      undefined,
+      2000,
+    );
+    const next = await openNextAisle(db, session, first, 3000);
+    await placeAndCheck(
+      db,
+      session,
+      beurre.item,
+      beurre.article,
+      next.id,
+      4000,
+    );
+    const stored = await db.aisles.get(next.id);
+    const category = await db.categories.get(beurre.article.categoryId);
+    expect(stored?.categories).toEqual([]);
+    expect(stored?.icon).toBe(category?.icon);
+    expect(stored?.color).not.toBe(DEFAULT_AISLE_STYLE.color);
+    expect(
+      (await db.overrides.toArray()).map((o) => [o.articleId, o.aisleId]),
+    ).toEqual([[beurre.article.id, next.id]]);
+  });
+});
+
+describe("rayon vidé par une correction", () => {
+  it("il reprend le style d'un rayon neuf, et la clôture le supprime même s'il vient d'une course passée ; un rayon ajouté dans Gérer reste", async () => {
+    database = new ShoppingDatabase(`test-${crypto.randomUUID()}`);
+    const db = database;
+    await seedDatabase(db, 0);
+    const list = await db.lists.toCollection().first();
+    if (!list) throw new Error("liste");
+    const store = await createEmptyStore(db, "Marché", 0);
+    const add = async (key: string) => {
+      const found = await db.articles.where("catalogKey").equals(key).first();
+      if (!found) throw new Error(key);
+      const { item } = await addListItem(db, {
+        listId: list.id,
+        articleId: found.id,
+        quantity: 1,
+        unitId: found.defaultUnitId,
+      });
+      return { article: found, item };
+    };
+    const lait = await add("lait");
+    const beurre = await add("beurre");
+    // Course 1 : le lait range la crèmerie dans un rayon neuf.
+    const first = await startSession(db, list.id, store.id, 1000);
+    const cremerie = await placeAndCheck(
+      db,
+      first,
+      lait.item,
+      lait.article,
+      undefined,
+      2000,
+    );
+    await closeSession(db, first.id, 3000);
+    const manual = await addAisle(db, store.id, 3500);
+    // Course 2 : toute la crèmerie revient dans « À placer ».
+    const second = await startSession(db, list.id, store.id, 4000);
+    await moveArticleToUnplaced(
+      db,
+      { storeId: store.id, article: beurre.article, scope: "category" },
+      5000,
+    );
+    const emptied = await db.aisles.get(cremerie);
+    expect(emptied?.categories).toEqual([]);
+    expect(emptied?.icon).toBe(DEFAULT_AISLE_STYLE.icon);
+    expect(emptied?.color).toBe(DEFAULT_AISLE_STYLE.color);
+    await closeSession(db, second.id, 6000);
+    expect(await db.aisles.get(cremerie)).toBeUndefined();
+    expect(await db.aisles.get(manual.id)).toBeDefined();
   });
 });
 

@@ -19,7 +19,7 @@ import {
   uncheckItem,
 } from "@/db/sessions";
 import { groupListByCategory } from "@/domain/categories";
-import { DEFAULT_AISLE_STYLE, isUntitledAisle } from "@/domain/stores";
+import { DEFAULT_AISLE_STYLE } from "@/domain/stores";
 import {
   buildShoppingView,
   checkAction,
@@ -41,6 +41,7 @@ import {
   aisleText,
   catalogOrder,
   categoryFamilyKey,
+  exceptionNames,
   joinDetails,
   lineDetails,
   lineQuantity,
@@ -174,8 +175,17 @@ function Shopping({
     }
     return false;
   };
+  const exceptions = useMemo(
+    () => exceptionNames(data.store?.id, data.overrides, data.articleById),
+    [data.store?.id, data.overrides, data.articleById],
+  );
   const textOf = (aisle: Aisle) =>
-    aisleText(aisle, data.categoryById, data.categoryWeights);
+    aisleText(
+      aisle,
+      data.categoryById,
+      data.categoryWeights,
+      exceptions.get(aisle.id),
+    );
   const close = () => {
     setPanel(null);
   };
@@ -303,10 +313,11 @@ function Shopping({
   );
   // Où va ce qu'on coche : le rayon en cours ; sans lui, un rayon qui s'ouvrira en tête
   // du magasin (le premier, s'il n'en a pas encore).
-  const placingInto = view.placing
-    ? isUntitledAisle(view.placing)
+  const placingText = view.placing && textOf(view.placing);
+  const placingInto = placingText
+    ? placingText.untitled
       ? t.placeIntoNew
-      : t.placeInto(textOf(view.placing).into)
+      : t.placeInto(placingText.into)
     : data.aisles.some((aisle) => !aisle.isUnsorted)
       ? t.placeIntoHead
       : t.placeIntoFirst;
@@ -587,13 +598,14 @@ function Shopping({
           article={moving}
           currentAisleId={panel.aisleId}
           hereAisleId={view.here}
-          placingId={view.placing?.id}
+          taken={panel.checkItemId !== undefined}
           session={session}
           onMoved={(aisleId) => {
             const item =
               panel.checkItemId &&
               data.items.find((i) => i.id === panel.checkItemId);
-            if (item) check(item, aisleId);
+            // Déjà pris : coché dans le rayon choisi.
+            if (item && aisleId) check(item, aisleId);
           }}
           onClose={close}
         />

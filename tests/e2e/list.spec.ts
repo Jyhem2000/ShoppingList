@@ -11,7 +11,7 @@ import {
   nextAisle,
   startShopping,
 } from "./app";
-import { aisle, category, fr, short } from "./texts";
+import { aisle, category, fr } from "./texts";
 
 /** Scénarios de bout en bout de la liste. */
 
@@ -207,34 +207,39 @@ test("3. liste par catégorie ; la première course construit le magasin, la sui
   await move.getByRole("button", { name: fr.guide.ok }).click();
   await expect(move).toBeHidden();
 
-  // Les bananes prises, le beurre est ailleurs, dans un rayon pas encore enregistré :
-  // appui long, nouveau rayon juste après les fruits, seulement cet article.
+  // Les bananes prises, le beurre n'est pas à la Crèmerie : on ne sait pas encore où
+  // il est. Appui long, « À placer », seulement cet article : aucun rayon ne s'ouvre.
   await check(page, "Bananes");
   await longPress(page, "Beurre");
   const sheet = page.getByRole("dialog", {
     name: fr.shopping.move.title("Beurre"),
   });
-  await expect(sheet).toContainText(
-    fr.shopping.move.newAisleAfter(short("fruits")),
-  );
-  await sheet.getByRole("button", { name: fr.shopping.move.newAisle }).click();
-  // Le panneau change de titre : « Ranger dans le nouveau rayon ».
+  await expect(sheet).toContainText(fr.shopping.move.unplacedHint);
+  await sheet
+    .getByRole("button", { name: new RegExp(`^${fr.aisles.unplaced}`) })
+    .click();
+  // Le panneau change de titre : « Ranger dans « À placer » ».
   const scope = page.getByRole("button", {
     name: fr.shopping.move.onlyArticle("Beurre"),
   });
   await scope.click();
   await expect(scope).toBeHidden();
-  const here = page.locator("main section[aria-current]");
-  await expect(here.getByRole("button", { name: /^Beurre/ })).toBeVisible();
-  // La Crèmerie, sans rien à prendre, ne s'affiche plus.
+  const unplaced = page.locator(
+    `main section[aria-label^="${fr.aisles.unplaced}"]`,
+  );
+  await expect(unplaced.getByRole("button", { name: /^Beurre/ })).toBeVisible();
+  // La Crèmerie, sans rien à prendre, ne s'affiche plus ; le parcours ne change pas.
   await expect
     .poll(() => aisleNames(page))
-    .toEqual([aisle("fruits"), expect.stringContaining(fr.aisles.newAisle)]);
-  // Ce rayon a déjà le beurre : un autre nouveau rayon s'ouvrirait après lui.
-  await longPress(page, "Beurre");
-  await expect(sheet).toContainText(fr.shopping.move.newAisleAfterCurrent);
-  await sheet.getByRole("button", { name: fr.sheet.close }).click();
-  await expect(sheet).toBeHidden();
+    .toEqual([fr.aisles.unplaced, aisle("fruits")]);
+
+  // Au rayon où il est : « Changer de rayon », puis la coche le range là. Ce rayon
+  // sans catégorie prend le nom de l'article qu'il contient.
+  await nextAisle(page);
+  await check(page, "Beurre");
+  await expect
+    .poll(() => aisleNames(page))
+    .toEqual([aisle("fruits"), `${fr.aisles.kicker} : Beurre`]);
 });
 test("6. les données restent après un rechargement", async ({ page }) => {
   await enterApp(page);

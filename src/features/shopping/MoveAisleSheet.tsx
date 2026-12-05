@@ -1,18 +1,13 @@
-import { Plus } from "lucide-react";
 import { useState } from "react";
 import { db } from "@/db/database";
 import {
   moveArticle,
-  moveArticleToNewAisle,
+  moveArticleToUnplaced,
   type MoveScope,
 } from "@/db/sessions";
 import type { Aisle, Article, ID, ShoppingSession } from "@/domain/model";
-import {
-  isFreshEmptyAisle,
-  isUntitledAisle,
-  sortAisles,
-} from "@/domain/stores";
-import { aisleText } from "@/common/format";
+import { sortAisles } from "@/domain/stores";
+import { aisleText, exceptionNames } from "@/common/format";
 import type { ListData } from "@/common/useListData";
 import { texts } from "@/i18n";
 import { Sheet } from "@/ui/Sheet";
@@ -20,20 +15,25 @@ import { reportSaveError, showToast } from "@/ui/toast";
 import { RowButton } from "@/ui/RowButton";
 const t = texts.shopping.move;
 
+/** Retour dans « À placer » : l'article sera rangé là où on le cochera. */
+const UNPLACED = "unplaced";
+type Target = Aisle | typeof UNPLACED;
+
 /**
  * Changer un article de rayon dans ce magasin, en deux étapes :
- * le rayon (un nouveau rayon là où l'on est, puis celui où l'on est, ceux où l'on
- * trouve sa catégorie, puis les autres), puis « seulement cet article » ou « toute la
- * catégorie », avec retour possible.
+ * le rayon (« À placer » si l'on ne sait pas encore où il est, puis celui où l'on
+ * est, ceux où l'on trouve sa catégorie, puis les autres), puis « seulement cet
+ * article » ou « toute la catégorie », avec retour possible. Un déplacement ne crée
+ * jamais de rayon et ne change ni l'ordre ni le rayon en cours.
  * `currentAisleId` : rayon actuel de l'article ; `hereAisleId` : rayon de la dernière
- * coche ; `placingId` : rayon en cours, après lequel s'ouvre un nouveau rayon.
+ * coche. Un article déjà pris (`taken`) a été pris dans un rayon : pas de « À placer ».
  */
 export function MoveAisleSheet({
   data,
   article,
   currentAisleId,
   hereAisleId,
-  placingId,
+  taken = false,
   session,
   onMoved,
   onClose,
@@ -42,20 +42,29 @@ export function MoveAisleSheet({
   article: Article;
   currentAisleId: ID | undefined;
   hereAisleId?: ID;
-  placingId?: ID;
-  session: Pick<ShoppingSession, "id" | "storeId" | "startedAt">;
-  /** Appelé une fois l'article rangé (pour le cocher dans ce rayon, par exemple). */
-  onMoved?: (aisleId: ID) => void;
+  taken?: boolean;
+  session: Pick<ShoppingSession, "id" | "storeId">;
+  /**
+   * Appelé une fois l'article rangé (pour le cocher dans ce rayon, par exemple) ;
+   * `undefined` : revenu dans « À placer ».
+   */
+  onMoved?: (aisleId: ID | undefined) => void;
   onClose: () => void;
 }) {
-  // Le rayon choisi, ou `"new"` : un nouveau rayon, ouvert au moment de ranger.
-  const [target, setTarget] = useState<Aisle | "new">();
+  const [target, setTarget] = useState<Target>();
   const storeId = data.store?.id;
   const category = data.categoryById.get(article.categoryId);
-  // « À placer » n'est pas un vrai rayon : on n'y range rien à la main.
+  const unsorted = data.aisles.find((aisle) => aisle.isUnsorted);
+  // « À placer » n'est pas un vrai rayon : il a sa propre ligne, en tête.
   const sorted = sortAisles(data.aisles).filter((aisle) => !aisle.isUnsorted);
+  const exceptions = exceptionNames(storeId, data.overrides, data.articleById);
   const textOf = (aisle: Aisle) =>
-    aisleText(aisle, data.categoryById, data.categoryWeights);
+    aisleText(
+      aisle,
+      data.categoryById,
+      data.categoryWeights,
+      exceptions.get(aisle.id),
+    );
   const hasCategory = (aisle: Aisle) =>
     aisle.categories.some((c) => c.categoryId === article.categoryId);
   const here =
@@ -66,50 +75,26 @@ export function MoveAisleSheet({
   const withCategory = rest.filter(hasCategory);
   const others = rest.filter((aisle) => !hasCategory(aisle));
 
-  const placing = sorted.find((aisle) => aisle.id === placingId);
-  // Même règle que `openNextAisle` : le rayon en cours, vide et ouvert pendant ces
-  // courses, sert tel quel ; sinon le nouveau rayon s'ouvre juste après lui.
-  const reused =
-    placing !== undefined &&
-    isFreshEmptyAisle(
-      placing,
-      session,
-      new Set(
-        data.overrides
-          .filter((o) => o.storeId === session.storeId)
-          .map((o) => o.aisleId),
-      ),
-    );
-  const newDetail = !placing
-    ? t.newAisleHead
-    : reused
-      ? t.newAisleHere
-      : isUntitledAisle(placing)
-        ? t.newAisleAfterCurrent
-        : t.newAisleAfter(textOf(placing).title);
-  const intoTarget = (aisle: Aisle | "new") =>
-    aisle === "new" ? t.newAisleInto : textOf(aisle).into;
+  // Déjà dans « À placer » : rien à y remettre.
+  const canUnplace =
+    !taken && unsorted !== undefined && currentAisleId !== unsorted.id;
+  const intoTarget = (aisle: Target) =>
+    aisle === UNPLACED ? texts.aisles.intoUnplaced : textOf(aisle).into;
 
-  const moveToNew = (scope: MoveScope) => {
-    void moveArticleToNewAisle(db, {
-      session,
-      article,
-      currentId: placingId,
-      scope,
-    }).then((aisle) => {
-      // Rangé avec toute sa catégorie, le rayon en prend déjà le titre.
-      const label = isUntitledAisle(aisle)
-        ? texts.aisles.newAisle
-        : textOf(aisle).label;
-      showToast(t.done(article.name, label), { tone: "success" });
-      onMoved?.(aisle.id);
+  const unplace = (scope: MoveScope) => {
+    if (!storeId) return;
+    void moveArticleToUnplaced(db, { storeId, article, scope }).then(() => {
+      showToast(t.done(article.name, texts.aisles.unplaced), {
+        tone: "success",
+      });
+      onMoved?.(undefined);
     }, reportSaveError);
     onClose();
   };
 
-  const move = (aisle: Aisle | "new", scope: MoveScope) => {
-    if (aisle === "new") {
-      moveToNew(scope);
+  const move = (aisle: Target, scope: MoveScope) => {
+    if (aisle === UNPLACED) {
+      unplace(scope);
       return;
     }
     if (!storeId) return;
@@ -128,8 +113,8 @@ export function MoveAisleSheet({
     onClose();
   };
 
-  const pick = (aisle: Aisle | "new") => {
-    if (aisle !== "new" && aisle.id === currentAisleId) {
+  const pick = (aisle: Target) => {
+    if (aisle !== UNPLACED && aisle.id === currentAisleId) {
       onMoved?.(aisle.id);
       onClose();
       return;
@@ -201,7 +186,13 @@ export function MoveAisleSheet({
           : undefined
       }
       title={target ? t.scopeTitle(intoTarget(target)) : t.title(article.name)}
-      description={target ? t.scopeText(intoTarget(target)) : t.text}
+      description={
+        target === UNPLACED
+          ? t.unplacedScopeText
+          : target
+            ? t.scopeText(intoTarget(target))
+            : t.text
+      }
     >
       {target ? (
         <div className="flex flex-col gap-3">
@@ -218,24 +209,21 @@ export function MoveAisleSheet({
         </div>
       ) : (
         <div className="-mx-2">
-          <ul className="mb-3">
-            <li>
-              <RowButton
-                inset="sheet"
-                icon={
-                  <Plus
-                    className="size-5 shrink-0 text-muted-foreground"
-                    aria-hidden
-                  />
-                }
-                title={t.newAisle}
-                detail={newDetail}
-                onClick={() => {
-                  pick("new");
-                }}
-              />
-            </li>
-          </ul>
+          {canUnplace && (
+            <ul className="mb-3">
+              <li>
+                <RowButton
+                  inset="sheet"
+                  group={unsorted}
+                  title={texts.aisles.unplaced}
+                  detail={t.unplacedHint}
+                  onClick={() => {
+                    pick(UNPLACED);
+                  }}
+                />
+              </li>
+            </ul>
+          )}
           {here && section(t.hereSection, [here])}
           {section(t.withCategory, withCategory)}
           {section(withCategory.length || here ? t.others : t.all, others)}

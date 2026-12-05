@@ -121,7 +121,7 @@ export const en: Texts = {
           {
             question: "An item isn't in the right aisle?",
             answer:
-              "The app puts a whole category in the aisle where you picked up its first item. If one of them is elsewhere, long press its line, choose its aisle (or “In a new aisle”), then “Only” that item: the others stay put, and the app will remember it for this shop.",
+              "The app puts a whole category in the aisle where you picked up its first item. If one of them is elsewhere, long press its line, choose its aisle (or “Unsorted” if you don't know yet where it is), then “Only” that item: the others stay put, and the app will remember it for this shop.",
           },
           {
             question: "Why is everything “Unsorted”?",
@@ -594,12 +594,9 @@ export const en: Texts = {
     move: {
       title: (name: string) => `Move ${name}`,
       text: "To which aisle of this shop?",
-      newAisle: "In a new aisle",
-      newAisleAfter: (title: string) => `Here, just after the ${title} aisle`,
-      newAisleHere: "Here, where you are",
-      newAisleAfterCurrent: "Here, just after the aisle you're in",
-      newAisleHead: "Here, at the start of the shop",
-      newAisleInto: "in the new aisle",
+      unplacedHint: "It will go in the aisle where you tick it.",
+      unplacedScopeText:
+        "It will go in the aisle where you tick it. What goes back to “Unsorted”?",
       hereSection: "The aisle you're in",
       withCategory: "Where its category is",
       others: "Other aisles",

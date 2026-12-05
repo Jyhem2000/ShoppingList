@@ -8,6 +8,7 @@ import {
 } from "react-router";
 import { BottomBarSlot } from "@/ui/bottomBarSlot";
 import { Toaster } from "@/ui/Toaster";
+import { cn } from "@/ui/utils";
 import { ListTour } from "./ListTour";
 import { UpdateBanner } from "./pwa/UpdateBanner";
 import { routes } from "./routes";
@@ -19,7 +20,10 @@ import { TabBar } from "./TabBar";
  * La page elle-même ne défile jamais : dans l'app installée sur iPhone, le défilement
  * de la page déplace la zone visible au lancement et laissait une bande sous les onglets.
  * La barre de défilement du contenu est masquée : iOS la dessinait au-dessus du
- * titre, sous la barre d'état.
+ * titre, sous la barre d'état. En mode courses, pas d'ancrage du
+ * défilement (`overflow-anchor`) : quand une coche fait changer des lignes de bloc,
+ * le navigateur choisissait mal son repère et ramenait l'écran presque en haut ; il ne
+ * déplace plus l'écran de lui-même.
  * En mode courses, la barre d'onglets est masquée. La visite de la liste
  * (premier usage) se pose par-dessus l'écran Liste.
  *
@@ -108,7 +112,10 @@ export function Layout() {
         <div className="relative min-h-0 flex-1">
           <main
             ref={main}
-            className="scrollbar-none h-full overflow-y-auto overscroll-contain"
+            className={cn(
+              "scrollbar-none h-full overflow-y-auto overscroll-contain",
+              shopping && "[overflow-anchor:none]",
+            )}
           >
             <div ref={content} className="mx-auto max-w-xl pb-4">
               <BottomBarSlot value={bottomSlot}>

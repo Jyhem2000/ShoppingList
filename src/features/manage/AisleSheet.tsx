@@ -41,6 +41,7 @@ export function AisleSheet({
   categories,
   categoryById,
   weights,
+  exceptions,
   onClose,
 }: {
   aisle: Aisle;
@@ -49,6 +50,8 @@ export function AisleSheet({
   categoryById: ReadonlyMap<ID, Category>;
   /** Achats par catégorie, pour le titre des rayons sans nom. */
   weights: ReadonlyMap<string, number>;
+  /** Articles en exception par rayon, pour le titre des rayons sans catégorie. */
+  exceptions: ReadonlyMap<ID, string[]>;
   onClose: () => void;
 }) {
   const [step, setStep] = useState<Step>("edit");
@@ -63,7 +66,8 @@ export function AisleSheet({
     .sort(byName);
   // Jamais « À placer » : ses catégories n'en sortiraient plus.
   const others = aisles.filter((a) => a.id !== aisle.id && !a.isUnsorted);
-  const textOf = (a: Aisle) => aisleText(a, categoryById, weights);
+  const textOf = (a: Aisle) =>
+    aisleText(a, categoryById, weights, exceptions.get(a.id));
   const text = textOf(aisle);
 
   const setRole = (

@@ -51,29 +51,38 @@ export function primaryAisleOf<A extends Pick<Aisle, "categories">>(
 }
 
 /**
- * Rayon ouvert par « Changer de rayon » pendant ces courses, encore vide : ni nom, ni
- * repère, ni catégorie, ni exception (`withOverrides` : rayons visés par au moins
- * une exception). Un rayon créé ou nommé dans Gérer est gardé.
+ * Rayon vide : ni nom, ni repère, ni catégorie, ni exception (`withOverrides` : rayons
+ * visés par au moins une exception). « À placer » n'est jamais vide en ce sens.
+ */
+export function isBareAisle(
+  aisle: Aisle,
+  withOverrides: ReadonlySet<ID>,
+): boolean {
+  if (aisle.isUnsorted || aisle.categories.length > 0) return false;
+  if (aisle.name.trim() || aisle.description?.trim()) return false;
+  return !withOverrides.has(aisle.id);
+}
+
+/** Rayon au style d'un rayon neuf (`DEFAULT_AISLE_STYLE`). */
+export function hasDefaultStyle(aisle: Pick<Aisle, "icon" | "color">): boolean {
+  return (
+    aisle.icon === DEFAULT_AISLE_STYLE.icon &&
+    aisle.color === DEFAULT_AISLE_STYLE.color
+  );
+}
+
+/**
+ * Rayon vide (`isBareAisle`) qui n'apprend rien : ouvert par « Changer de rayon »
+ * pendant ces courses, ou vidé par une correction (il a repris le style d'un rayon
+ * neuf). Un rayon ajouté dans Gérer, qui a une couleur, ou nommé, est gardé.
  */
 export function isFreshEmptyAisle(
   aisle: Aisle,
   session: Pick<ShoppingSession, "startedAt">,
   withOverrides: ReadonlySet<ID>,
 ): boolean {
-  if (aisle.isUnsorted || aisle.categories.length > 0) return false;
-  if (aisle.name.trim() || aisle.description?.trim()) return false;
-  if (aisle.createdAt < session.startedAt) return false;
-  return !withOverrides.has(aisle.id);
-}
-
-/**
- * Rayon sans titre (« Nouveau rayon ») : ni nom, ni catégorie principale dont tirer
- * son titre.
- */
-export function isUntitledAisle(
-  aisle: Pick<Aisle, "name" | "categories">,
-): boolean {
-  return !aisle.name.trim() && !aisle.categories.some((c) => c.primary);
+  if (!isBareAisle(aisle, withOverrides)) return false;
+  return aisle.createdAt >= session.startedAt || hasDefaultStyle(aisle);
 }
 
 /**
@@ -173,28 +182,37 @@ export interface CategoryLabel {
  * 2. toutes de la même famille : le nom de la famille (« Épicerie sucrée ») ;
  * 3. sinon les deux plus achetées (`weight`, à égalité l'ordre du rayon) et le nombre
  *    des autres (« Pain · Café & thé +2 »).
- * `undefined` : aucune catégorie principale.
+ * Sans catégorie principale, d'après les articles qu'il a en exception (`articles`,
+ * déjà dans l'ordre voulu) : « Piles », « Piles · Ampoules +1 ».
+ * `undefined` : ni catégorie principale ni article.
  */
 export function aisleTitle(
   aisle: Pick<Aisle, "categories">,
   label: (categoryId: ID) => CategoryLabel | undefined,
   weight: (categoryId: ID) => number = () => 0,
+  articles: readonly string[] = [],
 ): string | undefined {
   const primaries = aisle.categories.flatMap((c, index) => {
     const found = c.primary ? label(c.categoryId) : undefined;
     return found ? [{ ...found, id: c.categoryId, index }] : [];
   });
   const [first] = primaries;
-  if (!first) return undefined;
+  if (!first) return shortList(articles);
   if (primaries.length === 1) return first.short;
   if (first.family && primaries.every((c) => c.family === first.family))
     return first.family;
-  const top = [...primaries]
-    .sort((a, b) => weight(b.id) - weight(a.id) || a.index - b.index)
-    .slice(0, 2)
-    .map((c) => c.short)
-    .join(" · ");
-  return primaries.length > 2 ? `${top} +${primaries.length - 2}` : top;
+  return shortList(
+    [...primaries]
+      .sort((a, b) => weight(b.id) - weight(a.id) || a.index - b.index)
+      .map((c) => c.short),
+  );
+}
+
+/** Les deux premiers noms et le nombre des autres : « A », « A · B », « A · B +2 ». */
+function shortList(names: readonly string[]): string | undefined {
+  if (names.length === 0) return undefined;
+  const top = names.slice(0, 2).join(" · ");
+  return names.length > 2 ? `${top} +${names.length - 2}` : top;
 }
 
 /**

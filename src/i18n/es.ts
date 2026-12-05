@@ -122,7 +122,7 @@ export const es: Texts = {
           {
             question: "¿Un artículo no está en el pasillo correcto?",
             answer:
-              "La app pone toda una categoría en el pasillo donde cogiste su primer artículo. Si uno de ellos está en otro sitio, mantén pulsada su línea, elige su pasillo (o «En un pasillo nuevo») y luego «Solo» ese artículo: los demás no se mueven, y la app lo recordará en esta tienda.",
+              "La app pone toda una categoría en el pasillo donde cogiste su primer artículo. Si uno de ellos está en otro sitio, mantén pulsada su línea, elige su pasillo (o «Por colocar» si aún no sabes dónde está) y luego «Solo» ese artículo: los demás no se mueven, y la app lo recordará en esta tienda.",
           },
           {
             question: "¿Por qué todo está «Por colocar»?",
@@ -601,13 +601,9 @@ export const es: Texts = {
     move: {
       title: (name: string) => `Mover ${name}`,
       text: "¿A qué pasillo de esta tienda?",
-      newAisle: "En un pasillo nuevo",
-      newAisleAfter: (title: string) =>
-        `Aquí, justo después del pasillo ${title}`,
-      newAisleHere: "Aquí, donde estás",
-      newAisleAfterCurrent: "Aquí, justo después del pasillo en el que estás",
-      newAisleHead: "Aquí, al principio de la tienda",
-      newAisleInto: "en el pasillo nuevo",
+      unplacedHint: "Se colocará en el pasillo donde lo marques.",
+      unplacedScopeText:
+        "Se colocará en el pasillo donde lo marques. ¿Qué vuelve a «Por colocar»?",
       hereSection: "El pasillo en el que estás",
       withCategory: "Donde está su categoría",
       others: "Otros pasillos",
