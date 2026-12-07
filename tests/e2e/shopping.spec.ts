@@ -48,9 +48,10 @@ test("4. mode courses : rayon replié, « À récupérer », clôture, réouvert
   await expect(here).toContainText(fr.shopping.current);
   await expect(here).toContainText(fr.shopping.emptyAisle);
   await expect(unplaced).toContainText(fr.shopping.placeIntoNew);
-  // Retoucher « Changer de rayon » sur ce rayon encore vide : on le dit.
-  await page.getByRole("button", { name: fr.shopping.nextAisle }).click();
-  await expect(page.getByText(fr.shopping.aisleStillEmpty)).toBeVisible();
+  // Tant que ce rayon est vide, le bouton est grisé et le dit.
+  const next = page.locator('[data-tip="next-aisle"]');
+  await expect(next).toBeDisabled();
+  await expect(next).toHaveText(fr.shopping.nextAisleDone);
 
   // Au rayon du lait : le beurre, même catégorie, reste « À placer » jusqu'à sa coche
   // (rien ne saute ailleurs à l'écran). On pense aux bananes : leur rayon est passé.
@@ -64,6 +65,9 @@ test("4. mode courses : rayon replié, « À récupérer », clôture, réouvert
   await expect(unplaced).toContainText(
     fr.shopping.placeInto(fr.aisles.into(short("lait-creme-beurre"))),
   );
+  // Un article dans le nouveau rayon : le bouton se réactive.
+  await expect(next).toBeEnabled();
+  await expect(next).toHaveText(fr.shopping.nextAisle);
   await addToList(page, "bananes", fr.shopping.addPlaceholder);
   const added = page.getByRole("dialog", {
     name: fr.shopping.added.title("Bananes"),

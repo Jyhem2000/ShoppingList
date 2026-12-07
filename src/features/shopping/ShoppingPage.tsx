@@ -19,7 +19,7 @@ import {
   uncheckItem,
 } from "@/db/sessions";
 import { groupListByCategory } from "@/domain/categories";
-import { DEFAULT_AISLE_STYLE } from "@/domain/stores";
+import { DEFAULT_AISLE_STYLE, isFreshEmptyAisle } from "@/domain/stores";
 import {
   buildShoppingView,
   checkAction,
@@ -160,21 +160,30 @@ function Shopping({
     const before = view.placing?.id;
     try {
       const aisle = await openNextAisle(db, session, before);
-      feedback.add();
+      if (aisle.id !== before) feedback.add();
       // Ouvert tant qu'il est en cours, replié une fois fini (même replié à la main).
       setExpanded((current) => {
         const next = new Map(current);
         next.delete(aisle.id);
         return next;
       });
-      // Le bouton n'a rien fait : on dit pourquoi. Sinon, le bouton le confirme.
-      if (aisle.id !== before) return true;
-      showToast(t.aisleStillEmpty, { tone: "info" });
+      return aisle.id !== before;
     } catch {
       reportSaveError();
     }
     return false;
   };
+  // Rayon en cours neuf et encore vide : « Changer de rayon » n'a rien à ouvrir.
+  const placingEmpty = useMemo(
+    () =>
+      view.placing !== undefined &&
+      isFreshEmptyAisle(
+        view.placing,
+        session,
+        new Set(data.overrides.map((o) => o.aisleId)),
+      ),
+    [view.placing, session, data.overrides],
+  );
   const exceptions = useMemo(
     () => exceptionNames(data.store?.id, data.overrides, data.articleById),
     [data.store?.id, data.overrides, data.articleById],
@@ -496,7 +505,15 @@ function Shopping({
           void adding.pick(article, entry, types)
         }
         onCreate={adding.create}
-        above={toPlace > 0 && <NextAisleButton onNext={nextAisle} />}
+        above={
+          toPlace > 0 && (
+            <NextAisleButton
+              aisleId={view.placing?.id}
+              empty={placingEmpty}
+              onNext={nextAisle}
+            />
+          )
+        }
         trailing={
           // Hauteur du champ d'ajout ; secondaire : fond opaque, même au survol et à
           // l'appui.

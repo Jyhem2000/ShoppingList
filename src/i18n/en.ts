@@ -566,8 +566,6 @@ export const en: Texts = {
       `${label} already passed: it's waiting for you in “To pick up”.`,
     current: "You are here",
     taken: (count: number) => `${count} taken`,
-    aisleStillEmpty:
-      "You're already in a new, still empty aisle: tick an item from “Unsorted” to fill it.",
     swipeHint: "Swipe left: not taken · long press: other aisle",
     unavailable: "Not taken",
     moveAisle: "Move to another aisle",

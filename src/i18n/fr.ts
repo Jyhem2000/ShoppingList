@@ -571,8 +571,6 @@ export const fr = {
       `${label} déjà passé\u00a0: il vous attend dans «\u00a0À récupérer\u00a0».`,
     current: "Vous êtes ici",
     taken: (count: number) => `${count} pris`,
-    aisleStillEmpty:
-      "Vous êtes déjà dans un nouveau rayon, encore vide\u00a0: cochez un article de «\u00a0À placer\u00a0» pour le remplir.",
     swipeHint:
       "Glisser vers la gauche\u00a0: pas pris · appui long\u00a0: autre rayon",
     unavailable: "Pas pris",

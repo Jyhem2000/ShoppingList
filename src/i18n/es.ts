@@ -571,8 +571,6 @@ export const es: Texts = {
       `${label} ya pasado: te espera en «Por coger».`,
     current: "Estás aquí",
     taken: (count: number) => (count === 1 ? "1 cogido" : `${count} cogidos`),
-    aisleStillEmpty:
-      "Ya estás en un pasillo nuevo, todavía vacío: marca un artículo de «Por colocar» para llenarlo.",
     swipeHint:
       "Desliza a la izquierda: no cogido · mantén pulsado: otro pasillo",
     unavailable: "No cogido",
