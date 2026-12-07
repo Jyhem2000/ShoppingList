@@ -65,6 +65,10 @@ Optimisée pour **Chrome** sur iPhone et Android. Adresse : **https://shoppingli
 
 L'app est complète : liste, catalogue, mode courses, magasins construits pendant les courses, recettes, partage, anti-oubli, fruits et légumes de saison selon la région, en français, en anglais et en espagnol.
 
+## Soutenir
+
+L'app est gratuite, sans publicité ni compte. Si elle te rend service, tu peux laisser un don sur [Ko-fi](https://ko-fi.com/jyhem) : rien n'est débloqué en échange.
+
 ## Pour les développeurs
 
 - [Fonctionnalités](docs/fonctionnalites.md) : ce que fait l'app et ses règles.

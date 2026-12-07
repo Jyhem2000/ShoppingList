@@ -1,4 +1,4 @@
-import { Code, ExternalLink, Palette, Scale, Sparkles } from "lucide-react";
+import { Code, Heart, Palette, Scale, Sparkles } from "lucide-react";
 import { useState } from "react";
 import {
   checkForUpdate,
@@ -10,13 +10,14 @@ import { appLocale } from "@/domain/language";
 import { texts } from "@/i18n";
 import { AppLogo } from "@/ui/AppLogo";
 import { Button } from "@/ui/button";
-import { LinkRow, PageHeader, Row, Section } from "@/ui/Page";
+import { ExternalLinkRow, LinkRow, PageHeader, Row, Section } from "@/ui/Page";
 import { buildInfo, formatVersion } from "@/version";
 
 const REPOSITORY = "https://github.com/Jyhem2000/ShoppingList";
+const DONATION = "https://ko-fi.com/jyhem";
 const t = texts.about;
 
-/** Écran « À propos » : version, mises à jour, licences. */
+/** Écran « À propos » : version, mises à jour, licences, code source, don. */
 export function AboutPage() {
   const [checked, setUpdate] = useState<UpdateCheckResult | "checking">();
   // Une version prête (bandeau affiché, même trouvée entre-temps) l'emporte sur
@@ -91,16 +92,13 @@ export function AboutPage() {
             hint={texts.devUi.linkHint}
           />
         )}
-        <a
-          href={REPOSITORY}
-          target="_blank"
-          rel="noreferrer"
-          className="flex min-h-14 items-center gap-3 px-4 py-3 hover:bg-raised active:bg-raised"
-        >
-          <Code className="size-5 shrink-0 text-primary" aria-hidden />
-          <span className="flex-1 font-semibold">{t.source}</span>
-          <ExternalLink className="size-5 text-primary" aria-hidden />
-        </a>
+        <ExternalLinkRow href={REPOSITORY} icon={<Code />} label={t.source} />
+        <ExternalLinkRow
+          href={DONATION}
+          icon={<Heart />}
+          label={t.donate}
+          hint={t.donateHint}
+        />
       </Section>
     </>
   );

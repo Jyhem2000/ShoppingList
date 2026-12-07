@@ -1,4 +1,4 @@
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, ExternalLink } from "lucide-react";
 import { motion } from "motion/react";
 import { type ReactNode, useLayoutEffect, useRef } from "react";
 import { texts } from "@/i18n";
@@ -345,5 +345,42 @@ export function LinkRow({
       </span>
       <NavChevron />
     </NavButton>
+  );
+}
+
+/**
+ * Ligne qui ouvre une adresse hors de l'application, dans le navigateur. Comme
+ * `LinkRow`, avec une flèche sortante à la place du chevron.
+ */
+export function ExternalLinkRow({
+  href,
+  icon,
+  label,
+  hint,
+}: {
+  href: string;
+  icon: ReactNode;
+  label: ReactNode;
+  hint?: ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="flex min-h-14 items-center gap-3 px-4 py-3 hover:bg-raised active:bg-raised"
+    >
+      <span className="shrink-0 text-primary [&_svg]:size-5">{icon}</span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">{label}</span>
+        {hint && (
+          <span className="block text-sm text-muted-foreground">{hint}</span>
+        )}
+      </span>
+      <ExternalLink
+        aria-hidden
+        className="size-5 shrink-0 text-muted-foreground light:text-primary"
+      />
+    </a>
   );
 }

@@ -1229,6 +1229,8 @@ export const en: Texts = {
     version: "Version",
     build: "Built on",
     source: "Source code",
+    donate: "Support the app",
+    donateHint: "A small tip on Ko-fi, no obligation",
     licences: "Licences",
     licencesHint: "Libraries used by the app",
     releaseNotes: "What's new",

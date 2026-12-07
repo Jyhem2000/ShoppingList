@@ -1270,6 +1270,8 @@ export const fr = {
     version: "Version",
     build: "Compilée le",
     source: "Code source",
+    donate: "Soutenir l'application",
+    donateHint: "Un petit don sur Ko-fi, sans obligation",
     licences: "Licences",
     licencesHint: "Bibliothèques utilisées par l'application",
     releaseNotes: "Nouveautés",

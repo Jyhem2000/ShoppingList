@@ -1249,6 +1249,8 @@ export const es: Texts = {
     version: "Versión",
     build: "Compilada el",
     source: "Código fuente",
+    donate: "Apoyar la aplicación",
+    donateHint: "Un pequeño donativo en Ko-fi, sin compromiso",
     licences: "Licencias",
     licencesHint: "Bibliotecas que usa la app",
     releaseNotes: "Novedades",

@@ -65,6 +65,10 @@ Optimised for **Chrome** on iPhone and Android. Address: **https://shoppinglist.
 
 The app is complete: list, catalogue, shopping mode, stores built while shopping, recipes, sharing, don't forget, seasonal produce by region, in English, French and Spanish.
 
+## Support
+
+The app is free, with no ads and no account. If you find it useful, you can leave a tip on [Ko-fi](https://ko-fi.com/jyhem): nothing is unlocked in exchange.
+
 ## For developers
 
 The technical documentation is in French:
