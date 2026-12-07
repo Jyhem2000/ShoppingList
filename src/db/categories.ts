@@ -5,7 +5,7 @@ import type { ShoppingDatabase } from "./database";
 import { storeAisles } from "./stores";
 
 /**
- * Catégories : créer, renommer, icône et couleur, fusionner,
+ * Catégories : créer, renommer, icônes, fusionner,
  * supprimer. « Autres » et « Achats ponctuels » (système) ne se suppriment pas.
  */
 
@@ -14,7 +14,7 @@ export type SaveCategoryResult =
 
 export async function createCategory(
   database: ShoppingDatabase,
-  input: Pick<Category, "name" | "icon" | "color">,
+  input: Pick<Category, "name" | "icon">,
   now = Date.now(),
 ): Promise<SaveCategoryResult> {
   return database.transaction("rw", database.categories, async () => {
@@ -29,7 +29,6 @@ export async function createCategory(
       slug,
       name,
       icon: input.icon,
-      color: input.color,
       useIconAsFallback: true,
       isSystem: false,
     };
@@ -41,7 +40,7 @@ export async function createCategory(
 export async function updateCategory(
   database: ShoppingDatabase,
   id: ID,
-  changes: Partial<Pick<Category, "name" | "shortName" | "icon" | "color">>,
+  changes: Partial<Pick<Category, "name" | "shortName" | "icon" | "cover">>,
   now = Date.now(),
 ): Promise<"saved" | "nameTaken" | "missing"> {
   return database.transaction("rw", database.categories, async () => {

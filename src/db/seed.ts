@@ -22,7 +22,7 @@ import type { ShoppingDatabase } from "./database";
 /**
  * Premier lancement : copie des données initiales
  * dans la base et création de la liste « Courses ». Aucun magasin : le premier se crée
- * au premier « C'est parti », et ses rayons pendant les courses.
+ * au premier « Commencer les courses », et ses rayons pendant les courses.
  * Ensuite, ce sont les données de l'utilisateur : rien n'est jamais recopié par-dessus.
  * Les noms du catalogue sont ceux de la langue de l'app ; les mois de saison, ceux de
  * la zone de la région.
@@ -62,7 +62,7 @@ export function buildInitialData(
     ...base(),
     ...categoryTexts(category, language),
     icon: category.icon,
-    color: category.color,
+    cover: category.cover,
     useIconAsFallback: false,
     isSystem: category.system ?? false,
     catalogKey: category.key,

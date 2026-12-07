@@ -20,7 +20,7 @@ const t = texts.shopping;
 const NEW = "new";
 
 /**
- * « C'est parti » : le magasin, puis le mode courses. Sans magasin
+ * « Commencer les courses » : le magasin, puis le mode courses. Sans magasin
  * (premier lancement), ou en choisissant « Un autre magasin », on en crée un vide : ses
  * rayons se rangent pendant les courses.
  */

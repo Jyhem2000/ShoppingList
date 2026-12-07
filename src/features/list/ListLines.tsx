@@ -5,7 +5,7 @@ import type { ID, ListItem } from "@/domain/model";
 import { inSeason } from "@/domain/season";
 import { useMonth } from "@/ui/useNow";
 import { texts } from "@/i18n";
-import { AisleSection } from "@/ui/AisleHeader";
+import { CategorySection } from "@/ui/AisleHeader";
 import { ItemRow } from "@/ui/ItemRow";
 import { useOnPulse } from "@/ui/pulse";
 import { PulseLine } from "@/ui/PulseLine";
@@ -22,9 +22,9 @@ import { withMember } from "@/domain/collections";
 import { countToBuy } from "@/domain/shopping";
 
 /**
- * Lignes de la liste groupées par catégorie : une liste ne dépend d'aucun
- * magasin ; les rayons n'apparaissent qu'en mode courses. Tap sur une ligne : sa fiche ;
- * glisser à gauche : retirer.
+ * Lignes de la liste groupées par catégorie : une liste ne dépend d'aucun magasin ; les
+ * rayons et la ligne de parcours n'apparaissent qu'en mode courses. Tap sur une ligne :
+ * sa fiche ; glisser à gauche : retirer.
  */
 export function ListLines({
   data,
@@ -56,16 +56,15 @@ export function ListLines({
   );
 
   return (
-    <div className="flex flex-col gap-4 px-3">
+    <div className="flex flex-col px-3">
       {groups.map(({ category, items }) => {
         const expanded = !collapsed.has(category.id);
         const remaining = countToBuy(items);
         return (
-          <AisleSection
+          <CategorySection
             key={category.id}
             label={category.name}
             icon={category.icon}
-            color={category.color}
             count={remaining}
             expanded={expanded}
             onToggle={() => {
@@ -99,7 +98,6 @@ export function ListLines({
                         <ItemRow
                           label={article.name}
                           icon={article.icon}
-                          color={category.color}
                           details={joinDetails(
                             item.status === "unavailable" &&
                               texts.list.unavailableLastTime,
@@ -119,7 +117,7 @@ export function ListLines({
                 );
               })}
             </AnimatePresence>
-          </AisleSection>
+          </CategorySection>
         );
       })}
     </div>

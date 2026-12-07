@@ -2,13 +2,14 @@ import { updatePreferences } from "@/app/preferences";
 
 /**
  * L'aide du premier usage, montrée une fois chacune : l'accueil en cartes, la visite
- * de la liste, puis les bulles du mode courses, chacune au moment où elle sert.
+ * de la liste, puis les bulles du mode courses, chacun au moment où il sert.
  */
 export type TipId =
   | "welcome"
   | "tour-list"
   | "shopping-place"
   | "shopping-next"
+  | "shopping-move"
   | "shopping-stored";
 
 /** Marquer une aide comme vue : elle ne revient plus. */

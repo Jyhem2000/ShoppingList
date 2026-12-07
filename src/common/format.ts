@@ -4,12 +4,14 @@ import { formatQuantity, PIECE_UNIT } from "@/domain/quantity";
 import type {
   Aisle,
   Article,
+  ArticleAisleOverride,
   Category,
   ID,
   ListItem,
   Recipe,
   Unit,
 } from "@/domain/model";
+import { byName } from "@/domain/slug";
 import { aisleContents, aisleTitle } from "@/domain/stores";
 import { texts } from "@/i18n";
 
@@ -21,6 +23,14 @@ export function joinDetails(
 ): string | undefined {
   const kept = parts.filter(Boolean);
   return kept.length ? kept.join(" · ") : undefined;
+}
+
+/** Détail sous un article (sa catégorie…), précédé de « Caché » s'il l'est. */
+export function hiddenDetail(
+  article: Pick<Article, "hidden">,
+  detail: string | undefined,
+): string | undefined {
+  return joinDetails(article.hidden && texts.manage.article.hidden, detail);
 }
 
 /**
@@ -143,6 +153,18 @@ const familyNames = new Map(
   familiesData.map((f) => [f.key, f.name[appLanguage()]]),
 );
 
+/**
+ * Famille du catalogue d'une catégorie (« viandes-poissons »), même renommée : pour
+ * rapprocher des catégories voisines, jamais pour l'afficher.
+ */
+export function categoryFamilyKey(
+  category: Pick<Category, "catalogKey"> | undefined,
+): string | undefined {
+  return category?.catalogKey
+    ? catalogCategories.get(category.catalogKey)?.family
+    : undefined;
+}
+
 /** Nom de la famille d'une catégorie du catalogue (« Épicerie sucrée »). */
 function categoryFamily(
   category: Pick<Category, "name" | "catalogKey">,
@@ -183,6 +205,31 @@ export interface AisleText {
   description?: string;
   /** Le titre qu'il aurait sans nom (indication du champ nom). */
   automatic: string;
+  /** Ni nom, ni catégorie principale, ni article en exception : « Nouveau rayon ». */
+  untitled: boolean;
+}
+
+/**
+ * Articles en exception dans chaque rayon du magasin, par ordre alphabétique : ils
+ * donnent son titre à un rayon sans nom ni catégorie principale.
+ */
+export function exceptionNames(
+  storeId: ID | undefined,
+  overrides: readonly ArticleAisleOverride[],
+  articleById: ReadonlyMap<ID, Pick<Article, "name">>,
+): Map<ID, string[]> {
+  const byAisle = new Map<ID, Pick<Article, "name">[]>();
+  for (const o of overrides) {
+    const article = articleById.get(o.articleId);
+    if (o.storeId !== storeId || !article) continue;
+    byAisle.set(o.aisleId, [...(byAisle.get(o.aisleId) ?? []), article]);
+  }
+  return new Map(
+    [...byAisle].map(([id, articles]) => [
+      id,
+      articles.sort(byName).map((a) => a.name),
+    ]),
+  );
 }
 
 export function aisleText(
@@ -192,6 +239,8 @@ export function aisleText(
     Pick<Category, "name" | "shortName" | "catalogKey">
   >,
   weights: ReadonlyMap<ID, number> = new Map(),
+  /** Ses articles en exception (`exceptionNames`). */
+  articles: readonly string[] = [],
 ): AisleText {
   const a = texts.aisles;
   // Chaînes vides = absentes.
@@ -207,22 +256,24 @@ export function aisleText(
       into: a.intoUnplaced,
       description,
       automatic: title,
+      untitled: false,
     };
   }
-  const automatic =
-    aisleTitle(
-      aisle,
-      (id) => {
-        const category = categoryById.get(id);
-        return category
-          ? {
-              short: categoryShortName(category),
-              family: categoryFamily(category),
-            }
-          : undefined;
-      },
-      (id) => weights.get(id) ?? 0,
-    ) ?? a.newAisle;
+  const found = aisleTitle(
+    aisle,
+    (id) => {
+      const category = categoryById.get(id);
+      return category
+        ? {
+            short: categoryShortName(category),
+            family: categoryFamily(category),
+          }
+        : undefined;
+    },
+    (id) => weights.get(id) ?? 0,
+    articles,
+  );
+  const automatic = found ?? a.newAisle;
   const categories = aisleContents(aisle, (id) => categoryById.get(id)?.name);
   const title = name ?? automatic;
   return {
@@ -236,5 +287,6 @@ export function aisleText(
         : undefined,
     description,
     automatic,
+    untitled: name === undefined && found === undefined,
   };
 }

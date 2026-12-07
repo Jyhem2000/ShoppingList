@@ -12,7 +12,7 @@ const t = texts.shopping;
  * « À récupérer » si son rayon est passé), déjà dans le caddie, ou rangé dans un autre
  * rayon pour les prochaines fois.
  *
- * « Je l'ai déjà dans le caddie » : s'il n'est pas rangé dans le rayon où l'on est (celui
+ * « Je l'ai déjà pris » : s'il n'est pas rangé dans le rayon où l'on est (celui
  * de la dernière coche), l'app demande où il a été pris — ici (retenu pour ce magasin),
  * dans son rayon, ou ailleurs — pour que l'achat compte dans le bon rayon.
  */

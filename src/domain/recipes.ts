@@ -4,7 +4,7 @@ import { planListMerge, type MergeLine, type MergeSource } from "./listMerge";
 import { byId } from "./collections";
 import type { Article, ID, Recipe, Unit } from "./model";
 import { appLanguage, isPlural, type ByLanguage } from "./language";
-import { capitalize, slugify } from "./slug";
+import { capitalize, searchKey, slugify } from "./slug";
 import {
   clean,
   convert,
@@ -353,6 +353,25 @@ export function yieldLabel(quantity: number, unit: string): string {
   const agree = AGREE[appLanguage()];
   const words = [agree(first, isPlural(quantity)), ...rest].join(" ");
   return `${formatNumber(quantity)} ${words}`;
+}
+
+/** Unité de rendement proposée et sa quantité habituelle (4 personnes, 1 cake). */
+export interface YieldUnit {
+  unit: string;
+  usual: number;
+}
+
+/**
+ * Quantité à remettre quand on choisit une unité de rendement : l'habituelle pour une
+ * unité proposée (`proposed`, les `yieldUnits` de la langue), rien pour une unité saisie
+ * librement (la quantité reste).
+ */
+export function usualYield(
+  unit: string,
+  proposed: readonly YieldUnit[],
+): number | undefined {
+  return proposed.find((item) => searchKey(item.unit) === searchKey(unit))
+    ?.usual;
 }
 
 /**

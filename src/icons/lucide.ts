@@ -2,52 +2,74 @@ import {
   Amphora,
   Apple,
   Baby,
+  Banana,
   Barrel,
+  BatteryFull,
+  Bean,
   Beef,
+  Beer,
+  CakeSlice,
   Can,
   Candy,
   Carrot,
   Cherry,
+  Citrus,
   Coffee,
   Cookie,
   CookingPot,
   Croissant,
-  CupSoda,
   Cupcake,
+  CupSoda,
   Dessert,
   Droplet,
   Drumstick,
   Egg,
   Fish,
   Flame,
+  Flower2,
+  Gift,
   GlassWater,
   Globe,
+  Grape,
   Ham,
+  Hammer,
   House,
   IceCreamCone,
-  type LucideIcon,
   Milk,
+  Nut,
   PawPrint,
-  RotateCcw,
+  PenLine,
+  Pill,
+  Pizza,
   Popcorn,
+  RotateCcw,
+  Salad,
+  Sandwich,
+  Shirt,
   ShoppingBasket,
   Snowflake,
   SoapDispenserDroplet,
+  Soup,
   SprayCan,
-  Tag,
   Sprout,
   Sunrise,
+  Tag,
   Toilet,
   Triangle,
+  Utensils,
   Wheat,
   Wine,
+  Wrench,
+  type LucideIcon,
 } from "lucide-react";
 
 /**
  * Icônes des catégories et des rayons : Lucide, au trait, dans la
  * couleur de la catégorie ou du rayon. Les articles gardent leurs icônes colorées
  * du pack. Une catégorie ou un rayon ne stocke que le nom (`apple`).
- * Lucide n'a pas d'icône de fromage : `triangle` en tient lieu.
+ * Lucide n'a pas d'icône de fromage : `triangle` en tient lieu. En plus de celles des
+ * catégories du catalogue, quelques-unes pour des catégories créées à la main (pizza,
+ * pharmacie, cadeaux, vêtements, papeterie, bricolage…).
  */
 export const groupIcons: Record<string, LucideIcon> = {
   amphora: Amphora,
@@ -92,7 +114,36 @@ export const groupIcons: Record<string, LucideIcon> = {
   triangle: Triangle,
   wheat: Wheat,
   wine: Wine,
+  // Pour les catégories créées à la main.
+  pizza: Pizza,
+  sandwich: Sandwich,
+  salad: Salad,
+  soup: Soup,
+  banana: Banana,
+  grape: Grape,
+  citrus: Citrus,
+  nut: Nut,
+  bean: Bean,
+  "cake-slice": CakeSlice,
+  beer: Beer,
+  utensils: Utensils,
+  pill: Pill,
+  gift: Gift,
+  shirt: Shirt,
+  "pen-line": PenLine,
+  "battery-full": BatteryFull,
+  "flower-2": Flower2,
+  hammer: Hammer,
+  wrench: Wrench,
 };
+
+/**
+ * Icônes proposées pour une catégorie ou un rayon : celles des catégories du catalogue,
+ * sans celle du groupe « À récupérer » du mode courses, propre à l'app.
+ */
+export const choosableGroupIcons = Object.keys(groupIcons).filter(
+  (name) => name !== "rotate-ccw",
+);
 
 /** Icône d'une catégorie ou d'un rayon ; panier si le nom est inconnu ou absent. */
 export function groupIcon(name: string | undefined): LucideIcon {

@@ -48,7 +48,8 @@ export function StoresPage() {
         </EmptyState>
       ) : (
         <>
-          <Section>
+          {stores && <div className="px-4 pb-1">{addButton}</div>}
+          <Section className="pb-6">
             {stores?.map((store) => (
               <LinkRow
                 key={store.id}
@@ -59,7 +60,6 @@ export function StoresPage() {
               />
             ))}
           </Section>
-          {stores && <div className="px-4 pt-4 pb-6">{addButton}</div>}
         </>
       )}
       {creating && (

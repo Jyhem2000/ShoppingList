@@ -6,8 +6,8 @@ import { cn } from "@/ui/utils";
 
 /**
  * Icône Lucide d'une catégorie ou d'un rayon, d'après son nom. `palette` :
- * la couleur enregistrée de la catégorie ou du rayon (nom de la palette), appliquée à
- * l'icône. Distincte de `color` de Lucide, qui attend une couleur CSS.
+ * la couleur enregistrée du rayon (nom de la palette), appliquée à l'icône ; absente,
+ * l'icône prend la couleur du texte (une catégorie : gris). Distincte de `color` de Lucide, qui attend une couleur CSS.
  */
 export function GroupIcon({
   name,

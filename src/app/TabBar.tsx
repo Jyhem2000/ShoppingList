@@ -29,7 +29,10 @@ const tabs = [
 ];
 
 /**
- * Barre d'onglets du bas : Liste, Catalogue, Recettes, Réglages.
+ * Barre d'onglets du bas : Liste, Catalogue, Recettes, Réglages. Onglet actif : icône et
+ * libellé violets, icône plus épaisse, et trait or posé sur le filet du haut (l'or à
+ * côté du violet, pas dessus). Même graisse pour tous les libellés : la largeur ne change
+ * pas d'un onglet à l'autre.
  * Sur iPhone, les deux tiers de la zone de la barre d'accueil sont ajoutés à la
  * hauteur des onglets : icônes et libellés restent centrés sans toucher la barre.
  */
@@ -38,28 +41,38 @@ export function TabBar() {
   return (
     <nav
       aria-label={texts.tabs.navigation}
-      className="shrink-0 border-t border-border bg-surface pb-[calc(env(safe-area-inset-bottom)_/_3)]"
+      className="shrink-0 border-t border-border bg-bg pb-[calc(env(safe-area-inset-bottom)_/_3)]"
     >
       <ul className="mx-auto flex max-w-xl">
-        {tabs.map(({ to, label, icon: Icon, end, also }) => (
-          <li key={to} className="flex-1">
-            <NavLink
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                cn(
-                  "-mt-px flex h-[calc(3.25rem_+_env(safe-area-inset-bottom)_*_2_/_3)] flex-col items-center justify-center gap-1 border-t-2 text-[11px] font-bold transition-colors",
-                  isActive || (also !== undefined && pathname.startsWith(also))
-                    ? "border-gold text-primary"
-                    : "border-transparent text-muted-foreground",
-                )
-              }
-            >
-              <Icon className="size-6" aria-hidden />
-              {label}
-            </NavLink>
-          </li>
-        ))}
+        {tabs.map(({ to, label, icon: Icon, end, also }) => {
+          const alsoActive = also !== undefined && pathname.startsWith(also);
+          return (
+            <li key={to} className="flex-1">
+              <NavLink
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  cn(
+                    "group relative flex h-[calc(3.5rem_+_env(safe-area-inset-bottom)_*_2_/_3)] flex-col items-center justify-center gap-0.5 text-xs font-semibold transition-colors duration-100",
+                    isActive || alsoActive
+                      ? "is-active text-primary"
+                      : "text-text-faint hover:text-text",
+                  )
+                }
+              >
+                <span
+                  aria-hidden
+                  className="absolute -top-px left-1/2 h-[3px] w-10 -translate-x-1/2 rounded-b-full bg-transparent transition-colors duration-100 group-[.is-active]:bg-gold"
+                />
+                <Icon
+                  className="size-6 group-[.is-active]:stroke-[2.5]"
+                  aria-hidden
+                />
+                {label}
+              </NavLink>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

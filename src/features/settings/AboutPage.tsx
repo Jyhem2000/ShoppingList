@@ -1,4 +1,4 @@
-import { Code, ExternalLink, Palette, Scale, Sparkles } from "lucide-react";
+import { Code, Heart, Palette, Scale, Sparkles } from "lucide-react";
 import { useState } from "react";
 import {
   checkForUpdate,
@@ -8,14 +8,16 @@ import {
 import { routes } from "@/app/routes";
 import { appLocale } from "@/domain/language";
 import { texts } from "@/i18n";
+import { AppLogo } from "@/ui/AppLogo";
 import { Button } from "@/ui/button";
-import { LinkRow, PageHeader, Row, Section } from "@/ui/Page";
+import { ExternalLinkRow, LinkRow, PageHeader, Row, Section } from "@/ui/Page";
 import { buildInfo, formatVersion } from "@/version";
 
 const REPOSITORY = "https://github.com/Jyhem2000/ShoppingList";
+const DONATION = "https://ko-fi.com/jyhem";
 const t = texts.about;
 
-/** Écran « À propos » : version, mises à jour, licences. */
+/** Écran « À propos » : version, mises à jour, licences, code source, don. */
 export function AboutPage() {
   const [checked, setUpdate] = useState<UpdateCheckResult | "checking">();
   // Une version prête (bandeau affiché, même trouvée entre-temps) l'emporte sur
@@ -35,8 +37,8 @@ export function AboutPage() {
   return (
     <>
       <PageHeader title={t.title} backTo={routes.settings} />
-      <div className="flex flex-col items-center px-8 pt-4 pb-2 text-center">
-        <img src="/logo.svg" alt="" className="mb-4 size-20 rounded-3xl" />
+      <div className="flex flex-col items-center px-8 pb-2 text-center">
+        <AppLogo className="mb-4" />
         <p className="text-xl font-extrabold">{texts.appName}</p>
         <p className="mt-1 max-w-xs text-muted-foreground">{t.tagline}</p>
       </div>
@@ -44,7 +46,7 @@ export function AboutPage() {
         <Row label={t.version}>
           <span
             data-testid="app-version"
-            className="text-right font-semibold text-primary tabular-nums"
+            className="text-right font-semibold tabular-nums"
           >
             {formatVersion(buildInfo)}
           </span>
@@ -90,16 +92,13 @@ export function AboutPage() {
             hint={texts.devUi.linkHint}
           />
         )}
-        <a
-          href={REPOSITORY}
-          target="_blank"
-          rel="noreferrer"
-          className="flex min-h-14 items-center gap-3 px-4 py-3 active:bg-raised"
-        >
-          <Code className="size-5 shrink-0 text-primary" aria-hidden />
-          <span className="flex-1 font-semibold">{t.source}</span>
-          <ExternalLink className="size-5 text-primary" aria-hidden />
-        </a>
+        <ExternalLinkRow href={REPOSITORY} icon={<Code />} label={t.source} />
+        <ExternalLinkRow
+          href={DONATION}
+          icon={<Heart />}
+          label={t.donate}
+          hint={t.donateHint}
+        />
       </Section>
     </>
   );

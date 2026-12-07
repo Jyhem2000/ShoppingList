@@ -178,7 +178,7 @@ async function importArticles(
       slug: desc.slug,
       name: desc.name,
       icon: desc.icon,
-      color: desc.color,
+      cover: desc.cover,
       useIconAsFallback: desc.catalogKey === undefined,
       isSystem: false,
       catalogKey: desc.catalogKey,
@@ -194,7 +194,10 @@ async function importArticles(
       (await database.articles.where("aliases").equals(alias).first());
     return other === undefined || other.id === own;
   };
-  /** Libellé reçu en alias, types acceptés ajoutés aux types de l'article. */
+  /**
+   * Libellé reçu en alias, types acceptés ajoutés aux types de l'article ; un article
+   * caché qui revient ainsi est ré-affiché.
+   */
   const complete = async (
     article: Article,
     line: ImportLine,
@@ -212,15 +215,17 @@ async function importArticles(
     const types = mergeTypes(article.types, line.acceptedTypes);
     if (
       aliases.length === article.aliases.length &&
-      types.length === article.types.length
+      types.length === article.types.length &&
+      !article.hidden
     )
       return article;
     await database.articles.update(article.id, {
       aliases,
       types,
+      hidden: undefined,
       updatedAt: now,
     });
-    return { ...article, aliases, types };
+    return { ...article, aliases, types, hidden: undefined };
   };
   const create = async (line: ImportLine, typed: string, oneOff: boolean) => {
     const { received } = line;

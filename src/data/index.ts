@@ -32,8 +32,12 @@ export interface CategoryData {
   family?: string;
   /** Unité suggérée pour un nouvel article de la catégorie. */
   unit: string;
-  color: string;
   icon?: string;
+  /**
+   * Article du catalogue dont le dessin illustre la catégorie dans la grille du
+   * catalogue (clé d'article, donc d'icône du pack). Les rayons gardent l'icône Lucide.
+   */
+  cover?: string;
   /** « Autres » : toujours présente, non supprimable. */
   system?: boolean;
   /** Version du catalogue qui l'a ajoutée (absente : 1). */

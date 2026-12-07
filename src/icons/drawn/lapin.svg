@@ -1,6 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <path fill="#e2c2b8" d="M4 18c-.6-5.4 3.6-10.4 10-11.6c6.6-1.2 13 1.2 14 6.6c1 5.2-2.8 10.8-10 12.2C11 26.6 4.6 23.6 4 18"/>
-  <path fill="#f0d8d0" d="M5.6 17.6c-.4-4.6 3.2-8.8 8.8-9.8c5.8-1 11.2 1 12 5.6c.8 4.4-2.4 9.2-8.6 10.4c-6 1.2-11.8-1.4-12.2-6.2"/>
-  <path fill="none" stroke="#f8e8e2" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.9" d="M9 15.4c3-2.4 7.4-3.2 11-2M10.4 19.4c3 .8 6.6.2 9-1.6"/>
-  <ellipse cx="10" cy="13" rx="2" ry="1" fill="#fcf0ec" transform="rotate(-25 10 13)"/>
+  <ellipse cx="11.4" cy="9" rx="2.9" ry="7.2" fill="#a88d76" transform="rotate(-12 11.4 9)"/>
+  <ellipse cx="11.4" cy="9.4" rx="1.4" ry="5.4" fill="#f2a7b0" transform="rotate(-12 11.4 9.4)"/>
+  <ellipse cx="20.6" cy="9" rx="2.9" ry="7.2" fill="#957a64" transform="rotate(12 20.6 9)"/>
+  <ellipse cx="20.6" cy="9.4" rx="1.4" ry="5.4" fill="#e8949f" transform="rotate(12 20.6 9.4)"/>
+  <ellipse cx="16" cy="20.4" rx="8.6" ry="7.4" fill="#b39a84"/>
+  <clipPath id="lp1">
+    <ellipse cx="16" cy="20.4" rx="8.6" ry="7.4" fill="#000"/>
+  </clipPath>
+  <g clip-path="url(#lp1)">
+    <rect width="10" height="32" x="20.4" y="0" fill="#00000018"/>
+  </g>
+  <ellipse cx="13.9" cy="23.6" rx="3" ry="2.3" fill="#efe4d8"/>
+  <ellipse cx="18.1" cy="23.6" rx="3" ry="2.3" fill="#e6d8ca"/>
+  <circle cx="12.3" cy="18.4" r="1.3" fill="#1d1d22"/>
+  <circle cx="19.7" cy="18.4" r="1.3" fill="#1d1d22"/>
+  <circle cx="11.9" cy="18" r="0.4" fill="#ffffff"/>
+  <circle cx="19.3" cy="18" r="0.4" fill="#ffffff"/>
+  <path fill="#e86f88" d="M14.7 21.2h2.6c0 .8-.6 1.4-1.3 1.7c-.7-.3-1.3-.9-1.3-1.7z"/>
+  <path fill="none" stroke="#7a5a48" stroke-linecap="round" stroke-linejoin="round" stroke-width="0.6" d="M16 22.9v1M16 23.9c-.5.6-1.3.7-1.8.3M16 23.9c.5.6 1.3.7 1.8.3"/>
 </svg>

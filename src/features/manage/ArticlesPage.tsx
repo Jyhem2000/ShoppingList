@@ -1,3 +1,4 @@
+import { EyeOff } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { manageArticlePath, routes } from "@/app/routes";
@@ -13,37 +14,44 @@ import { SearchField } from "@/ui/SearchField";
 import { AddButton } from "@/ui/AddButton";
 import { Button } from "@/ui/button";
 import { CategorySelect } from "@/ui/CategorySelect";
+import { Chip } from "@/ui/form";
 import { EmptyHint, PageHeader, Section } from "@/ui/Page";
 import { Sheet } from "@/ui/Sheet";
 import { showToast } from "@/ui/toast";
 import { RowButton } from "@/ui/RowButton";
 import { ArticleIcon } from "@/ui/ArticleIcon";
 import { byName } from "@/domain/slug";
+import { hiddenDetail } from "@/common/format";
 const t = texts.manage.articles;
 /**
- * Articles : recherche, filtre par catégorie, doublons probables en tête
- * (« Fusionner » ou « Ce ne sont pas des doublons »), création d'un article.
+ * Articles : recherche, filtre par catégorie et filtre « Cachés » (s'il y en a),
+ * doublons probables en tête (« Fusionner » ou « Ce ne sont pas des doublons »),
+ * création d'un article. Un article caché le dit sous son nom.
  */
 export function ArticlesPage() {
   const data = useListData();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [categoryId, setCategoryId] = useState<ID>("");
+  // Filtre « Cachés » : seulement les articles cachés, pour les ré-afficher.
+  const [hiddenOnly, setHiddenOnly] = useState(false);
   const [creating, setCreating] = useState(false);
   const [merging, setMerging] = useState<[Article, Article] | null>(null);
 
   const view = useMemo(() => {
     if (!data) return undefined;
     const inCategory = data.articles.filter(
-      (a) => !categoryId || a.categoryId === categoryId,
+      (a) =>
+        (!categoryId || a.categoryId === categoryId) &&
+        (!hiddenOnly || a.hidden),
     );
     const shown = query.trim()
       ? searchArticles(query, inCategory, data.purchaseCounts).map(
           (r) => r.article,
         )
       : [...inCategory].sort(byName);
-    return { shown };
-  }, [data, query, categoryId]);
+    return { shown, anyHidden: data.articles.some((a) => a.hidden) };
+  }, [data, query, categoryId, hiddenOnly]);
   // Hors du calcul ci-dessus : ne se refait pas à chaque lettre tapée.
   const articles = data?.articles;
   const duplicates = useMemo(
@@ -63,16 +71,30 @@ export function ArticlesPage() {
           onChange={setCategoryId}
           placeholder={t.allCategories}
         />
+        {(view?.anyHidden === true || hiddenOnly) && (
+          <div>
+            <Chip
+              selected={hiddenOnly}
+              className="inline-flex items-center gap-1.5"
+              onClick={() => {
+                setHiddenOnly(!hiddenOnly);
+              }}
+            >
+              <EyeOff className="size-4" aria-hidden />
+              {t.hiddenFilter}
+            </Chip>
+          </div>
+        )}
       </div>
 
       {data && view && (
         <>
-          {duplicates.length > 0 && !query && !categoryId && (
+          {duplicates.length > 0 && !query && !categoryId && !hiddenOnly && (
             <Section title={t.duplicates}>
               <p className="px-4 pt-3 text-sm text-warning">
                 {t.duplicatesHint}
               </p>
-              <ul className="divide-y divide-border/50">
+              <ul>
                 {duplicates.map(([a, b]) => (
                   <li
                     key={`${a.id}-${b.id}`}
@@ -120,18 +142,16 @@ export function ArticlesPage() {
             {view.shown.length === 0 ? (
               <EmptyHint inset>{t.noResult}</EmptyHint>
             ) : (
-              <ul className="divide-y divide-border/50">
+              <ul>
                 {view.shown.map((article) => {
                   const category = data.categoryById.get(article.categoryId);
                   return (
                     <li key={article.id}>
                       <RowButton
                         to={manageArticlePath(article.id)}
-                        icon={
-                          <ArticleIcon article={article} category={category} />
-                        }
+                        icon={<ArticleIcon article={article} />}
                         title={article.name}
-                        detail={category?.name}
+                        detail={hiddenDetail(article, category?.name)}
                         chevron
                       />
                     </li>

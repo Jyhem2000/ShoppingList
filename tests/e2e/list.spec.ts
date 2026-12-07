@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
   addToList,
   aisleNames,
+  longPress,
   backToList,
   check,
   enterApp,
@@ -87,18 +88,21 @@ test("2. ajout éclair, article déjà présent, création d'un article inconnu"
     line(page, "Pommes").filter({ hasText: fr.list.typesOne("Granny Smith") }),
   ).toContainText("3");
 
-  // Suggestion par type : « pommes gal » propose « Pommes · Gala ».
-  await page
-    .getByRole("textbox", { name: fr.list.addPlaceholder })
-    .fill("pommes gal");
+  // Suggestion par type : « pommes gal » propose « Pommes · Gala ». Touchée au doigt
+  // par-dessus les lignes de la liste : la suggestion est choisie (pas la ligne dessous)
+  // et le champ garde le focus.
+  await input.fill("pommes gal");
   await page
     .getByRole("button", {
       name: new RegExp(`^${fr.list.withType("Pommes", "Gala")}`),
     })
-    .click();
+    .tap();
   await expect(
     line(page, "Pommes").filter({ hasText: fr.list.typesOne("Gala") }),
   ).toBeVisible();
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue("");
 
   // Catalogue : toucher un article déjà présent montre toutes ses lignes ; une autre sorte
   // s'y ajoute avec la quantité par défaut, réglable sur place.
@@ -162,7 +166,7 @@ test("3. liste par catégorie ; la première course construit le magasin, la sui
   await place.getByRole("button", { name: fr.guide.ok }).click();
   await expect(place).toBeHidden();
 
-  // On coche dans l'ordre du parcours, « Rayon suivant » à chaque changement de rayon.
+  // On coche dans l'ordre du parcours, « Changer de rayon » à chaque changement de rayon.
   await line(page, "Pommes").click();
   const next = page.getByRole("dialog", { name: fr.tips.next });
   await next.getByRole("button", { name: fr.guide.ok }).click();
@@ -188,7 +192,7 @@ test("3. liste par catégorie ; la première course construit le magasin, la sui
 
   // La course suivante : rangée par rayon, dans l'ordre du parcours, rien à placer.
   await addToList(page, "beurre, bananes");
-  // Les deux lignes d'abord : chacune décale « C'est parti », qui raterait le clic.
+  // Les deux lignes d'abord : chacune décale « Commencer les courses », qui raterait le clic.
   await expect(line(page, "Bananes")).toBeVisible();
   await startShopping(page, "Marché");
   await expect(line(page, "Bananes")).toBeVisible();
@@ -198,6 +202,44 @@ test("3. liste par catégorie ; la première course construit le magasin, la sui
   await expect(
     page.getByRole("button", { name: fr.shopping.nextAisle }),
   ).toBeHidden();
+  // Des rayons enregistrés à parcourir : la bulle de l'appui long qui corrige un rayon.
+  const move = page.getByRole("dialog", { name: fr.tips.move });
+  await move.getByRole("button", { name: fr.guide.ok }).click();
+  await expect(move).toBeHidden();
+
+  // Les bananes prises, le beurre n'est pas à la Crèmerie : on ne sait pas encore où
+  // il est. Appui long, « À placer », seulement cet article : aucun rayon ne s'ouvre.
+  await check(page, "Bananes");
+  await longPress(page, "Beurre");
+  const sheet = page.getByRole("dialog", {
+    name: fr.shopping.move.title("Beurre"),
+  });
+  await expect(sheet).toContainText(fr.shopping.move.unplacedHint);
+  await sheet
+    .getByRole("button", { name: new RegExp(`^${fr.aisles.unplaced}`) })
+    .click();
+  // Le panneau change de titre : « Ranger dans « À placer » ».
+  const scope = page.getByRole("button", {
+    name: fr.shopping.move.onlyArticle("Beurre"),
+  });
+  await scope.click();
+  await expect(scope).toBeHidden();
+  const unplaced = page.locator(
+    `main section[aria-label^="${fr.aisles.unplaced}"]`,
+  );
+  await expect(unplaced.getByRole("button", { name: /^Beurre/ })).toBeVisible();
+  // La Crèmerie, sans rien à prendre, ne s'affiche plus ; le parcours ne change pas.
+  await expect
+    .poll(() => aisleNames(page))
+    .toEqual([fr.aisles.unplaced, aisle("fruits")]);
+
+  // Au rayon où il est : « Changer de rayon », puis la coche le range là. Ce rayon
+  // sans catégorie prend le nom de l'article qu'il contient.
+  await nextAisle(page);
+  await check(page, "Beurre");
+  await expect
+    .poll(() => aisleNames(page))
+    .toEqual([aisle("fruits"), `${fr.aisles.kicker} : Beurre`]);
 });
 test("6. les données restent après un rechargement", async ({ page }) => {
   await enterApp(page);
@@ -205,4 +247,59 @@ test("6. les données restent après un rechargement", async ({ page }) => {
   await expect(line(page, "Pommes")).toContainText("1,5 kg");
   await page.reload();
   await expect(line(page, "Pommes")).toContainText("1,5 kg");
+});
+
+test("7. cacher les articles d'une catégorie, puis en retrouver un par la recherche", async ({
+  page,
+}) => {
+  await enterApp(page);
+  const baby = category("bebe");
+  const babyCard = page.getByRole("button", { name: new RegExp(`^${baby}`) });
+
+  // Réglages → Catégories → Bébé → « Cacher ses articles ».
+  await page.getByRole("link", { name: fr.tabs.settings }).click();
+  await page
+    .getByRole("link", { name: new RegExp(`^${fr.manage.categories.title}`) })
+    .click();
+  await babyCard.click();
+  const sheet = page.getByRole("dialog", { name: baby });
+  const hide = sheet.getByRole("switch", { name: fr.manage.categories.hide });
+  await hide.click();
+  await expect(hide).toBeChecked();
+  await sheet.getByRole("button", { name: fr.manage.categories.done }).click();
+  await expect(babyCard).toContainText(fr.manage.categories.masked);
+
+  // Catalogue : plus de catégorie Bébé.
+  await page.getByRole("link", { name: fr.tabs.catalog }).click();
+  await expect(
+    page.getByRole("button", { name: new RegExp(`^${category("fruits")}`) }),
+  ).toBeVisible();
+  await expect(babyCard).toHaveCount(0);
+
+  // Barre d'ajout : les couches restent proposées, marquées « Caché » ; choisies,
+  // elles s'ajoutent et sont ré-affichées.
+  await page.getByRole("link", { name: fr.tabs.list }).click();
+  const input = page.getByRole("textbox", { name: fr.list.addPlaceholder });
+  await input.fill("couch");
+  const couches = page.getByRole("button", { name: /^Couches/ });
+  await expect(couches).toContainText(fr.manage.article.hidden);
+  await couches.click();
+  await expect(line(page, "Couches")).toBeVisible();
+
+  // Réglages → Articles → « Cachés » : les couches n'y sont plus.
+  await page.getByRole("link", { name: fr.tabs.settings }).click();
+  await page
+    .getByRole("link", { name: new RegExp(`^${fr.manage.articles.title}`) })
+    .click();
+  await page
+    .getByRole("button", { name: fr.manage.articles.hiddenFilter })
+    .click();
+  await expect(page.getByRole("link", { name: /^Lingettes/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Couches/ })).toHaveCount(0);
+
+  // La catégorie revient au catalogue, avec les couches seulement.
+  await page.getByRole("link", { name: fr.tabs.catalog }).click();
+  await babyCard.click();
+  await expect(page.getByRole("button", { name: /Couches$/ })).toBeVisible();
+  await expect(page.locator("main").getByRole("button")).toHaveCount(1);
 });

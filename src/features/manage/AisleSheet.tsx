@@ -41,6 +41,7 @@ export function AisleSheet({
   categories,
   categoryById,
   weights,
+  exceptions,
   onClose,
 }: {
   aisle: Aisle;
@@ -49,6 +50,8 @@ export function AisleSheet({
   categoryById: ReadonlyMap<ID, Category>;
   /** Achats par catégorie, pour le titre des rayons sans nom. */
   weights: ReadonlyMap<string, number>;
+  /** Articles en exception par rayon, pour le titre des rayons sans catégorie. */
+  exceptions: ReadonlyMap<ID, string[]>;
   onClose: () => void;
 }) {
   const [step, setStep] = useState<Step>("edit");
@@ -63,7 +66,8 @@ export function AisleSheet({
     .sort(byName);
   // Jamais « À placer » : ses catégories n'en sortiraient plus.
   const others = aisles.filter((a) => a.id !== aisle.id && !a.isUnsorted);
-  const textOf = (a: Aisle) => aisleText(a, categoryById, weights);
+  const textOf = (a: Aisle) =>
+    aisleText(a, categoryById, weights, exceptions.get(a.id));
   const text = textOf(aisle);
 
   const setRole = (
@@ -203,7 +207,7 @@ export function AisleSheet({
                         setRole(category.id, primary ? "secondary" : "primary");
                       }}
                       className={cn(
-                        "flex min-h-11 items-center gap-1.5 rounded-l-full border border-r-0 py-1 pr-2 pl-3 text-sm font-semibold",
+                        "flex min-h-11 items-center gap-1.5 rounded-l-full border border-r-0 py-1 pr-2 pl-3 text-sm font-semibold hover:brightness-95",
                         primary
                           ? cn(
                               palette[color].border,
@@ -223,7 +227,7 @@ export function AisleSheet({
                         setRole(category.id, "none");
                       }}
                       className={cn(
-                        "flex min-h-11 items-center rounded-r-full border border-l-0 pr-2.5 pl-1",
+                        "flex min-h-11 items-center rounded-r-full border border-l-0 pr-2.5 pl-1 hover:brightness-95",
                         primary
                           ? cn(
                               palette[color].border,

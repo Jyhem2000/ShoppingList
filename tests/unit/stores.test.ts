@@ -11,10 +11,13 @@ import {
   setAisleCategoryRole,
 } from "@/db/stores";
 import type { Aisle } from "@/domain/model";
+import { paletteColors } from "@/domain/palette";
 import {
   categoryRole,
+  freeAisleColor,
   setCategoryRole,
   unattachedCategories,
+  withPrimaryCategory,
 } from "@/domain/stores";
 
 function aisle(id: string, categories: Aisle["categories"]): Aisle {
@@ -100,6 +103,52 @@ async function setup() {
   return { db, store, byName, category };
 }
 
+describe("rayon qui reçoit sa première catégorie", () => {
+  const colored = (id: string, color: string): Aisle => ({
+    ...aisle(id, [{ categoryId: id, primary: true }]),
+    color,
+  });
+
+  it("prend l'icône de la catégorie et la première couleur libre du magasin", () => {
+    const store = [colored("pain", "sauge"), colored("fruits", "ble")];
+    expect(
+      withPrimaryCategory(
+        { ...aisle("neuf", []), icon: "shopping-basket" },
+        { id: "viande", icon: "beef" },
+        store,
+      ),
+    ).toMatchObject({ icon: "beef", color: "corail" });
+  });
+
+  it("toutes les couleurs prises : la moins prise, jamais le gris", () => {
+    const all = paletteColors
+      .filter((c) => c !== "gris")
+      .map((c) => colored(c, c));
+    expect(freeAisleColor([...all, colored("x", "sauge")])).toBe("ble");
+    expect(freeAisleColor([colored("a", "gris")])).toBe("sauge");
+  });
+
+  it("un rayon ajouté à la main, déjà coloré : l'icône de la catégorie, sa couleur", () => {
+    expect(
+      withPrimaryCategory(
+        { ...aisle("ajouté", []), icon: "shopping-basket", color: "ciel" },
+        { id: "viande", icon: "beef" },
+        [],
+      ),
+    ).toMatchObject({ icon: "beef", color: "ciel" });
+  });
+
+  it("un rayon déjà décoré garde son icône et sa couleur", () => {
+    expect(
+      withPrimaryCategory(
+        { ...aisle("frais", []), icon: "milk", color: "ciel" },
+        { id: "yaourts", icon: "cup-soda" },
+        [],
+      ),
+    ).toMatchObject({ icon: "milk", color: "ciel" });
+  });
+});
+
 describe("édition d'un magasin", () => {
   it("supprimer un rayon : ses catégories principales vont dans un rayon secondaire si demandé", async () => {
     const { db, store, byName, category } = await setup();
@@ -168,7 +217,7 @@ describe("édition d'un magasin", () => {
     expect(categoryRole(byName("Boulangerie"), glaces.id)).toBe("none");
     expect(await deleteStore(db, copy.id)).toBe("deleted");
     expect(await db.aisles.where("storeId").equals(copy.id).count()).toBe(0);
-    // Plus de magasin : le prochain « C'est parti » en fera créer un.
+    // Plus de magasin : le prochain « Commencer les courses » en fera créer un.
     expect(await deleteStore(db, store.id)).toBe("deleted");
     expect(await db.stores.count()).toBe(0);
   });

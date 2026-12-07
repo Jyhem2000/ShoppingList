@@ -14,10 +14,14 @@ import {
   learnArticleOrder,
 } from "@/domain/shopping";
 import {
+  DEFAULT_AISLE_STYLE,
+  firstCategoryStyle,
   insertAisleAfter,
+  isBareAisle,
   isFreshEmptyAisle,
   newAisle,
   placementScope,
+  primaryAisleOf,
   withPrimaryCategory,
 } from "@/domain/stores";
 import type { PurchaseHistory } from "@/domain/history";
@@ -195,6 +199,51 @@ async function aislesWithOverrides(
   return new Set(overrides.map((o) => o.aisleId));
 }
 
+/**
+ * Rayons qui rangent l'article aujourd'hui : celui de son exception et le rayon
+ * principal de sa catégorie. Une correction peut les vider.
+ */
+async function aislesHolding(
+  database: ShoppingDatabase,
+  storeId: ID,
+  article: Pick<Article, "id" | "categoryId">,
+): Promise<ID[]> {
+  const override = await database.overrides
+    .where("storeId")
+    .equals(storeId)
+    .filter((o) => o.articleId === article.id)
+    .first();
+  const primary = primaryAisleOf(
+    (await storeAisles(database, storeId)).filter((a) => !a.isUnsorted),
+    article.categoryId,
+  );
+  return [override?.aisleId, primary?.id].filter((id) => id !== undefined);
+}
+
+/**
+ * Rayons vidés par une correction : ils reprennent le style d'un rayon neuf, pour
+ * prendre celui du prochain article qu'on y cochera ; la clôture les supprime s'ils
+ * sont restés vides (`isFreshEmptyAisle`).
+ */
+async function resetBareAisles(
+  database: ShoppingDatabase,
+  storeId: ID,
+  ids: readonly ID[],
+  now: number,
+): Promise<void> {
+  const withOverrides = await aislesWithOverrides(database, storeId);
+  const aisles = await database.aisles.bulkGet([...new Set(ids)]);
+  await database.aisles.bulkUpdate(
+    aisles
+      .filter((aisle) => aisle !== undefined)
+      .filter((aisle) => isBareAisle(aisle, withOverrides))
+      .map((aisle) => ({
+        key: aisle.id,
+        changes: { ...DEFAULT_AISLE_STYLE, updatedAt: now },
+      })),
+  );
+}
+
 /** Nouveau rayon sans nom, juste après `afterId` (en tête si absent). */
 async function openAisleAfter(
   database: ShoppingDatabase,
@@ -219,7 +268,7 @@ async function openAisleAfter(
 }
 
 /**
- * « Rayon suivant » : ouvre un rayon juste après le rayon en cours, qui
+ * « Changer de rayon » : ouvre un rayon juste après le rayon en cours, qui
  * devient le rayon en cours. Si le rayon en cours vient d'être ouvert et est encore
  * vide, il sert tel quel : jamais deux rayons vides à la suite.
  */
@@ -256,8 +305,9 @@ export async function openNextAisle(
 /**
  * Cocher un article de « À placer » : il est rangé dans le rayon en cours
  * (ouvert en tête du magasin s'il n'y en a pas encore) — toute sa catégorie, ou lui
- * seul (`placementScope`) —, puis coché. Un rayon qui reçoit sa première catégorie
- * prend son icône et sa couleur. Renvoie le rayon choisi.
+ * seul (`placementScope`) —, puis coché. Un rayon neuf qui reçoit sa première
+ * catégorie, ou son premier article, en prend l'icône (celle de sa catégorie) et une
+ * couleur libre du magasin. Renvoie le rayon choisi.
  */
 export async function placeAndCheck(
   database: ShoppingDatabase,
@@ -284,23 +334,38 @@ export async function placeAndCheck(
         (await openAisleAfter(database, session.storeId, undefined, now));
       const category = await database.categories.get(article.categoryId);
       if (placementScope(category, aisles) === "category" && category) {
+        const secondary = target.categories.some(
+          (c) => c.categoryId === category.id && !c.primary,
+        );
         await setArticleOverride(database, session.storeId, article);
         await database.aisles.update(target.id, {
-          ...withPrimaryCategory(target, category),
+          ...withPrimaryCategory(target, category, aisles),
           updatedAt: now,
         });
         const current = await database.sessions.get(session.id);
         await database.sessions.update(session.id, {
           placedCategories: [
             ...(current?.placedCategories ?? []),
-            { categoryId: category.id, at: now },
+            {
+              categoryId: category.id,
+              at: now,
+              ...(secondary && { secondary }),
+            },
           ],
         });
-      } else
+      } else {
         await setArticleOverride(database, session.storeId, article, {
           aisleId: target.id,
           aisles,
         });
+        // Rayon neuf qui ne reçoit que cet article : il prend quand même un style.
+        const style = firstCategoryStyle(target, category?.icon, aisles);
+        if (style.icon !== target.icon || style.color !== target.color)
+          await database.aisles.update(target.id, {
+            ...style,
+            updatedAt: now,
+          });
+      }
       await checkItem(database, session, item, target.id, now);
       return target.id;
     },
@@ -392,7 +457,7 @@ export async function closeSession(
     async () => {
       const session = await database.sessions.get(sessionId);
       if (session?.status !== "open") return;
-      // Rayons ouverts par « Rayon suivant » restés vides : ils n'apprennent rien. Le
+      // Rayons ouverts par « Changer de rayon » restés vides : ils n'apprennent rien. Le
       // rayon en cours peut en faire partie : on l'oublie aussi, pour qu'une réouverture
       // range la suite après le rayon de la dernière coche, pas en tête du magasin.
       const withOverrides = await aislesWithOverrides(
@@ -525,7 +590,8 @@ export type MoveScope = "article" | "category";
 /**
  * Déplacer un article vers un autre rayon de ce magasin : exception pour cet
  * article seul, ou ce rayon devient le rayon principal de toute sa catégorie
- * (l'ancien devient secondaire). Les achats de la session en cours suivent.
+ * (l'ancien devient secondaire). Les achats de la session en cours suivent ; un rayon vidé reprend le style
+ * d'un rayon neuf (`resetBareAisles`).
  */
 export async function moveArticle(
   database: ShoppingDatabase,
@@ -543,6 +609,7 @@ export async function moveArticle(
     "rw",
     [database.overrides, database.aisles, database.purchases],
     async () => {
+      const holding = await aislesHolding(database, storeId, article);
       if (scope === "article")
         await setArticleOverride(database, storeId, article, {
           aisleId,
@@ -559,12 +626,66 @@ export async function moveArticle(
           now,
         );
       }
+      await resetBareAisles(database, storeId, holding, now);
       if (sessionId)
         await database.purchases
           .where("sessionId")
           .equals(sessionId)
           .filter((p) => p.articleId === article.id)
           .modify({ aisleId });
+    },
+  );
+}
+
+/**
+ * Corriger un article mal rangé sans savoir encore où il est : il revient dans
+ * « À placer » (exception vers « À placer » pour lui seul, ou sa catégorie quitte son
+ * rayon principal), et sera rangé dans le rayon en cours quand on le cochera. Ni
+ * l'ordre des rayons ni le rayon en cours ne changent ; les achats déjà faits restent
+ * où ils ont été cochés. Un rayon vidé reprend le style d'un rayon neuf
+ * (`resetBareAisles`).
+ */
+export async function moveArticleToUnplaced(
+  database: ShoppingDatabase,
+  input: {
+    storeId: ID;
+    article: Pick<Article, "id" | "categoryId">;
+    scope: MoveScope;
+  },
+  now = Date.now(),
+): Promise<void> {
+  const { storeId, article, scope } = input;
+  await database.transaction(
+    "rw",
+    [database.overrides, database.aisles, database.categories],
+    async () => {
+      await ensureUnsortedAisle(database, storeId, now);
+      const holding = await aislesHolding(database, storeId, article);
+      const aisles = await storeAisles(database, storeId);
+      const unsorted = aisles.find((aisle) => aisle.isUnsorted);
+      if (scope === "article") {
+        if (unsorted)
+          await setArticleOverride(database, storeId, article, {
+            aisleId: unsorted.id,
+            aisles,
+          });
+      } else {
+        await setArticleOverride(database, storeId, article);
+        const primary = primaryAisleOf(
+          aisles.filter((aisle) => !aisle.isUnsorted),
+          article.categoryId,
+        );
+        if (primary)
+          await setAisleCategoryRole(
+            database,
+            storeId,
+            primary.id,
+            article.categoryId,
+            "none",
+            now,
+          );
+      }
+      await resetBareAisles(database, storeId, holding, now);
     },
   );
 }

@@ -132,8 +132,6 @@ export interface SharedCategory {
   /** Référence : son slug. */
   r: string;
   n: string;
-  /** Couleur (palette). */
-  co: string;
   i?: string;
 }
 
@@ -242,7 +240,6 @@ function sharedLines(
     categories.set(category.slug, {
       r: category.slug,
       n: category.name,
-      co: category.color,
       ...(category.icon && { i: category.icon }),
     });
     return category.slug;
@@ -377,11 +374,7 @@ function validShared(value: unknown): Shared | undefined {
   });
   const categories = (Array.isArray(list.c) ? list.c : []).filter(
     (c: Partial<SharedCategory> | null) =>
-      isObject(c) &&
-      isString(c.r) &&
-      isLabel(c.n) &&
-      isString(c.co) &&
-      optional(c.i, isString),
+      isObject(c) && isString(c.r) && isLabel(c.n) && optional(c.i, isString),
   );
   const units = (Array.isArray(list.u) ? list.u : []).filter(
     (u: Partial<SharedUnit> | null) =>
@@ -433,8 +426,9 @@ export interface CategoryDesc {
   catalogKey?: string;
   slug: string;
   name: string;
-  color: string;
   icon?: string;
+  /** Icône du catalogue : connue seulement pour une catégorie du catalogue de départ. */
+  cover?: string;
   /** Unité suggérée pour un nouvel article de la catégorie (clé catalogue). */
   unitKey?: string;
 }
@@ -499,8 +493,8 @@ export interface CatalogSource extends CatalogTexts {
   })[];
   categories: readonly (CatalogCategoryTexts & {
     unit: string;
-    color: string;
     icon?: string;
+    cover?: string;
   })[];
   units: readonly (CatalogUnitTexts & {
     dimension: Dimension;
@@ -534,8 +528,8 @@ export function buildImportCatalog(
       {
         catalogKey: category.key,
         ...categoryTexts(category, language),
-        color: category.color,
         icon: category.icon,
+        cover: category.cover,
         unitKey: category.unit,
       },
     ]),
@@ -609,7 +603,7 @@ export type ImportMatch =
   | { kind: "known"; articleId: ID }
   /** Ressemblant (recherche) : à confirmer. */
   | { kind: "probable"; articleId: ID }
-  /** Non reconnu : candidats proposés (« Peut-être chez toi »). */
+  /** Non reconnu : candidats proposés (« Peut-être chez vous »). */
   | { kind: "unknown"; candidates: ID[] };
 
 export interface ImportLine {
@@ -661,7 +655,7 @@ export function resolveImport(
   const categoryDesc = (ref: string): CategoryDesc => {
     const own = shared.c?.find((c) => c.r === ref);
     return own
-      ? { slug: own.r, name: own.n, color: own.co, icon: own.i }
+      ? { slug: own.r, name: own.n, icon: own.i }
       : (catalog.categories.get(ref) ?? fallbackCategory);
   };
   const knownUnit = (ref: string) =>
@@ -902,7 +896,6 @@ function catalogCategory(catalog: ImportCatalog, key: string): CategoryDesc {
       catalogKey: key,
       slug: key,
       name: capitalize(key),
-      color: "gris",
     }
   );
 }
@@ -923,7 +916,7 @@ function catalogUnit(catalog: ImportCatalog, key: string): UnitDesc {
 }
 
 /**
- * « Peut-être chez toi » : les articles du destinataire qui ont la même
+ * « Peut-être chez vous » : les articles du destinataire qui ont la même
  * icône et la même catégorie, puis la même icône, puis la même catégorie ; à rang égal,
  * les plus achetés d'abord. Cinq au plus.
  */

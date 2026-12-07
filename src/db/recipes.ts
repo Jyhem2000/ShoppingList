@@ -20,8 +20,8 @@ export type RecipeInput = Pick<
 
 /** Rendement par défaut d'une nouvelle recette : 4 personnes (« 4 people »). */
 export const DEFAULT_YIELD: Recipe["yield"] = {
-  quantity: 4,
-  unit: texts.recipes.yieldUnits[0] ?? "",
+  quantity: texts.recipes.yieldUnits[0]?.usual ?? 4,
+  unit: texts.recipes.yieldUnits[0]?.unit ?? "",
 };
 
 export async function createRecipe(

@@ -18,8 +18,12 @@ import {
   recipeMerge,
   scaleRecipe,
   uniqueRecipeName,
+  usualYield,
   yieldLabel,
 } from "@/domain/recipes";
+import { en } from "@/i18n/en";
+import { es } from "@/i18n/es";
+import { fr } from "@/i18n/fr";
 import { unit, units } from "./fixtures";
 
 const ingredient = (
@@ -101,6 +105,24 @@ describe("recalcul d'une recette", () => {
       [1, "pot"],
       [2.5, "kg"],
     ]);
+  });
+});
+
+describe("unité de rendement choisie", () => {
+  it("remet la quantité habituelle d'une unité proposée, rien pour une unité libre", () => {
+    const proposed = fr.recipes.yieldUnits;
+    expect(usualYield("personnes", proposed)).toBe(4);
+    expect(usualYield("Cake", proposed)).toBe(1);
+    expect(usualYield("pièces", proposed)).toBe(12);
+    expect(usualYield("cookies", proposed)).toBeUndefined();
+  });
+
+  it("les unités proposées se répondent d'une langue à l'autre : même rang, même quantité", () => {
+    // Changer de langue traduit l'unité d'une recette par son rang dans la liste.
+    const usual = (units: readonly { usual: number }[]) =>
+      units.map((item) => item.usual);
+    expect(usual(en.recipes.yieldUnits)).toEqual(usual(fr.recipes.yieldUnits));
+    expect(usual(es.recipes.yieldUnits)).toEqual(usual(fr.recipes.yieldUnits));
   });
 });
 

@@ -67,7 +67,7 @@ export function UnitsPage() {
         if (inGroup.length === 0) return null;
         return (
           <Section key={group} title={groupLabel[group]} className="last:pb-6">
-            <ul className="divide-y divide-border/50">
+            <ul>
               {inGroup.map((unit) => (
                 <li key={unit.id}>
                   <RowButton

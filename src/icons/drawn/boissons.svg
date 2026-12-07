@@ -7,10 +7,10 @@
   <rect width="2.4" height="3" x="14.8" y="2" fill="#8a4a1a" rx="0.8"/>
   <rect width="2.8" height="1.4" x="14.6" y="1.4" fill="#d4a03a" rx="0.6"/>
   <rect width="0.8" height="6" x="14.8" y="5" fill="#b06a30" rx="0.4"/>
-  <rect width="4" height="8" x="20" y="4" fill="#dfeaf2" rx="1.4"/>
-  <rect width="2.4" height="3" x="20.8" y="2" fill="#dfeaf2" rx="0.8"/>
+  <rect width="4" height="8" x="20" y="4" fill="#e8892a" rx="1.4"/>
+  <rect width="2.4" height="3" x="20.8" y="2" fill="#e8892a" rx="0.8"/>
   <rect width="2.8" height="1.4" x="20.6" y="1.4" fill="#d4a03a" rx="0.6"/>
-  <rect width="0.8" height="6" x="20.8" y="5" fill="#ffffff" rx="0.4"/>
+  <rect width="0.8" height="6" x="20.8" y="5" fill="#f6b060" rx="0.4"/>
   <path fill="#d6342b" d="M3 11h26l-1.4 16.4c-.1 1.4-1.2 2.4-2.6 2.4H7c-1.4 0-2.5-1-2.6-2.4z"/>
   <clipPath id="cr1">
   <path fill="#000" d="M3 11h26l-1.4 16.4c-.1 1.4-1.2 2.4-2.6 2.4H7c-1.4 0-2.5-1-2.6-2.4z"/>

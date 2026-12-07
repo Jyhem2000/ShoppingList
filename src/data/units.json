@@ -231,7 +231,7 @@
       "fr": {
         "singular": "bouteille",
         "plural": "bouteilles",
-        "abbr": "bouteille"
+        "abbr": "bout."
       },
       "en": {
         "singular": "bottle",
@@ -241,16 +241,16 @@
       "es": {
         "singular": "botella",
         "plural": "botellas",
-        "abbr": "botella"
+        "abbr": "bot."
       }
     },
     "dimension": "other",
     "group": "container",
     "step": 1,
     "aliases": {
-      "fr": ["bout.", "btl"],
+      "fr": ["btl"],
       "en": ["btl"],
-      "es": ["bot.", "botellín", "botellines"]
+      "es": ["botellín", "botellines"]
     }
   },
   {
@@ -297,7 +297,7 @@
       "es": {
         "singular": "paquete",
         "plural": "paquetes",
-        "abbr": "paquete"
+        "abbr": "paq."
       }
     },
     "dimension": "other",
@@ -306,7 +306,7 @@
     "aliases": {
       "fr": ["pqt"],
       "en": ["pkt", "package", "packages", "box", "boxes"],
-      "es": ["paq.", "caja", "cajas"]
+      "es": ["caja", "cajas"]
     }
   },
   {
@@ -371,7 +371,7 @@
       "fr": {
         "singular": "barquette",
         "plural": "barquettes",
-        "abbr": "barquette"
+        "abbr": "barq."
       },
       "en": {
         "singular": "tray",
@@ -381,16 +381,16 @@
       "es": {
         "singular": "bandeja",
         "plural": "bandejas",
-        "abbr": "bandeja"
+        "abbr": "band."
       }
     },
     "dimension": "other",
     "group": "container",
     "step": 1,
     "aliases": {
-      "fr": ["barq."],
+      "fr": [],
       "en": ["punnet", "punnets"],
-      "es": ["band."]
+      "es": []
     }
   },
   {

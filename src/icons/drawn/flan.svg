@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <ellipse cx="16" cy="25.6" rx="12" ry="2.8" fill="#d8dde4"/>
-  <ellipse cx="16" cy="25" rx="10.4" ry="2.1" fill="#eef1f4"/>
-  <path fill="#f6d06a" d="M9.2 24.4l2-12.4h9.6l2 12.4c-1.6.8-4.2 1.2-6.8 1.2s-5.2-.4-6.8-1.2z"/>
-  <path fill="#e8b84a" d="M18.6 12h2.2l2 12.4c-.8.4-1.8.7-2.8.9z"/>
-  <ellipse cx="16" cy="12" rx="4.8" ry="1.4" fill="#8a3e14"/>
-  <path fill="#9a4a1a" d="M11.2 12c0 1.4.2 2.8.6 3.6c.4-.8.6-1.6.8-2.6c.2 1.6.4 2.6.8 3.2c.4-.8.6-2 .8-3c.4 1.2 1 2 1.6 2.4c.6-.6 1-1.6 1.2-2.6c.2 1 .6 1.8 1 2.2c.4-.6.6-1.6.8-2.6c.2.8.6 1.4 1 1.8c.4-.6.6-1.4.6-2.4z"/>
+  <g data-rim="1">
+    <ellipse cx="16" cy="25.6" rx="12" ry="2.8" fill="#a1abb9" stroke="#a1abb9" stroke-width="1.4" stroke-linejoin="round" />
+    <ellipse cx="16" cy="25" rx="10.4" ry="2.1" fill="#a4aab1" stroke="#a4aab1" stroke-width="1.4" stroke-linejoin="round" />
+    <path d="M9.2 24.4l2-12.4h9.6l2 12.4c-1.6.8-4.2 1.2-6.8 1.2s-5.2-.4-6.8-1.2z" fill="#ddb751" stroke="#ddb751" stroke-width="1.4" stroke-linejoin="round" />
+    <path d="M18.6 12h2.2l2 12.4c-.8.4-1.8.7-2.8.9z" fill="#e5b547" stroke="#e5b547" stroke-width="1.4" stroke-linejoin="round" />
+    <ellipse cx="16" cy="12" rx="4.8" ry="1.4" fill="#6e3210" stroke="#6e3210" stroke-width="1.4" stroke-linejoin="round" />
+    <path d="M11.2 12c0 1.4.2 2.8.6 3.6c.4-.8.6-1.6.8-2.6c.2 1.6.4 2.6.8 3.2c.4-.8.6-2 .8-3c.4 1.2 1 2 1.6 2.4c.6-.6 1-1.6 1.2-2.6c.2 1 .6 1.8 1 2.2c.4-.6.6-1.6.8-2.6c.2.8.6 1.4 1 1.8c.4-.6.6-1.4.6-2.4z" fill="#7b3b15" stroke="#7b3b15" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <ellipse cx="16" cy="25.6" rx="12" ry="2.8" fill="#d8dde4" />
+  <ellipse cx="16" cy="25" rx="10.4" ry="2.1" fill="#eef1f4" />
+  <path fill="#f6d06a" d="M9.2 24.4l2-12.4h9.6l2 12.4c-1.6.8-4.2 1.2-6.8 1.2s-5.2-.4-6.8-1.2z" />
+  <path fill="#e8b84a" d="M18.6 12h2.2l2 12.4c-.8.4-1.8.7-2.8.9z" />
+  <ellipse cx="16" cy="12" rx="4.8" ry="1.4" fill="#8a3e14" />
+  <path fill="#9a4a1a" d="M11.2 12c0 1.4.2 2.8.6 3.6c.4-.8.6-1.6.8-2.6c.2 1.6.4 2.6.8 3.2c.4-.8.6-2 .8-3c.4 1.2 1 2 1.6 2.4c.6-.6 1-1.6 1.2-2.6c.2 1 .6 1.8 1 2.2c.4-.6.6-1.6.8-2.6c.2.8.6 1.4 1 1.8c.4-.6.6-1.4.6-2.4z" />
 </svg>

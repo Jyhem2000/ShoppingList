@@ -1,9 +1,10 @@
 import { Plus, Search } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { buttonVariants } from "@/ui/buttonVariants";
 import { cn } from "@/ui/utils";
 
 /**
- * Barre d'ajout : fond de l'app, bordure, coins très arrondis, flottante
+ * Barre d'ajout : fond de l'app, contour de champ (`field-frame`), coins arrondis, flottante
  * au-dessus de la barre d'onglets. Texte en 16 px pour éviter le zoom de l'iPhone.
  * Contrôlée (`value`, `onValueChange`) ou autonome.
  *
@@ -71,7 +72,7 @@ export function AddBar({
         setText("");
       }}
       className={cn(
-        "flex items-center gap-2 rounded-full border-2 border-field-border bg-bg py-1 pr-1 pl-4 focus-within:border-primary",
+        "flex items-center gap-2 rounded-lg field-frame bg-bg py-[3px] pr-[3px] pl-4",
         className,
       )}
     >
@@ -105,7 +106,7 @@ export function AddBar({
         type="submit"
         aria-label={addLabel}
         disabled={!text.trim()}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary transition-colors disabled:bg-disabled disabled:text-muted-foreground"
+        className={cn(buttonVariants({ size: "icon" }), "rounded-md")}
       >
         <Plus className="size-5" aria-hidden />
       </button>

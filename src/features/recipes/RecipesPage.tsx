@@ -1,4 +1,6 @@
-import { ChefHat, ClipboardPaste, Plus } from "lucide-react";
+import { ClipboardPaste, Plus } from "lucide-react";
+import { DISH_PREFIX } from "@/icons/pack";
+import { ProductIcon } from "@/ui/ProductIcon";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { recipePath, routes } from "@/app/routes";
@@ -91,7 +93,13 @@ export function RecipesPage() {
         }
       />
       {recipes?.length === 0 ? (
-        <EmptyState icon={<ChefHat />} title={t.emptyTitle} action={actions}>
+        <EmptyState
+          icon={
+            <ProductIcon icon={`${DISH_PREFIX}gratin`} label="" size={52} />
+          }
+          title={t.emptyTitle}
+          action={actions}
+        >
           {t.emptyText}
         </EmptyState>
       ) : (
@@ -108,7 +116,7 @@ export function RecipesPage() {
               {shown.length === 0 ? (
                 <EmptyHint inset>{t.noResult}</EmptyHint>
               ) : (
-                <ul className="divide-y divide-border/50">
+                <ul>
                   {shown.map((recipe) => (
                     <li key={recipe.id}>
                       <RowButton

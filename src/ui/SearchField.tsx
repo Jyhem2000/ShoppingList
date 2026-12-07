@@ -4,8 +4,9 @@ import { texts } from "@/i18n";
 import { cn } from "@/ui/utils";
 
 /**
- * Champ de recherche, le même partout (catalogue, articles, fusion, icônes) : pilule
- * bordée, sans fond propre, loupe à gauche et bouton pour effacer la recherche.
+ * Champ de recherche, le même partout (catalogue, articles, fusion, icônes) : contour
+ * de champ (`field-frame`), sans fond propre, loupe à gauche et bouton pour effacer la
+ * recherche.
  */
 export function SearchField({
   value,
@@ -24,7 +25,7 @@ export function SearchField({
   return (
     <label
       className={cn(
-        "flex h-12 items-center gap-2 rounded-full border-2 border-field-border bg-transparent pr-1 pl-4 focus-within:border-primary",
+        "flex h-12 items-center gap-2 rounded-lg field-frame bg-transparent pr-1 pl-4",
         className,
       )}
     >
@@ -56,7 +57,7 @@ export function SearchField({
             onValueChange("");
             own.current?.focus();
           }}
-          className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground active:bg-surface"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-surface active:bg-surface"
         >
           <X className="size-5" aria-hidden />
         </button>

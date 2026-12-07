@@ -21,14 +21,18 @@ import {
 } from "@/db/stores";
 import type { Aisle, Category, ID } from "@/domain/model";
 import { sortAisles, unattachedCategories } from "@/domain/stores";
-import { type AisleText, aisleText, categoryWeights } from "@/common/format";
+import {
+  type AisleText,
+  aisleText,
+  categoryWeights,
+  exceptionNames,
+} from "@/common/format";
 import { texts } from "@/i18n";
 import { AddButton } from "@/ui/AddButton";
 import { Button } from "@/ui/button";
 import { useGoBack } from "@/ui/navigation";
-import { GroupIcon } from "@/ui/GroupIcon";
 import { EmptyState, Intro, PageHeader, Row, Section } from "@/ui/Page";
-import { palette, paletteColor } from "@/ui/palette";
+import { RouteLeg, routeStop, Station, stationColumn } from "@/ui/Route";
 import { Sheet } from "@/ui/Sheet";
 import { useSortableRow } from "@/ui/sortable";
 import { DragHandle, SortableList } from "@/ui/SortableList";
@@ -51,8 +55,8 @@ type Panel =
   | null;
 
 /**
- * Un magasin : nom, apprentissage de l'ordre, rayons
- * (glisser la poignée pour l'ordre, toucher pour les catégories), catégories non
+ * Un magasin : nom, apprentissage de l'ordre, rayons en stations de la ligne de
+ * parcours (glisser la poignée pour l'ordre, toucher pour les catégories), catégories non
  * rattachées, exceptions par article, suppression.
  */
 export function StorePage() {
@@ -97,7 +101,9 @@ export function StorePage() {
   const articleById = byId(articles);
   const categoryById = byId(categories);
   const weights = categoryWeights(articles, purchaseCounts);
-  const textOf = (aisle: Aisle) => aisleText(aisle, categoryById, weights);
+  const exceptionsOf = exceptionNames(store.id, overrides, articleById);
+  const textOf = (aisle: Aisle) =>
+    aisleText(aisle, categoryById, weights, exceptionsOf.get(aisle.id));
   const unattached = unattachedCategories(aisles, categories);
   const exceptions = overrides.filter((o) => o.storeId === store.id);
 
@@ -242,6 +248,7 @@ export function StorePage() {
           categories={categories}
           categoryById={categoryById}
           weights={weights}
+          exceptions={exceptionsOf}
           onClose={() => {
             setPanel(null);
           }}
@@ -329,28 +336,26 @@ function AisleRow({
     aisle.id,
     !sortable,
   );
-  const color = paletteColor(aisle.color);
   return (
     <li
       {...rowProps}
       className={cn(
-        "flex items-center bg-surface",
-        isDragging && "relative z-10 rounded-xl bg-raised shadow-lg",
+        routeStop,
+        // Station au centre d'une ligne de 56 px, colonne après une marge de 8 px.
+        "flex items-center bg-surface [--stop-center:28px] [--stop-x:28px]",
+        isDragging && "z-10 rounded-xl bg-raised shadow-lg",
       )}
     >
+      {/* Arrêt en train d'être glissé : sa ligne ne suit pas. */}
+      {!isDragging && <RouteLeg />}
       <button
         type="button"
         onClick={onOpen}
-        className="flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2 pl-4 text-left active:bg-raised"
+        className="relative flex min-h-14 min-w-0 flex-1 items-center gap-3 py-2 pl-2 text-left hover:bg-raised active:bg-raised"
       >
-        <span
-          className={cn("h-8 w-1 shrink-0 rounded-full", palette[color].solid)}
-        />
-        <GroupIcon
-          name={aisle.icon}
-          palette={color}
-          className="size-5 shrink-0"
-        />
+        <span className={stationColumn}>
+          <Station icon={aisle.icon} color={aisle.color} />
+        </span>
         <span className="min-w-0 flex-1">
           <span className="line-clamp-2 font-semibold">{text.title}</span>
           <span className="block truncate text-sm text-muted-foreground">

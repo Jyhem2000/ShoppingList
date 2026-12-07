@@ -26,6 +26,17 @@ export async function createArticle(
   return database.transaction("rw", database.articles, async () => {
     const slug = slugify(input.name);
     const existing = await database.articles.where("slug").equals(slug).first();
+    if (existing?.hidden) {
+      // Caché : le créer sous ce nom, c'est le vouloir ; il est ré-affiché.
+      await database.articles.update(existing.id, {
+        hidden: undefined,
+        updatedAt: now,
+      });
+      return {
+        kind: "exists",
+        article: { ...existing, hidden: undefined, updatedAt: now },
+      };
+    }
     if (existing) return { kind: "exists", article: existing };
     const article: Article = {
       id: crypto.randomUUID(),

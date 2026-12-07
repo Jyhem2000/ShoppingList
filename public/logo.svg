@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <title>ShoppingList</title>
-  <rect width="512" height="512" fill="#18181d"/>
-  <g transform="translate(2 -10)" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M92 150h36q22 0 28 22l16 64" fill="none" stroke="#a37ef2" stroke-width="36"/>
-    <path d="M170 236l242-22l-28 122H206z" fill="#a37ef2" stroke="#a37ef2" stroke-width="44"/>
-    <circle cx="226" cy="404" r="28" fill="#a37ef2"/>
-    <circle cx="366" cy="404" r="28" fill="#a37ef2"/>
-    <path d="M214 226l48 56l132-154z" fill="#18181d" stroke="#18181d" stroke-width="84"/>
-    <path d="M214 226l48 56l132-154" fill="none" stroke="#f5c451" stroke-width="52"/>
+  <rect width="512" height="512" fill="#ffffff"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M122 112V304" fill="none" stroke="#5b2a9e" stroke-width="22"/>
+    <path d="M122 304V408" fill="none" stroke="#8e8799" stroke-width="22"/>
+    <circle cx="122" cy="112" r="30" fill="#5b2a9e"/>
+    <circle cx="122" cy="208" r="30" fill="#5b2a9e"/>
+    <circle cx="122" cy="304" r="52" fill="#e8b130"/>
+    <circle cx="122" cy="408" r="26" fill="#ffffff" stroke="#8e8799" stroke-width="16"/>
+    <path d="M202 112h230M202 208h170" fill="none" stroke="#5b2a9e" stroke-width="24"/>
+    <path d="M212 304h220" fill="none" stroke="#e8b130" stroke-width="28"/>
+    <path d="M202 408h196" fill="none" stroke="#8e8799" stroke-width="24"/>
   </g>
 </svg>

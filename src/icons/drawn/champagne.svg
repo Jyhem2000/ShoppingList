@@ -16,14 +16,14 @@
   <rect width="10" height="1.6" x="11" y="21.4" fill="#e0b06a" rx="0.8"/>
   </g>
   <g transform="translate(9.8 8.4) rotate(-38) scale(.82)">
-  <path fill="none" stroke="#fff3d0" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M0 -1C-.9 -2.8 -3 -4 -5.6 -3.8M0 -1C.7 -2.6 2.2 -3.6 3.8 -3.9M-.3 -1.2C-1.4 -3.8 -1.6 -6 -.9 -8M.3 -1.2C1 -3.2 1.4 -4.8 1.1 -6.4"/>
-  <circle cx="-0.6" cy="-9.6" r="0.95" fill="#fff3d0"/>
-  <circle cx="-3.8" cy="-8" r="0.6" fill="#fff3d0"/>
-  <circle cx="2.6" cy="-8.6" r="0.75" fill="#fff3d0"/>
-  <circle cx="-6.4" cy="-5.6" r="0.8" fill="#fff3d0"/>
-  <circle cx="5.2" cy="-6.2" r="0.5" fill="#fff3d0"/>
-  <circle cx="-7" cy="-2.2" r="0.45" fill="#fff3d0"/>
-  <circle cx="5.6" cy="-3" r="0.65" fill="#fff3d0"/>
-  <circle cx="1.8" cy="-10.4" r="0.4" fill="#fff3d0"/>
+  <path fill="none" stroke="#f0d27c" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M0 -1C-.9 -2.8 -3 -4 -5.6 -3.8M0 -1C.7 -2.6 2.2 -3.6 3.8 -3.9M-.3 -1.2C-1.4 -3.8 -1.6 -6 -.9 -8M.3 -1.2C1 -3.2 1.4 -4.8 1.1 -6.4"/>
+  <circle cx="-0.6" cy="-9.6" r="0.95" fill="#f0d27c"/>
+  <circle cx="-3.8" cy="-8" r="0.6" fill="#f0d27c"/>
+  <circle cx="2.6" cy="-8.6" r="0.75" fill="#f0d27c"/>
+  <circle cx="-6.4" cy="-5.6" r="0.8" fill="#f0d27c"/>
+  <circle cx="5.2" cy="-6.2" r="0.5" fill="#f0d27c"/>
+  <circle cx="-7" cy="-2.2" r="0.45" fill="#f0d27c"/>
+  <circle cx="5.6" cy="-3" r="0.65" fill="#f0d27c"/>
+  <circle cx="1.8" cy="-10.4" r="0.4" fill="#f0d27c"/>
   </g>
 </svg>

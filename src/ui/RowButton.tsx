@@ -1,7 +1,7 @@
-import { ChevronRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { GroupIcon } from "@/ui/GroupIcon";
 import { NavButton } from "@/ui/NavButton";
+import { NavChevron } from "@/ui/NavChevron";
 import { type RowInset, rowClass } from "@/ui/rowClass";
 import { cn } from "@/ui/utils";
 
@@ -9,7 +9,8 @@ import { cn } from "@/ui/utils";
  * Ligne touchable, la même partout (articles, catégories, rayons, suggestions,
  * choix dans un panneau) : icône, titre et détail sur une ligne chacun, élément à
  * droite, chevron si elle mène à un autre écran. `to` : mène à un autre écran.
- * `group` : une catégorie ou un rayon, dont l'icône (à sa couleur) tient lieu d'`icon`.
+ * `group` : une catégorie ou un rayon, dont l'icône tient lieu d'`icon` : grise pour une
+ * catégorie, à la couleur du rayon.
  */
 export function RowButton({
   to,
@@ -26,7 +27,7 @@ export function RowButton({
 }: Omit<ComponentProps<"button">, "title"> & {
   to?: string;
   inset?: RowInset;
-  group?: { icon?: string; color: string };
+  group?: { icon?: string; color?: string };
   icon?: ReactNode;
   title?: ReactNode;
   detail?: ReactNode;
@@ -39,7 +40,10 @@ export function RowButton({
         <GroupIcon
           name={group.icon}
           palette={group.color}
-          className="size-5 shrink-0"
+          className={cn(
+            "size-5 shrink-0",
+            group.color === undefined && "text-muted-foreground",
+          )}
         />
       ) : (
         icon
@@ -47,9 +51,7 @@ export function RowButton({
       {title !== undefined ? <RowText title={title} detail={detail} /> : null}
       {children}
       {trailing}
-      {chevron && (
-        <ChevronRight className="size-5 shrink-0 text-primary" aria-hidden />
-      )}
+      {chevron && <NavChevron />}
     </>
   );
   const classes = cn(rowClass(inset), className);
@@ -110,7 +112,7 @@ export function InfoRow({
   trailing?: ReactNode;
 }) {
   return (
-    <div className={cn(rowClass("section"), "active:bg-transparent")}>
+    <div className={rowClass("section", false)}>
       {icon}
       <RowText title={title} detail={detail} />
       {trailing}

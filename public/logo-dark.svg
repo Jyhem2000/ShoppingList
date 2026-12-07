@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>ShoppingList</title>
+  <rect width="512" height="512" fill="#121214"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M122 112V304" fill="none" stroke="#9d81da" stroke-width="22"/>
+    <path d="M122 304V408" fill="none" stroke="#8e8799" stroke-width="22"/>
+    <circle cx="122" cy="112" r="30" fill="#9d81da"/>
+    <circle cx="122" cy="208" r="30" fill="#9d81da"/>
+    <circle cx="122" cy="304" r="52" fill="#f2c14e"/>
+    <circle cx="122" cy="408" r="26" fill="#121214" stroke="#8e8799" stroke-width="16"/>
+    <path d="M202 112h230M202 208h170" fill="none" stroke="#9d81da" stroke-width="24"/>
+    <path d="M212 304h220" fill="none" stroke="#f2c14e" stroke-width="28"/>
+    <path d="M202 408h196" fill="none" stroke="#8e8799" stroke-width="24"/>
+  </g>
+</svg>

@@ -1,25 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-<rect width="14" height="18.6" x="9" y="10.4" fill="#c9d39a" rx="3"/>
-  <clipPath id="bc"><rect width="14" height="18.6" x="9" y="10.4" fill="#000" rx="3"/></clipPath>
-  <g clip-path="url(#bc)">
-  <circle cx="11.2" cy="16" r="1.2" fill="#5a6e2a"/><circle cx="10.8" cy="15.6" r="0.35" fill="#9aae5a"/>
-  <circle cx="14" cy="15.4" r="1.2" fill="#5a6e2a"/><circle cx="13.6" cy="15" r="0.35" fill="#9aae5a"/>
-  <circle cx="17" cy="16.2" r="1.2" fill="#5a6e2a"/><circle cx="16.6" cy="15.8" r="0.35" fill="#9aae5a"/>
-  <circle cx="20.2" cy="15.6" r="1.2" fill="#5a6e2a"/><circle cx="19.8" cy="15.2" r="0.35" fill="#9aae5a"/>
-  <circle cx="12.4" cy="19" r="1.2" fill="#5a6e2a"/><circle cx="12" cy="18.6" r="0.35" fill="#9aae5a"/>
-  <circle cx="15.6" cy="18.6" r="1.2" fill="#5a6e2a"/><circle cx="15.2" cy="18.2" r="0.35" fill="#9aae5a"/>
-  <circle cx="18.8" cy="19.2" r="1.2" fill="#5a6e2a"/><circle cx="18.4" cy="18.8" r="0.35" fill="#9aae5a"/>
-  <circle cx="11" cy="22.2" r="1.2" fill="#5a6e2a"/><circle cx="10.6" cy="21.8" r="0.35" fill="#9aae5a"/>
-  <circle cx="14.2" cy="21.8" r="1.2" fill="#5a6e2a"/><circle cx="13.8" cy="21.4" r="0.35" fill="#9aae5a"/>
-  <circle cx="17.4" cy="22.2" r="1.2" fill="#5a6e2a"/><circle cx="17" cy="21.8" r="0.35" fill="#9aae5a"/>
-  <circle cx="20.4" cy="22" r="1.2" fill="#5a6e2a"/><circle cx="20" cy="21.6" r="0.35" fill="#9aae5a"/>
-  <circle cx="12.6" cy="25.2" r="1.2" fill="#5a6e2a"/><circle cx="12.2" cy="24.8" r="0.35" fill="#9aae5a"/>
-  <circle cx="15.8" cy="25" r="1.2" fill="#5a6e2a"/><circle cx="15.4" cy="24.6" r="0.35" fill="#9aae5a"/>
-  <circle cx="19" cy="25.4" r="1.2" fill="#5a6e2a"/><circle cx="18.6" cy="25" r="0.35" fill="#9aae5a"/>
-  <rect width="4" height="20" x="19" y="10" fill="#00000018"/>
-  <rect width="14" height="1.6" x="9" y="10.4" fill="#e6edf2"/>
+  <g data-rim="1">
+    <rect rx="3" x="9" y="10.4" width="14" height="18.6" fill="#9fb341" stroke="#9fb341" stroke-width="1.4" stroke-linejoin="round" />
+    <g clip-path="url(#bc)">
+      <circle cx="11.2" cy="16" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="10.8" cy="15.6" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="14" cy="15.4" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="13.6" cy="15" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="17" cy="16.2" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="16.6" cy="15.8" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="20.2" cy="15.6" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="19.8" cy="15.2" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="12.4" cy="19" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="12" cy="18.6" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="15.6" cy="18.6" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="15.2" cy="18.2" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="18.8" cy="19.2" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="18.4" cy="18.8" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="11" cy="22.2" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="10.6" cy="21.8" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="14.2" cy="21.8" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="13.8" cy="21.4" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="17.4" cy="22.2" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="17" cy="21.8" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="20.4" cy="22" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="20" cy="21.6" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="12.6" cy="25.2" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="12.2" cy="24.8" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="15.8" cy="25" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="15.4" cy="24.6" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="19" cy="25.4" r="1.2" fill="#485822" stroke="#485822" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="18.6" cy="25" r="0.35" fill="#7c8e46" stroke="#7c8e46" stroke-width="1.4" stroke-linejoin="round" />
+      <rect x="9" y="10.4" width="14" height="1.6" fill="#9eacb6" stroke="#9eacb6" stroke-width="1.4" stroke-linejoin="round" />
+    </g>
+    <rect rx="1.4" x="8.3" y="6.2" width="15.4" height="4.6" fill="#a3822d" stroke="#a3822d" stroke-width="1.4" stroke-linejoin="round" />
+    <rect rx="0.55" x="8.3" y="6.6" width="15.4" height="1.1" fill="#d9b951" stroke="#d9b951" stroke-width="1.4" stroke-linejoin="round" />
   </g>
-  <rect width="1.2" height="13" x="10.2" y="13" fill="#ffffff66" rx="0.6"/>
-  <rect width="15.4" height="4.6" x="8.3" y="6.2" fill="#c9a23a" rx="1.4"/>
-  <rect width="15.4" height="1.1" x="8.3" y="6.6" fill="#e8c860" rx="0.55"/>
+  <rect width="14" height="18.6" x="9" y="10.4" fill="#c9d39a" rx="3" />
+  <clipPath id="bc">
+    <rect width="14" height="18.6" x="9" y="10.4" fill="#000" rx="3" />
+  </clipPath>
+  <g clip-path="url(#bc)">
+    <circle cx="11.2" cy="16" r="1.2" fill="#5a6e2a" />
+    <circle cx="10.8" cy="15.6" r="0.35" fill="#9aae5a" />
+    <circle cx="14" cy="15.4" r="1.2" fill="#5a6e2a" />
+    <circle cx="13.6" cy="15" r="0.35" fill="#9aae5a" />
+    <circle cx="17" cy="16.2" r="1.2" fill="#5a6e2a" />
+    <circle cx="16.6" cy="15.8" r="0.35" fill="#9aae5a" />
+    <circle cx="20.2" cy="15.6" r="1.2" fill="#5a6e2a" />
+    <circle cx="19.8" cy="15.2" r="0.35" fill="#9aae5a" />
+    <circle cx="12.4" cy="19" r="1.2" fill="#5a6e2a" />
+    <circle cx="12" cy="18.6" r="0.35" fill="#9aae5a" />
+    <circle cx="15.6" cy="18.6" r="1.2" fill="#5a6e2a" />
+    <circle cx="15.2" cy="18.2" r="0.35" fill="#9aae5a" />
+    <circle cx="18.8" cy="19.2" r="1.2" fill="#5a6e2a" />
+    <circle cx="18.4" cy="18.8" r="0.35" fill="#9aae5a" />
+    <circle cx="11" cy="22.2" r="1.2" fill="#5a6e2a" />
+    <circle cx="10.6" cy="21.8" r="0.35" fill="#9aae5a" />
+    <circle cx="14.2" cy="21.8" r="1.2" fill="#5a6e2a" />
+    <circle cx="13.8" cy="21.4" r="0.35" fill="#9aae5a" />
+    <circle cx="17.4" cy="22.2" r="1.2" fill="#5a6e2a" />
+    <circle cx="17" cy="21.8" r="0.35" fill="#9aae5a" />
+    <circle cx="20.4" cy="22" r="1.2" fill="#5a6e2a" />
+    <circle cx="20" cy="21.6" r="0.35" fill="#9aae5a" />
+    <circle cx="12.6" cy="25.2" r="1.2" fill="#5a6e2a" />
+    <circle cx="12.2" cy="24.8" r="0.35" fill="#9aae5a" />
+    <circle cx="15.8" cy="25" r="1.2" fill="#5a6e2a" />
+    <circle cx="15.4" cy="24.6" r="0.35" fill="#9aae5a" />
+    <circle cx="19" cy="25.4" r="1.2" fill="#5a6e2a" />
+    <circle cx="18.6" cy="25" r="0.35" fill="#9aae5a" />
+    <rect width="4" height="20" x="19" y="10" fill="#00000018" />
+    <rect width="14" height="1.6" x="9" y="10.4" fill="#e6edf2" />
+  </g>
+  <rect width="1.2" height="13" x="10.2" y="13" fill="#ffffff66" rx="0.6" />
+  <rect width="15.4" height="4.6" x="8.3" y="6.2" fill="#c9a23a" rx="1.4" />
+  <rect width="15.4" height="1.1" x="8.3" y="6.6" fill="#e8c860" rx="0.55" />
 </svg>

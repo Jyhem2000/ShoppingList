@@ -78,7 +78,7 @@ test("premier lancement : l'accueil, la visite de la liste, puis « Revoir le tu
   // Aide → « Revoir le tutoriel » : l'accueil revient ; « Passer » saute aussi la visite.
   await page.getByRole("link", { name: fr.tabs.settings }).click();
   await page.getByRole("link", { name: new RegExp(fr.help.title) }).click();
-  await page.getByRole("button", { name: fr.tips.resetAction }).click();
+  await page.getByRole("button", { name: fr.tips.reset }).click();
   await expect(
     page.getByRole("heading", { name: cards[0].title }),
   ).toBeVisible();

@@ -20,7 +20,7 @@ import {
 import { isAudioSupported } from "@/feedback";
 import { languageNames, texts } from "@/i18n";
 import { isWakeLockSupported } from "@/platform/wakeLock";
-import { ConfirmActions, ChipRadios } from "@/ui/form";
+import { ConfirmActions, SegmentedControl, Select } from "@/ui/form";
 import { LinkRow, PageHeader, Row, Section } from "@/ui/Page";
 import { Sheet } from "@/ui/Sheet";
 import { Switch } from "@/ui/switch";
@@ -124,7 +124,7 @@ export function PreferencesPage() {
           hint={
             <>
               {t.theme.hint}
-              <ChipRadios
+              <SegmentedControl
                 label={t.theme.title}
                 options={themePreferences.map((theme) => ({
                   value: theme,
@@ -144,7 +144,7 @@ export function PreferencesPage() {
           hint={
             <>
               {t.language.hint}
-              <ChipRadios
+              <SegmentedControl
                 label={t.language.title}
                 options={languages.map((language) => ({
                   value: language,
@@ -164,17 +164,28 @@ export function PreferencesPage() {
           hint={
             <>
               {t.region.hint}
-              <ChipRadios
-                label={t.region.title}
-                options={regionOptions}
+              <Select
+                aria-label={t.region.title}
+                className="mt-2.5"
                 value={currentRegion}
-                onChange={(chosen) => {
-                  // Réglages pas encore lus : la zone actuelle n'est pas connue.
-                  if (!settings || changing || chosen === currentRegion) return;
+                // Réglages pas encore lus : la zone actuelle n'est pas connue.
+                disabled={!settings || changing}
+                onChange={(event) => {
+                  const chosen = regionOptions.find(
+                    (option) => option.value === event.target.value,
+                  )?.value;
+                  if (!settings || changing || !chosen) return;
+                  if (chosen === currentRegion) return;
                   if (changesSeasons(currentRegion, chosen)) setRegion(chosen);
                   else applyRegion(chosen);
                 }}
-              />
+              >
+                {regionOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
             </>
           }
         />
@@ -186,7 +197,7 @@ export function PreferencesPage() {
           description={t.language.confirmText}
         >
           <ConfirmActions
-            variant="gold"
+            variant="default"
             label={t.language.confirm}
             disabled={changing}
             onConfirm={() => {
@@ -216,7 +227,7 @@ export function PreferencesPage() {
           description={t.region.confirmText}
         >
           <ConfirmActions
-            variant="gold"
+            variant="default"
             label={t.region.confirm}
             disabled={changing}
             onConfirm={() => {

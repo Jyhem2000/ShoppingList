@@ -10,6 +10,7 @@ import { texts } from "@/i18n";
 import { AmountFields } from "@/ui/AmountFields";
 import { Field, RemoveDoneActions, TextInput } from "@/ui/form";
 import { NavButton } from "@/ui/NavButton";
+import { ArticleIcon } from "@/ui/ArticleIcon";
 import { Sheet } from "@/ui/Sheet";
 import { showToast } from "@/ui/toast";
 import { TypesPicker } from "@/ui/TypesPicker";
@@ -65,6 +66,7 @@ export function LineSheet({
       }}
       title={article.name}
       description={origin}
+      icon={<ArticleIcon article={article} size={40} />}
     >
       <div className="flex flex-col gap-5 pb-1">
         <AmountFields

@@ -46,7 +46,7 @@ export function LicencesPage() {
         <Section className="pb-6">
           {licences.map((licence) => (
             <details key={licence.title} className="group">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3 active:bg-raised [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-14 list-none items-center gap-3 px-4 py-3 hover:bg-raised active:bg-raised [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold break-words">
                     {licence.title}

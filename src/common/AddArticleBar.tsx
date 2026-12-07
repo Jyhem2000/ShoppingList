@@ -12,7 +12,9 @@ import { searchArticles } from "@/domain/search";
 import { searchKey } from "@/domain/slug";
 import { texts } from "@/i18n";
 import { AddBar } from "@/ui/AddBar";
-import { quantitiesInList } from "./format";
+import { BottomBar } from "@/ui/BottomBar";
+import { hiddenDetail, quantitiesInList } from "./format";
+import { revealIfHidden } from "./revealArticle";
 import type { ListData } from "./useListData";
 import { RowButton } from "@/ui/RowButton";
 import { SuggestionList } from "@/ui/SuggestionList";
@@ -48,7 +50,7 @@ export function AddArticleBar({
   recipe?: boolean;
   /** À droite de la barre (« Terminer » en mode courses). */
   trailing?: ReactNode;
-  /** Au-dessus de la barre, quand il n'y a pas de suggestions (« Rayon suivant »). */
+  /** Au-dessus de la barre, quand il n'y a pas de suggestions (« Changer de rayon »). */
   above?: ReactNode;
   data: ListData;
   onSubmit: (text: string) => void;
@@ -69,6 +71,7 @@ export function AddArticleBar({
     const [first] = entries;
     if (!first || entries.length > 1)
       return { entry: undefined, suggestions: [], canCreate: false };
+    // Articles cachés compris, marqués « Caché » : choisis, ils sont ré-affichés.
     const byType = typeSuggestions(first.text, data.articles);
     const results = [
       ...byType,
@@ -99,71 +102,71 @@ export function AddArticleBar({
   };
 
   return (
-    <div className="absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-bg via-bg/90 to-transparent px-3 pt-6 pb-3">
-      <div data-tip="add-bar" className="mx-auto max-w-xl">
-        {entry && (suggestions.length > 0 || canCreate) && (
-          <SuggestionList aria-label={placeholder} className="mb-2">
-            {suggestions.map(({ article, type }) => {
-              const category = data.categoryById.get(article.categoryId);
-              const quantity = inList.get(article.id);
-              return (
-                <li key={`${article.id}#${type ?? ""}`}>
-                  <RowButton
-                    inset="popover"
-                    icon={<ArticleIcon article={article} category={category} />}
-                    title={type ? t.withType(article.name, type) : article.name}
-                    detail={
-                      type
-                        ? t.typesOne(type)
-                        : quantity && showInList
-                          ? t.inList(quantity)
-                          : category?.name
-                    }
-                    onClick={() => {
-                      onPick(article, entry, type ? [type] : []);
-                      done();
-                    }}
-                  />
-                </li>
-              );
-            })}
-            {canCreate && (
-              <li>
+    <BottomBar data-tip="add-bar">
+      {entry && (suggestions.length > 0 || canCreate) && (
+        <SuggestionList aria-label={placeholder} className="mb-2">
+          {suggestions.map(({ article, type }) => {
+            const category = data.categoryById.get(article.categoryId);
+            const quantity = inList.get(article.id);
+            return (
+              <li key={`${article.id}#${type ?? ""}`}>
                 <RowButton
                   inset="popover"
-                  className="font-semibold text-primary"
-                  icon={
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-raised">
-                      <Plus className="size-4" aria-hidden />
-                    </span>
-                  }
+                  icon={<ArticleIcon article={article} />}
+                  title={type ? t.withType(article.name, type) : article.name}
+                  detail={hiddenDetail(
+                    article,
+                    type
+                      ? t.typesOne(type)
+                      : quantity && showInList
+                        ? t.inList(quantity)
+                        : category?.name,
+                  )}
                   onClick={() => {
-                    onCreate(entry);
-                    setText("");
+                    revealIfHidden(article);
+                    onPick(article, entry, type ? [type] : []);
+                    done();
                   }}
-                >
-                  {t.create(entry.text)}
-                </RowButton>
+                />
               </li>
-            )}
-          </SuggestionList>
-        )}
-        {!(entry && (suggestions.length > 0 || canCreate)) && above}
-        <div className="flex items-center gap-2">
-          <AddBar
-            className="min-w-0 flex-1"
-            placeholder={placeholder}
-            addLabel={addLabel}
-            value={text}
-            onValueChange={setText}
-            onPasteLines={pastedEntry}
-            onSubmit={(value) => {
-              onSubmit(value);
-            }}
-          />
-          {trailing}
-        </div>
+            );
+          })}
+          {canCreate && (
+            <li>
+              <RowButton
+                inset="popover"
+                className="font-semibold text-primary"
+                icon={
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-raised">
+                    <Plus className="size-4" aria-hidden />
+                  </span>
+                }
+                onClick={() => {
+                  onCreate(entry);
+                  setText("");
+                }}
+              >
+                {t.create(entry.text)}
+              </RowButton>
+            </li>
+          )}
+        </SuggestionList>
+      )}
+      {!(entry && (suggestions.length > 0 || canCreate)) && above}
+      <div className="flex items-center gap-2">
+        <AddBar
+          className="min-w-0 flex-1"
+          placeholder={placeholder}
+          addLabel={addLabel}
+          value={text}
+          onValueChange={setText}
+          onPasteLines={pastedEntry}
+          onSubmit={(value) => {
+            onSubmit(value);
+          }}
+        />
+        {trailing}
       </div>
-    </div>
+    </BottomBar>
   );
 }

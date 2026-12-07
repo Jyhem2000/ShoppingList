@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { isOneOff } from "@/domain/categories";
 import { setArticleCategory } from "@/db/catalog";
+import { warnIfCategoryMasked } from "./maskedCategory";
 import { db } from "@/db/database";
 import type { Article } from "@/domain/model";
 import { texts } from "@/i18n";
@@ -46,9 +47,10 @@ export function KeepOneOff({
           const category = data.categoryById.get(categoryId);
           void setArticleCategory(db, article.id, categoryId)
             .then(() => {
-              showToast(t.done(article.name, category?.name ?? ""), {
-                tone: "success",
-              });
+              if (!warnIfCategoryMasked(categoryId, article.id, data))
+                showToast(t.done(article.name, category?.name ?? ""), {
+                  tone: "success",
+                });
             })
             .catch(reportSaveError);
         }}

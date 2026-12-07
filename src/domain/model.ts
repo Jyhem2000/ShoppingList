@@ -46,10 +46,17 @@ export interface Category extends Base {
    * celui du catalogue (`catalogKey`) si la catégorie a gardé son nom, sinon le nom.
    */
   shortName?: string;
-  /** Nom d'icône Lucide. */
+  /**
+   * Icône des courses : nom d'icône Lucide, en gris, partout où la catégorie est
+   * repérée en petit (liste, courses, rayons, réglages, recherche).
+   */
   icon?: string;
-  /** Nom de la palette. */
-  color: string;
+  /**
+   * Icône du catalogue : dessin du pack qui illustre la catégorie dans la grille du
+   * catalogue. Reprise du catalogue de départ à la création, modifiable ; absente :
+   * l'icône des courses la remplace.
+   */
+  cover?: string;
   useIconAsFallback: boolean;
   /** « Autres » : ne peut pas être supprimée. */
   isSystem: boolean;
@@ -81,6 +88,11 @@ export interface Article extends Base {
   aliases: string[];
   icon?: string;
   favorite: boolean;
+  /**
+   * Caché par l'utilisateur : absent du catalogue et de la recherche, mais gardé dans
+   * les listes et les recettes qui l'ont déjà. Absent : visible.
+   */
+  hidden?: boolean;
   /**
    * Mois de saison (1 à 12) là où l'on fait ses courses : copiés du
    * catalogue, modifiables dans la fiche article ; absents ou vides : pas de saison.
@@ -118,6 +130,7 @@ export interface Aisle extends Base {
   /** Repère libre : « au fond du magasin ». */
   description?: string;
   icon?: string;
+  /** Nom de la palette : couleur de la station. */
   color: string;
   /** Score 0..1, appris ou manuel ; tri croissant. */
   position: number;
@@ -187,7 +200,7 @@ export interface ShoppingSession {
   /** Dernière réouverture : elle compte comme une activité (session oubliée). */
   reopenedAt?: number;
   /**
-   * Rayon ouvert par « Rayon suivant » et quand : il devient le rayon en
+   * Rayon ouvert par « Changer de rayon » et quand : il devient le rayon en
    * cours tant qu'aucune coche plus récente n'en désigne un autre.
    */
   openedAisle?: { aisleId: ID; at: number };
@@ -196,7 +209,12 @@ export interface ShoppingSession {
    * articles déjà dans la liste à ce moment, encore à prendre, restent affichés dans
    * « À placer » jusqu'à ce qu'on les coche.
    */
-  placedCategories?: { categoryId: ID; at: number }[];
+  placedCategories?: {
+    categoryId: ID;
+    at: number;
+    /** Elle était secondaire dans ce rayon : elle garde sa place dans « À placer ». */
+    secondary?: boolean;
+  }[];
   /** État avant application de l'apprentissage, pour la réouverture. */
   learningSnapshot?: {
     aislePositions: Record<ID, number>;

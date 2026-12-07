@@ -23,6 +23,7 @@ export type ArticleChanges = Partial<
     | "aliases"
     | "icon"
     | "favorite"
+    | "hidden"
     | "generic"
     | "seasonMonths"
   >
@@ -56,18 +57,41 @@ export async function updateArticle(
   });
 }
 
-/** Où l'article est utilisé : lignes à acheter (toutes listes confondues), recettes. */
+/**
+ * Cache ou ré-affiche d'un coup tous les articles d'une catégorie (« Cacher la
+ * catégorie »). Renvoie le nombre d'articles changés.
+ */
+export async function setCategoryHidden(
+  database: ShoppingDatabase,
+  categoryId: ID,
+  hidden: boolean,
+  now = Date.now(),
+): Promise<number> {
+  return database.transaction("rw", database.articles, async () => {
+    const changed = (
+      await database.articles.where("categoryId").equals(categoryId).toArray()
+    ).filter((article) => (article.hidden === true) !== hidden);
+    await database.articles.bulkUpdate(
+      changed.map((article) => ({
+        key: article.id,
+        changes: { hidden: hidden || undefined, updatedAt: now },
+      })),
+    );
+    return changed.length;
+  });
+}
+
+/** Où l'article est utilisé : listes où il reste à acheter, recettes. */
 export async function articleUsage(
   database: ShoppingDatabase,
   id: ID,
-): Promise<{ lines: number; lists: number; recipes: number }> {
+): Promise<{ lists: number; recipes: number }> {
   const items = await database.items
     .where("articleId")
     .equals(id)
     .filter((item) => !item.closedInSessionId)
     .toArray();
   return {
-    lines: items.length,
     lists: new Set(items.map((item) => item.listId)).size,
     recipes: await database.recipes
       .filter((recipe) => recipe.ingredients.some((i) => i.articleId === id))

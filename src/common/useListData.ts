@@ -26,6 +26,7 @@ import type {
 } from "@/domain/model";
 import { categoryWeights } from "./format";
 import { byId } from "@/domain/collections";
+import { visibleArticles } from "@/domain/hidden";
 import { addableArticles, type UsualAmount } from "@/domain/usage";
 import type { Rhythm } from "@/domain/suggestions";
 
@@ -35,6 +36,8 @@ export interface ListData {
   list: ShoppingList;
   items: ListItem[];
   articles: Article[];
+  /** Les articles non cachés : catalogue et recherche. */
+  visibleArticles: Article[];
   articleById: Map<ID, Article>;
   units: Unit[];
   unitById: Map<ID, Unit>;
@@ -98,7 +101,12 @@ export function useListDataOf(
 
   // Chaque table avec ses dérivées : refaites seulement quand elle change.
   const articleTables = useMemo(
-    () => articles && { articles, articleById: byId(articles) },
+    () =>
+      articles && {
+        articles,
+        visibleArticles: visibleArticles(articles),
+        articleById: byId(articles),
+      },
     [articles],
   );
   const unitTables = useMemo(

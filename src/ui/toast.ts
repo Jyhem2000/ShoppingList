@@ -36,6 +36,8 @@ let current: Toast | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let nextId = 1;
 const listeners = new Set<() => void>();
+/** Bulles d'aide affichées : tant qu'il y en a, les messages brefs sont ignorés. */
+let holds = 0;
 
 function emit() {
   for (const listener of listeners) listener();
@@ -54,12 +56,26 @@ export function showToast(message: string, options: ToastOptions = {}): void {
     long = false,
     duration = action || long ? LONG_DURATION_MS : DURATION_MS,
   } = options;
+  // Pendant une bulle d'aide, seul un échec s'affiche : le reste passerait sous le voile.
+  if (holds > 0 && tone !== "error") return;
   clearTimeout(timer);
   current = { id: nextId++, message, tone, action };
   // Un refus ou un échec s'entend : son « Action impossible ».
   if (tone === "warning" || tone === "error") feedback.error();
   emit();
   timer = setTimeout(dismissToast, duration);
+}
+
+/**
+ * Retient les messages brefs tant qu'une bulle d'aide est affichée (et ferme celui qui
+ * était là) ; la fonction rendue les libère.
+ */
+export function holdToasts(): () => void {
+  holds += 1;
+  if (current && current.tone !== "error") dismissToast();
+  return () => {
+    holds -= 1;
+  };
 }
 
 export function useToast(): Toast | null {

@@ -6,8 +6,8 @@ import type { ListData } from "./useListData";
 
 /**
  * Anti-oubli pour la liste courante : les articles qu'il est temps de
- * racheter, les plus en retard d'abord. Le bouton de la liste, le tour et les
- * « Habituels » du catalogue lisent les mêmes.
+ * racheter, les plus en retard d'abord, sans les articles cachés. Le bouton de la
+ * liste, le tour et les « Habituels » du catalogue lisent les mêmes.
  */
 export function useRestockSuggestions(data: ListData | undefined, now: number) {
   const { items, articleById, rhythms, lastClosedAt } = data ?? {};
@@ -16,7 +16,10 @@ export function useRestockSuggestions(data: ListData | undefined, now: number) {
     if (!items || !articleById || !rhythms || !dismissed) return undefined;
     return restockSuggestions(rhythms, {
       inList: new Set(items.map((item) => item.articleId)),
-      exists: (id) => articleById.has(id),
+      exists: (id) => {
+        const article = articleById.get(id);
+        return article !== undefined && !article.hidden;
+      },
       dismissed,
       lastClosedAt,
       now,
@@ -25,11 +28,11 @@ export function useRestockSuggestions(data: ListData | undefined, now: number) {
 }
 
 /**
- * Tour de la cuisine : les catégories avec leurs articles habituels, dans
+ * Tour de la cuisine : les catégories avec leurs articles habituels non cachés, dans
  * l'ordre du catalogue. Ne dépend pas de la liste : une coche ne refait pas le tour.
  */
 export function useTourCategories(data: ListData | undefined) {
-  const { categories, articles, purchaseCounts } = data ?? {};
+  const { categories, visibleArticles: articles, purchaseCounts } = data ?? {};
   return useMemo(
     () =>
       categories &&

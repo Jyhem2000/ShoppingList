@@ -36,84 +36,183 @@ export const en: Texts = {
   },
   help: {
     title: "Help",
-    hint: "How to use it, what the app sorts out by itself",
-    advice: {
-      title: "Tip for a good start",
-      text: "On your first trips to a shop, follow the same route and tick each item as you pick it up, not all at the checkout: the app learns your shop faster. Later, you can freeze the order if it suits you.",
+    hint: "Getting started, frequently asked questions",
+    /** Le conseil, en trois étapes, en tête de l'écran. */
+    start: {
+      title: "Getting started in a shop",
+      steps: [
+        {
+          title: "Follow the same route",
+          text: "The first few times, go round in your usual order.",
+        },
+        {
+          title: "Tick as you pick",
+          text: "Each item as it goes into the trolley, not all at the checkout.",
+        },
+        {
+          title: "Keep the order",
+          text: "Once your list follows your route, you can stop the app learning the shop.",
+        },
+      ],
     },
-    sections: [
-      {
-        title: "Filling the list",
-        points: [
-          "Type “2 baguettes, butter” in the bar at the bottom: the items are added with their quantity, sorted by category.",
-          "Several items at once: separate them with a comma or “and”. With dictation (the keyboard's microphone), say “and” (or “then”, “comma”) between two items: otherwise, everything becomes a single item.",
-          "A particular kind? Type it after the name (“gala apples”) or pick it from the suggestions. For another kind of an item already on the list, add it again and choose “of another kind”: it gets its own line and its own quantity.",
-          "In the Catalogue, a tap adds an item and a long press opens its page. Your favourites and regulars come first.",
-          "Tap a line to change its quantity, its note or the kinds that suit you; swipe it left to remove it.",
-          "Several lists: tap the list's name at the top. The ⋯ menu acts on the list shown: top it up with another list, share it, paste a list you received, empty it.",
-          "“Forgotten anything? Run through”, above the list: first what's due to be bought again (“Not this time” sets it aside until your next shop), then your usual items, category by category.",
-          "The green leaf marks a fruit, vegetable or herb in season this month; the Catalogue's “In season” chip shows them all. Its months can be changed on the item's page.",
+    questions: "Questions",
+    questionCount: (count: number) =>
+      count === 1 ? "1 question" : `${count} questions`,
+    /** Questions fréquentes, par thème (ordre et icônes : HelpPage). */
+    faq: {
+      list: {
+        title: "Your list",
+        questions: [
+          {
+            question: "How do I add several items at once?",
+            answer:
+              "Type them in the bar at the bottom, separated by a comma or “and”: “2 baguettes, butter and 6 eggs”. Each one arrives with its quantity, in its category.",
+          },
+          {
+            question: "And with dictation?",
+            answer:
+              "With the keyboard's microphone, say “and”, “then” or “comma” between two items. Otherwise, everything becomes a single item.",
+          },
+          {
+            question: "How do I pick a particular kind (gala apples)?",
+            answer:
+              "Type it after the name, or pick it from the suggestions. For another kind of an item already on the list, add it again and choose “Another kind”: it gets its own line.",
+          },
+          {
+            question: "How do I change a quantity or remove an item?",
+            answer:
+              "Tap its line to change its quantity, its note or the kinds that suit you. Swipe it left to remove it.",
+          },
+          {
+            question: "What is the Catalogue for?",
+            answer:
+              "Every item, by category, with your favourites and regulars first. A tap adds an item to the list, a long press opens its page.",
+          },
+          {
+            question: "How do I have several lists?",
+            answer:
+              "Tap the list's name at the top. The ⋯ menu acts on the list shown: top it up with another, share it, paste a list you received, empty it.",
+          },
+          {
+            question: "What is “Run through” for?",
+            answer:
+              "So you forget nothing: first what's due to be bought again (“Not this time” sets it aside until your next shop), then your usual items, category by category.",
+          },
+          {
+            question: "What does the little green leaf mean?",
+            answer:
+              "A fruit, vegetable or herb in season this month. The Catalogue's “In season” chip shows them all; their months can be changed on the item's page.",
+          },
         ],
       },
-      {
-        title: "Doing the shopping",
-        points: [
-          "“Let's go”, then choose the shop, or give its name the first time.",
-          "Tap an item once it's in the trolley. Swipe it if there wasn't any; long press to move it to another aisle; tap the quantity to correct it.",
-          "First trip to a shop: everything is “Unsorted”. Tick items in the order you pick them up, and tap “Next aisle” when you change aisle: the app builds your shop.",
-          "An item added in the shop whose aisle you've already passed waits for you at the top, in “To pick up”.",
-          "✕ at the top: you leave shopping mode without finishing, and can pick up where you left off.",
+      shopping: {
+        title: "In the shop",
+        questions: [
+          {
+            question: "How do I start shopping?",
+            answer:
+              "Tap “Let's go” above the list, then choose the shop (or give its name the first time).",
+          },
+          {
+            question: "How do I tick, and what if an item is missing?",
+            answer:
+              "Tap an item once it's in the trolley. If there wasn't any, swipe it. Long press: move it to another aisle. Tap its quantity to correct it.",
+          },
+          {
+            question: "An item isn't in the right aisle?",
+            answer:
+              "The app puts a whole category in the aisle where you picked up its first item. If one of them is elsewhere, long press its line, choose its aisle (or “Unsorted” if you don't know yet where it is), then “Only” that item: the others stay put, and the app will remember it for this shop.",
+          },
+          {
+            question: "Why is everything “Unsorted”?",
+            answer:
+              "It's your first trip to this shop. Tick items in the order you pick them up, and tap “Change aisle” when you move on: the app builds your shop.",
+          },
+          {
+            question: "What is “To pick up”?",
+            answer:
+              "An item added while shopping whose aisle you've already passed. It waits for you at the top.",
+          },
+          {
+            question: "What happens when I finish?",
+            answer:
+              "The items you got leave the list; those that were missing stay for next time. The ✕ at the top leaves without finishing: you can pick up where you left off.",
+          },
+          {
+            question: "Forgot something at the checkout?",
+            answer: "“Reopen shopping”, from the list, the same day.",
+          },
         ],
       },
-      {
-        title: "Finishing and reopening",
-        points: [
-          "“Finish”: the items you got leave the list, those that were missing stay for next time.",
-          "Forgot something at the checkout? “Reopen shopping”, the same day, from the list.",
+      learning: {
+        title: "What the app learns",
+        questions: [
+          {
+            question: "How does the app order my aisles?",
+            answer:
+              "From the order of your ticks, shop by shop. An item goes in its category's aisle, unless you've put it somewhere else.",
+          },
+          {
+            question: "How do I keep a shop's order?",
+            answer:
+              "Settings → Shops & aisles → your shop → turn off “Learn the order of my shopping”.",
+          },
+          {
+            question: "Why does a unit get added by itself?",
+            answer:
+              "After 3 purchases, the app uses the unit you buy most for that item, with your usual quantity. A unit chosen on its page takes priority.",
+          },
+          {
+            question: "How does the app know my habits?",
+            answer:
+              "From your purchases: what you buy often comes first in search and in the Catalogue's “Regulars”; what's due to be bought again comes top, based on how often you buy it.",
+          },
         ],
       },
-      {
-        title: "Recipes",
-        points: [
-          "Recipes tab: a recipe has its ingredients, for a number of people, and its steps. Spoons and pinches are understood.",
-          "“Add to a list”: say for how many people, and the quantities follow. Tick what you need; optional ingredients arrive unticked.",
+      sharing: {
+        title: "Recipes and sharing",
+        questions: [
+          {
+            question: "How do I put a recipe on the list?",
+            answer:
+              "On its page, “Add to a list”: say for how many people, and the quantities follow (spoons and pinches included). Tick what you need; optional ingredients arrive unticked.",
+          },
+          {
+            question: "How do I share a list or a recipe?",
+            answer:
+              "⋯ menu → “Share the list” (a recipe, from its page): a readable message with a link, between iPhone and Android.",
+          },
+          {
+            question: "How do I open what someone sent me?",
+            answer:
+              "Copy the message, then ⋯ → “Paste a list” (or Recipes → “Paste a recipe”). On Android, tapping the link is often enough.",
+          },
         ],
       },
-      {
-        title: "Sharing",
-        points: [
-          "⋯ menu → “Share the list”: a readable message with a link, between iPhone and Android. A recipe is shared from its page.",
-          "Received a list? Copy the message, then ⋯ → “Paste a list” (or Recipes → “Paste a recipe”). On Android, tapping the link is often enough.",
-        ],
-      },
-      {
-        title: "What the app sorts out by itself",
-        points: [
-          "The order of aisles and items, from the order of your ticks, shop by shop.",
-          "An item's aisle: its category's, unless you've put it somewhere else.",
-          "The unit of an item added without one: the one you buy most for it, after 3 purchases, with the quantity you usually take. A unit or quantity chosen on its page takes priority.",
-          "Your habits: what you buy often comes first in search and in the Catalogue's “Regulars”; what's due to be bought again comes top, based on how often you buy it.",
-          "If a shop's order suits you, freeze it: Settings → Shops & aisles → your shop → turn off “Learn the order of my shopping”.",
-        ],
-      },
-      {
+      data: {
         title: "Your data",
-        points: [
-          "Everything stays on your phone: no account, no server, and the app works offline.",
-          "Before changing phones, export your data: Settings → Backup. The app also keeps a copy each day, to get back after a mistake.",
+        questions: [
+          {
+            question: "Where is my data?",
+            answer:
+              "On your phone, and nowhere else: no account, no server. The app works offline.",
+          },
+          {
+            question: "How do I change phones without losing anything?",
+            answer:
+              "Export your data first: Settings → Backup. The app also keeps a copy each day, to get back after a mistake.",
+          },
         ],
       },
-    ],
+    },
   },
   tips: {
     place:
       "Tap an item once it's in the trolley: the app remembers which aisle it's in.",
     next: "Changing aisle? Tap here: the next items will go in the new aisle.",
+    move: "An item isn't in this aisle? Long press its line to move it: the app will remember it for this shop.",
     stored: "Your shop is saved: next time, your list will follow your route.",
     reset: "Replay the tutorial",
-    resetAction: "Replay",
-    resetHint:
-      "The welcome screens, the tour of the list and the shopping mode bubbles will come back.",
   },
   guide: {
     next: "Next",
@@ -149,10 +248,11 @@ export const en: Texts = {
     skip: "Skip",
     next: "Next",
     start: "Get started",
+    goTo: (index: number, total: number) => `Card ${index} of ${total}`,
     cards: [
       {
         title: "Write as you speak",
-        text: "“2 baguettes, butter and 6 eggs”: type or dictate your list, and the items sort themselves.",
+        text: "“6 apples, carrots and a pizza”: type or dictate your list, and the items sort themselves.",
       },
       {
         title: "The app learns your shop",
@@ -175,7 +275,6 @@ export const en: Texts = {
       `${name} dropped at position ${position} of ${count}.`,
     cancelled: (name: string) => `Move cancelled: ${name} stays where it was.`,
   },
-  toast: { close: "Close the message" },
   startup: {
     title: "Can't open your data",
     text: "The phone's storage may be full, or private browsing may be blocking it. Free up some space or open the app normally, then reload.",
@@ -206,7 +305,7 @@ export const en: Texts = {
     loading: "Loading…",
     emptyTitle: "Your list is empty",
     emptyText:
-      "Add an item with the bar at the bottom (“2 baguettes, butter”) or browse the catalogue.",
+      "Add an item with the bar at the bottom (“6 apples, carrots”) or browse the catalogue.",
     openCatalog: "Open the catalogue",
     chooseList: "Switch list",
     menu: "List actions",
@@ -437,10 +536,16 @@ export const en: Texts = {
     newStoreName: "Shop name",
     newStorePlaceholder: "Tesco, Saturday market…",
     newStoreHint:
-      "Its aisles sort themselves out while you shop: tap an item once it's in the trolley, and “Next aisle” when you change aisle.",
+      "Its aisles sort themselves out while you shop: tap an item once it's in the trolley, and “Change aisle” when you move on.",
     go: "Let's go",
-    nextAisle: "Next aisle",
+    nextAisle: "Change aisle",
+    nextAisleDone: "New aisle started",
     nextAisleHint: "Items ticked next will go in a new aisle",
+    placeInto: (into: string) => `Once ticked, they go ${into}`,
+    placeIntoNew: "Once ticked, they go in the new aisle",
+    placeIntoFirst: "Once ticked, they go in the first aisle",
+    placeIntoHead:
+      "Once ticked, they go in a new aisle at the front of the store",
     emptyAisle:
       "Tap an item from “Unsorted” once it's in the trolley: it will be put in this aisle.",
     quit: "Leave shopping mode (the shopping stays open)",
@@ -460,12 +565,10 @@ export const en: Texts = {
     aislePassed: (label: string) =>
       `${label} already passed: it's waiting for you in “To pick up”.`,
     current: "You are here",
-    aisleOpened: "New aisle: items ticked next will be put in it.",
-    aisleStillEmpty:
-      "You're already in a new, still empty aisle: tick an item from “Unsorted” to fill it.",
-    swipeHint: "Swipe left: not taken · long press: change aisle",
+    taken: (count: number) => `${count} taken`,
+    swipeHint: "Swipe left: not taken · long press: other aisle",
     unavailable: "Not taken",
-    moveAisle: "Change aisle",
+    moveAisle: "Move to another aisle",
     changeQuantity: (name: string, quantity: string) =>
       `${quantity}, change the quantity of ${name}`,
     unavailableToast: (name: string) => `${name}: not taken`,
@@ -489,6 +592,9 @@ export const en: Texts = {
     move: {
       title: (name: string) => `Move ${name}`,
       text: "To which aisle of this shop?",
+      unplacedHint: "It will go in the aisle where you tick it.",
+      unplacedScopeText:
+        "It will go in the aisle where you tick it. What goes back to “Unsorted”?",
       hereSection: "The aisle you're in",
       withCategory: "Where its category is",
       others: "Other aisles",
@@ -530,6 +636,9 @@ export const en: Texts = {
       unavailable: (count: number) => `${count} not taken, left in the list`,
       duration: (duration: string) => `Time: ${duration}`,
       learned: "Aisle order updated for this shop.",
+      route: "Your route",
+      newAisle: "new aisle",
+      items,
       back: "Back to the list",
       reopen: "Reopen shopping",
       missing: "This shopping trip is no longer available.",
@@ -606,6 +715,10 @@ export const en: Texts = {
       hint: "Names, icons and colours, merging",
       count: items,
       add: "New category",
+      masked: "all hidden",
+      hide: "Hide its items",
+      hideHint:
+        "They no longer appear in the catalogue or in suggestions, nor does the category (search still offers them, marked “Hidden”). They stay in the lists and recipes that already have them. Turned off, all its items are shown again, even those hidden one by one.",
       newTitle: "New category",
       name: "Name",
       create: "Create the category",
@@ -613,6 +726,13 @@ export const en: Texts = {
       shortName: "Short name (optional)",
       shortNameHint:
         "Used in the title of the aisles that hold it (“Bread · Tea & coffee +2”).",
+      coverIcon: "Catalogue icon",
+      coverHint: "The category's picture in the catalogue grid.",
+      coverNone: "None (shopping icon)",
+      coverChange: "Change the catalogue icon",
+      shoppingIcon: "Shopping icon",
+      shoppingHint:
+        "Marks the category in the list, while shopping, in aisles and in settings.",
       system:
         "One of the app's categories: it can't be deleted. Its items go in “Unsorted”.",
       newHint: "Remember to put it in an aisle of each shop (Shops & aisles).",
@@ -639,8 +759,7 @@ export const en: Texts = {
       singular: "Name (singular)",
       plural: "Plural",
       abbr: "Abbreviation",
-      abbrHint:
-        "Optional. Without an abbreviation: the full name (“2 bottles”).",
+      abbrHint: "Optional. Without an abbreviation: the full name (“2 bags”).",
       group: "Type",
       factor: (base: string) => `Value in ${base}`,
       factorHint: (base: string) =>
@@ -684,6 +803,7 @@ export const en: Texts = {
       notDuplicate: "These aren't duplicates",
       notDuplicateDone: "Got it, they won't be suggested again",
       noResult: "No items found.",
+      hiddenFilter: "Hidden",
     },
     article: {
       name: "Name",
@@ -711,26 +831,16 @@ export const en: Texts = {
       removeAlias: (alias: string) => `Remove the name ${alias}`,
       favorite: "Favourite",
       favoriteHint: "Always at the top of the catalogue.",
+      hidden: "Hidden",
+      hiddenHint:
+        "No longer appears in the catalogue or in suggestions. Search still offers it, marked “Hidden”: choosing it shows it again. Stays in the lists and recipes that already have it.",
+      categoryMasked: (category: string) =>
+        `The other items in “${category}” are hidden.`,
       season: "Months in season",
       seasonHint: (region: string) =>
         `The months when it's in season where you shop (${region}). Tap a month to add or remove it. No months or all twelve: no “in season” badge.`,
       countable: "Counted by the piece",
       countableHint: `A number typed on its own counts pieces: 3${nbsp}apples. Otherwise, portions of the default quantity: 2${nbsp}butters → 500${nbsp}g.`,
-      usage: (lines: number, lists: number, recipes: number) =>
-        [
-          lines === 0
-            ? "Not in any list yet."
-            : lists === 1
-              ? "In one list."
-              : `In ${lists} lists.`,
-          recipes === 0
-            ? ""
-            : recipes === 1
-              ? "Used in one recipe."
-              : `Used in ${recipes} recipes.`,
-        ]
-          .filter(Boolean)
-          .join(" "),
       merge: "Merge with another item",
       mergeTitle: (name: string) => `Merge into ${name}`,
       mergeSearch: "Item to merge",
@@ -772,7 +882,7 @@ export const en: Texts = {
       fromCopy: "A copy",
       fromEmpty: "No aisles",
       emptyHint:
-        "Its aisles sort themselves out on your first trips: tap an item once it's in the trolley, and “Next aisle” when you change aisle.",
+        "Its aisles sort themselves out on your first trips: tap an item once it's in the trolley, and “Change aisle” when you move on.",
       copyOf: "Copy the aisles of",
       create: "Create the shop",
     },
@@ -864,7 +974,15 @@ export const en: Texts = {
     namePlaceholder: "Olive loaf",
     yield: "Serves",
     yieldUnit: "Unit",
-    yieldUnits: ["people", "servings", "loaf", "tart", "cake", "pieces"],
+    // Unités de rendement proposées, chacune avec sa quantité habituelle.
+    yieldUnits: [
+      { unit: "people", usual: 4 },
+      { unit: "servings", usual: 6 },
+      { unit: "loaf", usual: 1 },
+      { unit: "tart", usual: 1 },
+      { unit: "cake", usual: 1 },
+      { unit: "pieces", usual: 12 },
+    ],
     createSubmit: "Create the recipe",
     missing: "This recipe no longer exists.",
     serves: (amount: string) => `Serves ${amount}`,
@@ -1111,6 +1229,8 @@ export const en: Texts = {
     version: "Version",
     build: "Built on",
     source: "Source code",
+    donate: "Support the app",
+    donateHint: "A small tip on Ko-fi, no obligation",
     licences: "Licences",
     licencesHint: "Libraries used by the app",
     releaseNotes: "What's new",
@@ -1138,6 +1258,7 @@ export const en: Texts = {
     intro:
       "A preview of the app's elements with fake data, to check how they look on the phone.",
     colors: "Colours",
+    aisleColors: "Aisle colours",
     typography: "Typography",
     typeTitle: "Screen title",
     typeBody: "Text of a list line",
@@ -1146,6 +1267,8 @@ export const en: Texts = {
     letsGo: "Let's go",
     outline: "Secondary",
     delete: "Delete",
+    confirmDelete: "Yes, delete",
+    disabled: "Disabled",
     listen: "Play",
     toggle: "Switch",
     list: "List sorted by category",
@@ -1153,6 +1276,14 @@ export const en: Texts = {
     shoppingHint:
       "Tap a line to tick it: it slides to the bottom of the aisle.",
     catalog: "Catalogue",
+    fields: "Fields and choices",
+    nameLabel: "Name",
+    namePlaceholder: "Semi-skimmed milk",
+    tip: "Help bubble",
+    tipOpen: "Show a bubble",
+    tipTitle: "A help bubble",
+    tipText: "It points at something on the screen and says what it does.",
+    tipAction: "Got it",
     sheet: "Sheet",
     openSheet: "Open the sheet",
     sheetTitle: "Milk",
@@ -1186,6 +1317,15 @@ export const en: Texts = {
     title: "What's new",
     version: (version: string) => `Version ${version}`,
     versions: [
+      {
+        version: "1.7.0",
+        date: "2026-12-07",
+        items: [
+          "New look: your route drawn as a line of aisles, new icons and a new logo.",
+          "An item can be hidden without being deleted.",
+          "A link to support the app, in Settings → About.",
+        ],
+      },
       {
         version: "1.6.0",
         date: "2026-12-01",

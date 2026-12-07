@@ -9,7 +9,6 @@ function category(id: string, extra: Partial<Category> = {}): Category {
     updatedAt: 0,
     slug: id,
     name: id,
-    color: "gris",
     useIconAsFallback: false,
     isSystem: false,
     catalogKey: id,

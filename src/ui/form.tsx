@@ -29,21 +29,29 @@ export function Field({
  */
 export function FieldLabel({
   as: Tag = "p",
+  hint,
   children,
 }: {
   as?: "p" | "span" | "legend";
+  /** Explication sous le libellé. */
+  hint?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <Tag className="mb-1.5 block text-sm font-semibold text-muted-foreground">
-      {children}
-    </Tag>
+    <>
+      <Tag className="mb-1.5 block text-sm font-semibold text-muted-foreground">
+        {children}
+      </Tag>
+      {hint && (
+        <p className="-mt-1 mb-2 text-sm text-muted-foreground">{hint}</p>
+      )}
+    </>
   );
 }
 
-// En thème clair, champ blanc bordé : le violet clair (--raised) reste aux éléments surélevés.
+// Même dessin que la barre d'ajout : fond de l'app et contour de champ (`field-frame`).
 export const control =
-  "h-12 w-full rounded-xl border border-border bg-raised px-3 text-base outline-none focus:border-primary light:bg-bg";
+  "field-frame h-12 w-full rounded-lg bg-bg px-3 text-base outline-none";
 
 export function TextInput({ className, ...props }: ComponentProps<"input">) {
   return <input {...props} className={cn(control, className)} />;
@@ -165,8 +173,8 @@ export function ConfirmActions({
   onConfirm: () => void;
   onCancel?: () => void;
   disabled?: boolean;
-  /** `gold` : confirmation qui n’efface rien (« Terminer les courses »). */
-  variant?: "destructive" | "gold";
+  /** `default` : confirmation qui n’efface rien (« Terminer les courses »), en violet. */
+  variant?: "destructive" | "default";
   cancelLabel?: string;
 }) {
   return (
@@ -277,16 +285,20 @@ export function Chip({
       className={cn(
         "min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors",
         selected
-          ? "border-primary bg-primary/10 text-primary"
-          : "border-border text-muted-foreground active:bg-raised",
+          ? "selected-frame text-primary"
+          : "border-border text-muted-foreground hover:bg-raised active:bg-raised",
         className,
       )}
     />
   );
 }
 
-/** Un choix parmi quelques-uns, en puces (Réglages → Thème, Langue). */
-export function ChipRadios<T extends string>({
+/**
+ * Un choix parmi deux ou trois, en sélecteur segmenté (Réglages → Thème, Langue) : une
+ * piste sur le fond 3, le choix retenu posé dessus, en violet. Au-delà de trois choix,
+ * une liste déroulante (`Select`).
+ */
+export function SegmentedControl<T extends string>({
   label,
   options,
   value,
@@ -301,22 +313,30 @@ export function ChipRadios<T extends string>({
     <span
       role="radiogroup"
       aria-label={label}
-      className="mt-2.5 flex flex-wrap gap-2"
+      className="mt-2.5 flex gap-0.5 rounded-lg bg-raised p-[3px]"
     >
-      {options.map((option) => (
-        <Chip
-          key={option.value}
-          role="radio"
-          aria-pressed={undefined}
-          aria-checked={value === option.value}
-          selected={value === option.value}
-          onClick={() => {
-            onChange(option.value);
-          }}
-        >
-          {option.label}
-        </Chip>
-      ))}
+      {options.map((option) => {
+        const selected = value === option.value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            onClick={() => {
+              onChange(option.value);
+            }}
+            className={cn(
+              "min-h-11 min-w-0 flex-auto truncate rounded-md px-2 text-sm font-semibold transition-colors",
+              selected
+                ? "bg-surface text-primary shadow-sm shadow-shadow/40 light:bg-bg"
+                : "text-muted-foreground hover:text-text",
+            )}
+          >
+            {option.label}
+          </button>
+        );
+      })}
     </span>
   );
 }

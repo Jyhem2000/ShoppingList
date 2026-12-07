@@ -38,13 +38,11 @@ export function ArticleGrid({
       <div className="grid grid-cols-3 gap-2 px-3">
         {articles.map((article) => {
           const quantity = inList.get(article.id);
-          const category = data.categoryById.get(article.categoryId);
           return (
             <CatalogCard
               key={article.id}
               label={article.name}
               icon={article.icon}
-              color={category?.color}
               quantity={quantity}
               inSeason={inSeason(article, month)}
               onClick={() => {

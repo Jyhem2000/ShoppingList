@@ -37,85 +37,184 @@ export const es: Texts = {
   },
   help: {
     title: "Ayuda",
-    hint: "Cómo se usa, lo que la app organiza sola",
-    advice: {
-      title: "Consejo para empezar bien",
-      text: "En tus primeras compras en una tienda, sigue siempre el mismo recorrido y marca cada artículo al cogerlo, no todos en la caja: la app aprende antes tu tienda. Más adelante, puedes fijar el orden si te conviene.",
+    hint: "Empezar bien, preguntas frecuentes",
+    /** Le conseil, en trois étapes, en tête de l'écran. */
+    start: {
+      title: "Empezar bien en una tienda",
+      steps: [
+        {
+          title: "Sigue el mismo recorrido",
+          text: "Las primeras veces, recorre la tienda en tu orden de siempre.",
+        },
+        {
+          title: "Marca al cogerlo",
+          text: "Cada artículo en cuanto entra en el carro, no todos en la caja.",
+        },
+        {
+          title: "Conserva el orden",
+          text: "Cuando tu lista siga tu recorrido, puedes desactivar el aprendizaje de la tienda.",
+        },
+      ],
     },
-    sections: [
-      {
-        title: "Llenar la lista",
-        points: [
-          "Escribe «2 barras de pan, mantequilla» en la barra de abajo: los artículos se añaden con su cantidad, ordenados por categoría.",
-          "Varios artículos a la vez: sepáralos con una coma o con «y». Con el dictado (el micrófono del teclado), di «y» (o «luego», «coma») entre dos artículos: si no, todo se convierte en un solo artículo.",
-          "¿Un tipo concreto? Escríbelo después del nombre («manzanas gala») o elígelo en las sugerencias. Para otro tipo de un artículo que ya está en la lista, añádelo otra vez y elige «de otro tipo»: tendrá su propia línea y su propia cantidad.",
-          "En el Catálogo, un toque añade un artículo y una pulsación larga abre su ficha. Tus favoritos y tus habituales salen primero.",
-          "Toca una línea para cambiar su cantidad, su nota o los tipos que te valen; deslízala a la izquierda para quitarla.",
-          "Varias listas: toca el nombre de la lista arriba. El menú ⋯ actúa sobre la lista mostrada: completarla con otra lista, compartirla, pegar una lista recibida, vaciarla.",
-          "«¿Se te olvida algo? Repasa», encima de la lista: primero lo que toca volver a comprar («Esta vez no» lo aparta hasta tu próxima compra), luego tus artículos habituales, categoría por categoría.",
-          "La hoja verde señala una fruta, una verdura o una hierba de temporada este mes; el filtro «De temporada» del Catálogo las muestra todas. Sus meses se cambian en la ficha del artículo.",
+    questions: "Preguntas",
+    questionCount: (count: number) =>
+      count === 1 ? "1 pregunta" : `${count} preguntas`,
+    /** Questions fréquentes, par thème (ordre et icônes : HelpPage). */
+    faq: {
+      list: {
+        title: "Tu lista",
+        questions: [
+          {
+            question: "¿Cómo añado varios artículos a la vez?",
+            answer:
+              "Escríbelos en la barra de abajo, separados por una coma o por «y»: «2 barras de pan, mantequilla y 6 huevos». Cada uno llega con su cantidad, en su categoría.",
+          },
+          {
+            question: "¿Y con el dictado?",
+            answer:
+              "Con el micrófono del teclado, di «y», «luego» o «coma» entre dos artículos. Si no, todo se convierte en un solo artículo.",
+          },
+          {
+            question: "¿Cómo elijo un tipo concreto (manzanas gala)?",
+            answer:
+              "Escríbelo después del nombre o elígelo en las sugerencias. Para otro tipo de un artículo que ya está en la lista, añádelo otra vez y elige «Otro tipo»: tendrá su propia línea.",
+          },
+          {
+            question: "¿Cómo cambio una cantidad o quito un artículo?",
+            answer:
+              "Toca su línea para cambiar su cantidad, su nota o los tipos que te valen. Deslízala a la izquierda para quitarla.",
+          },
+          {
+            question: "¿Para qué sirve el Catálogo?",
+            answer:
+              "Todos los artículos, por categoría, con tus favoritos y tus habituales primero. Un toque añade un artículo a la lista y una pulsación larga abre su ficha.",
+          },
+          {
+            question: "¿Cómo tengo varias listas?",
+            answer:
+              "Toca el nombre de la lista, arriba. El menú ⋯ actúa sobre la lista mostrada: completarla con otra, compartirla, pegar una lista recibida, vaciarla.",
+          },
+          {
+            question: "¿Para qué sirve «Repasa»?",
+            answer:
+              "Para no olvidar nada: primero lo que toca volver a comprar («Esta vez no» lo aparta hasta tu próxima compra), luego tus artículos habituales, categoría por categoría.",
+          },
+          {
+            question: "¿Qué significa la hojita verde?",
+            answer:
+              "Una fruta, una verdura o una hierba de temporada este mes. El filtro «De temporada» del Catálogo las muestra todas; sus meses se cambian en la ficha del artículo.",
+          },
         ],
       },
-      {
-        title: "Hacer la compra",
-        points: [
-          "«Vamos», luego elige la tienda, o escribe su nombre la primera vez.",
-          "Toca un artículo en cuanto esté en el carro. Deslízalo si no había; mantén pulsado para pasarlo a otro pasillo; toca la cantidad para corregirla.",
-          "Primera compra en una tienda: todo está «Por colocar». Marca los artículos en el orden en que los coges y toca «Pasillo siguiente» al cambiar de pasillo: la app construye tu tienda.",
-          "Un artículo añadido en la tienda cuyo pasillo ya has pasado te espera arriba, en «Por coger».",
-          "✕ arriba: sales del modo compra sin terminar, y puedes retomarla donde la dejaste.",
+      shopping: {
+        title: "En la tienda",
+        questions: [
+          {
+            question: "¿Cómo empiezo la compra?",
+            answer:
+              "Toca «Vamos» encima de la lista y elige la tienda (o escribe su nombre la primera vez).",
+          },
+          {
+            question: "¿Cómo marco, y si falta un artículo?",
+            answer:
+              "Toca un artículo en cuanto esté en el carro. Si no había, deslízalo. Pulsación larga: pasarlo a otro pasillo. Toca su cantidad para corregirla.",
+          },
+          {
+            question: "¿Un artículo no está en el pasillo correcto?",
+            answer:
+              "La app pone toda una categoría en el pasillo donde cogiste su primer artículo. Si uno de ellos está en otro sitio, mantén pulsada su línea, elige su pasillo (o «Por colocar» si aún no sabes dónde está) y luego «Solo» ese artículo: los demás no se mueven, y la app lo recordará en esta tienda.",
+          },
+          {
+            question: "¿Por qué todo está «Por colocar»?",
+            answer:
+              "Es tu primera compra en esta tienda. Marca en el orden en que coges las cosas y toca «Cambiar de pasillo» al pasar a otro: la app construye tu tienda.",
+          },
+          {
+            question: "¿Qué es «Por coger»?",
+            answer:
+              "Un artículo añadido durante la compra cuyo pasillo ya has pasado. Te espera arriba.",
+          },
+          {
+            question: "¿Qué pasa al terminar?",
+            answer:
+              "Los artículos comprados salen de la lista; los que faltaban se quedan para la próxima vez. La ✕ de arriba sale sin terminar: puedes retomarla donde la dejaste.",
+          },
+          {
+            question: "¿Se te olvidó algo en la caja?",
+            answer: "«Reabrir la compra», desde la lista, el mismo día.",
+          },
         ],
       },
-      {
-        title: "Terminar y reabrir",
-        points: [
-          "«Terminar»: los artículos comprados salen de la lista, los que faltaban se quedan para la próxima vez.",
-          "¿Se te olvidó algo en la caja? «Reabrir la compra», el mismo día, desde la lista.",
+      learning: {
+        title: "Lo que aprende la app",
+        questions: [
+          {
+            question: "¿Cómo ordena la app mis pasillos?",
+            answer:
+              "Según el orden en que marcas, tienda por tienda. Un artículo va al pasillo de su categoría, salvo si lo has puesto en otro sitio.",
+          },
+          {
+            question: "¿Cómo conservo el orden de una tienda?",
+            answer:
+              "Ajustes → Tiendas y pasillos → tu tienda → desactiva «Aprender el orden de mis compras».",
+          },
+          {
+            question: "¿Por qué se añade una unidad sola?",
+            answer:
+              "Tras 3 compras, la app usa la unidad que más compras para ese artículo, con tu cantidad habitual. Una unidad elegida en su ficha tiene prioridad.",
+          },
+          {
+            question: "¿Cómo conoce la app mis costumbres?",
+            answer:
+              "Por tus compras: lo que compras a menudo sale primero en la búsqueda y en «Habituales» del Catálogo; lo que toca volver a comprar sale arriba, según cada cuánto lo compras.",
+          },
         ],
       },
-      {
-        title: "Recetas",
-        points: [
-          "Pestaña Recetas: una receta tiene sus ingredientes, para un número de personas, y sus pasos. Las cucharadas y las pizcas se entienden.",
-          "«Añadir a una lista»: di para cuántas personas y las cantidades se ajustan. Marca lo que necesitas; los ingredientes opcionales llegan sin marcar.",
+      sharing: {
+        title: "Recetas y compartir",
+        questions: [
+          {
+            question: "¿Cómo paso una receta a la lista?",
+            answer:
+              "En su ficha, «Añadir a una lista»: di para cuántas personas y las cantidades se ajustan (cucharadas y pizcas incluidas). Marca lo que necesitas; los ingredientes opcionales llegan sin marcar.",
+          },
+          {
+            question: "¿Cómo comparto una lista o una receta?",
+            answer:
+              "Menú ⋯ → «Compartir la lista» (una receta, desde su ficha): un mensaje legible con un enlace, entre iPhone y Android.",
+          },
+          {
+            question: "¿Cómo abro lo que me han enviado?",
+            answer:
+              "Copia el mensaje y luego ⋯ → «Pegar una lista» (o Recetas → «Pegar una receta»). En Android, tocar el enlace suele bastar.",
+          },
         ],
       },
-      {
-        title: "Compartir",
-        points: [
-          "Menú ⋯ → «Compartir la lista»: un mensaje legible, con un enlace, entre iPhone y Android. Una receta se comparte desde su ficha.",
-          "¿Te han enviado una lista? Copia el mensaje y luego ⋯ → «Pegar una lista» (o Recetas → «Pegar una receta»). En Android, tocar el enlace suele bastar.",
-        ],
-      },
-      {
-        title: "Lo que la app organiza sola",
-        points: [
-          "El orden de los pasillos y de los artículos, según el orden en que marcas, tienda por tienda.",
-          "El pasillo de un artículo: el de su categoría, salvo si lo has puesto en otro sitio.",
-          "La unidad de un artículo añadido sin ella: la que más compras para él, tras 3 compras, con la cantidad que sueles coger. Una unidad o una cantidad elegida en su ficha tiene prioridad.",
-          "Tus costumbres: lo que compras a menudo sale primero en la búsqueda y en «Habituales» del Catálogo; lo que toca volver a comprar sale arriba, según cada cuánto lo compras.",
-          "Si el orden de una tienda te conviene, fíjalo: Ajustes → Tiendas y pasillos → tu tienda → desactiva «Aprender el orden de mis compras».",
-        ],
-      },
-      {
+      data: {
         title: "Tus datos",
-        points: [
-          "Todo se queda en tu móvil: sin cuenta, sin servidor, y la app funciona sin conexión.",
-          "Antes de cambiar de móvil, exporta tus datos: Ajustes → Copia de seguridad. La app también guarda una copia al día, para recuperarla tras un error.",
+        questions: [
+          {
+            question: "¿Dónde están mis datos?",
+            answer:
+              "En tu teléfono, y en ningún otro sitio: sin cuenta, sin servidor. La app funciona sin conexión.",
+          },
+          {
+            question: "¿Cómo cambio de teléfono sin perder nada?",
+            answer:
+              "Exporta antes tus datos: Ajustes → Copia de seguridad. La app también guarda una copia cada día, para recuperarla tras un error.",
+          },
         ],
       },
-    ],
+    },
   },
   tips: {
     place:
       "Toca un artículo en cuanto esté en el carro: la app recuerda en qué pasillo está.",
     next: "¿Cambias de pasillo? Toca aquí: los siguientes artículos irán al pasillo nuevo.",
+    move: "¿Un artículo no está en este pasillo? Mantén pulsada su línea para moverlo: la app lo recordará en esta tienda.",
     stored:
       "Tu tienda está guardada: la próxima vez, tu lista seguirá tu recorrido.",
     reset: "Volver a ver el tutorial",
-    resetAction: "Ver",
-    resetHint:
-      "La bienvenida, la visita de la lista y las burbujas del modo compra volverán a aparecer.",
   },
   guide: {
     next: "Siguiente",
@@ -151,10 +250,11 @@ export const es: Texts = {
     skip: "Saltar",
     next: "Siguiente",
     start: "Empezar",
+    goTo: (index: number, total: number) => `Tarjeta ${index} de ${total}`,
     cards: [
       {
         title: "Escribe como hablas",
-        text: "«2 barras de pan, mantequilla y 6 huevos»: escribe o dicta tu lista, y los artículos se ordenan solos.",
+        text: "«6 manzanas, zanahorias y una pizza»: escribe o dicta tu lista, y los artículos se ordenan solos.",
       },
       {
         title: "La app aprende tu tienda",
@@ -178,7 +278,6 @@ export const es: Texts = {
     cancelled: (name: string) =>
       `Movimiento cancelado: ${name} se queda donde estaba.`,
   },
-  toast: { close: "Cerrar el mensaje" },
   startup: {
     title: "No se pueden abrir tus datos",
     text: "Puede que el almacenamiento del teléfono esté lleno o que la navegación privada lo bloquee. Libera espacio o abre la app con normalidad y vuelve a cargarla.",
@@ -209,7 +308,7 @@ export const es: Texts = {
     loading: "Cargando…",
     emptyTitle: "Tu lista está vacía",
     emptyText:
-      "Añade un artículo con la barra de abajo («2 barras de pan, mantequilla») o recorre el catálogo.",
+      "Añade un artículo con la barra de abajo («6 manzanas, zanahorias») o recorre el catálogo.",
     openCatalog: "Abrir el catálogo",
     chooseList: "Cambiar de lista",
     menu: "Acciones de la lista",
@@ -442,10 +541,16 @@ export const es: Texts = {
     newStoreName: "Nombre de la tienda",
     newStorePlaceholder: "Mercadona, mercado del sábado…",
     newStoreHint:
-      "Sus pasillos se organizan mientras compras: toca un artículo en cuanto esté en el carro, y «Pasillo siguiente» al cambiar de pasillo.",
+      "Sus pasillos se organizan mientras compras: toca un artículo en cuanto esté en el carro, y «Cambiar de pasillo» al pasar a otro.",
     go: "Vamos",
-    nextAisle: "Pasillo siguiente",
+    nextAisle: "Cambiar de pasillo",
+    nextAisleDone: "Pasillo nuevo abierto",
     nextAisleHint: "Los artículos que marques ahora irán a un pasillo nuevo",
+    placeInto: (into: string) => `Al marcarlos, se colocan ${into}`,
+    placeIntoNew: "Al marcarlos, se colocan en el pasillo nuevo",
+    placeIntoFirst: "Al marcarlos, se colocan en el primer pasillo",
+    placeIntoHead:
+      "Al marcarlos, se colocan en un pasillo nuevo, al principio de la tienda",
     emptyAisle:
       "Toca un artículo de «Por colocar» en cuanto esté en el carro: irá a este pasillo.",
     quit: "Salir del modo compra (la compra sigue abierta)",
@@ -465,13 +570,11 @@ export const es: Texts = {
     aislePassed: (label: string) =>
       `${label} ya pasado: te espera en «Por coger».`,
     current: "Estás aquí",
-    aisleOpened: "Pasillo nuevo: los artículos que marques ahora irán en él.",
-    aisleStillEmpty:
-      "Ya estás en un pasillo nuevo, todavía vacío: marca un artículo de «Por colocar» para llenarlo.",
+    taken: (count: number) => (count === 1 ? "1 cogido" : `${count} cogidos`),
     swipeHint:
-      "Desliza a la izquierda: no cogido · mantén pulsado: cambiar de pasillo",
+      "Desliza a la izquierda: no cogido · mantén pulsado: otro pasillo",
     unavailable: "No cogido",
-    moveAisle: "Cambiar de pasillo",
+    moveAisle: "Poner en otro pasillo",
     changeQuantity: (name: string, quantity: string) =>
       `${quantity}, cambiar la cantidad de ${name}`,
     unavailableToast: (name: string) => `${name}: no cogido`,
@@ -496,6 +599,9 @@ export const es: Texts = {
     move: {
       title: (name: string) => `Mover ${name}`,
       text: "¿A qué pasillo de esta tienda?",
+      unplacedHint: "Se colocará en el pasillo donde lo marques.",
+      unplacedScopeText:
+        "Se colocará en el pasillo donde lo marques. ¿Qué vuelve a «Por colocar»?",
       hereSection: "El pasillo en el que estás",
       withCategory: "Donde está su categoría",
       others: "Otros pasillos",
@@ -540,6 +646,9 @@ export const es: Texts = {
         `${count} ${plural(count, "no cogido", "no cogidos")}, ${plural(count, "se queda", "se quedan")} en la lista`,
       duration: (duration: string) => `Tiempo: ${duration}`,
       learned: "Orden de los pasillos actualizado para esta tienda.",
+      route: "Tu recorrido",
+      newAisle: "pasillo nuevo",
+      items,
       back: "Volver a la lista",
       reopen: "Reabrir la compra",
       missing: "Esta compra ya no está disponible.",
@@ -617,6 +726,10 @@ export const es: Texts = {
       hint: "Nombres, iconos y colores, fusión",
       count: items,
       add: "Categoría nueva",
+      masked: "todos ocultos",
+      hide: "Ocultar sus artículos",
+      hideHint:
+        "Ya no aparecen en el catálogo ni en las sugerencias, y la categoría tampoco (la búsqueda los sigue proponiendo, marcados «Oculto»). Se quedan en las listas y recetas que ya los tienen. Al desactivarlo, todos sus artículos vuelven a mostrarse, incluso los ocultados uno a uno.",
       newTitle: "Categoría nueva",
       name: "Nombre",
       create: "Crear la categoría",
@@ -624,6 +737,13 @@ export const es: Texts = {
       shortName: "Nombre corto (opcional)",
       shortNameHint:
         "Se usa en el título de los pasillos que la contienen («Pan · Café y té +2»).",
+      coverIcon: "Icono del catálogo",
+      coverHint: "El dibujo de la categoría en la cuadrícula del catálogo.",
+      coverNone: "Ninguno (icono de la compra)",
+      coverChange: "Cambiar el icono del catálogo",
+      shoppingIcon: "Icono de la compra",
+      shoppingHint:
+        "Señala la categoría en la lista, en la compra, en los pasillos y en los ajustes.",
       system:
         "Una de las categorías de la app: no se puede eliminar. Sus artículos van a «Por colocar».",
       newHint:
@@ -651,7 +771,7 @@ export const es: Texts = {
       singular: "Nombre (singular)",
       plural: "Plural",
       abbr: "Abreviatura",
-      abbrHint: "Opcional. Sin abreviatura: el nombre completo («2 botellas»).",
+      abbrHint: "Opcional. Sin abreviatura: el nombre completo («2 bolsas»).",
       group: "Tipo",
       factor: (base: string) => `Valor en ${base}`,
       factorHint: (base: string) =>
@@ -695,6 +815,7 @@ export const es: Texts = {
       notDuplicate: "No son duplicados",
       notDuplicateDone: "Entendido, no se volverán a proponer",
       noResult: "Ningún artículo encontrado.",
+      hiddenFilter: "Ocultos",
     },
     article: {
       name: "Nombre",
@@ -722,26 +843,16 @@ export const es: Texts = {
       removeAlias: (alias: string) => `Quitar el nombre ${alias}`,
       favorite: "Favorito",
       favoriteHint: "Siempre arriba del catálogo.",
+      hidden: "Oculto",
+      hiddenHint:
+        "Ya no aparece en el catálogo ni en las sugerencias. La búsqueda lo sigue proponiendo, marcado «Oculto»: al elegirlo, vuelve a mostrarse. Se queda en las listas y recetas que ya lo tienen.",
+      categoryMasked: (category: string) =>
+        `Los demás artículos de «${category}» están ocultos.`,
       season: "Meses de temporada",
       seasonHint: (region: string) =>
         `Los meses en que es de temporada donde compras (${region}). Toca un mes para añadirlo o quitarlo. Ningún mes o los doce: sin distintivo «de temporada».`,
       countable: "Se cuenta por unidades",
       countableHint: `Un número escrito solo cuenta unidades: 3${nbsp}manzanas. Si no, raciones de la cantidad por defecto: 2${nbsp}mantequillas → 500${nbsp}g.`,
-      usage: (lines: number, lists: number, recipes: number) =>
-        [
-          lines === 0
-            ? "Todavía en ninguna lista."
-            : lists === 1
-              ? "En una lista."
-              : `En ${lists} listas.`,
-          recipes === 0
-            ? ""
-            : recipes === 1
-              ? "Usado en una receta."
-              : `Usado en ${recipes} recetas.`,
-        ]
-          .filter(Boolean)
-          .join(" "),
       merge: "Fusionar con otro artículo",
       mergeTitle: (name: string) => `Fusionar con ${name}`,
       mergeSearch: "Artículo que fusionar",
@@ -783,7 +894,7 @@ export const es: Texts = {
       fromCopy: "Una copia",
       fromEmpty: "Sin pasillos",
       emptyHint:
-        "Sus pasillos se organizan en tus primeras compras: toca un artículo en cuanto esté en el carro, y «Pasillo siguiente» al cambiar de pasillo.",
+        "Sus pasillos se organizan en tus primeras compras: toca un artículo en cuanto esté en el carro, y «Cambiar de pasillo» al pasar a otro.",
       copyOf: "Copiar los pasillos de",
       create: "Crear la tienda",
     },
@@ -875,7 +986,15 @@ export const es: Texts = {
     namePlaceholder: "Bizcocho de limón",
     yield: "Para",
     yieldUnit: "Unidad",
-    yieldUnits: ["personas", "raciones", "bizcocho", "tarta", "pan", "piezas"],
+    // Unités de rendement proposées, chacune avec sa quantité habituelle.
+    yieldUnits: [
+      { unit: "personas", usual: 4 },
+      { unit: "raciones", usual: 6 },
+      { unit: "bizcocho", usual: 1 },
+      { unit: "tarta", usual: 1 },
+      { unit: "pan", usual: 1 },
+      { unit: "piezas", usual: 12 },
+    ],
     createSubmit: "Crear la receta",
     missing: "Esta receta ya no existe.",
     serves: (amount: string) => `Para ${amount}`,
@@ -1130,6 +1249,8 @@ export const es: Texts = {
     version: "Versión",
     build: "Compilada el",
     source: "Código fuente",
+    donate: "Apoyar la aplicación",
+    donateHint: "Un pequeño donativo en Ko-fi, sin compromiso",
     licences: "Licencias",
     licencesHint: "Bibliotecas que usa la app",
     releaseNotes: "Novedades",
@@ -1159,6 +1280,7 @@ export const es: Texts = {
     intro:
       "Una vista previa de los elementos de la app con datos falsos, para comprobar su aspecto en el teléfono.",
     colors: "Colores",
+    aisleColors: "Colores de los pasillos",
     typography: "Tipografía",
     typeTitle: "Título de pantalla",
     typeBody: "Texto de una línea de la lista",
@@ -1167,6 +1289,8 @@ export const es: Texts = {
     letsGo: "Vamos",
     outline: "Secundario",
     delete: "Eliminar",
+    confirmDelete: "Sí, eliminar",
+    disabled: "Desactivado",
     listen: "Escuchar",
     toggle: "Interruptor",
     list: "Lista ordenada por categoría",
@@ -1174,6 +1298,14 @@ export const es: Texts = {
     shoppingHint:
       "Toca una línea para marcarla: se desliza al final del pasillo.",
     catalog: "Catálogo",
+    fields: "Campos y opciones",
+    nameLabel: "Nombre",
+    namePlaceholder: "Leche semidesnatada",
+    tip: "Burbuja de ayuda",
+    tipOpen: "Mostrar una burbuja",
+    tipTitle: "Una burbuja de ayuda",
+    tipText: "Señala un elemento de la pantalla y explica para qué sirve.",
+    tipAction: "Entendido",
     sheet: "Panel",
     openSheet: "Abrir el panel",
     sheetTitle: "Leche",
@@ -1207,6 +1339,15 @@ export const es: Texts = {
     title: "Novedades",
     version: (version: string) => `Versión ${version}`,
     versions: [
+      {
+        version: "1.7.0",
+        date: "2026-12-07",
+        items: [
+          "Nuevo aspecto: tu recorrido dibujado como una línea de pasillos, iconos nuevos y logotipo nuevo.",
+          "Un artículo se puede ocultar sin borrarlo.",
+          "Un enlace para apoyar la app, en Ajustes → Acerca de.",
+        ],
+      },
       {
         version: "1.6.0",
         date: "2026-12-01",

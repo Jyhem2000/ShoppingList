@@ -1,19 +1,30 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { holdToasts } from "@/ui/toast";
 import { cn } from "@/ui/utils";
 
 /**
  * Bulle d'aide : l'écran s'assombrit sauf l'élément visé (`target`, sélecteur CSS),
- * une bulle avec une flèche l'explique. Sans élément visé, la bulle est au centre.
+ * une bulle avec une encoche l'explique. La bulle est en or (or pâle en thème clair,
+ * or plein en sombre, où l'or pâle tournerait au brun), pour ne pas se confondre avec
+ * les boutons violets qu'elle montre ; pas de liseré autour de l'élément : le voile et
+ * l'encoche suffisent. Sans élément visé, la bulle est au centre.
  * Un élément visé pas encore affiché (données qui se chargent, écran qui s'ouvre) est
  * attendu ; la bulle s'efface aussi tant qu'un panneau est ouvert par-dessus (courses
  * restées ouvertes). Seul le bouton de la bulle la ferme (`onAction`) ; « Passer »
  * (`onSkip`) et l'étape (`step`) servent à une visite de plusieurs bulles. Ce qui a déjà été vu
- * est géré par l'appelant (`show`). `pad` : écart entre l'élément et sa découpe
+ * est géré par l'appelant (`show`). Tant que la bulle est là, les messages brefs sont
+ * retenus (`holdToasts`), sauf les erreurs. `pad` : écart entre l'élément et sa découpe
  * (négatif : la découpe reste à l'intérieur, pour une ligne d'un bloc de rayon qui ne
  * doit pas déborder du bloc).
+ * La bulle n'apparaît (et ne fait défiler l'écran jusqu'à l'élément) que si `show`
+ * reste vrai un instant (`SETTLE_MS`) : les données de la base arrivent table par
+ * table, et un état intermédiaire d'un instant (en mode courses, une ligne rangée pas
+ * encore cochée) ne doit ni faire sauter l'écran ni montrer une bulle aussitôt effacée.
  */
+const SETTLE_MS = 400;
+
 export function Tip({
   title,
   text,
@@ -43,9 +54,21 @@ export function Tip({
   const reduce = useReducedMotion() ?? false;
   // Sans élément visé (dernière étape d'une visite), l'ancienne mesure ne compte plus.
   const rect = target ? measured : null;
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    if (!show) return;
+    const timer = setTimeout(() => {
+      setSettled(true);
+    }, SETTLE_MS);
+    return () => {
+      clearTimeout(timer);
+      setSettled(false);
+    };
+  }, [show]);
+  const active = show && settled;
 
   useLayoutEffect(() => {
-    if (!show || !target) return;
+    if (!active || !target) return;
     let found = false;
     const measure = () => {
       const element = document.querySelector(target);
@@ -55,7 +78,8 @@ export function Tip({
         setRect(null);
         return;
       }
-      if (!found) element.scrollIntoView({ block: "nearest" });
+      // Au centre : en bas, la barre d'ajout flottante cacherait une ligne.
+      if (!found) element.scrollIntoView({ block: "center" });
       found = true;
       const next = element.getBoundingClientRect();
       setRect((previous) =>
@@ -76,16 +100,21 @@ export function Tip({
       clearInterval(polling);
       window.removeEventListener("resize", measure);
     };
-  }, [show, target]);
+  }, [active, target]);
 
-  const visible = show && (!target || rect !== null);
+  const visible = active && (!target || rect !== null);
   useEffect(() => {
     if (visible) button.current?.focus();
   }, [visible, text]);
+  // Pas de message bref pendant l'aide : il passerait au-dessus du voile, hors sujet.
+  useEffect(() => (visible ? holdToasts() : undefined), [visible]);
 
   if (!visible) return null;
 
   const below = rect ? rect.bottom + 220 < window.innerHeight : false;
+  // Écart entre la découpe (ou l'élément, si la découpe reste à l'intérieur) et la
+  // bulle : la pointe de l'encoche s'arrête 3 px avant.
+  const gap = Math.max(pad, 0) + 13;
   // La bulle : 16 px de marge, 384 px au plus, centrée ; la flèche vise l'élément.
   const width = Math.min(window.innerWidth - 32, 384);
   const left = (window.innerWidth - width) / 2;
@@ -134,7 +163,6 @@ export function Tip({
         }
         className={cn(
           "pointer-events-none absolute",
-          rect && "ring-2 ring-primary",
           pad > 0 ? "rounded-2xl" : "rounded-lg",
         )}
         style={{ boxShadow: "0 0 0 9999px var(--overlay)" }}
@@ -147,8 +175,8 @@ export function Tip({
         style={
           rect
             ? below
-              ? { top: rect.bottom + pad + 14 }
-              : { bottom: window.innerHeight - rect.top + pad + 14 }
+              ? { top: rect.bottom + gap }
+              : { bottom: window.innerHeight - rect.top + gap }
             : undefined
         }
       >
@@ -156,14 +184,14 @@ export function Tip({
           key={text}
           initial={{ opacity: 0, y: below ? -8 : 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative isolate rounded-2xl bg-primary px-4 pt-3 pb-2 text-on-primary shadow-lg"
+          className="relative isolate rounded-2xl bg-gold px-4 pt-3 pb-2 text-on-gold shadow-lg light:bg-gold-soft light:text-text"
         >
           {/* L'encoche fait partie de la bulle : au-dessus de son ombre (sinon l'ombre,
               qui tombe vers le bas, assombrit l'encoche du dessous), sous son contenu. */}
           {rect && (
             <span
               aria-hidden
-              className="absolute -z-10 size-4 rotate-45 bg-primary"
+              className="absolute -z-10 size-4 rotate-45 bg-gold light:bg-gold-soft"
               style={{
                 left: arrowX - 8,
                 ...(below ? { top: -7 } : { bottom: -7 }),
@@ -180,7 +208,7 @@ export function Tip({
               <button
                 type="button"
                 onClick={onSkip}
-                className="ml-auto h-11 rounded-xl px-3 font-semibold opacity-80 active:opacity-60"
+                className="ml-auto h-11 rounded-lg px-3 font-semibold opacity-80 hover:opacity-100 active:opacity-60"
               >
                 {skip}
               </button>
@@ -190,7 +218,7 @@ export function Tip({
               type="button"
               onClick={onAction}
               className={cn(
-                "h-11 rounded-xl bg-on-primary px-5 font-bold text-primary active:scale-95",
+                "h-11 rounded-lg bg-on-gold px-5 font-bold text-gold transition-[transform,filter] hover:brightness-95 active:scale-95 light:bg-gold light:text-on-gold",
                 !(skip && onSkip) && "ml-auto",
               )}
             >

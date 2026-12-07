@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { categoryShortName } from "@/common/format";
+import { aisleText, categoryShortName, exceptionNames } from "@/common/format";
 import { aisleResolver, groupListForStore } from "@/domain/aisles";
 import { placingAisle } from "@/domain/shopping";
 import {
@@ -240,8 +240,48 @@ describe("titre d'un rayon sans nom", () => {
     expect(aisleTitle(aisleWith("pain", "perso"), label)).toBe("Pain · Bio");
   });
 
-  it("aucune catégorie principale : pas de titre", () => {
-    expect(aisleTitle({ categories: [] }, label)).toBeUndefined();
+  it("sans catégorie principale : ses articles en exception, sinon pas de titre", () => {
+    const empty = { categories: [{ categoryId: "pain", primary: false }] };
+    expect(aisleTitle(empty, label, undefined, ["Piles"])).toBe("Piles");
+    expect(
+      aisleTitle(empty, label, undefined, ["Ampoules", "Piles", "Colle"]),
+    ).toBe("Ampoules · Piles +1");
+    // Une catégorie principale l'emporte sur les articles.
+    expect(aisleTitle(aisleWith("cafe"), label, undefined, ["Piles"])).toBe(
+      "Café & thé",
+    );
+    expect(aisleTitle(empty, label)).toBeUndefined();
+  });
+
+  it("les articles en exception d'un rayon, triés, de ce magasin seulement ; sans eux, pas de titre", () => {
+    const names = new Map([
+      ["piles", { name: "Piles" }],
+      ["colle", { name: "Colle" }],
+      ["sel", { name: "Sel" }],
+    ]);
+    const exceptions = exceptionNames(
+      "magasin",
+      [
+        { id: "1", storeId: "magasin", articleId: "piles", aisleId: "bazar" },
+        { id: "2", storeId: "magasin", articleId: "colle", aisleId: "bazar" },
+        { id: "3", storeId: "autre", articleId: "sel", aisleId: "bazar" },
+      ],
+      names,
+    );
+    expect(exceptions.get("bazar")).toEqual(["Colle", "Piles"]);
+    const bare = { name: "", categories: [], isUnsorted: false };
+    const named = aisleText(
+      bare,
+      new Map(),
+      undefined,
+      exceptions.get("bazar"),
+    );
+    expect(named.title).toBe("Colle · Piles");
+    expect(named.untitled).toBe(false);
+    expect(aisleText(bare, new Map()).untitled).toBe(true);
+    expect(aisleText({ ...bare, name: "Bazar" }, new Map()).untitled).toBe(
+      false,
+    );
   });
 
   it("une catégorie renommée perd le nom court du catalogue, pas celui qu'on lui donne", () => {
@@ -271,7 +311,7 @@ describe("ranger en cochant", () => {
     expect(placementScope(fruits, [])).toBe("category");
   });
 
-  it("« Rayon suivant » s'insère juste après le rayon en cours", () => {
+  it("« Changer de rayon » s'insère juste après le rayon en cours", () => {
     const positions = insertAisleAfter(aisles, aisle("Crèmerie").id, "new");
     const order = [...aisles.filter((a) => !a.isUnsorted), { id: "new" }]
       .sort((a, b) => (positions[a.id] ?? 0) - (positions[b.id] ?? 0))
@@ -286,7 +326,7 @@ describe("ranger en cochant", () => {
     expect(Math.min(...Object.values(first))).toBe(first.new);
   });
 
-  it("le rayon en cours : celui de « Rayon suivant » s'il est plus récent que la dernière coche", () => {
+  it("le rayon en cours : celui de « Changer de rayon » s'il est plus récent que la dernière coche", () => {
     const opened = { aisleId: "b", at: 20 };
     expect(placingAisle(opened, { aisleId: "a", at: 10 })).toBe("b");
     expect(placingAisle(opened, { aisleId: "a", at: 30 })).toBe("a");

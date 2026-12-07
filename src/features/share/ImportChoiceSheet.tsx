@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Article, Category, ID } from "@/domain/model";
 import { searchArticles } from "@/domain/search";
+import { hiddenDetail } from "@/common/format";
 import {
   canKeep,
   defaultOneOff,
@@ -30,7 +31,7 @@ const MAX_RESULTS = 8;
 
 /**
  * Choisir l'article d'une ligne reçue (« Aider à trouver un article qu'on
- * ne sait pas avoir ») : les candidats « Peut-être chez toi », tous les articles de sa
+ * ne sait pas avoir ») : les candidats « Peut-être chez vous », tous les articles de sa
  * catégorie, une recherche libre ; « C'est celui-là » en un tap, ou « Créer » avec un
  * libellé modifiable.
  */
@@ -93,14 +94,9 @@ export function ImportChoiceSheet({
     <RowButton
       key={article.id}
       inset="sheet"
-      icon={
-        <ArticleIcon
-          article={article}
-          category={categoryById.get(article.categoryId)}
-        />
-      }
+      icon={<ArticleIcon article={article} />}
       title={article.name}
-      detail={categoryById.get(article.categoryId)?.name}
+      detail={hiddenDetail(article, categoryById.get(article.categoryId)?.name)}
       trailing={<ChoiceMark selected={article.id === chosenId} />}
       onClick={() => {
         onChoose({ kind: "use", articleId: article.id });
