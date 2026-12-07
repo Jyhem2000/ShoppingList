@@ -1318,6 +1318,15 @@ export const en: Texts = {
     version: (version: string) => `Version ${version}`,
     versions: [
       {
+        version: "1.7.0",
+        date: "2026-12-07",
+        items: [
+          "New look: your route drawn as a line of aisles, new icons and a new logo.",
+          "An item can be hidden without being deleted.",
+          "A link to support the app, in Settings → About.",
+        ],
+      },
+      {
         version: "1.6.0",
         date: "2026-12-01",
         items: [

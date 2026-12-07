@@ -1361,6 +1361,15 @@ export const fr = {
     version: (version: string) => `Version ${version}`,
     versions: [
       {
+        version: "1.7.0",
+        date: "2026-12-07",
+        items: [
+          "Nouvelle apparence\u00a0: votre parcours dessiné comme une ligne de rayons, nouvelles icônes et nouveau logo.",
+          "Un article peut être caché sans être supprimé.",
+          "Un lien pour soutenir l'application, dans Réglages → À propos.",
+        ],
+      },
+      {
         version: "1.6.0",
         date: "2026-12-01",
         items: [

@@ -1340,6 +1340,15 @@ export const es: Texts = {
     version: (version: string) => `Versión ${version}`,
     versions: [
       {
+        version: "1.7.0",
+        date: "2026-12-07",
+        items: [
+          "Nuevo aspecto: tu recorrido dibujado como una línea de pasillos, iconos nuevos y logotipo nuevo.",
+          "Un artículo se puede ocultar sin borrarlo.",
+          "Un enlace para apoyar la app, en Ajustes → Acerca de.",
+        ],
+      },
+      {
         version: "1.6.0",
         date: "2026-12-01",
         items: [
