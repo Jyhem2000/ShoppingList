@@ -13,7 +13,7 @@ import {
  *
  * Écrans de lancement de l'iPhone (`public/splash/`) : le dessin du logo sur le fond de
  * l'app, clair ou sombre selon le réglage du téléphone (le réglage de l'app n'est pas encore
- * lu à ce moment-là) ; le sombre vient de scripts/logo-dark.svg. Leurs liens sont recopiés
+ * lu à ce moment-là) ; le sombre vient de public/logo-dark.svg. Leurs liens sont recopiés
  * dans index.html depuis la sortie de la commande.
  */
 const background = "#ffffff";
@@ -39,7 +39,7 @@ export default defineConfig({
         padding: 0.6,
         resizeOptions: { background, fit: "contain" },
         darkResizeOptions: { background: darkBackground, fit: "contain" },
-        darkImageResolver: () => readFile("scripts/logo-dark.svg"),
+        darkImageResolver: () => readFile("public/logo-dark.svg"),
         linkMediaOptions: { log: true, addMediaScreen: true, basePath: "/" },
         name: (landscape, size, dark) =>
           `splash/${defaultSplashScreenName(landscape, size, dark)}`,
