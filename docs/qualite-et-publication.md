@@ -1,6 +1,6 @@
 # Qualité et publication
 
-Tests, contrôles, versions, mise en ligne. L'architecture est dans [architecture.md](architecture.md).
+Tests, contrôles, versions, mise en ligne, diffusion. L'architecture est dans [architecture.md](architecture.md).
 
 ## 1. Contrôles
 
@@ -50,3 +50,13 @@ Projet `shoppinglist-app`, connecté au dépôt GitHub `Jyhem2000/ShoppingList` 
 - **Branch control** : _Preview branch_ → _Custom branches_, _Include_ `dev` **validé par Entrée** (sinon rien n'est enregistré). Seules `main` et `dev` sont construites ; le canal affiché vient de `CF_PAGES_BRANCH`.
 - **Domaine** : _Custom domains_ → `shoppinglist.jyhem.cloud` (DNS chez Cloudflare). `shoppinglist-app.pages.dev` y redirige par un _Bulk Redirect_ (301, sous-domaines exclus pour garder la préproduction). Les données d'une app installée appartiennent à son adresse : changer d'adresse demande d'exporter puis d'importer une sauvegarde. Aucune adresse n'est écrite en dur dans le code.
 - **Dépannage** : un projet relié à Git n'a pas de bouton de déploiement, seul un push en lance un (« Retry deployment » reconstruit le même commit). Si un push ne déclenche rien, ou « This project is disconnected from your Git account » : GitHub → Settings → Applications → Cloudflare Workers and Pages → Configure → autoriser `ShoppingList`. Pour reconstruire sans push : _Settings_ → _Deploy Hooks_, puis `curl -X POST` sur l'adresse donnée, à ne jamais écrire dans le dépôt.
+
+## 6. Diffusion
+
+L'application se diffuse par son adresse : une PWA qu'on installe depuis le navigateur, sur iPhone comme sur Android. Aucun store pour l'instant.
+
+- **App Store** : non. La licence de développeur est payante chaque année.
+- **Google Play**, si l'application y va : en **TWA** (Trusted Web Activity, générée par Bubblewrap), pas avec Capacitor. La TWA ouvre la PWA dans Chrome, sans barre d'adresse : même moteur que la version web, mêmes données (rien à transférer), mises à jour immédiates par Cloudflare, liens de partage qui marchent tels quels. Avec Capacitor, l'application tournerait dans la WebView d'Android, où manquent le partage, la lecture du presse-papiers et le téléchargement, avec une base de données à part et une version à publier sur le store à chaque mise à jour.
+- **Ce que demande la TWA** : un compte Google Play (25 $, une seule fois) ; un fichier `/.well-known/assetlinks.json` servi par Cloudflare (empreinte de la clé de signature) ; sur Android dans le navigateur, « Installer » qui mène à la fiche Play, l'installation de la PWA restant inchangée sur iPhone ; une fiche en trois langues ; une politique de confidentialité (aucune donnée collectée) ; chaque année, le niveau d'API Android exigé par Google.
+- **Avant la publication**, un compte personnel doit tenir un test fermé avec au moins 12 testeurs pendant 14 jours d'affilée : à faire au moment de la diffusion, avec les premiers utilisateurs.
+- **Une fois l'application diffusée**, on ne demande plus de la réinstaller pour un changement de schéma : chaque nouvelle version Dexie a sa migration et son test.
