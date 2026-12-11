@@ -1366,6 +1366,13 @@ export const fr = {
     version: (version: string) => `Version ${version}`,
     versions: [
       {
+        version: "1.8.0",
+        date: "2026-12-11",
+        items: [
+          "Un article peut avoir une note\u00a0: elle s'affiche sous l'article dans vos listes et pendant les courses.",
+        ],
+      },
+      {
         version: "1.7.0",
         date: "2026-12-07",
         items: [

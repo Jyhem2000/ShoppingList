@@ -1322,6 +1322,13 @@ export const en: Texts = {
     version: (version: string) => `Version ${version}`,
     versions: [
       {
+        version: "1.8.0",
+        date: "2026-12-11",
+        items: [
+          "An item can have a note: it shows under the item in your lists and while shopping.",
+        ],
+      },
+      {
         version: "1.7.0",
         date: "2026-12-07",
         items: [
