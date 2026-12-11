@@ -73,6 +73,17 @@ export function lineDetails(
 }
 
 /**
+ * Détails d'une ligne de liste ou des courses : la note de l'article d'abord, puis
+ * ceux de la ligne (types, note de la ligne).
+ */
+export function listLineDetails(
+  item: Pick<ListItem, "acceptedTypes" | "note">,
+  article: Pick<Article, "note">,
+): string | undefined {
+  return joinDetails(article.note?.trim(), lineDetails(item));
+}
+
+/**
  * Recettes d'où vient une ligne : « via Raclette », « via Raclette, Tartiflette »
  *. Une recette supprimée depuis n'apparaît plus.
  */

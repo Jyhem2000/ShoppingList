@@ -52,7 +52,7 @@ const aliasLabel = (alias: string) => alias.replaceAll("-", " ");
 
 /**
  * Fiche article : nom, catégorie, unité et quantité par
- * défaut, types, autres noms, icône, favori, caché, mois de saison ; fusion et suppression en bas, en rouge,
+ * défaut, note, types, autres noms, icône, favori, caché, mois de saison ; fusion et suppression en bas, en rouge,
  * avec leurs conséquences. Tout est enregistré au fil de l'eau.
  */
 export function ArticlePage() {
@@ -99,6 +99,11 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
   };
   const { edited: quantityEdited, commit: commitQuantity } =
     usePendingSave(saveQuantity);
+  const [note, setNote] = useState(article.note ?? "");
+  const { edited: noteEdited, commit: commitNote } = usePendingSave(() => {
+    if (note.trim() !== (article.note ?? ""))
+      save({ note: note.trim() || undefined });
+  });
   const addType = (text: string) => {
     const types = mergeTypes(article.types, [text]);
     if (types.length > article.types.length) save({ types });
@@ -179,6 +184,18 @@ function ArticleForm({ article, data }: { article: Article; data: ListData }) {
           <p className="-mt-2 text-sm text-muted-foreground">
             {t.quantityHint}
           </p>
+          <Field label={t.note}>
+            <TextInput
+              value={note}
+              placeholder={t.notePlaceholder}
+              onChange={(event) => {
+                setNote(event.target.value);
+                noteEdited();
+              }}
+              onBlur={() => void commitNote()}
+            />
+          </Field>
+          <p className="-mt-2 text-sm text-muted-foreground">{t.noteHint}</p>
         </div>
         {/* Unité de la fiche ou unité de ses achats : « 3 pommes » passe par la masse. */}
         {[

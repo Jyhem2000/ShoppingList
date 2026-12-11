@@ -32,7 +32,7 @@ export interface MergeLine {
 }
 
 /** Deux notes réunies sans doublon : « bio » et « bio » restent « bio ». */
-function mergeNotes(a?: string, b?: string): string | undefined {
+export function mergeNotes(a?: string, b?: string): string | undefined {
   const notes = [a, b].filter((note): note is string => Boolean(note?.trim()));
   return notes.length ? [...new Set(notes)].join(" · ") : undefined;
 }

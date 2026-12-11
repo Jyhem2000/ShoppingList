@@ -1,5 +1,11 @@
 import type { Article, ID } from "./model";
+import { mergeNotes } from "./listMerge";
 import { mergeTypes, searchKey, slugify } from "./slug";
+
+type MergedArticle = Pick<
+  Article,
+  "id" | "name" | "aliases" | "types" | "notDuplicateOf" | "favorite" | "note"
+>;
 
 /**
  * Doublons probables : paires d'articles de même catégorie
@@ -80,21 +86,15 @@ export function findLikelyDuplicates<A extends DuplicateCandidate>(
 }
 
 /**
- * Ce que devient l'article gardé lors d'une fusion : noms, types et alias réunis ;
- * toujours visible, même fusionné avec un article caché (`hidden` absent).
+ * Ce que devient l'article gardé lors d'une fusion : noms, types, alias et notes
+ * réunis ; toujours visible, même fusionné avec un article caché (`hidden` absent).
  */
 export function mergedArticleFields(
-  keep: Pick<
-    Article,
-    "id" | "name" | "aliases" | "types" | "notDuplicateOf" | "favorite"
-  >,
-  removed: Pick<
-    Article,
-    "id" | "name" | "aliases" | "types" | "notDuplicateOf" | "favorite"
-  >,
+  keep: MergedArticle,
+  removed: MergedArticle,
 ): Pick<
   Article,
-  "aliases" | "types" | "notDuplicateOf" | "favorite" | "hidden"
+  "aliases" | "types" | "notDuplicateOf" | "favorite" | "hidden" | "note"
 > {
   const keepSlug = slugify(keep.name);
   const aliases = [
@@ -110,5 +110,6 @@ export function mergedArticleFields(
     notDuplicateOf,
     favorite: keep.favorite || removed.favorite,
     hidden: undefined,
+    note: mergeNotes(keep.note?.trim(), removed.note?.trim()),
   };
 }

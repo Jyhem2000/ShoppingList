@@ -43,8 +43,8 @@ import {
   categoryFamilyKey,
   exceptionNames,
   joinDetails,
-  lineDetails,
   lineQuantity,
+  listLineDetails,
 } from "@/common/format";
 import { PendingAddSheets } from "@/common/PendingAddSheets";
 import { useAddToList } from "@/common/useAddToList";
@@ -259,7 +259,10 @@ function Shopping({
         shopping
         label={article.name}
         icon={article.icon}
-        details={joinDetails(isUnavailable && t.unavailable, lineDetails(item))}
+        details={joinDetails(
+          isUnavailable && t.unavailable,
+          listLineDetails(item, article),
+        )}
         quantity={quantity}
         checked={item.status === "checked"}
         unavailable={isUnavailable}

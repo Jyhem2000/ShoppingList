@@ -98,6 +98,11 @@ export interface Article extends Base {
    * catalogue, modifiables dans la fiche article ; absents ou vides : pas de saison.
    */
   seasonMonths?: number[];
+  /**
+   * Pense-bête de l'article (« 20 L pour la cuisine ») : affiché, sans être modifiable,
+   * sur ses lignes de liste, avant la note propre à chaque ligne.
+   */
+  note?: string;
   /** Paires écartées de la détection de doublons. */
   notDuplicateOf: ID[];
   catalogKey?: string;

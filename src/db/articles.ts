@@ -26,6 +26,7 @@ export type ArticleChanges = Partial<
     | "hidden"
     | "generic"
     | "seasonMonths"
+    | "note"
   >
 >;
 
