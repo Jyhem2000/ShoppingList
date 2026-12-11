@@ -5,7 +5,7 @@ import { cn } from "@/ui/utils";
 
 /**
  * Ligne d'article, dans la carte de son rayon : icône ·
- * libellé · détails (types acceptés, note) · quantité en gras à droite. Toute la ligne
+ * libellé · détails (une ligne par élément : types acceptés, notes) · quantité en gras à droite. Toute la ligne
  * est cliquable. Texte en 16 px, plus petit que l'en-tête du rayon (18 px).
  * `checked` : dans le caddie (icône grisée, libellé barré ; pas de coche, l'état est dit
  * par `aria-pressed` en mode courses). `shopping` : mode courses (cible de 48 px, texte
@@ -31,7 +31,7 @@ export function ItemRow({
 }: {
   label: string;
   icon?: string;
-  details?: string;
+  details?: string | string[];
   quantity?: string;
   checked?: boolean;
   unavailable?: boolean;
@@ -48,6 +48,7 @@ export function ItemRow({
 }) {
   const { handlers, wrapClick } = useLongPress(onLongPress);
   const muted = checked || unavailable;
+  const detailLines = typeof details === "string" ? [details] : (details ?? []);
 
   // Un cran sous le nom de l'article, en poids moyen : elle se lit sans crier.
   const quantityClass = cn(
@@ -95,17 +96,18 @@ export function ItemRow({
             {label}
           </span>
         </SeasonLabel>
-        {details && (
-          // En mode courses, deux lignes : la note de l'article sert en magasin.
+        {detailLines.map((line, index) => (
+          // En mode courses, une note peut tenir sur deux lignes : elle sert en magasin.
           <span
+            key={index}
             className={cn(
               "block text-sm text-muted-foreground",
               shopping ? "line-clamp-2 break-words" : "truncate",
             )}
           >
-            {details}
+            {line}
           </span>
-        )}
+        ))}
       </span>
       {quantity && !separate && (
         <span className={quantityClass}>{quantity}</span>

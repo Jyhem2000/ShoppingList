@@ -12,7 +12,6 @@ import { PulseLine } from "@/ui/PulseLine";
 import { SwipeToDelete } from "@/ui/SwipeToDelete";
 import {
   catalogOrder,
-  joinDetails,
   lineQuantity,
   listLineDetails,
   recipeOrigin,
@@ -98,12 +97,12 @@ export function ListLines({
                         <ItemRow
                           label={article.name}
                           icon={article.icon}
-                          details={joinDetails(
-                            item.status === "unavailable" &&
+                          details={listLineDetails(item, article, {
+                            before:
+                              item.status === "unavailable" &&
                               texts.list.unavailableLastTime,
-                            listLineDetails(item, article),
-                            recipeOrigin(item, data.recipeById),
-                          )}
+                            after: recipeOrigin(item, data.recipeById),
+                          })}
                           quantity={lineQuantity(item, data.unitById)}
                           checked={item.status === "checked"}
                           inSeason={inSeason(article, month)}

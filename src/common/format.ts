@@ -59,28 +59,37 @@ export function suggestedUnitKey(catalogKey: string | undefined): string {
   return categoriesData.find((c) => c.key === catalogKey)?.unit ?? PIECE_UNIT;
 }
 
+/** « Gala uniquement », « Gala ou Golden ». */
+function lineTypes(item: Pick<ListItem, "acceptedTypes">): string | undefined {
+  return item.acceptedTypes.length === 1
+    ? t.typesOne(item.acceptedTypes[0] ?? "")
+    : item.acceptedTypes.length > 1
+      ? t.typesMany(item.acceptedTypes)
+      : undefined;
+}
+
 /** « Gala uniquement », « Gala ou Golden », puis la note. */
 export function lineDetails(
   item: Pick<ListItem, "acceptedTypes" | "note">,
 ): string | undefined {
-  const types =
-    item.acceptedTypes.length === 1
-      ? t.typesOne(item.acceptedTypes[0] ?? "")
-      : item.acceptedTypes.length > 1
-        ? t.typesMany(item.acceptedTypes)
-        : undefined;
-  return joinDetails(types, item.note?.trim());
+  return joinDetails(lineTypes(item), item.note?.trim());
 }
 
 /**
- * Détails d'une ligne de liste ou des courses : la note de l'article d'abord, puis
- * ceux de la ligne (types, note de la ligne).
+ * Lignes de détail d'une ligne de liste ou des courses, chacune à part : l'état, les
+ * types et l'origine (`before`, `after`) ; la note de la ligne ; la note de l'article.
+ * Les lignes vides sont omises.
  */
 export function listLineDetails(
   item: Pick<ListItem, "acceptedTypes" | "note">,
   article: Pick<Article, "note">,
-): string | undefined {
-  return joinDetails(article.note?.trim(), lineDetails(item));
+  { before, after }: { before?: string | false; after?: string } = {},
+): string[] {
+  return [
+    joinDetails(before, lineTypes(item), after),
+    item.note?.trim(),
+    article.note?.trim(),
+  ].filter((line): line is string => Boolean(line));
 }
 
 /**

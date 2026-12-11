@@ -161,13 +161,16 @@ describe("fiche article", () => {
     expect(await db.articles.get(pommes.id)).toBeUndefined();
   });
 
-  it("la note de l'article passe avant celle de la ligne ; la fusion réunit les notes", () => {
+  it("types, note de la ligne, puis note de l'article, chacun sur sa ligne ; la fusion réunit les notes", () => {
     const sacs = article("a", "Sacs poubelle", { note: " 20 L cuisine " });
     expect(
       listLineDetails({ acceptedTypes: ["Lien coulissant"], note: "x2" }, sacs),
-    ).toBe("20 L cuisine · Lien coulissant uniquement · x2");
-    expect(listLineDetails({ acceptedTypes: [] }, article("b", "Sel"))).toBe(
-      undefined,
+    ).toEqual(["Lien coulissant uniquement", "x2", "20 L cuisine"]);
+    expect(listLineDetails({ acceptedTypes: [] }, sacs)).toEqual([
+      "20 L cuisine",
+    ]);
+    expect(listLineDetails({ acceptedTypes: [] }, article("b", "Sel"))).toEqual(
+      [],
     );
     expect(
       mergedArticleFields(

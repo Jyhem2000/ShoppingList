@@ -42,7 +42,6 @@ import {
   catalogOrder,
   categoryFamilyKey,
   exceptionNames,
-  joinDetails,
   lineQuantity,
   listLineDetails,
 } from "@/common/format";
@@ -259,10 +258,9 @@ function Shopping({
         shopping
         label={article.name}
         icon={article.icon}
-        details={joinDetails(
-          isUnavailable && t.unavailable,
-          listLineDetails(item, article),
-        )}
+        details={listLineDetails(item, article, {
+          before: isUnavailable && t.unavailable,
+        })}
         quantity={quantity}
         checked={item.status === "checked"}
         unavailable={isUnavailable}
