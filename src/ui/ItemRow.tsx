@@ -96,7 +96,13 @@ export function ItemRow({
           </span>
         </SeasonLabel>
         {details && (
-          <span className="block truncate text-sm text-muted-foreground">
+          // En mode courses, deux lignes : la note de l'article sert en magasin.
+          <span
+            className={cn(
+              "block text-sm text-muted-foreground",
+              shopping ? "line-clamp-2 break-words" : "truncate",
+            )}
+          >
             {details}
           </span>
         )}

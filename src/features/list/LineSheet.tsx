@@ -8,7 +8,7 @@ import { mergeIntoTwin, stepItem, updateItem } from "@/db/lists";
 import type { ListItem } from "@/domain/model";
 import { texts } from "@/i18n";
 import { AmountFields } from "@/ui/AmountFields";
-import { Field, RemoveDoneActions, TextInput } from "@/ui/form";
+import { Field, FieldLabel, RemoveDoneActions, TextInput } from "@/ui/form";
 import { NavButton } from "@/ui/NavButton";
 import { ArticleIcon } from "@/ui/ArticleIcon";
 import { Sheet } from "@/ui/Sheet";
@@ -24,7 +24,8 @@ const t = texts.list.line;
 
 /**
  * Fiche d'une ligne : quantité (− / + selon le pas de l'unité, ou
- * saisie), unité (avec conversion), types acceptés, note, et la recette d'où elle
+ * saisie), unité (avec conversion), types acceptés, note de l'article (lecture seule),
+ * note de la ligne, et la recette d'où elle
  * vient (« via Raclette »). Chaque changement est enregistré tout de suite.
  */
 export function LineSheet({
@@ -96,6 +97,14 @@ export function LineSheet({
         />
 
         <KeepOneOff article={article} data={data} />
+
+        {/* Note de l'article : se change dans sa fiche (« Modifier l'article »). */}
+        {article.note?.trim() && (
+          <div>
+            <FieldLabel>{t.articleNote}</FieldLabel>
+            <p className="text-base">{article.note.trim()}</p>
+          </div>
+        )}
 
         <Field label={t.note}>
           <TextInput

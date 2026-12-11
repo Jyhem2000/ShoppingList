@@ -378,6 +378,7 @@ export const fr = {
       newType: "Nouveau type",
       addType: "Ajouter le type",
       note: "Note",
+      articleNote: "Note de l'article",
       notePlaceholder: "bio, la marque verte…",
       remove: "Retirer de la liste",
       done: "Terminé",
@@ -841,6 +842,10 @@ export const fr = {
       unitFollowUsage: "Suivre mes achats",
       quantity: "Quantité par défaut",
       quantityHint: "Ajoutée quand vous n'en précisez pas (vide\u00a0: 1).",
+      note: "Note",
+      notePlaceholder: "20 L pour la cuisine, 10 L pour la salle de bain",
+      noteHint:
+        "Affichée sous l'article dans vos listes et pendant les courses.",
       types: "Types",
       typesHint:
         "Les variétés qu'on peut choisir sur une ligne\u00a0: Gala, Golden…",
@@ -1360,6 +1365,13 @@ export const fr = {
     title: "Nouveautés",
     version: (version: string) => `Version ${version}`,
     versions: [
+      {
+        version: "1.8.0",
+        date: "2026-12-11",
+        items: [
+          "Un article peut avoir une note\u00a0: elle s'affiche sous l'article dans vos listes et pendant les courses.",
+        ],
+      },
       {
         version: "1.7.0",
         date: "2026-12-07",

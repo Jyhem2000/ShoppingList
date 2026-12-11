@@ -380,6 +380,7 @@ export const es: Texts = {
       newType: "Tipo nuevo",
       addType: "Añadir el tipo",
       note: "Nota",
+      articleNote: "Nota del artículo",
       notePlaceholder: "ecológico, la marca verde…",
       remove: "Quitar de la lista",
       done: "Hecho",
@@ -830,6 +831,10 @@ export const es: Texts = {
       unitFollowUsage: "Seguir mis compras",
       quantity: "Cantidad por defecto",
       quantityHint: "Se añade cuando no indicas ninguna (vacío: 1).",
+      note: "Nota",
+      notePlaceholder: "20 L para la cocina, 10 L para el baño",
+      noteHint:
+        "Se muestra bajo el artículo en tus listas y durante la compra.",
       types: "Tipos",
       typesHint: "Las variedades que puedes elegir en una línea: Golden, Fuji…",
       newType: "Tipo nuevo",
@@ -1339,6 +1344,13 @@ export const es: Texts = {
     title: "Novedades",
     version: (version: string) => `Versión ${version}`,
     versions: [
+      {
+        version: "1.8.0",
+        date: "2026-12-11",
+        items: [
+          "Un artículo puede tener una nota: aparece bajo el artículo en tus listas y durante la compra.",
+        ],
+      },
       {
         version: "1.7.0",
         date: "2026-12-07",

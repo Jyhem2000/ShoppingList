@@ -376,6 +376,7 @@ export const en: Texts = {
       newType: "New kind",
       addType: "Add the kind",
       note: "Note",
+      articleNote: "Item note",
       notePlaceholder: "organic, the green brand…",
       remove: "Remove from the list",
       done: "Done",
@@ -818,6 +819,9 @@ export const en: Texts = {
       unitFollowUsage: "Follow my purchases",
       quantity: "Default quantity",
       quantityHint: "Added when you don't give one (empty: 1).",
+      note: "Note",
+      notePlaceholder: "20 L for the kitchen, 10 L for the bathroom",
+      noteHint: "Shown under the item in your lists and while shopping.",
       types: "Kinds",
       typesHint: "The varieties you can choose on a line: Gala, Golden…",
       newType: "New kind",
@@ -1317,6 +1321,13 @@ export const en: Texts = {
     title: "What's new",
     version: (version: string) => `Version ${version}`,
     versions: [
+      {
+        version: "1.8.0",
+        date: "2026-12-11",
+        items: [
+          "An item can have a note: it shows under the item in your lists and while shopping.",
+        ],
+      },
       {
         version: "1.7.0",
         date: "2026-12-07",

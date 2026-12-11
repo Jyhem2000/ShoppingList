@@ -13,8 +13,8 @@ import { SwipeToDelete } from "@/ui/SwipeToDelete";
 import {
   catalogOrder,
   joinDetails,
-  lineDetails,
   lineQuantity,
+  listLineDetails,
   recipeOrigin,
 } from "@/common/format";
 import type { ListData } from "@/common/useListData";
@@ -101,7 +101,7 @@ export function ListLines({
                           details={joinDetails(
                             item.status === "unavailable" &&
                               texts.list.unavailableLastTime,
-                            lineDetails(item),
+                            listLineDetails(item, article),
                             recipeOrigin(item, data.recipeById),
                           )}
                           quantity={lineQuantity(item, data.unitById)}

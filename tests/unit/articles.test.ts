@@ -6,6 +6,7 @@ import {
   setCategoryHidden,
   updateArticle,
 } from "@/db/articles";
+import { listLineDetails } from "@/common/format";
 import { createArticle } from "@/db/catalog";
 import { ShoppingDatabase } from "@/db/database";
 import { addListItem } from "@/db/items";
@@ -158,6 +159,22 @@ describe("fiche article", () => {
     await deleteArticle(db, pommes.id);
     expect(await db.items.where("articleId").equals(pommes.id).count()).toBe(0);
     expect(await db.articles.get(pommes.id)).toBeUndefined();
+  });
+
+  it("la note de l'article passe avant celle de la ligne ; la fusion réunit les notes", () => {
+    const sacs = article("a", "Sacs poubelle", { note: " 20 L cuisine " });
+    expect(
+      listLineDetails({ acceptedTypes: ["Lien coulissant"], note: "x2" }, sacs),
+    ).toBe("20 L cuisine · Lien coulissant uniquement · x2");
+    expect(listLineDetails({ acceptedTypes: [] }, article("b", "Sel"))).toBe(
+      undefined,
+    );
+    expect(
+      mergedArticleFields(
+        sacs,
+        article("c", "Sac poubelle", { note: "10 L salle de bain" }),
+      ).note,
+    ).toBe("20 L cuisine · 10 L salle de bain");
   });
 });
 
